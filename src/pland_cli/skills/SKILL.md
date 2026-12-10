@@ -122,7 +122,8 @@ Commands sind nach Risiko markiert: 🟡 (confirm) und 🔴 (critical) im `--hel
 - **`objectId` wird bei Invoices ignoriert** → `pland invoice drafts --object-id <id>` filtert clientseitig.
 - **Dokumente:** `pland documents upload <pdf> --kind faktura|regular` — `faktura` mergt an die Rechnung.
 - **`jobs patch`** wraps the job fields in `"job"`: `{"job": {…}, "userIds": […]}`, and
-  `userIds` replaces the assigned users: leaving it out unassigns all of them.
+  `userIds` replaces the assigned users: leaving it out unassigns all of them. Inside
+  `job`, `targetTime` (seconds) and `iCalendar` are required (example in gotchas.md).
 - **Leave routes** (`/users/{id}/leave*`, `/leaveNotices*`) answer 409 while the company's
   leave ledger is off; Paula routes answer 403 while the assistant is off. Neither is a bug.
 - **Removed in 0.8.0:** the `complaints` group and 21 other commands whose routes pland no

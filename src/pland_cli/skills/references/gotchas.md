@@ -232,15 +232,20 @@ live data.
 
 ## Jobs v2: the `job` wrapper
 `jobs patch` (`PATCH /jobs/{id}/v2`) wants the job fields inside `job`, with the
-edit options next to it:
+edit options (`userIds`, `type`, `splitDate`, `exDate`, `changedFrom`,
+`changedTo`, `unset`) next to it. Inside `job`, **`targetTime` (seconds, at most
+86400) and `iCalendar` are required** — neither `--help` nor `describe` shows
+that. `iCalendar` is the recurrence (`ICalendarStruct`: `frequency`, `interval`,
+`dtstart`/`dtend` in epoch ms, `byDay`, …). A 4 h weekly job on Mondays:
 
 ```
-pland jobs patch <JOB_ID> --data '{"job": {"targetTime": 2}, "userIds": ["<USER_ID>"]}' --dry-run
+pland jobs patch <JOB_ID> --data '{"job": {"targetTime": 14400, "iCalendar": {"frequency": "WEEKLY", "interval": 1, "dtstart": "<EPOCH_MS>", "byDay": ["MO"]}}, "userIds": ["<USER_ID>"], "type": "FUTURE"}' --dry-run
 ```
 
 `userIds` replaces the assigned users; leaving it out unassigns all of them.
-`type` FUTURE can split a recurring series, THIS detaches one occurrence.
-`--update-team true` applies the update to all jobs of the team. Whether
+`type` FUTURE (the default) can split a recurring series, THIS detaches one
+occurrence. `--update-team true` (a query parameter, not a body field) applies
+the update to all jobs of the team. Whether
 `jobs create` (`POST /jobs/v2`) wants the wrapper too is unverified; its spec
 and `describe` still show flat fields.
 
