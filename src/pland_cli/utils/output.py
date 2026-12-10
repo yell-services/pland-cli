@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import json
 import sys
-from typing import Any
+from typing import Any, NoReturn
 
 from rich.console import Console
 
@@ -40,13 +40,25 @@ def out_ok(message: str, data: dict | None = None) -> None:
             _console.print_json(_dumps(data))
 
 
+def _print_err_json(status: int | None, title: str, detail: str, raw: dict | None = None) -> None:
+    error: dict[str, Any] = {"status": status, "title": title, "detail": detail}
+    if raw:
+        error["raw"] = raw
+    print(_dumps({"ok": False, "error": error}), file=sys.stderr)
+
+
+def out_fail(message: str, exit_code: int, detail: str = "") -> NoReturn:
+    """A non-HTTP error (config, usage, guard): JSON with status null, else the bare message."""
+    if USE_JSON:
+        _print_err_json(None, message, detail)
+    else:
+        print(message, file=sys.stderr)
+    sys.exit(exit_code)
+
+
 def out_err(status: int, title: str, detail: str, raw: dict | None = None, exit_code: int = 1) -> None:
     if USE_JSON:
-        error: dict[str, Any] = {"status": status, "title": title, "detail": detail}
-        payload = {"ok": False, "error": error}
-        if raw:
-            error["raw"] = raw
-        print(_dumps(payload), file=sys.stderr)
+        _print_err_json(status, title, detail, raw)
     else:
         _err_console.print(f"[red]✗[/red] HTTP {status}: {title}")
         if detail:

@@ -80,6 +80,63 @@ def test_error_human_on_tty_json_when_piped(monkeypatch):
     assert json.loads(piped.stderr)["ok"] is False
 
 
+def _err_json(result) -> dict:
+    payload = json.loads(result.stderr)
+    assert payload["ok"] is False
+    return payload["error"]
+
+
+def test_missing_key_json_when_piped(monkeypatch):
+    monkeypatch.delenv("PLAND_API_KEY")
+    result = CliRunner().invoke(main, ["users", "list"])
+    assert result.exit_code == 3
+    assert "No API key" in _err_json(result)["title"]
+
+
+def test_unknown_profile_json_when_piped():
+    result = CliRunner().invoke(main, ["users", "list", "--profile", "bogus"])
+    assert result.exit_code == 2
+    assert "bogus" in _err_json(result)["title"]
+
+
+def test_usage_error_json_with_suggestion_when_piped():
+    result = CliRunner().invoke(main, ["users", "list", "--limt", "1"])
+    assert result.exit_code == 2
+    error = _err_json(result)
+    assert "Did you mean '--limit'?" in error["title"]
+    assert "'main users list --help'" in error["detail"]
+
+
+def test_late_json_formats_an_error_raised_before_it_is_parsed(monkeypatch):
+    # parsing stops at --bogus, so the --json callback never runs: the raw args decide
+    _on_tty(monkeypatch)
+    result = CliRunner().invoke(main, ["users", "list", "--bogus", "--json"])
+    assert result.exit_code == 2
+    assert "--bogus" in _err_json(result)["title"]
+
+
+def test_guard_refusal_json_when_piped(monkeypatch, tmp_path):
+    monkeypatch.setattr("pland_cli.core.guard._audit_path", lambda: tmp_path / "a.jsonl")
+    result = CliRunner().invoke(main, ["users", "update", "x", "--data", "{}"])
+    assert result.exit_code == 2
+    assert "--yes" in _err_json(result)["title"]
+
+
+def test_errors_stay_plain_on_tty(monkeypatch):
+    _on_tty(monkeypatch)
+    monkeypatch.delenv("PLAND_API_KEY")
+    no_key = CliRunner().invoke(main, ["users", "list"])
+    assert no_key.exit_code == 3
+    assert no_key.stderr == "No API key set. Set PLAND_API_KEY or run `pland auth set-key`.\n"
+    usage = CliRunner().invoke(main, ["users", "list", "--limt", "1"])
+    assert usage.exit_code == 2
+    assert usage.stderr == (
+        "Usage: main users list [OPTIONS]\n"
+        "Try 'main users list --help' for help.\n\n"
+        "Error: No such option '--limt'. Did you mean '--limit'?\n"
+    )
+
+
 @respx.mock
 def test_flag_lookalike_value_untouched(monkeypatch):
     _on_tty(monkeypatch)

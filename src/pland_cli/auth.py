@@ -47,13 +47,11 @@ def bootstrap(ctx: click.Context, profile: str | None, login_id: str, password: 
     try:
         cfg = resolve_config(profile=profile)
     except ValueError as e:
-        click.echo(str(e), err=True)
-        ctx.exit(2)
+        out_mod.out_fail(str(e), 2)
     try:
         key = bootstrap_api_key(cfg.base_url, login_id, password, name=name)
     except PlandError as e:
-        click.echo(f"Bootstrap fehlgeschlagen: {e}", err=True)
-        ctx.exit(1)
+        out_mod.out_fail(f"Bootstrap fehlgeschlagen: {e}", 1)
     path = save_api_key(key, profile=profile, path=config_mod.CONFIG_PATH)
     # NEVER print the key itself — only confirm.
     out_mod.out({"profile": profile, "saved_to": str(path), "key_created": True})
@@ -67,8 +65,7 @@ def status(ctx: click.Context) -> None:
     try:
         cfg = resolve_config(profile=ctx.obj.get("profile"))
     except ValueError as e:
-        click.echo(str(e), err=True)
-        ctx.exit(2)
+        out_mod.out_fail(str(e), 2)
     out_mod.out({
         "profile": cfg.profile,
         "base_url": cfg.base_url,

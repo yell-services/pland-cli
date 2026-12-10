@@ -14,6 +14,8 @@ from typing import Any, Callable
 
 import click
 
+from pland_cli.utils import output as out_mod
+
 
 def _audit_path() -> Path:
     override = os.environ.get("PLAND_AUDIT_LOG")
@@ -61,8 +63,7 @@ def _resource_token(path: str) -> str:
 
 def _abort(method: str, path: str, risk: str, decision: str, msg: str) -> None:
     audit({"method": method.upper(), "path": path, "risk": risk, "decision": decision})
-    click.echo(msg, err=True)
-    raise SystemExit(2)
+    out_mod.out_fail(msg, 2)
 
 
 def enforce(

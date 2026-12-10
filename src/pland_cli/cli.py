@@ -3,7 +3,8 @@ from __future__ import annotations
 import importlib
 import pkgutil
 import sys
-from collections.abc import Callable
+from collections.abc import Callable, Iterator
+from contextlib import contextmanager
 from typing import Any
 
 import click
@@ -13,6 +14,7 @@ import pland_cli.commands as commands_pkg
 from pland_cli import __version__
 from pland_cli.core.client import PlandAuthError, PlandClient
 from pland_cli.core.config import resolve_config
+from pland_cli.utils import output as out_mod
 
 
 def _start_repl(ctx: click.Context) -> None:
@@ -32,27 +34,60 @@ def _attach_client(ctx: click.Context) -> None:
 
     Called by run_operation (and by commands when needed), NOT by cli.py itself,
     so that key-free commands (schema/describe/auth status/--help) run without
-    an API key.
+    an API key. Callers have already set the output mode from ctx.obj.
     """
     if ctx.obj.get("client"):
         return
     try:
         cfg = resolve_config(profile=ctx.obj.get("profile"))
     except ValueError as e:
-        click.echo(str(e), err=True)
-        ctx.exit(2)
+        out_mod.out_fail(str(e), 2)
     try:
         ctx.obj["client"] = PlandClient(cfg)
     except PlandAuthError as e:
-        click.echo(str(e), err=True)
-        ctx.exit(3)
+        out_mod.out_fail(str(e), 3)
 
 
 def _stdout_is_tty() -> bool:
     return sys.stdout.isatty()
 
 
-@click.group(invoke_without_command=True)
+@contextmanager
+def _click_errors_as_json(enabled: bool) -> Iterator[None]:
+    """Report Click's own errors (usage, bad parameter) as JSON, same exit code."""
+    try:
+        yield
+    except click.ClickException as e:
+        if not enabled:
+            raise
+        hint = ""
+        if isinstance(e, click.UsageError) and e.ctx is not None:
+            hint = f"Try '{e.ctx.command_path} {e.ctx.help_option_names[0]}' for help."
+        out_mod.set_json(True)
+        out_mod.out_fail(e.format_message(), e.exit_code, hint)
+
+
+class _RootGroup(click.Group):
+    """The root group; in JSON mode Click's own errors come out as JSON too.
+
+    A usage error can fire before main's callback runs, or stop parsing before
+    a late --json is reached, so the mode is read from the raw args.
+    """
+
+    def make_context(self, info_name: str | None, args: list[str],
+                     parent: click.Context | None = None, **extra: Any) -> click.Context:
+        json_errors = "--json" in args or not _stdout_is_tty()
+        with _click_errors_as_json(json_errors):
+            ctx = super().make_context(info_name, args, parent, **extra)
+        ctx.meta["json_errors"] = json_errors
+        return ctx
+
+    def invoke(self, ctx: click.Context) -> Any:
+        with _click_errors_as_json(ctx.meta.get("json_errors", False)):
+            return super().invoke(ctx)
+
+
+@click.group(cls=_RootGroup, invoke_without_command=True)
 @click.option("--json", "as_json", is_flag=True,
               help="Machine-readable JSON output (default when stdout is not a terminal).")
 @click.option("--profile", default=None, help="API-Profil: prod | beta | local.")
