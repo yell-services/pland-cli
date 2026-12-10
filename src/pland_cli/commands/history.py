@@ -12,12 +12,12 @@ def history_group():
     """Change history of an invoicing document (invoice, credit note, offer)."""
     pass
 
-@history_group.command("get-faktura-document")
+@history_group.command("get")
 @click.argument("ID")
 @click.option("--general-fields", "--generalFields", "generalFields", default=None, help="Filter on any field (GeneralFieldFilter, as used by the list routes)")
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
-def _cmd_history_get_faktura_document(ctx, id, generalFields, extra_params):
+def _cmd_history_get(ctx, id, generalFields, extra_params):
     """Get the history of an invoicing document
 
     Source: inferred from the pland dashboard, verified 2026-12-10"""

@@ -271,7 +271,7 @@ def _cmd_wrappers_reassign(ctx, id, data, dry_run, assume_yes, confirm_token, ex
         confirm_token=confirm_token, has_body=True,
     )
 
-@wrappers_group.command("patch-v2", short_help="🟡 Update the schedule of a tour")
+@wrappers_group.command("update-schedule", short_help="🟡 Update the schedule of a tour")
 @click.argument("ID")
 @click.option("--data", default=None, help="Request body as a JSON string.")
 @click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
@@ -279,12 +279,12 @@ def _cmd_wrappers_reassign(ctx, id, data, dry_run, assume_yes, confirm_token, ex
 @click.option("--confirm", "confirm_token", metavar="TOKEN", help="Pass the confirmation token instead of typing it at a terminal. For a caller without a TTY that has the user's explicit go; the token still has to match.")
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
-def _cmd_wrappers_patch_v2(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
+def _cmd_wrappers_update_schedule(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
     """Update the schedule of a tour
 
     Body fields (--data JSON): schedule_date (any), schedule_from (any), schedule_iCalendar (any), schedule_splitDate (any), schedule_to (any), schedule_type (string), schedule_updateTeam (boolean)
 
-    Full schema: pland describe wrappers patch-v2
+    Full schema: pland describe wrappers update-schedule
 
     Source: inferred from the pland dashboard, verified 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation

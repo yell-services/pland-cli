@@ -392,7 +392,7 @@ def _cmd_support_seed_token_billing_model_prices(ctx, data, dry_run, assume_yes,
         confirm_token=confirm_token, has_body=True,
     )
 
-@support_group.command("put-token-billing-model-price", short_help="🔴 Set the token price of an AI model")
+@support_group.command("update-token-billing-model-price", short_help="🔴 Set the token price of an AI model")
 @click.argument("ID")
 @click.option("--data", default=None, help="Request body as a JSON string.")
 @click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
@@ -400,7 +400,7 @@ def _cmd_support_seed_token_billing_model_prices(ctx, data, dry_run, assume_yes,
 @click.option("--confirm", "confirm_token", metavar="TOKEN", help="Pass the confirmation token instead of typing it at a terminal. For a caller without a TTY that has the user's explicit go; the token still has to match.")
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
-def _cmd_support_put_token_billing_model_price(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
+def _cmd_support_update_token_billing_model_price(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
     """Set the token price of an AI model
 
     Source: inferred from the pland dashboard, verified 2026-12-10"""
@@ -434,19 +434,19 @@ def _cmd_support_delete_token_billing_model_price(ctx, id, data, dry_run, assume
         confirm_token=confirm_token, has_body=True,
     )
 
-@support_group.command("patch-token-billing-policy", short_help="🔴 Change how Paula usage is turned into billed tokens")
+@support_group.command("update-token-billing-policy", short_help="🔴 Change how Paula usage is turned into billed tokens")
 @click.option("--data", default=None, help="Request body as a JSON string.")
 @click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
 @click.option("--yes", "assume_yes", is_flag=True, help="Skip the confirmation (🟡 only; 🔴 needs a terminal or --confirm).")
 @click.option("--confirm", "confirm_token", metavar="TOKEN", help="Pass the confirmation token instead of typing it at a terminal. For a caller without a TTY that has the user's explicit go; the token still has to match.")
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
-def _cmd_support_patch_token_billing_policy(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
+def _cmd_support_update_token_billing_policy(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
     """Change how Paula usage is turned into billed tokens
 
     Body fields (--data JSON): billableUsageTypes (array), conversionMode (string), expectedRevision (any), grantMultiplier (number), rates (any), usageMultiplier (number), validFrom (any)
 
-    Full schema: pland describe support patch-token-billing-policy
+    Full schema: pland describe support update-token-billing-policy
 
     Source: inferred from the pland dashboard, verified 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation

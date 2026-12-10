@@ -420,7 +420,7 @@ paths:
       x-pland-verified: 2026-12-10
   /absences/{id}/notifyCustomer:
     get:
-      operationId: canWeNotifyCustomersAboutAbsence
+      operationId: canNotifyCustomers
       tags:
       - Absences
       summary: Check whether customers can be notified about an absence
@@ -2450,7 +2450,7 @@ paths:
       x-pland-verified: 2026-12-10
   /emailAccounts:
     get:
-      operationId: getEmailAccounts
+      operationId: listEmailAccounts
       tags:
       - Email Accounts
       summary: List connected email accounts
@@ -4141,7 +4141,7 @@ paths:
       x-pland-verified: 2026-12-10
   /history/{id}:
     get:
-      operationId: getFakturaDocumentHistory
+      operationId: getHistory
       tags:
       - History
       summary: Get the history of an invoicing document
@@ -8839,7 +8839,7 @@ paths:
       x-pland-verified: 2026-12-10
   /support/token-billing/model-prices/{id}:
     put:
-      operationId: putTokenBillingModelPrice
+      operationId: updateTokenBillingModelPrice
       tags:
       - Support
       summary: Set the token price of an AI model
@@ -8877,7 +8877,7 @@ paths:
       x-pland-verified: 2026-12-10
   /support/token-billing/policy:
     patch:
-      operationId: patchTokenBillingPolicy
+      operationId: updateTokenBillingPolicy
       tags:
       - Support
       summary: Change how Paula usage is turned into billed tokens
@@ -10876,7 +10876,7 @@ paths:
       x-pland-verified: 2026-12-10
   /wrappers/{id}/v2:
     patch:
-      operationId: patchWrapperV2
+      operationId: updateWrapperSchedule
       tags:
       - Wrappers
       summary: Update the schedule of a tour

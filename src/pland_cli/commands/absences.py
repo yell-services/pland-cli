@@ -652,11 +652,11 @@ def _cmd_absences_assign_wrapper(ctx, id, data, dry_run, assume_yes, confirm_tok
         confirm_token=confirm_token, has_body=True,
     )
 
-@absences_group.command("can-we-notify-customers-about")
+@absences_group.command("can-notify-customers")
 @click.argument("ID")
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
-def _cmd_absences_can_we_notify_customers_about(ctx, id, extra_params):
+def _cmd_absences_can_notify_customers(ctx, id, extra_params):
     """Check whether customers can be notified about an absence
 
     Source: inferred from the pland dashboard, verified 2026-12-10"""

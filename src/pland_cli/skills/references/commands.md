@@ -11,7 +11,7 @@ Absences (Abwesenheiten): vacation and sick leave, approval, replacements, vacat
 | `pland absences assign-replacements` | POST | legacy | Assign absence replacements |
 | `pland absences assign-single-replacement` | PATCH | discovered | Assign one replacement for a job affected by an absence |
 | `pland absences assign-wrapper` | POST | discovered | Hand a tour of an absent employee to another employee |
-| `pland absences can-we-notify-customers-about` | GET | discovered | Check whether customers can be notified about an absence |
+| `pland absences can-notify-customers` | GET | discovered | Check whether customers can be notified about an absence |
 | `pland absences cancel` | POST | legacy | Cancel absence |
 | `pland absences count` | GET | discovered | Count absences |
 | `pland absences count-new` | GET | discovered | Count new absences |
@@ -480,7 +480,7 @@ Connected email accounts: connect, signatures, writing style, sharing.
 | `pland email-accounts delete` | DELETE | discovered | Disconnect an email account |
 | `pland email-accounts delete-signature` | DELETE | discovered | Delete a signature of an email account |
 | `pland email-accounts generate-style` | POST | discovered | Regenerate the writing style of an email account |
-| `pland email-accounts get` | GET | discovered | List connected email accounts |
+| `pland email-accounts list` | GET | discovered | List connected email accounts |
 | `pland email-accounts retrigger-signature` | POST | discovered | Re-extract the email signature of an account |
 | `pland email-accounts update-settings` | PUT | discovered | Update sharing and Paula settings of an email account |
 | `pland email-accounts update-signature` | PUT | discovered | Create or update a signature of an email account |
@@ -625,7 +625,7 @@ Change history of an invoicing document (invoice, credit note, offer).
 
 | Command | Methode | Source | Beschreibung |
 |---|---|---|---|
-| `pland history get-faktura-document` | GET | discovered | Get the history of an invoicing document |
+| `pland history get` | GET | discovered | Get the history of an invoicing document |
 
 ## holiday
 
@@ -1330,10 +1330,8 @@ pland staff only: companies, Paula billing and token prices, registries, review 
 | `pland support list-paula-conversations` | GET | discovered | List Paula assistant chats for review |
 | `pland support list-registries` | GET | discovered | List pland's global registries |
 | `pland support normalize-paula-phones` | POST | discovered | Normalise a company's stored phone numbers for Paula |
-| `pland support patch-token-billing-policy` | PATCH | discovered | Change how Paula usage is turned into billed tokens |
 | `pland support preview-billing-change` | POST | discovered | Preview a change to how pland bills a company |
 | `pland support provision-paula-manually` | POST | discovered | Set the phone number of a company's Paula by hand |
-| `pland support put-token-billing-model-price` | PUT | discovered | Set the token price of an AI model |
 | `pland support rerate-all-company-calls` | POST | discovered | Re-run the AI rating of Paula calls of all companies |
 | `pland support retry-paula-deprovisioning` | POST | discovered | Retry removing a company's Paula phone setup |
 | `pland support retry-paula-provisioning` | POST | discovered | Retry setting up a company's Paula phone assistant |
@@ -1343,6 +1341,8 @@ pland staff only: companies, Paula billing and token prices, registries, review 
 | `pland support set-company-user` | POST | discovered | Change which user pland support acts as in a company |
 | `pland support update-company-settings` | PATCH | discovered | Change a company's support-only settings |
 | `pland support update-intercom-user` | POST | discovered | Update a user's data in Intercom |
+| `pland support update-token-billing-model-price` | PUT | discovered | Set the token price of an AI model |
+| `pland support update-token-billing-policy` | PATCH | discovered | Change how Paula usage is turned into billed tokens |
 
 ## surcharges
 
@@ -1608,8 +1608,8 @@ Tours (Touren; called wrappers in the API): jobs one team does on one date.
 | `pland wrappers duplicate` | POST | discovered | Duplicate a tour |
 | `pland wrappers get` | GET | discovered | Get a tour |
 | `pland wrappers list` | GET | discovered | List tours |
-| `pland wrappers patch-v2` | PATCH | discovered | Update the schedule of a tour |
 | `pland wrappers reassign` | POST | discovered | Reassign a tour to another employee |
 | `pland wrappers reschedule` | POST | discovered | Reschedule tours |
 | `pland wrappers update` | PATCH | discovered | Update a tour |
 | `pland wrappers update-job-details` | POST | discovered | Update the jobs and route of a tour |
+| `pland wrappers update-schedule` | PATCH | discovered | Update the schedule of a tour |

@@ -12,11 +12,11 @@ def email_accounts_group():
     """Connected email accounts: connect, signatures, writing style, sharing."""
     pass
 
-@email_accounts_group.command("get")
+@email_accounts_group.command("list")
 @click.option("--all", "fetch_all", is_flag=True, help="Paginate through all pages.")
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
-def _cmd_email_accounts_get(ctx, fetch_all, extra_params):
+def _cmd_email_accounts_list(ctx, fetch_all, extra_params):
     """List connected email accounts
 
     Source: inferred from the pland dashboard, verified 2026-12-10"""
