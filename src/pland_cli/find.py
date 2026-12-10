@@ -15,7 +15,8 @@ from pland_cli.utils import output as out_mod
 
 # German domain words and verbs (normalized: lowercase, umlauts folded, no
 # separators) -> the English tokens the API, the command names and the summaries
-# use. A key also covers words it starts with (Rechnungen, Lohnabrechnung).
+# use. A key also covers words it starts with (Rechnungen, Lohnabrechnung); the
+# longest such key wins, and it stays a search term itself (Stornorechnung: storno).
 SYNONYMS: dict[str, list[str]] = {
     "lohn": ["salary", "salaries", "wage", "payroll"],
     "lohndaten": ["contract", "version", "payroll"],
@@ -43,9 +44,11 @@ SYNONYMS: dict[str, list[str]] = {
     "zuschlag": ["surcharge"],
     # compounds the prefix rule misses or sends elsewhere
     "arbeitszeit": ["time", "tracking", "timetracking"],
-    "krank": ["sick", "absence"],
+    "krankmeldung": ["sick", "absence"],  # not krank: Krankenkasse is health insurance
+    "krankheit": ["sick", "absence"],
     "stundenlohn": ["hourly", "wage"],
     "rechnungsnummer": ["invoice", "number"],
+    "kundenportal": ["client", "portal"],
     # verbs -> the action words of command names
     "senden": ["send"],
     "versenden": ["send"],
@@ -98,11 +101,16 @@ def _tokens(text: str) -> set[str]:
 
 
 def _synonyms(term: str) -> list[str]:
-    """The term's own entry, else that of the longest 4+ char key it starts with."""
-    if term in SYNONYMS:
-        return SYNONYMS[term]
-    keys = [k for k in SYNONYMS if len(k) >= 4 and term.startswith(k)]
-    return SYNONYMS[max(keys, key=len)] if keys else []
+    """The longest key the term is or starts with (4+ chars for a prefix), with its synonyms.
+
+    An exact key is always the longest. The key is returned too: the compound
+    Stornorechnung must still match storno in names and paths, not only cancel.
+    """
+    keys = [k for k in SYNONYMS if k == term or (len(k) >= 4 and term.startswith(k))]
+    if not keys:
+        return []
+    key = max(keys, key=len)
+    return [key, *SYNONYMS[key]]
 
 
 def _terms(word: str) -> set[str]:

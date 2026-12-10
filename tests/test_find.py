@@ -29,6 +29,16 @@ def test_find_german_verb():
     assert ("invoice", "send") in top
 
 
+def test_find_compound_keeps_its_key():
+    # storno itself must count, not only its synonym cancel (cancel commands live in many groups)
+    assert _top(["stornorechnung"], 1)[0].group == "invoice-storno"
+
+
+def test_find_kundenportal_finds_client():
+    # its own key wins over the shorter prefix key kunde -> customer
+    assert "client" in {e.group for e in _top(["kundenportal"], 3)}
+
+
 def test_find_urlaub_finds_absences():
     assert "absences" in {e.group for e in _top(["urlaub"], 15)}
 
