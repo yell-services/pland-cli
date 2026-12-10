@@ -37,7 +37,9 @@ def _cmd_payment_methods_list(ctx, limit, offset, sort, fetch_all, extra_params)
 def _cmd_payment_methods_create(ctx, data, dry_run, extra_params):
     """Create payment method
 
-    Body fields (--data JSON): _id (string), number (integer), companyId (string), status (StatusStruct), name (string), bookingAccountNumber (string), isDefaultOption (boolean)"""
+    Body fields (--data JSON): _id (string), number (integer), companyId (string), status (StatusStruct), name (string), bookingAccountNumber (string), isDefaultOption (boolean)
+
+    Full schema: pland schema PaymentMethod"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/paymentMethods/",
@@ -77,7 +79,9 @@ def _cmd_payment_methods_delete(ctx, id, data, dry_run, extra_params):
 def _cmd_payment_methods_update(ctx, id, data, dry_run, extra_params):
     """Update payment method
 
-    Body fields (--data JSON): _id (string), number (integer), companyId (string), status (StatusStruct), name (string), bookingAccountNumber (string), isDefaultOption (boolean)"""
+    Body fields (--data JSON): _id (string), number (integer), companyId (string), status (StatusStruct), name (string), bookingAccountNumber (string), isDefaultOption (boolean)
+
+    Full schema: pland schema PaymentMethod"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='patch', path="/paymentMethods/" + id + "",

@@ -45,7 +45,9 @@ def _cmd_customers_list(ctx, limit, offset, sort, number, customerHasAssignedObj
 def _cmd_customers_create(ctx, data, dry_run, extra_params):
     """Create customer
 
-    Body fields (--data JSON): number (integer, required), name (string, required), _id (string), companyId (string), status (StatusStruct), chatId (string), contactPerson (string), address (AddressStruct), contact (ContactStruct), contract (ContractPeriodStruct), invoiceRecipientId (string), invoiceCCRecipientIds (array), hideRecipientOnDocuments (boolean), buyerReference (string), orderReferenceId (string), vatNumber (string), debitorNumber (string), paymentTermId (string)"""
+    Body fields (--data JSON): number (integer, required), name (string, required), _id (string), companyId (string), status (StatusStruct), chatId (string), contactPerson (string), address (AddressStruct), contact (ContactStruct), contract (ContractPeriodStruct), invoiceRecipientId (string), invoiceCCRecipientIds (array), hideRecipientOnDocuments (boolean), buyerReference (string), orderReferenceId (string), vatNumber (string), debitorNumber (string), paymentTermId (string)
+
+    Full schema: pland schema Customer"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/customers/",
@@ -151,7 +153,9 @@ def _cmd_customers_delete(ctx, id, data, dry_run, assume_yes, confirm_token, ext
 def _cmd_customers_update(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
     """Update customer
 
-    Body fields (--data JSON): number (integer, required), name (string, required), _id (string), companyId (string), status (StatusStruct), chatId (string), contactPerson (string), address (AddressStruct), contact (ContactStruct), contract (ContractPeriodStruct), invoiceRecipientId (string), invoiceCCRecipientIds (array), hideRecipientOnDocuments (boolean), buyerReference (string), orderReferenceId (string), vatNumber (string), debitorNumber (string), paymentTermId (string)"""
+    Body fields (--data JSON): number (integer, required), name (string, required), _id (string), companyId (string), status (StatusStruct), chatId (string), contactPerson (string), address (AddressStruct), contact (ContactStruct), contract (ContractPeriodStruct), invoiceRecipientId (string), invoiceCCRecipientIds (array), hideRecipientOnDocuments (boolean), buyerReference (string), orderReferenceId (string), vatNumber (string), debitorNumber (string), paymentTermId (string)
+
+    Full schema: pland schema Customer"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='patch', path="/customers/" + id + "",
@@ -171,7 +175,9 @@ def _cmd_customers_update(ctx, id, data, dry_run, assume_yes, confirm_token, ext
 def _cmd_customers_update_many(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
     """Batch update customers
 
-    Body fields (--data JSON): ids (array, required), data (Customer, required)"""
+    Body fields (--data JSON): ids (array, required), data (Customer, required)
+
+    Full schema: pland describe customers update-many"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='patch', path="/customers/many",
@@ -228,7 +234,9 @@ def _cmd_customers_get_documentation(ctx, id, timeStart, timeEnd, extra_params):
 def _cmd_customers_set_end_date(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
     """Set customer end date
 
-    Body fields (--data JSON): endDate (integer, required)"""
+    Body fields (--data JSON): endDate (integer, required)
+
+    Full schema: pland describe customers set-end-date"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/customers/" + id + "/setEndDateForCustomerAndAllObjectsOnCustomer",

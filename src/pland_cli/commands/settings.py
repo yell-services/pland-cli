@@ -19,7 +19,9 @@ def settings_group():
 def _cmd_settings_set_absence_emails_activated(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
     """Turn the absence emails on or off
 
-    Body fields (--data JSON): activate (boolean)"""
+    Body fields (--data JSON): activate (boolean)
+
+    Full schema: pland describe settings set-absence-emails-activated"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/settings/absences/activate",
@@ -39,7 +41,9 @@ def _cmd_settings_set_absence_emails_activated(ctx, data, dry_run, assume_yes, c
 def _cmd_settings_set_absence_emails_text(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
     """Set the text of the absence emails
 
-    Body fields (--data JSON): text (string)"""
+    Body fields (--data JSON): text (string)
+
+    Full schema: pland describe settings set-absence-emails-text"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/settings/absences/text",
@@ -280,7 +284,9 @@ def _cmd_settings_list_einvoice_upgrade_assignments(ctx, fetch_all, extra_params
 def _cmd_settings_convert_einvoice_upgrade_assignments(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
     """Convert assignments in the e-invoice upgrade
 
-    Body fields (--data JSON): ids (array), undo (boolean)"""
+    Body fields (--data JSON): ids (array), undo (boolean)
+
+    Full schema: pland describe settings convert-einvoice-upgrade-assignments"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/settings/eInvoiceUpgrade/assignments",
@@ -316,7 +322,9 @@ def _cmd_settings_list_einvoice_upgrade_assignment(ctx, fetch_all, extra_params)
 def _cmd_settings_save_einvoice_upgrade_assignment_value(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
     """Set an e-invoice field of an assignment
 
-    Body fields (--data JSON): field (string), value (any)"""
+    Body fields (--data JSON): field (string), value (any)
+
+    Full schema: pland describe settings save-einvoice-upgrade-assignment-value"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='patch', path="/settings/eInvoiceUpgrade/customerData/assignment/" + id + "",
@@ -351,7 +359,9 @@ def _cmd_settings_list_einvoice_upgrade_customers(ctx, fetch_all, extra_params):
 def _cmd_settings_decide_einvoice_upgrade_customers(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
     """Set how invoices reach the given customers
 
-    Body fields (--data JSON): customerIds (array), invoiceDelivery (string)"""
+    Body fields (--data JSON): customerIds (array), invoiceDelivery (string)
+
+    Full schema: pland describe settings decide-einvoice-upgrade-customers"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/settings/eInvoiceUpgrade/customers",
@@ -387,7 +397,9 @@ def _cmd_settings_list_einvoice_upgrade_customer_values(ctx, fetch_all, extra_pa
 def _cmd_settings_save_einvoice_upgrade_customer_value(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
     """Set an e-invoice field of a customer
 
-    Body fields (--data JSON): field (string), value (any)"""
+    Body fields (--data JSON): field (string), value (any)
+
+    Full schema: pland describe settings save-einvoice-upgrade-customer-value"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='patch', path="/settings/eInvoiceUpgrade/customerValues/" + id + "",
@@ -408,7 +420,9 @@ def _cmd_settings_save_einvoice_upgrade_customer_value(ctx, id, data, dry_run, a
 def _cmd_settings_save_einvoice_upgrade_recipient(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
     """Set the e-invoice recipient of a customer
 
-    Body fields (--data JSON): email (string), name (string)"""
+    Body fields (--data JSON): email (string), name (string)
+
+    Full schema: pland describe settings save-einvoice-upgrade-recipient"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='put', path="/settings/eInvoiceUpgrade/customerValues/" + id + "/recipient",
@@ -443,7 +457,9 @@ def _cmd_settings_get_einvoice_upgrade_direct_debit(ctx, fetch_all, extra_params
 def _cmd_settings_set_einvoice_upgrade_direct_debit_answer(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
     """Answer whether the company uses direct debit
 
-    Body fields (--data JSON): answer (any)"""
+    Body fields (--data JSON): answer (any)
+
+    Full schema: pland describe settings set-einvoice-upgrade-direct-debit-answer"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/settings/eInvoiceUpgrade/directDebit/answer",
@@ -463,7 +479,9 @@ def _cmd_settings_set_einvoice_upgrade_direct_debit_answer(ctx, data, dry_run, a
 def _cmd_settings_convert_einvoice_upgrade_direct_debit_assignments(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
     """Convert direct debit assignments in the e-invoice upgrade
 
-    Body fields (--data JSON): pairs (array)"""
+    Body fields (--data JSON): pairs (array)
+
+    Full schema: pland describe settings convert-einvoice-upgrade-direct-debit-assignments"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/settings/eInvoiceUpgrade/directDebit/assignments",
@@ -483,7 +501,9 @@ def _cmd_settings_convert_einvoice_upgrade_direct_debit_assignments(ctx, data, d
 def _cmd_settings_confirm_einvoice_upgrade_direct_debit(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
     """Confirm the direct debit step of the e-invoice upgrade
 
-    Body fields (--data JSON): mandateReferenceSource (string), mapping (any)"""
+    Body fields (--data JSON): mandateReferenceSource (string), mapping (any)
+
+    Full schema: pland describe settings confirm-einvoice-upgrade-direct-debit"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/settings/eInvoiceUpgrade/directDebit/confirm",
@@ -503,7 +523,9 @@ def _cmd_settings_confirm_einvoice_upgrade_direct_debit(ctx, data, dry_run, assu
 def _cmd_settings_set_einvoice_upgrade_creditor_id(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
     """Set the SEPA creditor ID
 
-    Body fields (--data JSON): creditorId (string)"""
+    Body fields (--data JSON): creditorId (string)
+
+    Full schema: pland describe settings set-einvoice-upgrade-creditor-id"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/settings/eInvoiceUpgrade/directDebit/creditorId",
@@ -558,7 +580,9 @@ def _cmd_settings_list_einvoice_upgrade_direct_debit_customers(ctx, filter, limi
 def _cmd_settings_set_einvoice_upgrade_direct_debit_excluded(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
     """Exclude a customer from the direct debit step
 
-    Body fields (--data JSON): excluded (boolean)"""
+    Body fields (--data JSON): excluded (boolean)
+
+    Full schema: pland describe settings set-einvoice-upgrade-direct-debit-excluded"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/settings/eInvoiceUpgrade/directDebit/customers/" + id + "/excluded",
@@ -647,7 +671,9 @@ def _cmd_settings_get_einvoice_upgrade_mandate_mapping(ctx, fetch_all, extra_par
 def _cmd_settings_apply_einvoice_upgrade_mandates(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
     """Apply mandate data to customers
 
-    Body fields (--data JSON): customerIds (array), overwrite (boolean)"""
+    Body fields (--data JSON): customerIds (array), overwrite (boolean)
+
+    Full schema: pland describe settings apply-einvoice-upgrade-mandates"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/settings/eInvoiceUpgrade/directDebit/mapping/apply",
@@ -700,7 +726,9 @@ def _cmd_settings_list_einvoice_upgrade_direct_debit_templates(ctx, fetch_all, e
 def _cmd_settings_confirm_einvoice_upgrade_direct_debit_templates(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
     """Confirm the invoice templates for direct debit
 
-    Body fields (--data JSON): copies (any), directDebit (any), transfer (any)"""
+    Body fields (--data JSON): copies (any), directDebit (any), transfer (any)
+
+    Full schema: pland describe settings confirm-einvoice-upgrade-direct-debit-templates"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/settings/eInvoiceUpgrade/directDebit/templates",
@@ -735,7 +763,9 @@ def _cmd_settings_get_einvoice_upgrade_extra_fields(ctx, fetch_all, extra_params
 def _cmd_settings_set_einvoice_upgrade_extra_fields_answer(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
     """Answer whether extra e-invoice fields are needed
 
-    Body fields (--data JSON): answer (any)"""
+    Body fields (--data JSON): answer (any)
+
+    Full schema: pland describe settings set-einvoice-upgrade-extra-fields-answer"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/settings/eInvoiceUpgrade/extraFields/answer",
@@ -774,7 +804,9 @@ def _cmd_settings_apply_einvoice_upgrade_extra_fields(ctx, data, dry_run, assume
 def _cmd_settings_set_einvoice_upgrade_extra_fields_assignment_template(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
     """Set the invoice template of an assignment
 
-    Body fields (--data JSON): templateId (string)"""
+    Body fields (--data JSON): templateId (string)
+
+    Full schema: pland describe settings set-einvoice-upgrade-extra-fields-assignment-template"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/settings/eInvoiceUpgrade/extraFields/assignments/" + id + "/template",
@@ -920,7 +952,9 @@ def _cmd_settings_get_einvoice_upgrade_general(ctx, fetch_all, extra_params):
 def _cmd_settings_save_einvoice_upgrade_general(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
     """Save the company data of the e-invoice upgrade
 
-    Body fields (--data JSON): values (object)"""
+    Body fields (--data JSON): values (object)
+
+    Full schema: pland describe settings save-einvoice-upgrade-general"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='patch', path="/settings/eInvoiceUpgrade/general",
@@ -958,7 +992,9 @@ def _cmd_settings_apply_einvoice_upgrade_import(ctx, data, dry_run, assume_yes, 
 def _cmd_settings_set_einvoice_upgrade_import_mandate_reference_source(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
     """Set where imported mandate references come from
 
-    Body fields (--data JSON): source (string)"""
+    Body fields (--data JSON): source (string)
+
+    Full schema: pland describe settings set-einvoice-upgrade-import-mandate-reference-source"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/settings/eInvoiceUpgrade/import/mandateReferenceSource",
@@ -1068,7 +1104,9 @@ def _cmd_settings_switch_einvoice_upgrade_private_only(ctx, data, dry_run, assum
 def _cmd_settings_probe_einvoice_upgrade(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
     """Check the e-invoice master data
 
-    Body fields (--data JSON): limit (integer), offset (integer)"""
+    Body fields (--data JSON): limit (integer), offset (integer)
+
+    Full schema: pland describe settings probe-einvoice-upgrade"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/settings/eInvoiceUpgrade/probe",
@@ -1173,7 +1211,9 @@ def _cmd_settings_get_leave(ctx, fetch_all, extra_params):
 def _cmd_settings_save_leave_negative_balance(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
     """Set whether vacation balances may go negative
 
-    Body fields (--data JSON): negativeBalance (any)"""
+    Body fields (--data JSON): negativeBalance (any)
+
+    Full schema: pland describe settings save-leave-negative-balance"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='put', path="/settings/leave",
@@ -1208,7 +1248,9 @@ def _cmd_settings_get_leave_absence_categories(ctx, fetch_all, extra_params):
 def _cmd_settings_save_leave_absence_categories(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
     """Save the leave category of absence types
 
-    Body fields (--data JSON): types (array)"""
+    Body fields (--data JSON): types (array)
+
+    Full schema: pland describe settings save-leave-absence-categories"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/settings/leave/absenceCategories",
@@ -1228,7 +1270,9 @@ def _cmd_settings_save_leave_absence_categories(ctx, data, dry_run, assume_yes, 
 def _cmd_settings_switch_leave_engine(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
     """Switch the leave engine
 
-    Body fields (--data JSON): engine (string)"""
+    Body fields (--data JSON): engine (string)
+
+    Full schema: pland describe settings switch-leave-engine"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/settings/leave/engine",
@@ -1263,7 +1307,9 @@ def _cmd_settings_get_leave_migration(ctx, fetch_all, extra_params):
 def _cmd_settings_start_leave_migration(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
     """Start the leave migration
 
-    Body fields (--data JSON): confirmCurrentNoticesGiven (boolean), confirmNoticesGiven (boolean), policy (object), retryFailed (boolean)"""
+    Body fields (--data JSON): confirmCurrentNoticesGiven (boolean), confirmNoticesGiven (boolean), policy (object), retryFailed (boolean)
+
+    Full schema: pland describe settings start-leave-migration"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/settings/leave/migration",
@@ -1316,7 +1362,9 @@ def _cmd_settings_get_leave_missing_workdays(ctx, fetch_all, extra_params):
 def _cmd_settings_fill_leave_missing_workdays(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
     """Fill in missing working days for the leave migration
 
-    Body fields (--data JSON): versions (array)"""
+    Body fields (--data JSON): versions (array)
+
+    Full schema: pland describe settings fill-leave-missing-workdays"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/settings/leave/missingWorkdays",
@@ -1351,7 +1399,9 @@ def _cmd_settings_get_leave_shadow_report(ctx, fetch_all, extra_params):
 def _cmd_settings_publish_leave_policy(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
     """Publish a new leave policy version
 
-    Body fields (--data JSON): comment (string), effective (any), policy (object)"""
+    Body fields (--data JSON): comment (string), effective (any), policy (object)
+
+    Full schema: pland describe settings publish-leave-policy"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/settings/leavePolicy",
@@ -1401,7 +1451,9 @@ def _cmd_settings_list_leave_policy_versions(ctx, fetch_all, extra_params):
 def _cmd_settings_save_salary(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
     """Save the salary settings
 
-    Body fields (--data JSON): countryCode (string), nightFrom (any), nightTo (any), state (string), timeframeEnd (any)"""
+    Body fields (--data JSON): countryCode (string), nightFrom (any), nightTo (any), state (string), timeframeEnd (any)
+
+    Full schema: pland describe settings save-salary"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/settings/salary",

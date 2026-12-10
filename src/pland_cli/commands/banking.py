@@ -35,7 +35,9 @@ def _cmd_banking_list_bank_connections(ctx, socketId, fetch_all, extra_params):
 def _cmd_banking_connect_bank(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
     """Start linking a bank account
 
-    Body fields (--data JSON): syncStartDate (any)"""
+    Body fields (--data JSON): syncStartDate (any)
+
+    Full schema: pland describe banking connect-bank"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/integrations/banking/connections",
@@ -75,7 +77,9 @@ def _cmd_banking_disconnect_bank_connection(ctx, id, data, dry_run, assume_yes, 
 def _cmd_banking_sync_bank_connection_accounts(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
     """Refresh the accounts of a bank connection from the bank
 
-    Body fields (--data JSON): importNewAccounts (boolean)"""
+    Body fields (--data JSON): importNewAccounts (boolean)
+
+    Full schema: pland describe banking sync-bank-connection-accounts"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/integrations/banking/connections/" + id + "/accounts",
@@ -96,7 +100,9 @@ def _cmd_banking_sync_bank_connection_accounts(ctx, id, data, dry_run, assume_ye
 def _cmd_banking_update_bank_connection_accounts(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
     """Update the accounts of a bank connection
 
-    Body fields (--data JSON): accounts (any)"""
+    Body fields (--data JSON): accounts (any)
+
+    Full schema: pland describe banking update-bank-connection-accounts"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='patch', path="/integrations/banking/connections/" + id + "/accounts",

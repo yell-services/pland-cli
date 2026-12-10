@@ -37,7 +37,9 @@ def _cmd_service_products_list(ctx, limit, offset, sort, fetch_all, extra_params
 def _cmd_service_products_create(ctx, data, dry_run, extra_params):
     """Create a new service product
 
-    Body fields (--data JSON): _id (string), number (integer), companyId (string), status (StatusStruct), chatId (string), type (string), name (string), price (number), unit (string), description (string), numberExtern (string), prices (array), bookingAccountNumber (string), skontoBookingAccountNumber (string), comment (string), attachmentIds (array), wageCostFactor (number)"""
+    Body fields (--data JSON): _id (string), number (integer), companyId (string), status (StatusStruct), chatId (string), type (string), name (string), price (number), unit (string), description (string), numberExtern (string), prices (array), bookingAccountNumber (string), skontoBookingAccountNumber (string), comment (string), attachmentIds (array), wageCostFactor (number)
+
+    Full schema: pland schema ServiceProduct"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/serviceProducts/",
@@ -138,7 +140,9 @@ def _cmd_service_products_delete(ctx, id, data, dry_run, extra_params):
 def _cmd_service_products_update(ctx, id, data, dry_run, extra_params):
     """Update service product
 
-    Body fields (--data JSON): _id (string), number (integer), companyId (string), status (StatusStruct), chatId (string), type (string), name (string), price (number), unit (string), description (string), numberExtern (string), prices (array), bookingAccountNumber (string), skontoBookingAccountNumber (string), comment (string), attachmentIds (array), wageCostFactor (number)"""
+    Body fields (--data JSON): _id (string), number (integer), companyId (string), status (StatusStruct), chatId (string), type (string), name (string), price (number), unit (string), description (string), numberExtern (string), prices (array), bookingAccountNumber (string), skontoBookingAccountNumber (string), comment (string), attachmentIds (array), wageCostFactor (number)
+
+    Full schema: pland schema ServiceProduct"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='patch', path="/serviceProducts/" + id + "",

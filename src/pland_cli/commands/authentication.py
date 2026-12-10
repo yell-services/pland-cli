@@ -19,7 +19,9 @@ def authentication_group():
 def _cmd_authentication_create_login(ctx, data, dry_run, extra_params):
     """User Login
 
-    Body fields (--data JSON): username (string, required), password (string, required), type (string)"""
+    Body fields (--data JSON): username (string, required), password (string, required), type (string)
+
+    Full schema: pland describe authentication create-login"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/auth/login",
@@ -39,7 +41,9 @@ def _cmd_authentication_create_login(ctx, data, dry_run, extra_params):
 def _cmd_authentication_create_auth_using_sms(ctx, data, dry_run, extra_params):
     """SMS Authentication
 
-    Body fields (--data JSON): smsCode (string, required), token (string, required)"""
+    Body fields (--data JSON): smsCode (string, required), token (string, required)
+
+    Full schema: pland describe authentication create-auth-using-sms"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/auth/authUsingSMS",
@@ -59,7 +63,9 @@ def _cmd_authentication_create_auth_using_sms(ctx, data, dry_run, extra_params):
 def _cmd_authentication_create_change_password(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
     """Change Password
 
-    Body fields (--data JSON): username (string, required), old_password (string, required), new_password (string, required)"""
+    Body fields (--data JSON): username (string, required), old_password (string, required), new_password (string, required)
+
+    Full schema: pland describe authentication create-change-password"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/account/change-password",
@@ -79,7 +85,9 @@ def _cmd_authentication_create_change_password(ctx, data, dry_run, assume_yes, c
 def _cmd_authentication_create_request_auth_code(ctx, data, dry_run, extra_params):
     """Request SMS Authentication Code
 
-    Body fields (--data JSON): number (string, required)"""
+    Body fields (--data JSON): number (string, required)
+
+    Full schema: pland describe authentication create-request-auth-code"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/auth/requestAuthCode",
@@ -99,7 +107,9 @@ def _cmd_authentication_create_request_auth_code(ctx, data, dry_run, extra_param
 def _cmd_authentication_create_password(ctx, data, dry_run, extra_params):
     """Reset Password Request
 
-    Body fields (--data JSON): username (string, required)"""
+    Body fields (--data JSON): username (string, required)
+
+    Full schema: pland describe authentication create-password"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/forgot/password",
@@ -119,7 +129,9 @@ def _cmd_authentication_create_password(ctx, data, dry_run, extra_params):
 def _cmd_authentication_create_set(ctx, data, dry_run, extra_params):
     """Set New Password with Token
 
-    Body fields (--data JSON): username (string, required), password (string, required), token (string, required)"""
+    Body fields (--data JSON): username (string, required), password (string, required), token (string, required)
+
+    Full schema: pland describe authentication create-set"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/forgot/password/set",

@@ -41,7 +41,9 @@ def _cmd_surcharges_list(ctx, limit, offset, sort, name, ids, status, generalFie
 def _cmd_surcharges_create(ctx, data, dry_run, extra_params):
     """Create surcharge
 
-    Body fields (--data JSON): number (integer, required), name (string, required), surcharge (number, required), activeOn (string, required), _id (string), companyId (string), status (StatusStruct), wage (number), activeWeekdays (array), activeFrom (integer), activeTo (integer), activityTypeIds (array), holidayNames (array), payTypeIds (array)"""
+    Body fields (--data JSON): number (integer, required), name (string, required), surcharge (number, required), activeOn (string, required), _id (string), companyId (string), status (StatusStruct), wage (number), activeWeekdays (array), activeFrom (integer), activeTo (integer), activityTypeIds (array), holidayNames (array), payTypeIds (array)
+
+    Full schema: pland schema PayTypeSurcharge"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/surcharges/",
@@ -96,7 +98,9 @@ def _cmd_surcharges_delete(ctx, id, data, dry_run, extra_params):
 def _cmd_surcharges_update(ctx, id, data, dry_run, extra_params):
     """Update surcharge
 
-    Body fields (--data JSON): number (integer, required), name (string, required), surcharge (number, required), activeOn (string, required), _id (string), companyId (string), status (StatusStruct), wage (number), activeWeekdays (array), activeFrom (integer), activeTo (integer), activityTypeIds (array), holidayNames (array), payTypeIds (array)"""
+    Body fields (--data JSON): number (integer, required), name (string, required), surcharge (number, required), activeOn (string, required), _id (string), companyId (string), status (StatusStruct), wage (number), activeWeekdays (array), activeFrom (integer), activeTo (integer), activityTypeIds (array), holidayNames (array), payTypeIds (array)
+
+    Full schema: pland schema PayTypeSurcharge"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='patch', path="/surcharges/" + id + "",
@@ -116,7 +120,9 @@ def _cmd_surcharges_update(ctx, id, data, dry_run, extra_params):
 def _cmd_surcharges_update_many(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
     """Batch update surcharges
 
-    Body fields (--data JSON): ids (array, required), data (PayTypeSurcharge, required)"""
+    Body fields (--data JSON): ids (array, required), data (PayTypeSurcharge, required)
+
+    Full schema: pland describe surcharges update-many"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='patch', path="/surcharges/many",
@@ -136,7 +142,9 @@ def _cmd_surcharges_update_many(ctx, data, dry_run, assume_yes, confirm_token, e
 def _cmd_surcharges_update_pay_type_relation(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
     """Add or remove pay types on several surcharges
 
-    Body fields (--data JSON): operator (string), payTypeIds (array), surchargeIds (array)"""
+    Body fields (--data JSON): operator (string), payTypeIds (array), surchargeIds (array)
+
+    Full schema: pland describe surcharges update-pay-type-relation"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/surcharges/updatePayTypes",

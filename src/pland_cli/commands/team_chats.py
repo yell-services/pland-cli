@@ -116,7 +116,9 @@ def _cmd_team_chats_get_suggestion_counts(ctx, channelIds, fetch_all, extra_para
 def _cmd_team_chats_set_suggestion_status(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
     """Close, ignore or reopen a Paula chat suggestion
 
-    Body fields (--data JSON): ignoreReason (string), status (string)"""
+    Body fields (--data JSON): ignoreReason (string), status (string)
+
+    Full schema: pland describe team-chats set-suggestion-status"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='patch', path="/team-chats/suggestions/" + id + "",

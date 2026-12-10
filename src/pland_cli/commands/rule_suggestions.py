@@ -57,7 +57,9 @@ def _cmd_rule_suggestions_accept(ctx, id, data, dry_run, assume_yes, confirm_tok
 def _cmd_rule_suggestions_dismiss(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
     """Dismiss a rule Paula suggested
 
-    Body fields (--data JSON): dismissalReason (string)"""
+    Body fields (--data JSON): dismissalReason (string)
+
+    Full schema: pland describe rule-suggestions dismiss"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/rule-suggestions/" + id + "/dismiss",

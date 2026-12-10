@@ -45,7 +45,9 @@ def _cmd_equipment_list(ctx, limit, offset, sort, equipmentBySerialNumberOrName,
 def _cmd_equipment_create(ctx, data, dry_run, extra_params):
     """Create equipment
 
-    Body fields (--data JSON): equipmentTypeId (string, required), objectId (string, required), _id (string), number (integer), companyId (string), status (StatusStruct), chatId (string), serialNumber (string), inventoryNumber (integer), lastMaintenanceDate (string), purchaseDate (string), tags (array), description (string), documentIds (array), chatName (string), qrCode (string)"""
+    Body fields (--data JSON): equipmentTypeId (string, required), objectId (string, required), _id (string), number (integer), companyId (string), status (StatusStruct), chatId (string), serialNumber (string), inventoryNumber (integer), lastMaintenanceDate (string), purchaseDate (string), tags (array), description (string), documentIds (array), chatName (string), qrCode (string)
+
+    Full schema: pland schema Equipment"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/equipment/",
@@ -100,7 +102,9 @@ def _cmd_equipment_delete(ctx, id, data, dry_run, assume_yes, confirm_token, ext
 def _cmd_equipment_update(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
     """Update equipment
 
-    Body fields (--data JSON): equipmentTypeId (string, required), objectId (string, required), _id (string), number (integer), companyId (string), status (StatusStruct), chatId (string), serialNumber (string), inventoryNumber (integer), lastMaintenanceDate (string), purchaseDate (string), tags (array), description (string), documentIds (array), chatName (string), qrCode (string)"""
+    Body fields (--data JSON): equipmentTypeId (string, required), objectId (string, required), _id (string), number (integer), companyId (string), status (StatusStruct), chatId (string), serialNumber (string), inventoryNumber (integer), lastMaintenanceDate (string), purchaseDate (string), tags (array), description (string), documentIds (array), chatName (string), qrCode (string)
+
+    Full schema: pland schema Equipment"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='patch', path="/equipment/" + id + "",
@@ -136,7 +140,9 @@ def _cmd_equipment_get_distinct_values(ctx, fieldKey, fetch_all, extra_params):
 def _cmd_equipment_update_many(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
     """Batch update equipment
 
-    Body fields (--data JSON): ids (array, required), data (Equipment, required)"""
+    Body fields (--data JSON): ids (array, required), data (Equipment, required)
+
+    Full schema: pland describe equipment update-many"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='patch', path="/equipment/many",

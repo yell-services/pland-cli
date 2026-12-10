@@ -20,7 +20,9 @@ def time_tracking_group():
 def _cmd_time_tracking_start_for_job(ctx, jobid, data, dry_run, extra_params):
     """Start time tracking for a job
 
-    Body fields (--data JSON): latitude (number), longitude (number), trackingJobDate (integer)"""
+    Body fields (--data JSON): latitude (number), longitude (number), trackingJobDate (integer)
+
+    Full schema: pland describe time-tracking start-for-job"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/timetracking/start/" + jobid + "",
@@ -40,7 +42,9 @@ def _cmd_time_tracking_start_for_job(ctx, jobid, data, dry_run, extra_params):
 def _cmd_time_tracking_start_simple(ctx, data, dry_run, extra_params):
     """Start simple time tracking
 
-    Body fields (--data JSON): objectId (string), latitude (number), longitude (number)"""
+    Body fields (--data JSON): objectId (string), latitude (number), longitude (number)
+
+    Full schema: pland describe time-tracking start-simple"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/timetracking/start",
@@ -60,7 +64,9 @@ def _cmd_time_tracking_start_simple(ctx, data, dry_run, extra_params):
 def _cmd_time_tracking_stop(ctx, data, dry_run, extra_params):
     """Stop active time tracking
 
-    Body fields (--data JSON): latitude (number), longitude (number), timeEnd (integer), break (integer), reason (string)"""
+    Body fields (--data JSON): latitude (number), longitude (number), timeEnd (integer), break (integer), reason (string)
+
+    Full schema: pland describe time-tracking stop"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/timetracking/stop",
@@ -138,7 +144,9 @@ def _cmd_time_tracking_list_from_user(ctx, userid, from_, to, includeForTracking
 def _cmd_time_tracking_sync_offline(ctx, data, dry_run, extra_params):
     """Sync single offline time tracking
 
-    Body fields (--data JSON): timeStart (integer, required), timeEnd (integer, required), break (integer, required), jobId (string), reason (string), drivingTime (object)"""
+    Body fields (--data JSON): timeStart (integer, required), timeEnd (integer, required), break (integer, required), jobId (string), reason (string), drivingTime (object)
+
+    Full schema: pland describe time-tracking sync-offline"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/timetracking/sync",
@@ -197,7 +205,9 @@ def _cmd_time_tracking_un_cancel(ctx, id, data, dry_run, assume_yes, confirm_tok
 def _cmd_time_tracking_add_manually(ctx, jobid, data, dry_run, extra_params):
     """Add time tracking manually (deprecated)
 
-    Body fields (--data JSON): trackingJobDate (integer, required), timeStart (integer, required), timeEnd (integer, required), reason (string), break (integer), drivingTime (object)"""
+    Body fields (--data JSON): trackingJobDate (integer, required), timeStart (integer, required), timeEnd (integer, required), reason (string), break (integer), drivingTime (object)
+
+    Full schema: pland describe time-tracking add-manually"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/timetracking/add/" + jobid + "",

@@ -49,7 +49,9 @@ def _cmd_users_list(ctx, limit, offset, sort, excludeIds, worksOnObject, basedOn
 def _cmd_users_create(ctx, data, dry_run, extra_params):
     """Create a new user
 
-    Body fields (--data JSON): _id (string), number (integer), companyId (string), status (StatusStruct), chatId (string), id (number), general (UserGeneralStruct), access (UserAccess), contract (ContractStruct), contact (ContactStruct), address (AddressStruct), accessGroupId (string), jobs (array), setUpDone (boolean), location (LocationStruct), activityTypeIds (array), implementation (ImplementationStruct), workedOnObjectIds (array), tags (array), analytics (UserAnalyticsStruct)"""
+    Body fields (--data JSON): _id (string), number (integer), companyId (string), status (StatusStruct), chatId (string), id (number), general (UserGeneralStruct), access (UserAccess), contract (ContractStruct), contact (ContactStruct), address (AddressStruct), accessGroupId (string), jobs (array), setUpDone (boolean), location (LocationStruct), activityTypeIds (array), implementation (ImplementationStruct), workedOnObjectIds (array), tags (array), analytics (UserAnalyticsStruct)
+
+    Full schema: pland schema User"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/users/",
@@ -180,7 +182,9 @@ def _cmd_users_update(ctx, id, data, dry_run, assume_yes, confirm_token, extra_p
 def _cmd_users_update_many(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
     """Update multiple users
 
-    Body fields (--data JSON): ids (array, required), data (object, required), operator (string)"""
+    Body fields (--data JSON): ids (array, required), data (object, required), operator (string)
+
+    Full schema: pland describe users update-many"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='patch', path="/users/many",
@@ -220,7 +224,9 @@ def _cmd_users_get_chat(ctx, id, data, dry_run, extra_params):
 def _cmd_users_generate_password(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
     """Generate new password for user
 
-    Body fields (--data JSON): channel (string)"""
+    Body fields (--data JSON): channel (string)
+
+    Full schema: pland describe users generate-password"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/users/" + id + "/generatePassword",
@@ -297,7 +303,9 @@ def _cmd_users_send_smsto_all(ctx, data, dry_run, assume_yes, confirm_token, ext
 def _cmd_users_set_home_location(ctx, userid, data, dry_run, extra_params):
     """Set user home location
 
-    Body fields (--data JSON): latitude (number, required), longitude (number, required)"""
+    Body fields (--data JSON): latitude (number, required), longitude (number, required)
+
+    Full schema: pland describe users set-home-location"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/users/" + userid + "/location",
@@ -318,7 +326,9 @@ def _cmd_users_set_home_location(ctx, userid, data, dry_run, extra_params):
 def _cmd_users_set_profile_image(ctx, userid, data, dry_run, extra_params):
     """Set user profile image
 
-    Body fields (--data JSON): profileImage (string, required)"""
+    Body fields (--data JSON): profileImage (string, required)
+
+    Full schema: pland describe users set-profile-image"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/users/" + userid + "/profileImage",
@@ -372,7 +382,9 @@ def _cmd_users_set_last_time_active(ctx, data, dry_run, extra_params):
 def _cmd_users_filter(ctx, data, dry_run, extra_params):
     """Filter users with advanced criteria
 
-    Body fields (--data JSON): filters (array, required), limit (integer), skip (integer)"""
+    Body fields (--data JSON): filters (array, required), limit (integer), skip (integer)
+
+    Full schema: pland describe users filter"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/users/filter",
@@ -434,7 +446,9 @@ def _cmd_users_get_available_tags(ctx, name, username, status, employment, ids, 
 def _cmd_users_update_own_language(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
     """Change your own language
 
-    Body fields (--data JSON): language (string)"""
+    Body fields (--data JSON): language (string)
+
+    Full schema: pland describe users update-own-language"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/users/self/language",
@@ -472,7 +486,9 @@ def _cmd_users_get_self_salaries(ctx, from_, generalFields, to, fetch_all, extra
 def _cmd_users_update_tag_relation(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
     """Add or remove tags on several employees
 
-    Body fields (--data JSON): operator (string), tags (array), userIds (array)"""
+    Body fields (--data JSON): operator (string), tags (array), userIds (array)
+
+    Full schema: pland describe users update-tag-relation"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/users/updateTags",
@@ -512,7 +528,9 @@ def _cmd_users_get_past_contract_versions(ctx, id, at, include, pastBefore, past
 def _cmd_users_publish_contract_version(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
     """Publish a new contract version
 
-    Body fields (--data JSON): comment (string)"""
+    Body fields (--data JSON): comment (string)
+
+    Full schema: pland describe users publish-contract-version"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/users/" + id + "/contractVersions",
@@ -553,7 +571,9 @@ def _cmd_users_preview_contract_version_leave(ctx, id, data, dry_run, extra_para
 def _cmd_users_move_planned_contract_version(ctx, id, versionid, data, dry_run, assume_yes, confirm_token, extra_params):
     """Move a planned contract version to another date
 
-    Body fields (--data JSON): validFrom (integer)"""
+    Body fields (--data JSON): validFrom (integer)
+
+    Full schema: pland describe users move-planned-contract-version"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='patch', path="/users/" + id + "/contractVersions/" + versionid + "",
@@ -625,7 +645,9 @@ def _cmd_users_get_leave_events(ctx, id, extra_params):
 def _cmd_users_create_leave_correction(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
     """Book a correction on a vacation account
 
-    Body fields (--data JSON): amount (number), comment (string), kind (string), periodKey (string), type (string)"""
+    Body fields (--data JSON): amount (number), comment (string), kind (string), periodKey (string), type (string)
+
+    Full schema: pland describe users create-leave-correction"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/users/" + id + "/leaveEvents",
@@ -647,7 +669,9 @@ def _cmd_users_create_leave_correction(ctx, id, data, dry_run, assume_yes, confi
 def _cmd_users_reverse_leave_event(ctx, id, leaveeventid, data, dry_run, assume_yes, confirm_token, extra_params):
     """Reverse a vacation account entry
 
-    Body fields (--data JSON): comment (string)"""
+    Body fields (--data JSON): comment (string)
+
+    Full schema: pland describe users reverse-leave-event"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/users/" + id + "/leaveEvents/" + leaveeventid + "/reverse",

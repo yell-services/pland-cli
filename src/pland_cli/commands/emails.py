@@ -35,7 +35,9 @@ def _cmd_emails_list(ctx, generalFields, fetch_all, extra_params):
 def _cmd_emails_send_new(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
     """Send a new email
 
-    Body fields (--data JSON): accountId (string), body (string), cc (any), documentIds (array), signatureId (string), subject (string), to (any)"""
+    Body fields (--data JSON): accountId (string), body (string), cc (any), documentIds (array), signatureId (string), subject (string), to (any)
+
+    Full schema: pland describe emails send-new"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/emails/compose",
@@ -70,7 +72,9 @@ def _cmd_emails_count_new(ctx, fetch_all, extra_params):
 def _cmd_emails_delete_many(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
     """Delete several emails
 
-    Body fields (--data JSON): ids (array)"""
+    Body fields (--data JSON): ids (array)
+
+    Full schema: pland describe emails delete-many"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/emails/delete",
@@ -105,7 +109,9 @@ def _cmd_emails_get_folder_counts(ctx, fetch_all, extra_params):
 def _cmd_emails_generate_draft(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
     """Generate an email draft with Paula
 
-    Body fields (--data JSON): accountId (string), currentBody (string), messageId (string), prompt (string), subject (string)"""
+    Body fields (--data JSON): accountId (string), currentBody (string), messageId (string), prompt (string), subject (string)
+
+    Full schema: pland describe emails generate-draft"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/emails/generateDraft",
@@ -125,7 +131,9 @@ def _cmd_emails_generate_draft(ctx, data, dry_run, assume_yes, confirm_token, ex
 def _cmd_emails_update_many(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
     """Update several emails at once
 
-    Body fields (--data JSON): data (object), ids (array), operator (string)"""
+    Body fields (--data JSON): data (object), ids (array), operator (string)
+
+    Full schema: pland describe emails update-many"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='patch', path="/emails/many",
@@ -214,7 +222,9 @@ def _cmd_emails_delete(ctx, id, data, dry_run, assume_yes, confirm_token, extra_
 def _cmd_emails_set_archived(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
     """Archive or unarchive an email
 
-    Body fields (--data JSON): archived (boolean)"""
+    Body fields (--data JSON): archived (boolean)
+
+    Full schema: pland describe emails set-archived"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='patch', path="/emails/" + id + "/archived",
@@ -235,7 +245,9 @@ def _cmd_emails_set_archived(ctx, id, data, dry_run, assume_yes, confirm_token, 
 def _cmd_emails_link_attachment(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
     """Link an email attachment to a record
 
-    Body fields (--data JSON): attachmentId (string), entityId (string), entityType (string)"""
+    Body fields (--data JSON): attachmentId (string), entityId (string), entityType (string)
+
+    Full schema: pland describe emails link-attachment"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/emails/" + id + "/attachments/link",
@@ -272,7 +284,9 @@ def _cmd_emails_download_attachment(ctx, id, attachmentid, extra_params):
 def _cmd_emails_set_important(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
     """Mark an email as important or not
 
-    Body fields (--data JSON): important (boolean)"""
+    Body fields (--data JSON): important (boolean)
+
+    Full schema: pland describe emails set-important"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='patch', path="/emails/" + id + "/important",
@@ -312,7 +326,9 @@ def _cmd_emails_permanently_delete(ctx, id, data, dry_run, assume_yes, confirm_t
 def _cmd_emails_mark_as_read(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
     """Mark an email as read or unread
 
-    Body fields (--data JSON): unread (boolean)"""
+    Body fields (--data JSON): unread (boolean)
+
+    Full schema: pland describe emails mark-as-read"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='patch', path="/emails/" + id + "/read-status",
@@ -333,7 +349,9 @@ def _cmd_emails_mark_as_read(ctx, id, data, dry_run, assume_yes, confirm_token, 
 def _cmd_emails_send_reply(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
     """Send a reply to an email
 
-    Body fields (--data JSON): body (string), bodyHtml (string), documentIds (array), signatureId (string)"""
+    Body fields (--data JSON): body (string), bodyHtml (string), documentIds (array), signatureId (string)
+
+    Full schema: pland describe emails send-reply"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/emails/" + id + "/reply",

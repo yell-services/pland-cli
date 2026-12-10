@@ -37,7 +37,9 @@ def _cmd_holiday_list(ctx, limit, offset, sort, fetch_all, extra_params):
 def _cmd_holiday_create(ctx, data, dry_run, extra_params):
     """Create holiday
 
-    Body fields (--data JSON): date (object, required), name (string, required), countryCode (string, required), _id (string), number (integer), companyId (string), status (StatusStruct), counties (array)"""
+    Body fields (--data JSON): date (object, required), name (string, required), countryCode (string, required), _id (string), number (integer), companyId (string), status (StatusStruct), counties (array)
+
+    Full schema: pland schema Holiday"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/holidays/",
@@ -77,7 +79,9 @@ def _cmd_holiday_delete(ctx, id, data, dry_run, extra_params):
 def _cmd_holiday_update(ctx, id, data, dry_run, extra_params):
     """Update holiday
 
-    Body fields (--data JSON): date (object, required), name (string, required), countryCode (string, required), _id (string), number (integer), companyId (string), status (StatusStruct), counties (array)"""
+    Body fields (--data JSON): date (object, required), name (string, required), countryCode (string, required), _id (string), number (integer), companyId (string), status (StatusStruct), counties (array)
+
+    Full schema: pland schema Holiday"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='patch', path="/holidays/" + id + "",
@@ -97,7 +101,9 @@ def _cmd_holiday_update(ctx, id, data, dry_run, extra_params):
 def _cmd_holiday_import_(ctx, data, dry_run, extra_params):
     """Import holidays
 
-    Body fields (--data JSON): country (string, required), year (integer, required), county (string)"""
+    Body fields (--data JSON): country (string, required), year (integer, required), county (string)
+
+    Full schema: pland describe holiday import"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/holidays/import",

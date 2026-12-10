@@ -54,7 +54,9 @@ def _cmd_payments_delete(ctx, id, data, dry_run, assume_yes, confirm_token, extr
 def _cmd_payments_update(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
     """Update payment
 
-    Body fields (--data JSON): amount (number), currency (string), paymentDate (string), paymentMethodId (string), reference (string), bookingAccountNumber (string), bankingTransactionId (string), paymentType (string), automatic (boolean)"""
+    Body fields (--data JSON): amount (number), currency (string), paymentDate (string), paymentMethodId (string), reference (string), bookingAccountNumber (string), bankingTransactionId (string), paymentType (string), automatic (boolean)
+
+    Full schema: pland describe payments update"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='patch', path="/payments/" + id + "",
@@ -96,7 +98,9 @@ def _cmd_payments_get(ctx, limit, offset, sort, invoiceIds, paymentDateFrom, pay
 def _cmd_payments_create_invoice(ctx, invoiceid, data, dry_run, assume_yes, confirm_token, extra_params):
     """Create payment for invoice
 
-    Body fields (--data JSON): amount (number, required), currency (string, required), paymentDate (string, required), _id (string), number (integer), companyId (string), status (StatusStruct), nettoAmount (number), reference (string), paymentMethodId (string), paymentMethod (string), bookingAccountNumber (string), bankingTransactionId (string), transactionId (string), invoiceId (string), paymentType (string), automatic (boolean)"""
+    Body fields (--data JSON): amount (number, required), currency (string, required), paymentDate (string, required), _id (string), number (integer), companyId (string), status (StatusStruct), nettoAmount (number), reference (string), paymentMethodId (string), paymentMethod (string), bookingAccountNumber (string), bankingTransactionId (string), transactionId (string), invoiceId (string), paymentType (string), automatic (boolean)
+
+    Full schema: pland schema Payment"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/payments/invoice/" + invoiceid + "",

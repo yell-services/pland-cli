@@ -36,7 +36,9 @@ def _cmd_paula_list_agents(ctx, generalFields, fetch_all, extra_params):
 def _cmd_paula_update_agent(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
     """Update a Paula phone agent's instructions or billing type
 
-    Body fields (--data JSON): billingType (string), prompt (string)"""
+    Body fields (--data JSON): billingType (string), prompt (string)
+
+    Full schema: pland describe paula update-agent"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='patch', path="/paula/agents/" + id + "",
@@ -57,7 +59,9 @@ def _cmd_paula_update_agent(ctx, id, data, dry_run, assume_yes, confirm_token, e
 def _cmd_paula_toggle_agent_consent(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
     """Turn the caller consent notice of a Paula agent on or off
 
-    Body fields (--data JSON): enableConsent (boolean)"""
+    Body fields (--data JSON): enableConsent (boolean)
+
+    Full schema: pland describe paula toggle-agent-consent"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='patch', path="/paula/agents/" + id + "/consent",
@@ -92,7 +96,9 @@ def _cmd_paula_list_connectors(ctx, fetch_all, extra_params):
 def _cmd_paula_create_connector(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
     """Add a connector that gives Paula access to an external service
 
-    Body fields (--data JSON): auth_type (string), catalog_key (string), default_enabled_in_chat (boolean), header_name (string), header_value (string), name (string), scope (string), shared_with_user_ids (array), url (string)"""
+    Body fields (--data JSON): auth_type (string), catalog_key (string), default_enabled_in_chat (boolean), header_name (string), header_value (string), name (string), scope (string), shared_with_user_ids (array), url (string)
+
+    Full schema: pland describe paula create-connector"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/paula/connectors",
@@ -143,7 +149,9 @@ def _cmd_paula_get_connector(ctx, id, extra_params):
 def _cmd_paula_update_connector(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
     """Update a Paula connector's tools and sharing
 
-    Body fields (--data JSON): accept_tool_changes (boolean), default_enabled_in_chat (boolean), scope (string), shared_with_user_ids (array), tool_settings (any)"""
+    Body fields (--data JSON): accept_tool_changes (boolean), default_enabled_in_chat (boolean), scope (string), shared_with_user_ids (array), tool_settings (any)
+
+    Full schema: pland describe paula update-connector"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='patch', path="/paula/connectors/" + id + "",
@@ -183,7 +191,9 @@ def _cmd_paula_delete_connector(ctx, id, data, dry_run, assume_yes, confirm_toke
 def _cmd_paula_start_connector_oauth(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
     """Start the OAuth login for a Paula connector
 
-    Body fields (--data JSON): return_url (string)"""
+    Body fields (--data JSON): return_url (string)
+
+    Full schema: pland describe paula start-connector-oauth"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/paula/connectors/" + id + "/oauth/start",
@@ -340,7 +350,9 @@ def _cmd_paula_get_workflow(ctx, id, extra_params):
 def _cmd_paula_update_workflow(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
     """Update a workflow that Paula follows on its own
 
-    Body fields (--data JSON): agentIds (array)"""
+    Body fields (--data JSON): agentIds (array)
+
+    Full schema: pland describe paula update-workflow"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='patch', path="/paula/workflows/" + id + "",

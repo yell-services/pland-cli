@@ -40,7 +40,9 @@ def _cmd_activity_types_list(ctx, limit, offset, sort, name, status, generalFiel
 def _cmd_activity_types_create(ctx, data, dry_run, extra_params):
     """Create activity type
 
-    Body fields (--data JSON): name (string, required), _id (string), number (integer), companyId (string), status (StatusStruct), hexCode (string), description (string), payTypeId (string)"""
+    Body fields (--data JSON): name (string, required), _id (string), number (integer), companyId (string), status (StatusStruct), hexCode (string), description (string), payTypeId (string)
+
+    Full schema: pland schema ActivityType"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/activityTypes/",
@@ -95,7 +97,9 @@ def _cmd_activity_types_delete(ctx, id, data, dry_run, extra_params):
 def _cmd_activity_types_update(ctx, id, data, dry_run, extra_params):
     """Update activity type
 
-    Body fields (--data JSON): name (string, required), _id (string), number (integer), companyId (string), status (StatusStruct), hexCode (string), description (string), payTypeId (string)"""
+    Body fields (--data JSON): name (string, required), _id (string), number (integer), companyId (string), status (StatusStruct), hexCode (string), description (string), payTypeId (string)
+
+    Full schema: pland schema ActivityType"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='patch', path="/activityTypes/" + id + "",

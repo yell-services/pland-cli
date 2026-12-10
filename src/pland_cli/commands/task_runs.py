@@ -84,7 +84,9 @@ def _cmd_task_runs_delete(ctx, id, data, dry_run, assume_yes, confirm_token, ext
 def _cmd_task_runs_decide(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
     """Approve or reject what Paula proposes in a run
 
-    Body fields (--data JSON): always (boolean), decision (string), feedback (string), positionIds (array), seenAt (any)"""
+    Body fields (--data JSON): always (boolean), decision (string), feedback (string), positionIds (array), seenAt (any)
+
+    Full schema: pland describe task-runs decide"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/task-runs/" + id + "/decisions",
@@ -106,7 +108,9 @@ def _cmd_task_runs_decide(ctx, id, data, dry_run, assume_yes, confirm_token, ext
 def _cmd_task_runs_answer_position(ctx, id, positionid, data, dry_run, assume_yes, confirm_token, extra_params):
     """Answer Paula's question about one position of a run
 
-    Body fields (--data JSON): answer (any), remember (boolean)"""
+    Body fields (--data JSON): answer (any), remember (boolean)
+
+    Full schema: pland describe task-runs answer-position"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/task-runs/" + id + "/positions/" + positionid + "/answer",
@@ -127,7 +131,9 @@ def _cmd_task_runs_answer_position(ctx, id, positionid, data, dry_run, assume_ye
 def _cmd_task_runs_set_revision_scope(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
     """Choose which positions of a run Paula should redo
 
-    Body fields (--data JSON): positionIds (array)"""
+    Body fields (--data JSON): positionIds (array)
+
+    Full schema: pland describe task-runs set-revision-scope"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='put', path="/task-runs/" + id + "/revision-scope",
@@ -148,7 +154,9 @@ def _cmd_task_runs_set_revision_scope(ctx, id, data, dry_run, assume_yes, confir
 def _cmd_task_runs_snooze(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
     """Snooze a run of a Paula automation
 
-    Body fields (--data JSON): hours (integer)"""
+    Body fields (--data JSON): hours (integer)
+
+    Full schema: pland describe task-runs snooze"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/task-runs/" + id + "/snooze",
@@ -169,7 +177,9 @@ def _cmd_task_runs_snooze(ctx, id, data, dry_run, assume_yes, confirm_token, ext
 def _cmd_task_runs_confirm_trial(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
     """Confirm a trial run and let the automation go live
 
-    Body fields (--data JSON): autonomy (string)"""
+    Body fields (--data JSON): autonomy (string)
+
+    Full schema: pland describe task-runs confirm-trial"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/task-runs/" + id + "/trial/confirm",

@@ -39,7 +39,9 @@ def _cmd_task_types_list(ctx, page, limit, status, name, ids, fetch_all, extra_p
 def _cmd_task_types_create(ctx, data, dry_run, extra_params):
     """Create a new task type
 
-    Body fields (--data JSON): _id (string), number (integer), companyId (string), status (StatusStruct), name (string), prefix (string), svg (string), color (string), isDefault (boolean), showCustomer (boolean)"""
+    Body fields (--data JSON): _id (string), number (integer), companyId (string), status (StatusStruct), name (string), prefix (string), svg (string), color (string), isDefault (boolean), showCustomer (boolean)
+
+    Full schema: pland schema TaskType"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/taskTypes/",
@@ -94,7 +96,9 @@ def _cmd_task_types_delete(ctx, id, data, dry_run, extra_params):
 def _cmd_task_types_update(ctx, id, data, dry_run, extra_params):
     """Update task type
 
-    Body fields (--data JSON): _id (string), number (integer), companyId (string), status (StatusStruct), name (string), prefix (string), svg (string), color (string), isDefault (boolean), showCustomer (boolean)"""
+    Body fields (--data JSON): _id (string), number (integer), companyId (string), status (StatusStruct), name (string), prefix (string), svg (string), color (string), isDefault (boolean), showCustomer (boolean)
+
+    Full schema: pland schema TaskType"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='patch', path="/taskTypes/" + id + "",

@@ -29,6 +29,8 @@ class Operation:
     verified: str | None = None
     # (name, type, required) of the top-level JSON body fields
     body_fields: list[tuple[str, str, bool]] = field(default_factory=list)
+    # components/schemas name of the JSON body, when it is a plain $ref to one
+    body_schema: str | None = None
 
 
 def extract_operations(spec: dict) -> list[Operation]:
@@ -68,6 +70,7 @@ def extract_operations(spec: dict) -> list[Operation]:
                     source=op.get("x-pland-source", "legacy"),
                     verified=None if verified is None else str(verified),
                     body_fields=_body_fields(content.get("application/json"), spec),
+                    body_schema=_body_schema(content.get("application/json")),
                 )
             )
     _disambiguate(ops)
@@ -118,6 +121,12 @@ def _body_fields(media: dict | None, spec: dict) -> list[tuple[str, str, bool]]:
         props.setdefault(name, {})
     return [(name, _type_name(s if isinstance(s, dict) else {}), name in required)
             for name, s in props.items()]
+
+
+def _body_schema(media: dict | None) -> str | None:
+    ref = ((media or {}).get("schema") or {}).get("$ref")
+    prefix = "#/components/schemas/"
+    return ref[len(prefix):] if isinstance(ref, str) and ref.startswith(prefix) else None
 
 
 def _disambiguate(ops: list[Operation]) -> None:

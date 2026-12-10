@@ -56,7 +56,9 @@ def _cmd_absences_list(ctx, limit, offset, sort, userIdsByName, status, ids, use
 def _cmd_absences_create(ctx, data, dry_run, extra_params):
     """Create new absence
 
-    Body fields (--data JSON): _id (string), number (integer), companyId (string), status (object), chatId (string), userId (string), type (integer), payTypeAbsenceId (string), calculationType (string), desc (string), dtStart (string), dtEnd (string), daysAbsent (number), startHalf (boolean), endHalf (boolean), days (array), dayCountMismatch (object), fullDay (boolean), approvedBy (string), declinedBy (string), affectedJobs (array), isAssigned (boolean), attachments (array), imageIds (array), objectManagerIds (array), … and 5 more: pland describe absences create"""
+    Body fields (--data JSON): _id (string), number (integer), companyId (string), status (object), chatId (string), userId (string), type (integer), payTypeAbsenceId (string), calculationType (string), desc (string), dtStart (string), dtEnd (string), daysAbsent (number), startHalf (boolean), endHalf (boolean), days (array), dayCountMismatch (object), fullDay (boolean), approvedBy (string), declinedBy (string), affectedJobs (array), isAssigned (boolean), attachments (array), imageIds (array), objectManagerIds (array), … and 5 more
+
+    Full schema: pland schema Absence"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/absences/",
@@ -111,7 +113,9 @@ def _cmd_absences_delete(ctx, id, data, dry_run, assume_yes, confirm_token, extr
 def _cmd_absences_update(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
     """Update absence
 
-    Body fields (--data JSON): dtStart (integer|string), dtEnd (integer|string), daysAbsent (number), type (integer), desc (string), payTypeAbsenceId (string), calculationType (string), imageIds (array)"""
+    Body fields (--data JSON): dtStart (integer|string), dtEnd (integer|string), daysAbsent (number), type (integer), desc (string), payTypeAbsenceId (string), calculationType (string), imageIds (array)
+
+    Full schema: pland describe absences update"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='patch', path="/absences/" + id + "",
@@ -177,7 +181,9 @@ def _cmd_absences_approve(ctx, id, data, dry_run, assume_yes, confirm_token, ext
 def _cmd_absences_decline(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
     """Decline absence
 
-    Body fields (--data JSON): declineComment (string)"""
+    Body fields (--data JSON): declineComment (string)
+
+    Full schema: pland describe absences decline"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/absences/" + id + "/decline",
@@ -198,7 +204,9 @@ def _cmd_absences_decline(ctx, id, data, dry_run, assume_yes, confirm_token, ext
 def _cmd_absences_cancel(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
     """Cancel absence
 
-    Body fields (--data JSON): declineComment (string)"""
+    Body fields (--data JSON): declineComment (string)
+
+    Full schema: pland describe absences cancel"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/absences/" + id + "/cancel",
@@ -219,7 +227,9 @@ def _cmd_absences_cancel(ctx, id, data, dry_run, assume_yes, confirm_token, extr
 def _cmd_absences_assign_replacements(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
     """Assign absence replacements
 
-    Body fields (--data JSON): replacements (array, required)"""
+    Body fields (--data JSON): replacements (array, required)
+
+    Full schema: pland describe absences assign-replacements"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/absences/" + id + "/assign",
@@ -273,7 +283,9 @@ def _cmd_absences_get_user_days_absent(ctx, userid, from_, to, extra_params):
 def _cmd_absences_approve_many(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
     """Approve several absences at once
 
-    Body fields (--data JSON): ids (array)"""
+    Body fields (--data JSON): ids (array)
+
+    Full schema: pland describe absences approve-many"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/absences/approve",
@@ -310,7 +322,9 @@ def _cmd_absences_get_capacities(ctx, from_, to, fetch_all, extra_params):
 def _cmd_absences_create_for_multiple_users(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
     """Create the same absence for several employees
 
-    Body fields (--data JSON): absence (object), approve (boolean), userIds (array)"""
+    Body fields (--data JSON): absence (object), approve (boolean), userIds (array)
+
+    Full schema: pland describe absences create-for-multiple-users"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/absences/createForMultipleUsers",
@@ -330,7 +344,9 @@ def _cmd_absences_create_for_multiple_users(ctx, data, dry_run, assume_yes, conf
 def _cmd_absences_preview_days(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
     """Preview how many days an absence would take for an employee
 
-    Body fields (--data JSON): dayOverrides (any), dtEnd (integer), dtStart (integer), endHalf (boolean), payTypeAbsenceId (string), startHalf (boolean), userId (string)"""
+    Body fields (--data JSON): dayOverrides (any), dtEnd (integer), dtStart (integer), endHalf (boolean), payTypeAbsenceId (string), startHalf (boolean), userId (string)
+
+    Full schema: pland describe absences preview-days"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/absences/dayPreview",
@@ -350,7 +366,9 @@ def _cmd_absences_preview_days(ctx, data, dry_run, assume_yes, confirm_token, ex
 def _cmd_absences_preview_days_for_multiple_users(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
     """Preview the absence day count for several employees
 
-    Body fields (--data JSON): dtEnd (integer), dtStart (integer), endHalf (boolean), payTypeAbsenceId (string), startHalf (boolean), userIds (array)"""
+    Body fields (--data JSON): dtEnd (integer), dtStart (integer), endHalf (boolean), payTypeAbsenceId (string), startHalf (boolean), userIds (array)
+
+    Full schema: pland describe absences preview-days-for-multiple-users"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/absences/dayPreview/multiple",
@@ -370,7 +388,9 @@ def _cmd_absences_preview_days_for_multiple_users(ctx, data, dry_run, assume_yes
 def _cmd_absences_delete_many(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
     """Delete several absences at once
 
-    Body fields (--data JSON): ids (array)"""
+    Body fields (--data JSON): ids (array)
+
+    Full schema: pland describe absences delete-many"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/absences/delete",
@@ -406,7 +426,9 @@ def _cmd_absences_list_holiday_claims(ctx, generalFields, fetch_all, extra_param
 def _cmd_absences_create_holiday_claim(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
     """Add a vacation entitlement for an employee
 
-    Body fields (--data JSON): comment (string), days (number), userId (string), year (integer)"""
+    Body fields (--data JSON): comment (string), days (number), userId (string), year (integer)
+
+    Full schema: pland describe absences create-holiday-claim"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/absences/holidayClaim/",
@@ -427,7 +449,9 @@ def _cmd_absences_create_holiday_claim(ctx, data, dry_run, assume_yes, confirm_t
 def _cmd_absences_update_holiday_claim(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
     """Update a vacation entitlement
 
-    Body fields (--data JSON): comment (string), days (number), userId (string), year (integer)"""
+    Body fields (--data JSON): comment (string), days (number), userId (string), year (integer)
+
+    Full schema: pland describe absences update-holiday-claim"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='patch', path="/absences/holidayClaim/" + id + "",
@@ -534,7 +558,9 @@ def _cmd_absences_get_type_usage(ctx, fetch_all, extra_params):
 def _cmd_absences_assign_single_replacement(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
     """Assign one replacement for a job affected by an absence
 
-    Body fields (--data JSON): replacement (any)"""
+    Body fields (--data JSON): replacement (any)
+
+    Full schema: pland describe absences assign-single-replacement"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='patch', path="/absences/" + id + "/assignReplacement",
@@ -555,7 +581,9 @@ def _cmd_absences_assign_single_replacement(ctx, id, data, dry_run, assume_yes, 
 def _cmd_absences_assign_wrapper(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
     """Hand a tour of an absent employee to another employee
 
-    Body fields (--data JSON): userId (string), wrapperId (string)"""
+    Body fields (--data JSON): userId (string), wrapperId (string)
+
+    Full schema: pland describe absences assign-wrapper"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/absences/" + id + "/assignWrapper",

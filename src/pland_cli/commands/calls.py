@@ -50,7 +50,9 @@ def _cmd_calls_count_new(ctx, fetch_all, extra_params):
 def _cmd_calls_mark_all_as_read(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
     """Mark all Paula calls as read or unread
 
-    Body fields (--data JSON): isRead (boolean)"""
+    Body fields (--data JSON): isRead (boolean)
+
+    Full schema: pland describe calls mark-all-as-read"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/calls/markAllAsRead",
@@ -70,7 +72,9 @@ def _cmd_calls_mark_all_as_read(ctx, data, dry_run, assume_yes, confirm_token, e
 def _cmd_calls_mark_as_read(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
     """Mark Paula calls as read or unread
 
-    Body fields (--data JSON): ids (array), isRead (boolean)"""
+    Body fields (--data JSON): ids (array), isRead (boolean)
+
+    Full schema: pland describe calls mark-as-read"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/calls/markAsRead",
@@ -90,7 +94,9 @@ def _cmd_calls_mark_as_read(ctx, data, dry_run, assume_yes, confirm_token, extra
 def _cmd_calls_rerate(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
     """Re-run the AI rating of the company's Paula calls
 
-    Body fields (--data JSON): version (string)"""
+    Body fields (--data JSON): version (string)
+
+    Full schema: pland describe calls rerate"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/calls/rerate",
@@ -164,7 +170,9 @@ def _cmd_calls_update_contact(ctx, id, data, dry_run, assume_yes, confirm_token,
 def _cmd_calls_submit_user_feedback(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
     """Rate how Paula handled a call
 
-    Body fields (--data JSON): userFeedback (any)"""
+    Body fields (--data JSON): userFeedback (any)
+
+    Full schema: pland describe calls submit-user-feedback"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/calls/" + id + "/userFeedback",

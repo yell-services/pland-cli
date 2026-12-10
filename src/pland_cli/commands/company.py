@@ -34,7 +34,9 @@ def _cmd_company_get_info(ctx, fetch_all, extra_params):
 def _cmd_company_set_info(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
     """Set company info
 
-    Body fields (--data JSON): address (AddressStruct, required), contact (ContactStruct), billing (object), settings (object)"""
+    Body fields (--data JSON): address (AddressStruct, required), contact (ContactStruct), billing (object), settings (object)
+
+    Full schema: pland describe company set-info"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='patch', path="/company/info",
@@ -54,7 +56,9 @@ def _cmd_company_set_info(ctx, data, dry_run, assume_yes, confirm_token, extra_p
 def _cmd_company_set_custom_email_settings(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
     """Set custom email settings
 
-    Body fields (--data JSON): email (string, required), host (string, required), username (string, required), password (string, required), port (integer), encryption (string)"""
+    Body fields (--data JSON): email (string, required), host (string, required), username (string, required), password (string, required), port (integer), encryption (string)
+
+    Full schema: pland describe company set-custom-email-settings"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/company/emailSettings",
@@ -110,7 +114,9 @@ def _cmd_company_consent_to_bank_integration(ctx, data, dry_run, extra_params):
 def _cmd_company_set_logo(ctx, data, dry_run, extra_params):
     """Set company logo
 
-    Body fields (--data JSON): url (string, required)"""
+    Body fields (--data JSON): url (string, required)
+
+    Full schema: pland describe company set-logo"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/company/companyLogo",

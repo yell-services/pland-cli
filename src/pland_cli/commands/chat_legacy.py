@@ -34,7 +34,9 @@ def _cmd_chat_legacy_get_user_token(ctx, fetch_all, extra_params):
 def _cmd_chat_legacy_create_channel(ctx, data, dry_run, extra_params):
     """Create chat channel
 
-    Body fields (--data JSON): members (array, required), data (object, required)"""
+    Body fields (--data JSON): members (array, required), data (object, required)
+
+    Full schema: pland describe chat-legacy create-channel"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/chat/createChannel",
@@ -55,7 +57,9 @@ def _cmd_chat_legacy_create_channel(ctx, data, dry_run, extra_params):
 def _cmd_chat_legacy_update_channel(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
     """Update chat channel
 
-    Body fields (--data JSON): updateData (object, required)"""
+    Body fields (--data JSON): updateData (object, required)
+
+    Full schema: pland describe chat-legacy update-channel"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/chat/" + id + "",
@@ -76,7 +80,9 @@ def _cmd_chat_legacy_update_channel(ctx, id, data, dry_run, assume_yes, confirm_
 def _cmd_chat_legacy_add_channel_members(ctx, id, data, dry_run, extra_params):
     """Add channel members
 
-    Body fields (--data JSON): members (array, required)"""
+    Body fields (--data JSON): members (array, required)
+
+    Full schema: pland describe chat-legacy add-channel-members"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/chat/" + id + "/members",
@@ -97,7 +103,9 @@ def _cmd_chat_legacy_add_channel_members(ctx, id, data, dry_run, extra_params):
 def _cmd_chat_legacy_remove_channel_members(ctx, id, data, dry_run, extra_params):
     """Remove channel members
 
-    Body fields (--data JSON): members (array, required)"""
+    Body fields (--data JSON): members (array, required)
+
+    Full schema: pland describe chat-legacy remove-channel-members"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/chat/" + id + "/removeMembers",
@@ -117,7 +125,9 @@ def _cmd_chat_legacy_remove_channel_members(ctx, id, data, dry_run, extra_params
 def _cmd_chat_legacy_send_invite_sms(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
     """Send chat invite SMS
 
-    Body fields (--data JSON): userId (string, required)"""
+    Body fields (--data JSON): userId (string, required)
+
+    Full schema: pland describe chat-legacy send-invite-sms"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/chat/sendSMS",

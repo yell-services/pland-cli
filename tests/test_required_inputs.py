@@ -8,7 +8,7 @@ import respx
 from click.testing import CliRunner
 
 from pland_cli._codegen.extract import Operation, extract_operations
-from pland_cli._codegen.render import render_command
+from pland_cli._codegen.render import _group_var, render_command
 from pland_cli._codegen.runtime import missing_param_hint, run_operation
 from pland_cli._codegen.spec import apply_overlay
 from pland_cli.cli import main
@@ -78,6 +78,7 @@ def test_body_fields_in_help():
     help_text = _flat(result.output)
     assert "Body fields (--data JSON):" in help_text
     assert "customerId (string, required)" in help_text
+    assert "Full schema: pland schema Invoice" in help_text
 
 
 def test_body_fields_resolve_refs_and_merge_all_of():
@@ -97,6 +98,7 @@ def test_body_fields_resolve_refs_and_merge_all_of():
 
     (op,) = extract_operations(spec)
 
+    assert op.body_schema == "Child"
     assert op.body_fields == [
         ("name", "string", True),
         ("address", "Address", False),
@@ -116,8 +118,41 @@ def test_body_fields_docstring_lists_required_first_and_caps_at_25():
     code = render_command(op)
 
     assert "Body fields (--data JSON): customerId (string, required), f0 (string), " in code
-    assert "f23 (string), … and 6 more: pland describe invoice create" in code
+    assert "f23 (string), … and 6 more\n\n    Full schema: pland describe invoice create" in code
     assert "f24 (string)" not in code
+
+
+def _body_help(op):
+    """--help of a rendered command, wrapping undone."""
+    namespace = {"click": click}
+    exec(f'@click.group("g")\ndef {_group_var(op.group)}():\n    pass\n' + render_command(op),
+         namespace)
+    result = CliRunner().invoke(namespace[_group_var(op.group)], [op.command, "--help"])
+    assert result.exit_code == 0, result.output
+    return _flat(result.output)
+
+
+def test_a_named_body_points_to_its_schema():
+    op = Operation(operation_id="createX", tag="Absences", method="post", path="/absences/",
+                   group="absences", command="create", summary="Create", has_json_body=True,
+                   body_fields=[("userId", "string", True)], body_schema="Absence")
+
+    help_text = _body_help(op)
+
+    assert "Body fields (--data JSON): userId (string, required)" in help_text
+    assert "Full schema: pland schema Absence" in help_text
+    assert "pland describe" not in help_text
+
+
+def test_an_inline_body_points_to_describe():
+    op = Operation(operation_id="createX", tag="Absences", method="post", path="/absences/",
+                   group="absences", command="create", summary="Create", has_json_body=True,
+                   body_fields=[("ids", "array", True)])
+
+    help_text = _body_help(op)
+
+    assert "Body fields (--data JSON): ids (array, required)" in help_text
+    assert "Full schema: pland describe absences create" in help_text
 
 
 def test_required_query_param_renders_required_option():

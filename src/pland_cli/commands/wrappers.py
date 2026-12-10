@@ -35,7 +35,9 @@ def _cmd_wrappers_list(ctx, generalFields, fetch_all, extra_params):
 def _cmd_wrappers_check_capacity(ctx, data, dry_run, extra_params):
     """Check employee capacity for a tour
 
-    Body fields (--data JSON): dtstart (any), from (any), iCalendar (any), to (any), totalTargetTime (any), userIds (array)"""
+    Body fields (--data JSON): dtstart (any), from (any), iCalendar (any), to (any), totalTargetTime (any), userIds (array)
+
+    Full schema: pland describe wrappers check-capacity"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/wrappers/checkCapacity",
@@ -73,7 +75,9 @@ def _cmd_wrappers_create_from_template(ctx, data, dry_run, assume_yes, confirm_t
 def _cmd_wrappers_reschedule(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
     """Reschedule tours
 
-    Body fields (--data JSON): date (any), from (any), iCalendar (any), newUserId (string), splitDate (any), to (any), type (string), updateTeam (boolean), wrapperIds (array)"""
+    Body fields (--data JSON): date (any), from (any), iCalendar (any), newUserId (string), splitDate (any), to (any), type (string), updateTeam (boolean), wrapperIds (array)
+
+    Full schema: pland describe wrappers reschedule"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/wrappers/reschedule",
@@ -205,7 +209,9 @@ def _cmd_wrappers_duplicate(ctx, id, data, dry_run, extra_params):
 def _cmd_wrappers_update_job_details(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
     """Update the jobs and route of a tour
 
-    Body fields (--data JSON): deleteType (string), jobDetails (any), routeDestination (any), routeMapImageUrl (string), routeStart (any), splitDate (any), updateTeam (boolean), updateTemplate (boolean)"""
+    Body fields (--data JSON): deleteType (string), jobDetails (any), routeDestination (any), routeMapImageUrl (string), routeStart (any), splitDate (any), updateTeam (boolean), updateTemplate (boolean)
+
+    Full schema: pland describe wrappers update-job-details"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/wrappers/" + id + "/jobDetails",
@@ -226,7 +232,9 @@ def _cmd_wrappers_update_job_details(ctx, id, data, dry_run, assume_yes, confirm
 def _cmd_wrappers_reassign(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
     """Reassign a tour to another employee
 
-    Body fields (--data JSON): splitDate (any), type (string), userId (string)"""
+    Body fields (--data JSON): splitDate (any), type (string), userId (string)
+
+    Full schema: pland describe wrappers reassign"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/wrappers/" + id + "/reassign",
@@ -247,7 +255,9 @@ def _cmd_wrappers_reassign(ctx, id, data, dry_run, assume_yes, confirm_token, ex
 def _cmd_wrappers_patch_v2(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
     """Update the schedule of a tour
 
-    Body fields (--data JSON): schedule_date (any), schedule_from (any), schedule_iCalendar (any), schedule_splitDate (any), schedule_to (any), schedule_type (string), schedule_updateTeam (boolean)"""
+    Body fields (--data JSON): schedule_date (any), schedule_from (any), schedule_iCalendar (any), schedule_splitDate (any), schedule_to (any), schedule_type (string), schedule_updateTeam (boolean)
+
+    Full schema: pland describe wrappers patch-v2"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='patch', path="/wrappers/" + id + "/v2",

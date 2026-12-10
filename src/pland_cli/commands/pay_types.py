@@ -94,7 +94,9 @@ def _cmd_pay_types_get_salaries(ctx, limit, offset, sort, status, ids, name, req
 def _cmd_pay_types_create_salary(ctx, data, dry_run, extra_params):
     """Create salary pay type
 
-    Body fields (--data JSON): name (string, required), number (integer, required), wage (number, required), surcharges (array, required), wageCost (number), description (string)"""
+    Body fields (--data JSON): name (string, required), number (integer, required), wage (number, required), surcharges (array, required), wageCost (number), description (string)
+
+    Full schema: pland describe pay-types create-salary"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/payTypes/salary",
@@ -136,7 +138,9 @@ def _cmd_pay_types_get_absences(ctx, limit, offset, sort, status, ids, name, req
 def _cmd_pay_types_create_absence(ctx, data, dry_run, extra_params):
     """Create absence pay type
 
-    Body fields (--data JSON): name (string, required), number (integer, required), reduceVacationDays (boolean), paidAbsence (boolean), requestable (boolean), editable (boolean), hexCode (string)"""
+    Body fields (--data JSON): name (string, required), number (integer, required), reduceVacationDays (boolean), paidAbsence (boolean), requestable (boolean), editable (boolean), hexCode (string)
+
+    Full schema: pland describe pay-types create-absence"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/payTypes/absence",

@@ -81,7 +81,9 @@ def _cmd_customer_objects_list(ctx, limit, offset, sort, active, customerId, obj
 def _cmd_customer_objects_create(ctx, data, dry_run, extra_params):
     """Create customer object
 
-    Body fields (--data JSON): address (object, required), customerId (string), number (integer), name (string), objectManagerId (string), contact (object), description (string), securityCode (string), key (string), tags (array)"""
+    Body fields (--data JSON): address (object, required), customerId (string), number (integer), name (string), objectManagerId (string), contact (object), description (string), securityCode (string), key (string), tags (array)
+
+    Full schema: pland describe customer-objects create"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/objects/",
@@ -118,7 +120,9 @@ def _cmd_customer_objects_list_material(ctx, objectid, allWhenEmpty, extra_param
 def _cmd_customer_objects_add_material(ctx, objectid, data, dry_run, extra_params):
     """Add material to object
 
-    Body fields (--data JSON): material (array, required)"""
+    Body fields (--data JSON): material (array, required)
+
+    Full schema: pland describe customer-objects add-material"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/objects/" + objectid + "/material",
@@ -197,7 +201,9 @@ def _cmd_customer_objects_change_material_budget(ctx, objectid, articleid, budge
 def _cmd_customer_objects_set_location(ctx, objectid, data, dry_run, extra_params):
     """Set object location
 
-    Body fields (--data JSON): latitude (number, required), longitude (number, required)"""
+    Body fields (--data JSON): latitude (number, required), longitude (number, required)
+
+    Full schema: pland describe customer-objects set-location"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/objects/" + objectid + "/location",
@@ -248,7 +254,9 @@ def _cmd_customer_objects_get_by_number(ctx, objectnumber, extra_params):
 def _cmd_customer_objects_set_end_date_for_and_assignments(ctx, objectid, data, dry_run, assume_yes, confirm_token, extra_params):
     """Set end date for object and assignments
 
-    Body fields (--data JSON): endDate (string, required)"""
+    Body fields (--data JSON): endDate (string, required)
+
+    Full schema: pland describe customer-objects set-end-date-for-and-assignments"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/objects/" + objectid + "/setEndDateForObjectAndAllAssignmentsOnObject",
@@ -334,7 +342,9 @@ def _cmd_customer_objects_delete(ctx, id, data, dry_run, assume_yes, confirm_tok
 def _cmd_customer_objects_update(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
     """Update customer object
 
-    Body fields (--data JSON): number (integer, required), customerId (string, required), address (object, required), _id (string), companyId (string), status (StatusStruct), chatId (string), name (string), contact (object), contract (ContractPeriodStruct), objectManagerId (string), material (array), location (object), rating (number), description (string), securityCode (any), key (any), orderDescription (string), contactName (string), serviceRecipient (string), tags (array)"""
+    Body fields (--data JSON): number (integer, required), customerId (string, required), address (object, required), _id (string), companyId (string), status (StatusStruct), chatId (string), name (string), contact (object), contract (ContractPeriodStruct), objectManagerId (string), material (array), location (object), rating (number), description (string), securityCode (any), key (any), orderDescription (string), contactName (string), serviceRecipient (string), tags (array)
+
+    Full schema: pland schema CustomerObject"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='patch', path="/objects/" + id + "",
@@ -395,7 +405,9 @@ def _cmd_customer_objects_get_last_number(ctx, fetch_all, extra_params):
 def _cmd_customer_objects_remove_article_from_all(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
     """Remove an article from the material lists of customer objects
 
-    Body fields (--data JSON): objectIds (array)"""
+    Body fields (--data JSON): objectIds (array)
+
+    Full schema: pland describe customer-objects remove-article-from-all"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/objects/removeArticleFromAll/" + id + "",

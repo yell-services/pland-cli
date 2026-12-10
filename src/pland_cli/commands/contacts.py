@@ -42,7 +42,9 @@ def _cmd_contacts_list(ctx, limit, offset, sort, objectIds, customerId, name, sh
 def _cmd_contacts_create(ctx, data, dry_run, extra_params):
     """Create contact
 
-    Body fields (--data JSON): _id (string), number (integer), companyId (string), status (StatusStruct), firstName (string), lastName (string), customerId (string), objectId (string), salutation (string), email (string), phone (string), mobile (string), fax (string), position (string), comment (string), responsibilities (object)"""
+    Body fields (--data JSON): _id (string), number (integer), companyId (string), status (StatusStruct), firstName (string), lastName (string), customerId (string), objectId (string), salutation (string), email (string), phone (string), mobile (string), fax (string), position (string), comment (string), responsibilities (object)
+
+    Full schema: pland schema Contact"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/contacts/",
@@ -97,7 +99,9 @@ def _cmd_contacts_delete(ctx, id, data, dry_run, assume_yes, confirm_token, extr
 def _cmd_contacts_update(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
     """Update contact
 
-    Body fields (--data JSON): _id (string), number (integer), companyId (string), status (StatusStruct), firstName (string), lastName (string), customerId (string), objectId (string), salutation (string), email (string), phone (string), mobile (string), fax (string), position (string), comment (string), responsibilities (object)"""
+    Body fields (--data JSON): _id (string), number (integer), companyId (string), status (StatusStruct), firstName (string), lastName (string), customerId (string), objectId (string), salutation (string), email (string), phone (string), mobile (string), fax (string), position (string), comment (string), responsibilities (object)
+
+    Full schema: pland schema Contact"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='patch', path="/contacts/" + id + "",
@@ -133,7 +137,9 @@ def _cmd_contacts_get_distinct_values(ctx, fieldKey, fetch_all, extra_params):
 def _cmd_contacts_update_many(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
     """Batch update contacts
 
-    Body fields (--data JSON): ids (array, required), data (Contact, required)"""
+    Body fields (--data JSON): ids (array, required), data (Contact, required)
+
+    Full schema: pland describe contacts update-many"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='patch', path="/contacts/many",

@@ -39,7 +39,9 @@ def _cmd_tax_rates_list(ctx, limit, offset, sort, taxRate, generalField, fetch_a
 def _cmd_tax_rates_create(ctx, data, dry_run, extra_params):
     """Create tax rate
 
-    Body fields (--data JSON): type (string, required), rate (number, required), _id (string), number (integer), companyId (string), status (StatusStruct), description (string), bookingAccountNumber (string), skontoBookingAccountNumber (string), default (boolean)"""
+    Body fields (--data JSON): type (string, required), rate (number, required), _id (string), number (integer), companyId (string), status (StatusStruct), description (string), bookingAccountNumber (string), skontoBookingAccountNumber (string), default (boolean)
+
+    Full schema: pland schema TaxRate"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/taxRates/",
@@ -94,7 +96,9 @@ def _cmd_tax_rates_delete(ctx, id, data, dry_run, extra_params):
 def _cmd_tax_rates_update(ctx, id, data, dry_run, extra_params):
     """Update tax rate
 
-    Body fields (--data JSON): type (string, required), rate (number, required), _id (string), number (integer), companyId (string), status (StatusStruct), description (string), bookingAccountNumber (string), skontoBookingAccountNumber (string), default (boolean)"""
+    Body fields (--data JSON): type (string, required), rate (number, required), _id (string), number (integer), companyId (string), status (StatusStruct), description (string), bookingAccountNumber (string), skontoBookingAccountNumber (string), default (boolean)
+
+    Full schema: pland schema TaxRate"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='patch', path="/taxRates/" + id + "",

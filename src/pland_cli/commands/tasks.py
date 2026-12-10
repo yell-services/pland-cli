@@ -55,7 +55,9 @@ def _cmd_tasks_list(ctx, limit, offset, sort, customer, userIds, taskByTitleIden
 def _cmd_tasks_create(ctx, data, dry_run, extra_params):
     """Create task
 
-    Body fields (--data JSON): title (string), description (string), priority (any), contactPerson (string), email (string), telephone (string), dueDate (string), taskTypeId (string), assigneeId (string), userIds (array), objectIds (array), customerIds (array), contactIds (array), assignmentIds (array), invoiceIds (array), offerIds (array), equipmentIds (array)"""
+    Body fields (--data JSON): title (string), description (string), priority (any), contactPerson (string), email (string), telephone (string), dueDate (string), taskTypeId (string), assigneeId (string), userIds (array), objectIds (array), customerIds (array), contactIds (array), assignmentIds (array), invoiceIds (array), offerIds (array), equipmentIds (array)
+
+    Full schema: pland schema TaskCreateDto"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/tasks/",
@@ -91,7 +93,9 @@ def _cmd_tasks_get(ctx, id, extra_params):
 def _cmd_tasks_update(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
     """Update task
 
-    Body fields (--data JSON): status (StatusStruct, required), title (string, required), identifierNumber (integer, required), _id (string), number (integer), companyId (string), chatId (string), taskStatus (any), taskType (any), taskTypeId (any), taskTemplate (TaskTemplateDto), description (string), contactPerson (string), email (string), telephone (string), assignee (RelatedEntity), dueDate (any), firstStartedAt (any), firstTerminatedAt (any), lastTerminatedAt (any), complaintCreatedAt (any), tags (array), priority (string), related (object), documentIds (array), … and 5 more: pland describe tasks update"""
+    Body fields (--data JSON): status (StatusStruct, required), title (string, required), identifierNumber (integer, required), _id (string), number (integer), companyId (string), chatId (string), taskStatus (any), taskType (any), taskTypeId (any), taskTemplate (TaskTemplateDto), description (string), contactPerson (string), email (string), telephone (string), assignee (RelatedEntity), dueDate (any), firstStartedAt (any), firstTerminatedAt (any), lastTerminatedAt (any), complaintCreatedAt (any), tags (array), priority (string), related (object), documentIds (array), … and 5 more
+
+    Full schema: pland schema Task"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='patch', path="/tasks/" + id + "",
@@ -130,7 +134,9 @@ def _cmd_tasks_delete(ctx, id, data, dry_run, assume_yes, confirm_token, extra_p
 def _cmd_tasks_delete_multiple(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
     """Delete multiple tasks
 
-    Body fields (--data JSON): ids (array)"""
+    Body fields (--data JSON): ids (array)
+
+    Full schema: pland describe tasks delete-multiple"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/tasks/delete",
@@ -170,7 +176,9 @@ def _cmd_tasks_resolve(ctx, id, data, dry_run, assume_yes, confirm_token, extra_
 def _cmd_tasks_complete(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
     """Complete task
 
-    Body fields (--data JSON): sendEmail (boolean), emailText (string), recipientEmail (string), archiveOpenForms (boolean)"""
+    Body fields (--data JSON): sendEmail (boolean), emailText (string), recipientEmail (string), archiveOpenForms (boolean)
+
+    Full schema: pland describe tasks complete"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/tasks/" + id + "/complete",
@@ -205,7 +213,9 @@ def _cmd_tasks_get_forms(ctx, id, extra_params):
 def _cmd_tasks_load_kanban_data(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
     """Load tasks for the kanban board
 
-    Body fields (--data JSON): columns (any), filters (any), sort (any)"""
+    Body fields (--data JSON): columns (any), filters (any), sort (any)
+
+    Full schema: pland describe tasks load-kanban-data"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/tasks/kanban",
@@ -313,7 +323,9 @@ def _cmd_tasks_delete_template(ctx, id, data, dry_run, assume_yes, confirm_token
 def _cmd_tasks_generate_from_template(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
     """Generate tasks from a task template now
 
-    Body fields (--data JSON): disableNextAutomaticGeneration (boolean)"""
+    Body fields (--data JSON): disableNextAutomaticGeneration (boolean)
+
+    Full schema: pland describe tasks generate-from-template"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/tasks/templates/" + id + "/generate",
@@ -334,7 +346,9 @@ def _cmd_tasks_generate_from_template(ctx, id, data, dry_run, assume_yes, confir
 def _cmd_tasks_update_status(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
     """Change the status of a task
 
-    Body fields (--data JSON): status (string)"""
+    Body fields (--data JSON): status (string)
+
+    Full schema: pland describe tasks update-status"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/tasks/" + id + "/status",

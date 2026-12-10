@@ -42,7 +42,9 @@ def _cmd_service_report_list(ctx, limit, offset, serviceReportTypeOf, assignment
 def _cmd_service_report_create(ctx, data, dry_run, extra_params):
     """Create service report
 
-    Body fields (--data JSON): documentType (string, required), positions (array, required), customerId (string, required), referenceId (string, required), issuedOn (string, required), currency (string, required), address (AddressStruct, required), _id (string), number (integer), companyId (string), status (StatusStruct), chatId (string), documentUrl (string), documentNumber (integer), useRappenrundung (boolean), objectId (string), statusTags (array), recipientId (string), ccRecipientIds (array), letterIds (array), numberPrefix (string), headerText (string), footerText (string), backgroundImageUrl (string), emailSubject (string), … and 14 more: pland describe service-report create"""
+    Body fields (--data JSON): documentType (string, required), positions (array, required), customerId (string, required), referenceId (string, required), issuedOn (string, required), currency (string, required), address (AddressStruct, required), _id (string), number (integer), companyId (string), status (StatusStruct), chatId (string), documentUrl (string), documentNumber (integer), useRappenrundung (boolean), objectId (string), statusTags (array), recipientId (string), ccRecipientIds (array), letterIds (array), numberPrefix (string), headerText (string), footerText (string), backgroundImageUrl (string), emailSubject (string), … and 14 more
+
+    Full schema: pland schema ServiceReport"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/serviceReports/",
@@ -97,7 +99,9 @@ def _cmd_service_report_delete(ctx, id, data, dry_run, assume_yes, confirm_token
 def _cmd_service_report_update(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
     """Update service report
 
-    Body fields (--data JSON): documentType (string, required), positions (array, required), customerId (string, required), referenceId (string, required), issuedOn (string, required), currency (string, required), address (AddressStruct, required), _id (string), number (integer), companyId (string), status (StatusStruct), chatId (string), documentUrl (string), documentNumber (integer), useRappenrundung (boolean), objectId (string), statusTags (array), recipientId (string), ccRecipientIds (array), letterIds (array), numberPrefix (string), headerText (string), footerText (string), backgroundImageUrl (string), emailSubject (string), … and 14 more: pland describe service-report update"""
+    Body fields (--data JSON): documentType (string, required), positions (array, required), customerId (string, required), referenceId (string, required), issuedOn (string, required), currency (string, required), address (AddressStruct, required), _id (string), number (integer), companyId (string), status (StatusStruct), chatId (string), documentUrl (string), documentNumber (integer), useRappenrundung (boolean), objectId (string), statusTags (array), recipientId (string), ccRecipientIds (array), letterIds (array), numberPrefix (string), headerText (string), footerText (string), backgroundImageUrl (string), emailSubject (string), … and 14 more
+
+    Full schema: pland schema ServiceReport"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='patch', path="/serviceReports/" + id + "",
@@ -169,7 +173,9 @@ def _cmd_service_report_list_referenced_faktura_documents(ctx, id, extra_params)
 def _cmd_service_report_attach_documents_to(ctx, id, data, dry_run, extra_params):
     """Attach documents to service report
 
-    Body fields (--data JSON): documentIds (array, required)"""
+    Body fields (--data JSON): documentIds (array, required)
+
+    Full schema: pland describe service-report attach-documents-to"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/serviceReports/" + id + "/attachDocuments",
@@ -208,7 +214,9 @@ def _cmd_service_report_add_documents_to(ctx, id, file_, dry_run, extra_params):
 def _cmd_service_report_set_fixed(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
     """Set service reports to fixed
 
-    Body fields (--data JSON): ids (array, required), fixedAtDate (string)"""
+    Body fields (--data JSON): ids (array, required), fixedAtDate (string)
+
+    Full schema: pland describe service-report set-fixed"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/serviceReports/setFixed",
@@ -246,7 +254,9 @@ def _cmd_service_report_get_user(ctx, userid, assignmentId, includeFaktured, ext
 def _cmd_service_report_create_from_app(ctx, userid, data, dry_run, assume_yes, confirm_token, extra_params):
     """Create service report from app
 
-    Body fields (--data JSON): assignmentId (string, required), serviceReportTimeFrame (object, required), comment (string)"""
+    Body fields (--data JSON): assignmentId (string, required), serviceReportTimeFrame (object, required), comment (string)
+
+    Full schema: pland describe service-report create-from-app"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/users/" + userid + "/serviceReports",
@@ -268,7 +278,9 @@ def _cmd_service_report_create_from_app(ctx, userid, data, dry_run, assume_yes, 
 def _cmd_service_report_sign(ctx, userid, servicereportid, data, dry_run, assume_yes, confirm_token, extra_params):
     """Sign service report
 
-    Body fields (--data JSON): signingId (string, required), comment (string), attachedDocumentIds (array)"""
+    Body fields (--data JSON): signingId (string, required), comment (string), attachedDocumentIds (array)
+
+    Full schema: pland describe service-report sign"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/users/" + userid + "/serviceReports/" + servicereportid + "/sign",
@@ -288,7 +300,9 @@ def _cmd_service_report_sign(ctx, userid, servicereportid, data, dry_run, assume
 def _cmd_service_report_set_to_finished(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
     """Set service reports to finished
 
-    Body fields (--data JSON): ids (array, required), finishedAt (string)"""
+    Body fields (--data JSON): ids (array, required), finishedAt (string)
+
+    Full schema: pland describe service-report set-to-finished"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/serviceReports/setToFinished",
@@ -309,7 +323,9 @@ def _cmd_service_report_set_to_finished(ctx, data, dry_run, assume_yes, confirm_
 def _cmd_service_report_set_to_faktured(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
     """Set service report to faktured
 
-    Body fields (--data JSON): invoiceId (string)"""
+    Body fields (--data JSON): invoiceId (string)
+
+    Full schema: pland describe service-report set-to-faktured"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/serviceReports/" + id + "/setToFaktured",
@@ -329,7 +345,9 @@ def _cmd_service_report_set_to_faktured(ctx, id, data, dry_run, assume_yes, conf
 def _cmd_service_report_attach_to_invoice(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
     """Add service reports to an existing invoice
 
-    Body fields (--data JSON): invoiceId (string), serviceReportIds (array)"""
+    Body fields (--data JSON): invoiceId (string), serviceReportIds (array)
+
+    Full schema: pland describe service-report attach-to-invoice"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/serviceReports/attachToInvoice",
@@ -349,7 +367,9 @@ def _cmd_service_report_attach_to_invoice(ctx, data, dry_run, assume_yes, confir
 def _cmd_service_report_create_invoices_from(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
     """Create invoices from service reports
 
-    Body fields (--data JSON): appendServiceReport (boolean), fakturaDocumentIds (array), invoiceDate (any), sendMail (boolean)"""
+    Body fields (--data JSON): appendServiceReport (boolean), fakturaDocumentIds (array), invoiceDate (any), sendMail (boolean)
+
+    Full schema: pland describe service-report create-invoices-from"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/serviceReports/createInvoices",
@@ -369,7 +389,9 @@ def _cmd_service_report_create_invoices_from(ctx, data, dry_run, assume_yes, con
 def _cmd_service_report_duplicate_many(ctx, data, dry_run, extra_params):
     """Duplicate several service reports
 
-    Body fields (--data JSON): fakturaDocumentIds (array)"""
+    Body fields (--data JSON): fakturaDocumentIds (array)
+
+    Full schema: pland describe service-report duplicate-many"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/serviceReports/duplicate",
@@ -390,7 +412,9 @@ def _cmd_service_report_duplicate_many(ctx, data, dry_run, extra_params):
 def _cmd_service_report_generate_pdf(ctx, data, output, dry_run, extra_params):
     """Generate one PDF that contains several service reports
 
-    Body fields (--data JSON): fakturaDocumentIds (array), logToHistory (boolean)"""
+    Body fields (--data JSON): fakturaDocumentIds (array), logToHistory (boolean)
+
+    Full schema: pland describe service-report generate-pdf"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/serviceReports/pdf",
@@ -429,7 +453,9 @@ def _cmd_service_report_generate_preview(ctx, data, output, dry_run, extra_param
 def _cmd_service_report_realize_positions(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
     """Turn service report positions into invoice positions
 
-    Body fields (--data JSON): ids (array), mergePositions (boolean)"""
+    Body fields (--data JSON): ids (array), mergePositions (boolean)
+
+    Full schema: pland describe service-report realize-positions"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/serviceReports/realizePositions",
@@ -449,7 +475,9 @@ def _cmd_service_report_realize_positions(ctx, data, dry_run, assume_yes, confir
 def _cmd_service_report_send(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
     """Send service reports by email
 
-    Body fields (--data JSON): fakturaDocumentIds (array)"""
+    Body fields (--data JSON): fakturaDocumentIds (array)
+
+    Full schema: pland describe service-report send"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/serviceReports/send",
@@ -469,7 +497,9 @@ def _cmd_service_report_send(ctx, data, dry_run, assume_yes, confirm_token, extr
 def _cmd_service_report_set_many_to_faktured(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
     """Mark several service reports as invoiced
 
-    Body fields (--data JSON): ids (array)"""
+    Body fields (--data JSON): ids (array)
+
+    Full schema: pland describe service-report set-many-to-faktured"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/serviceReports/setToFaktured",
@@ -521,7 +551,9 @@ def _cmd_service_report_get_template(ctx, servicereporttemplateid, extra_params)
 def _cmd_service_report_zip(ctx, data, output, dry_run, extra_params):
     """Download several service reports as a ZIP archive
 
-    Body fields (--data JSON): fakturaDocumentIds (array)"""
+    Body fields (--data JSON): fakturaDocumentIds (array)
+
+    Full schema: pland describe service-report zip"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/serviceReports/zip",

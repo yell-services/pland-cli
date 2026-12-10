@@ -37,7 +37,9 @@ def _cmd_articles_list(ctx, limit, offset, sort, fetch_all, extra_params):
 def _cmd_articles_create_custom(ctx, data, dry_run, extra_params):
     """Create a new article (custom logic)
 
-    Body fields (--data JSON): _id (string), number (integer), companyId (string), status (StatusStruct), chatId (string), type (string), name (string), price (number), unit (string), description (string), numberExtern (string), prices (array), bookingAccountNumber (string), skontoBookingAccountNumber (string), comment (string), attachmentIds (array), articleDescription (string), imageUrl (string), groupId (string), supplierId (string), priority (integer), inStock (integer), minimumInStock (integer)"""
+    Body fields (--data JSON): _id (string), number (integer), companyId (string), status (StatusStruct), chatId (string), type (string), name (string), price (number), unit (string), description (string), numberExtern (string), prices (array), bookingAccountNumber (string), skontoBookingAccountNumber (string), comment (string), attachmentIds (array), articleDescription (string), imageUrl (string), groupId (string), supplierId (string), priority (integer), inStock (integer), minimumInStock (integer)
+
+    Full schema: pland schema Article"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/articles/",
@@ -107,7 +109,9 @@ def _cmd_articles_delete(ctx, id, data, dry_run, extra_params):
 def _cmd_articles_update(ctx, id, data, dry_run, extra_params):
     """Update article
 
-    Body fields (--data JSON): _id (string), number (integer), companyId (string), status (StatusStruct), chatId (string), type (string), name (string), price (number), unit (string), description (string), numberExtern (string), prices (array), bookingAccountNumber (string), skontoBookingAccountNumber (string), comment (string), attachmentIds (array), articleDescription (string), imageUrl (string), groupId (string), supplierId (string), priority (integer), inStock (integer), minimumInStock (integer)"""
+    Body fields (--data JSON): _id (string), number (integer), companyId (string), status (StatusStruct), chatId (string), type (string), name (string), price (number), unit (string), description (string), numberExtern (string), prices (array), bookingAccountNumber (string), skontoBookingAccountNumber (string), comment (string), attachmentIds (array), articleDescription (string), imageUrl (string), groupId (string), supplierId (string), priority (integer), inStock (integer), minimumInStock (integer)
+
+    Full schema: pland schema Article"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='patch', path="/articles/" + id + "",
@@ -128,7 +132,9 @@ def _cmd_articles_update(ctx, id, data, dry_run, extra_params):
 def _cmd_articles_order_material(ctx, objectid, data, dry_run, assume_yes, confirm_token, extra_params):
     """Order material for an object
 
-    Body fields (--data JSON): items (array), comment (string)"""
+    Body fields (--data JSON): items (array), comment (string)
+
+    Full schema: pland describe articles order-material"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/objects/" + objectid + "/order",
@@ -233,7 +239,9 @@ def _cmd_articles_get_distinct_values_custom(ctx, fieldKey, fetch_all, extra_par
 def _cmd_articles_update_amount_in_stock(ctx, data, dry_run, extra_params):
     """Update amount in stock for multiple articles
 
-    Body fields (--data JSON): articles (array)"""
+    Body fields (--data JSON): articles (array)
+
+    Full schema: pland describe articles update-amount-in-stock"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='patch', path="/articles/updateAmountInStock",
@@ -253,7 +261,9 @@ def _cmd_articles_update_amount_in_stock(ctx, data, dry_run, extra_params):
 def _cmd_articles_set_as_default(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
     """Set several articles as default articles for a budget
 
-    Body fields (--data JSON): articleIds (array), budget (any)"""
+    Body fields (--data JSON): articleIds (array), budget (any)
+
+    Full schema: pland describe articles set-as-default"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/articles/defaultMany",
@@ -273,7 +283,9 @@ def _cmd_articles_set_as_default(ctx, data, dry_run, assume_yes, confirm_token, 
 def _cmd_articles_remove_as_default(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
     """Remove the default flag from several articles
 
-    Body fields (--data JSON): articleIds (array)"""
+    Body fields (--data JSON): articleIds (array)
+
+    Full schema: pland describe articles remove-as-default"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/articles/defaultMany/remove",

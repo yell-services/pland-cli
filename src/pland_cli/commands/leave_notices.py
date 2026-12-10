@@ -34,7 +34,9 @@ def _cmd_leave_notices_get_overview(ctx, fetch_all, extra_params):
 def _cmd_leave_notices_send(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
     """Send leave notices to employees
 
-    Body fields (--data JSON): allMissing (boolean), periodKey (string), userIds (array)"""
+    Body fields (--data JSON): allMissing (boolean), periodKey (string), userIds (array)
+
+    Full schema: pland describe leave-notices send"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/leaveNotices/send",
@@ -74,7 +76,9 @@ def _cmd_leave_notices_acknowledge(ctx, id, data, dry_run, assume_yes, confirm_t
 def _cmd_leave_notices_record_letter(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
     """Record that a leave notice was handed over as a letter
 
-    Body fields (--data JSON): handedOverAt (integer)"""
+    Body fields (--data JSON): handedOverAt (integer)
+
+    Full schema: pland describe leave-notices record-letter"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/leaveNotices/" + id + "/letter",

@@ -35,7 +35,9 @@ def _cmd_entity_memory_list_rules(ctx, entityType, fetch_all, extra_params):
 def _cmd_entity_memory_create_rule(ctx, data, dry_run, extra_params):
     """Add a remembered rule for the assistant
 
-    Body fields (--data JSON): entityType (string), prompt (string)"""
+    Body fields (--data JSON): entityType (string), prompt (string)
+
+    Full schema: pland describe entity-memory create-rule"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/entity-memory/",
@@ -56,7 +58,9 @@ def _cmd_entity_memory_create_rule(ctx, data, dry_run, extra_params):
 def _cmd_entity_memory_update_rule(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
     """Change the text of a remembered assistant rule
 
-    Body fields (--data JSON): prompt (string)"""
+    Body fields (--data JSON): prompt (string)
+
+    Full schema: pland describe entity-memory update-rule"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='patch', path="/entity-memory/" + id + "",

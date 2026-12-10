@@ -34,7 +34,9 @@ def _cmd_push_notifications_list(ctx, fetch_all, extra_params):
 def _cmd_push_notifications_mark_as_read(ctx, data, dry_run, extra_params):
     """Mark notifications as read
 
-    Body fields (--data JSON): notificationIds (array), entityId (string)"""
+    Body fields (--data JSON): notificationIds (array), entityId (string)
+
+    Full schema: pland describe push-notifications mark-as-read"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/notification/v2/read",
@@ -54,7 +56,9 @@ def _cmd_push_notifications_mark_as_read(ctx, data, dry_run, extra_params):
 def _cmd_push_notifications_mark_as_unread(ctx, data, dry_run, extra_params):
     """Mark notifications as unread
 
-    Body fields (--data JSON): notificationIds (array)"""
+    Body fields (--data JSON): notificationIds (array)
+
+    Full schema: pland describe push-notifications mark-as-unread"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/notification/v2/unread",
@@ -74,7 +78,9 @@ def _cmd_push_notifications_mark_as_unread(ctx, data, dry_run, extra_params):
 def _cmd_push_notifications_delete(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
     """Delete notifications
 
-    Body fields (--data JSON): notificationIds (array), entityId (string)"""
+    Body fields (--data JSON): notificationIds (array), entityId (string)
+
+    Full schema: pland describe push-notifications delete"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/notification/v2/delete",

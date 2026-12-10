@@ -35,7 +35,9 @@ def _cmd_pland_products_list(ctx, companyId, fetch_all, extra_params):
 def _cmd_pland_products_activate(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
     """Book pland products for a company (changes what it pays)
 
-    Body fields (--data JSON): activeFrom (any), activeUntil (any), companyId (string), demo (boolean), type (string)"""
+    Body fields (--data JSON): activeFrom (any), activeUntil (any), companyId (string), demo (boolean), type (string)
+
+    Full schema: pland describe pland-products activate"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/pland-products/activate",
@@ -55,7 +57,9 @@ def _cmd_pland_products_activate(ctx, data, dry_run, assume_yes, confirm_token, 
 def _cmd_pland_products_deactivate(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
     """Cancel pland products for a company (changes what it pays)
 
-    Body fields (--data JSON): activeUntil (any), companyId (string), type (string)"""
+    Body fields (--data JSON): activeUntil (any), companyId (string), type (string)
+
+    Full schema: pland describe pland-products deactivate"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/pland-products/deactivate",
@@ -109,7 +113,9 @@ def _cmd_pland_products_create_demo_invitation(ctx, data, dry_run, assume_yes, c
 def _cmd_pland_products_revoke_demo_invitation(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
     """Revoke a company's pland demo invitation
 
-    Body fields (--data JSON): companyId (string)"""
+    Body fields (--data JSON): companyId (string)
+
+    Full schema: pland describe pland-products revoke-demo-invitation"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/pland-products/demo-invitation/revoke",

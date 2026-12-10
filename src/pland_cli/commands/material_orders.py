@@ -129,7 +129,9 @@ def _cmd_material_orders_delete(ctx, id, data, dry_run, assume_yes, confirm_toke
 def _cmd_material_orders_update(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
     """Update order
 
-    Body fields (--data JSON): _id (string), number (integer), companyId (string), status (StatusStruct), chatId (string), items (array), customOrder (boolean), comment (string), orderReferenceId (string), costUnit (string), userId (string), objectId (string), completed (boolean), approvedBy (string), objectManagerId (string), invoiceId (string)"""
+    Body fields (--data JSON): _id (string), number (integer), companyId (string), status (StatusStruct), chatId (string), items (array), customOrder (boolean), comment (string), orderReferenceId (string), costUnit (string), userId (string), objectId (string), completed (boolean), approvedBy (string), objectManagerId (string), invoiceId (string)
+
+    Full schema: pland schema MaterialOrder"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='patch', path="/orders/" + id + "",

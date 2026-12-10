@@ -41,7 +41,9 @@ def _cmd_suppliers_list(ctx, limit, offset, sort, name, status, ids, generalFiel
 def _cmd_suppliers_create(ctx, data, dry_run, extra_params):
     """Create supplier
 
-    Body fields (--data JSON): name (string, required), _id (string), number (integer), companyId (string), status (StatusStruct), contact (object), address (AddressStruct)"""
+    Body fields (--data JSON): name (string, required), _id (string), number (integer), companyId (string), status (StatusStruct), contact (object), address (AddressStruct)
+
+    Full schema: pland schema Supplier"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/suppliers/",
@@ -96,7 +98,9 @@ def _cmd_suppliers_delete(ctx, id, data, dry_run, assume_yes, confirm_token, ext
 def _cmd_suppliers_update(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
     """Update supplier
 
-    Body fields (--data JSON): name (string, required), _id (string), number (integer), companyId (string), status (StatusStruct), contact (object), address (AddressStruct)"""
+    Body fields (--data JSON): name (string, required), _id (string), number (integer), companyId (string), status (StatusStruct), contact (object), address (AddressStruct)
+
+    Full schema: pland schema Supplier"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='patch', path="/suppliers/" + id + "",

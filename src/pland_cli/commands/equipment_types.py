@@ -37,7 +37,9 @@ def _cmd_equipment_types_list(ctx, limit, offset, sort, fetch_all, extra_params)
 def _cmd_equipment_types_create(ctx, data, dry_run, extra_params):
     """Create equipment type
 
-    Body fields (--data JSON): name (string, required), _id (string), number (integer), companyId (string), status (StatusStruct), description (string), category (string), maintenanceInterval (integer), supplier (string), supplierNumber (string), documentIds (array), imageUrl (string), equipmentCount (integer)"""
+    Body fields (--data JSON): name (string, required), _id (string), number (integer), companyId (string), status (StatusStruct), description (string), category (string), maintenanceInterval (integer), supplier (string), supplierNumber (string), documentIds (array), imageUrl (string), equipmentCount (integer)
+
+    Full schema: pland schema EquipmentType"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/equipmentType/",
@@ -92,7 +94,9 @@ def _cmd_equipment_types_delete(ctx, id, data, dry_run, extra_params):
 def _cmd_equipment_types_update(ctx, id, data, dry_run, extra_params):
     """Update equipment type
 
-    Body fields (--data JSON): name (string, required), _id (string), number (integer), companyId (string), status (StatusStruct), description (string), category (string), maintenanceInterval (integer), supplier (string), supplierNumber (string), documentIds (array), imageUrl (string), equipmentCount (integer)"""
+    Body fields (--data JSON): name (string, required), _id (string), number (integer), companyId (string), status (StatusStruct), description (string), category (string), maintenanceInterval (integer), supplier (string), supplierNumber (string), documentIds (array), imageUrl (string), equipmentCount (integer)
+
+    Full schema: pland schema EquipmentType"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='patch', path="/equipmentType/" + id + "",

@@ -53,7 +53,9 @@ def _cmd_forms_create_from_template(ctx, data, dry_run, extra_params):
 def _cmd_forms_delete_many(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
     """Delete several forms
 
-    Body fields (--data JSON): ids (array)"""
+    Body fields (--data JSON): ids (array)
+
+    Full schema: pland describe forms delete-many"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/forms/delete",
@@ -107,7 +109,9 @@ def _cmd_forms_create_template(ctx, data, dry_run, extra_params):
 def _cmd_forms_delete_many_templates(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
     """Delete several form templates
 
-    Body fields (--data JSON): ids (array)"""
+    Body fields (--data JSON): ids (array)
+
+    Full schema: pland describe forms delete-many-templates"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/forms/templates/delete",
@@ -322,7 +326,9 @@ def _cmd_forms_delete(ctx, id, data, dry_run, assume_yes, confirm_token, extra_p
 def _cmd_forms_save_answers(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
     """Save the answers of a form
 
-    Body fields (--data JSON): addresses (any), answers (any), autoComplete (boolean), draft (boolean), fillerSignatures (any), signerDirectives (any)"""
+    Body fields (--data JSON): addresses (any), answers (any), autoComplete (boolean), draft (boolean), fillerSignatures (any), signerDirectives (any)
+
+    Full schema: pland describe forms save-answers"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/forms/" + id + "/answers",
@@ -377,7 +383,9 @@ def _cmd_forms_generate_pdf(ctx, id, data, dry_run, extra_params):
 def _cmd_forms_send_pdf_by_email(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
     """Email the PDF of a form
 
-    Body fields (--data JSON): email (string)"""
+    Body fields (--data JSON): email (string)
+
+    Full schema: pland describe forms send-pdf-by-email"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/forms/" + id + "/pdf/email",
@@ -398,7 +406,9 @@ def _cmd_forms_send_pdf_by_email(ctx, id, data, dry_run, assume_yes, confirm_tok
 def _cmd_forms_apply_prefill_deviation(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
     """Apply a changed prefilled value of a form to its source record
 
-    Body fields (--data JSON): fieldKey (string)"""
+    Body fields (--data JSON): fieldKey (string)
+
+    Full schema: pland describe forms apply-prefill-deviation"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/forms/" + id + "/prefillDeviations/apply",
@@ -438,7 +448,9 @@ def _cmd_forms_revoke_share_link(ctx, id, data, dry_run, assume_yes, confirm_tok
 def _cmd_forms_send_share_link_by_email(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
     """Email the share link of a form
 
-    Body fields (--data JSON): email (string)"""
+    Body fields (--data JSON): email (string)
+
+    Full schema: pland describe forms send-share-link-by-email"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/forms/" + id + "/share/email",
@@ -459,7 +471,9 @@ def _cmd_forms_send_share_link_by_email(ctx, id, data, dry_run, assume_yes, conf
 def _cmd_forms_change_signature_address(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
     """Change the email address of a form signer
 
-    Body fields (--data JSON): email (string), signerId (string)"""
+    Body fields (--data JSON): email (string), signerId (string)
+
+    Full schema: pland describe forms change-signature-address"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/forms/" + id + "/signature/address",
@@ -496,7 +510,9 @@ def _cmd_forms_get_signature_link(ctx, id, signerId, extra_params):
 def _cmd_forms_resend_signature(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
     """Resend a signature request
 
-    Body fields (--data JSON): channel (string), phone (string), signerId (string)"""
+    Body fields (--data JSON): channel (string), phone (string), signerId (string)
+
+    Full schema: pland describe forms resend-signature"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/forms/" + id + "/signature/resend",
@@ -536,7 +552,9 @@ def _cmd_forms_revoke_signature(ctx, id, data, dry_run, assume_yes, confirm_toke
 def _cmd_forms_sign_in_person(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
     """Sign a form in person
 
-    Body fields (--data JSON): ack (boolean), documentId (string), name (string), signerId (string)"""
+    Body fields (--data JSON): ack (boolean), documentId (string), name (string), signerId (string)
+
+    Full schema: pland describe forms sign-in-person"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/forms/" + id + "/signature/sign-in-person",
@@ -577,7 +595,9 @@ def _cmd_forms_update_signer(ctx, id, signerid, data, dry_run, assume_yes, confi
 def _cmd_forms_update_status(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
     """Change the status of a form
 
-    Body fields (--data JSON): force (boolean), status (string)"""
+    Body fields (--data JSON): force (boolean), status (string)
+
+    Full schema: pland describe forms update-status"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/forms/" + id + "/status",

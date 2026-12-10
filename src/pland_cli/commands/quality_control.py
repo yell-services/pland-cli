@@ -43,7 +43,9 @@ def _cmd_quality_control_list(ctx, limit, offset, sort, status, ids, name, objec
 def _cmd_quality_control_create(ctx, data, dry_run, extra_params):
     """Create quality control entry
 
-    Body fields (--data JSON): rating (number, required), objectId (string, required), _id (string), number (integer), companyId (string), status (StatusStruct), comment (string), objectManagerId (string), verified (boolean), images (array)"""
+    Body fields (--data JSON): rating (number, required), objectId (string, required), _id (string), number (integer), companyId (string), status (StatusStruct), comment (string), objectManagerId (string), verified (boolean), images (array)
+
+    Full schema: pland schema QualityControl"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/qualityControl/",

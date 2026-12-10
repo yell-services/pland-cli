@@ -82,7 +82,9 @@ def _cmd_jobs_list_for_user(ctx, userid, extra_params):
 def _cmd_jobs_check_user_capacity(ctx, data, dry_run, extra_params):
     """Check user job capacity
 
-    Body fields (--data JSON): userIds (array, required), job (Job, required)"""
+    Body fields (--data JSON): userIds (array, required), job (Job, required)
+
+    Full schema: pland describe jobs check-user-capacity"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/jobs/checkCapacity",
@@ -117,7 +119,9 @@ def _cmd_jobs_list_for_object(ctx, objectid, extra_params):
 def _cmd_jobs_create(ctx, data, dry_run, extra_params):
     """Create a job
 
-    Body fields (--data JSON): _id (string), number (integer), companyId (string), status (StatusStruct), chatId (string), assignmentId (any), targetTime (number), from (any), to (any), userId (string), wrapperId (string), absenceId (string), iCalendar (ICalendarStruct), assignment (Assignment), masterJobId (any), timeTrackings (array), salaries (array), splitId (any), acceptedStatus (string), jobComment (string), teamId (any), activityType (ActivityType), exceptionJobId (any), title (string), requiredDrivingTime (integer), … and 5 more: pland describe jobs create"""
+    Body fields (--data JSON): _id (string), number (integer), companyId (string), status (StatusStruct), chatId (string), assignmentId (any), targetTime (number), from (any), to (any), userId (string), wrapperId (string), absenceId (string), iCalendar (ICalendarStruct), assignment (Assignment), masterJobId (any), timeTrackings (array), salaries (array), splitId (any), acceptedStatus (string), jobComment (string), teamId (any), activityType (ActivityType), exceptionJobId (any), title (string), requiredDrivingTime (integer), … and 5 more
+
+    Full schema: pland schema Job"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/jobs/v2",
@@ -175,7 +179,9 @@ def _cmd_jobs_delete(ctx, id, splitDate, type, teamId, data, dry_run, assume_yes
 def _cmd_jobs_patch_old(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
     """Update a job (legacy)
 
-    Body fields (--data JSON): _id (string), number (integer), companyId (string), status (StatusStruct), chatId (string), assignmentId (any), targetTime (number), from (any), to (any), userId (string), wrapperId (string), absenceId (string), iCalendar (ICalendarStruct), assignment (Assignment), masterJobId (any), timeTrackings (array), salaries (array), splitId (any), acceptedStatus (string), jobComment (string), teamId (any), activityType (ActivityType), exceptionJobId (any), title (string), requiredDrivingTime (integer), … and 5 more: pland describe jobs patch-old"""
+    Body fields (--data JSON): _id (string), number (integer), companyId (string), status (StatusStruct), chatId (string), assignmentId (any), targetTime (number), from (any), to (any), userId (string), wrapperId (string), absenceId (string), iCalendar (ICalendarStruct), assignment (Assignment), masterJobId (any), timeTrackings (array), salaries (array), splitId (any), acceptedStatus (string), jobComment (string), teamId (any), activityType (ActivityType), exceptionJobId (any), title (string), requiredDrivingTime (integer), … and 5 more
+
+    Full schema: pland schema Job"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='patch', path="/jobs/" + id + "",
@@ -197,7 +203,9 @@ def _cmd_jobs_patch_old(ctx, id, data, dry_run, assume_yes, confirm_token, extra
 def _cmd_jobs_patch(ctx, id, updateTeam, data, dry_run, assume_yes, confirm_token, extra_params):
     """Update a job
 
-    Body fields (--data JSON): job (any, required), userIds (array), type (string), splitDate (integer), exDate (integer), changedFrom (integer), changedTo (integer), unset (array)"""
+    Body fields (--data JSON): job (any, required), userIds (array), type (string), splitDate (integer), exDate (integer), changedFrom (integer), changedTo (integer), unset (array)
+
+    Full schema: pland describe jobs patch"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='patch', path="/jobs/" + id + "/v2",
@@ -217,7 +225,9 @@ def _cmd_jobs_patch(ctx, id, updateTeam, data, dry_run, assume_yes, confirm_toke
 def _cmd_jobs_load_resources_and_calendar_data(ctx, data, dry_run, extra_params):
     """Load resources and calendar data
 
-    Body fields (--data JSON): resourceType (string, required), resourceFilter (object, required), from (string, required), to (string, required), jobFilter (object, required), additionalJobLoadingResourceIds (array), loadUnassignedJobs (boolean)"""
+    Body fields (--data JSON): resourceType (string, required), resourceFilter (object, required), from (string, required), to (string, required), jobFilter (object, required), additionalJobLoadingResourceIds (array), loadUnassignedJobs (boolean)
+
+    Full schema: pland describe jobs load-resources-and-calendar-data"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/jobs/loadResourcesAndCalendarData",
@@ -237,7 +247,9 @@ def _cmd_jobs_load_resources_and_calendar_data(ctx, data, dry_run, extra_params)
 def _cmd_jobs_load_calendar_data(ctx, data, dry_run, extra_params):
     """Load calendar data
 
-    Body fields (--data JSON): from (string, required), to (string, required), jobFilters (object), absenceFilters (object), includeUsersInResponse (boolean)"""
+    Body fields (--data JSON): from (string, required), to (string, required), jobFilters (object), absenceFilters (object), includeUsersInResponse (boolean)
+
+    Full schema: pland describe jobs load-calendar-data"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/jobs/loadCalendarData",
@@ -257,7 +269,9 @@ def _cmd_jobs_load_calendar_data(ctx, data, dry_run, extra_params):
 def _cmd_jobs_in_time_frame(ctx, data, dry_run, extra_params):
     """Get jobs in a specific time frame
 
-    Body fields (--data JSON): from (string, required), to (string, required), includeUsersInResponse (boolean), filters (array)"""
+    Body fields (--data JSON): from (string, required), to (string, required), includeUsersInResponse (boolean), filters (array)
+
+    Full schema: pland describe jobs in-time-frame"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/jobs/jobsInTimeFrame",
@@ -366,7 +380,9 @@ def _cmd_jobs_get_status_list_for_object(ctx, objectid, from_, to, extra_params)
 def _cmd_jobs_calculate_target_times_and_allowed_times_for_user_ids(ctx, data, dry_run, extra_params):
     """Calculate user target and allowed times
 
-    Body fields (--data JSON): userIds (array, required), date (string, required)"""
+    Body fields (--data JSON): userIds (array, required), date (string, required)
+
+    Full schema: pland describe jobs calculate-target-times-and-allowed-times-for-user-ids"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/jobs/userCapacities",
@@ -402,7 +418,9 @@ def _cmd_jobs_get_time_tracking_for(ctx, id, date, extra_params):
 def _cmd_jobs_get_contract_time(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
     """Get the contractual working time of employees
 
-    Body fields (--data JSON): timeFrame (any), userIds (array)"""
+    Body fields (--data JSON): timeFrame (any), userIds (array)
+
+    Full schema: pland describe jobs get-contract-time"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/jobs/contractTime",
@@ -437,7 +455,9 @@ def _cmd_jobs_get_notification_mute(ctx, fetch_all, extra_params):
 def _cmd_jobs_set_notification_mute(ctx, data, dry_run, extra_params):
     """Pause or resume job notifications
 
-    Body fields (--data JSON): muted (boolean)"""
+    Body fields (--data JSON): muted (boolean)
+
+    Full schema: pland describe jobs set-notification-mute"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='put', path="/jobs/notification-mute",

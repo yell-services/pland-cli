@@ -47,7 +47,9 @@ def _cmd_invoice_reminders_list(ctx, limit, offset, sort, status, customerId, ob
 def _cmd_invoice_reminders_create(ctx, data, dry_run, extra_params):
     """Create invoice reminder
 
-    Body fields (--data JSON): documentType (string, required), positions (array, required), customerId (string, required), referenceId (string, required), issuedOn (string, required), currency (string, required), address (AddressStruct, required), invoiceId (string, required), invoiceReminderTitle (string, required), paymentGoal (integer, required), _id (string), number (integer), companyId (string), status (StatusStruct), chatId (string), documentUrl (string), documentNumber (integer), useRappenrundung (boolean), objectId (string), statusTags (array), recipientId (string), ccRecipientIds (array), letterIds (array), numberPrefix (string), headerText (string), … and 14 more: pland describe invoice-reminders create"""
+    Body fields (--data JSON): documentType (string, required), positions (array, required), customerId (string, required), referenceId (string, required), issuedOn (string, required), currency (string, required), address (AddressStruct, required), invoiceId (string, required), invoiceReminderTitle (string, required), paymentGoal (integer, required), _id (string), number (integer), companyId (string), status (StatusStruct), chatId (string), documentUrl (string), documentNumber (integer), useRappenrundung (boolean), objectId (string), statusTags (array), recipientId (string), ccRecipientIds (array), letterIds (array), numberPrefix (string), headerText (string), … and 14 more
+
+    Full schema: pland schema InvoiceReminder"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/invoiceReminders/",
@@ -119,7 +121,9 @@ def _cmd_invoice_reminders_delete(ctx, id, data, dry_run, assume_yes, confirm_to
 def _cmd_invoice_reminders_update(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
     """Update invoice reminder
 
-    Body fields (--data JSON): documentType (string, required), positions (array, required), customerId (string, required), referenceId (string, required), issuedOn (string, required), currency (string, required), address (AddressStruct, required), invoiceId (string, required), invoiceReminderTitle (string, required), paymentGoal (integer, required), _id (string), number (integer), companyId (string), status (StatusStruct), chatId (string), documentUrl (string), documentNumber (integer), useRappenrundung (boolean), objectId (string), statusTags (array), recipientId (string), ccRecipientIds (array), letterIds (array), numberPrefix (string), headerText (string), … and 14 more: pland describe invoice-reminders update"""
+    Body fields (--data JSON): documentType (string, required), positions (array, required), customerId (string, required), referenceId (string, required), issuedOn (string, required), currency (string, required), address (AddressStruct, required), invoiceId (string, required), invoiceReminderTitle (string, required), paymentGoal (integer, required), _id (string), number (integer), companyId (string), status (StatusStruct), chatId (string), documentUrl (string), documentNumber (integer), useRappenrundung (boolean), objectId (string), statusTags (array), recipientId (string), ccRecipientIds (array), letterIds (array), numberPrefix (string), headerText (string), … and 14 more
+
+    Full schema: pland schema InvoiceReminder"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='patch', path="/invoiceReminders/" + id + "",
@@ -286,7 +290,9 @@ def _cmd_invoice_reminders_get_or_create_chat(ctx, id, data, dry_run, extra_para
 def _cmd_invoice_reminders_create_from(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
     """Create reminders from invoices
 
-    Body fields (--data JSON): ids (array, required), date (integer, required), templateId (string, required)"""
+    Body fields (--data JSON): ids (array, required), date (integer, required), templateId (string, required)
+
+    Full schema: pland describe invoice-reminders create-from"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/invoiceReminders/createInvoiceReminders",
@@ -306,7 +312,9 @@ def _cmd_invoice_reminders_create_from(ctx, data, dry_run, assume_yes, confirm_t
 def _cmd_invoice_reminders_calculate_letter_price(ctx, data, dry_run, extra_params):
     """Calculate the cost of sending invoice reminders as letters
 
-    Body fields (--data JSON): fakturaDocumentIds (array)"""
+    Body fields (--data JSON): fakturaDocumentIds (array)
+
+    Full schema: pland describe invoice-reminders calculate-letter-price"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/invoiceReminders/letterPrice",
@@ -326,7 +334,9 @@ def _cmd_invoice_reminders_calculate_letter_price(ctx, data, dry_run, extra_para
 def _cmd_invoice_reminders_send_letters(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
     """Send invoice reminders as physical letters
 
-    Body fields (--data JSON): fakturaDocumentIds (array)"""
+    Body fields (--data JSON): fakturaDocumentIds (array)
+
+    Full schema: pland describe invoice-reminders send-letters"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/invoiceReminders/sendLetter",

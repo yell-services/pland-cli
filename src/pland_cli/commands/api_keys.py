@@ -36,7 +36,9 @@ def _cmd_api_keys_get_api_key(ctx, limit, offset, fetch_all, extra_params):
 def _cmd_api_keys_create_api_key(ctx, data, dry_run, extra_params):
     """Create API Key
 
-    Body fields (--data JSON): name (string)"""
+    Body fields (--data JSON): name (string)
+
+    Full schema: pland describe api-keys create-api-key"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/api_key/",

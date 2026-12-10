@@ -38,7 +38,9 @@ def _cmd_invoice_templates_list(ctx, limit, offset, sort, status, fetch_all, ext
 def _cmd_invoice_templates_create(ctx, data, dry_run, extra_params):
     """Create invoice template
 
-    Body fields (--data JSON): name (string, required), invoiceType (string, required), _id (string), number (integer), companyId (string), status (StatusStruct), title (string), headerText (string), footerText (string), emailSubject (string), emailBody (string), paymentGoal (integer), paymentTermId (string), languageCode (string), backgroundImageUrl (string)"""
+    Body fields (--data JSON): name (string, required), invoiceType (string, required), _id (string), number (integer), companyId (string), status (StatusStruct), title (string), headerText (string), footerText (string), emailSubject (string), emailBody (string), paymentGoal (integer), paymentTermId (string), languageCode (string), backgroundImageUrl (string)
+
+    Full schema: pland schema InvoiceTemplate"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/invoices/templates/",
@@ -109,7 +111,9 @@ def _cmd_invoice_templates_delete(ctx, id, data, dry_run, extra_params):
 def _cmd_invoice_templates_update(ctx, id, data, dry_run, extra_params):
     """Update invoice template
 
-    Body fields (--data JSON): name (string, required), invoiceType (string, required), _id (string), number (integer), companyId (string), status (StatusStruct), title (string), headerText (string), footerText (string), emailSubject (string), emailBody (string), paymentGoal (integer), paymentTermId (string), languageCode (string), backgroundImageUrl (string)"""
+    Body fields (--data JSON): name (string, required), invoiceType (string, required), _id (string), number (integer), companyId (string), status (StatusStruct), title (string), headerText (string), footerText (string), emailSubject (string), emailBody (string), paymentGoal (integer), paymentTermId (string), languageCode (string), backgroundImageUrl (string)
+
+    Full schema: pland schema InvoiceTemplate"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='patch', path="/invoices/templates/" + id + "",

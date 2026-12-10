@@ -35,7 +35,9 @@ def _cmd_logbuch_view_chat(ctx, id, extra_params):
 def _cmd_logbuch_subscribe_users_to_chat(ctx, id, data, dry_run, extra_params):
     """Subscribe users to a chat
 
-    Body fields (--data JSON): userIds (array)"""
+    Body fields (--data JSON): userIds (array)
+
+    Full schema: pland describe logbuch subscribe-users-to-chat"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/chat/v2/" + id + "/subscribe",
@@ -56,7 +58,9 @@ def _cmd_logbuch_subscribe_users_to_chat(ctx, id, data, dry_run, extra_params):
 def _cmd_logbuch_unsubscribe_users_from_chat(ctx, id, data, dry_run, extra_params):
     """Unsubscribe users from a chat
 
-    Body fields (--data JSON): userIds (array)"""
+    Body fields (--data JSON): userIds (array)
+
+    Full schema: pland describe logbuch unsubscribe-users-from-chat"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/chat/v2/" + id + "/unsubscribe",
@@ -92,7 +96,9 @@ def _cmd_logbuch_get_users_with_access_to_chat(ctx, id, extra_params):
 def _cmd_logbuch_send_chat_message(ctx, id, data, dry_run, extra_params):
     """Send a chat message
 
-    Body fields (--data JSON): _id (string), number (integer), companyId (string), status (StatusStruct), type (string), chatId (string), blocks (array), childMessageIds (array), readByUserIds (array), metadata (MessageMetadata), accessLevel (AccessLevelStruct), parentMessageId (string)"""
+    Body fields (--data JSON): _id (string), number (integer), companyId (string), status (StatusStruct), type (string), chatId (string), blocks (array), childMessageIds (array), readByUserIds (array), metadata (MessageMetadata), accessLevel (AccessLevelStruct), parentMessageId (string)
+
+    Full schema: pland schema ChatMessage"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/chat/v2/" + id + "/send",
@@ -113,7 +119,9 @@ def _cmd_logbuch_send_chat_message(ctx, id, data, dry_run, extra_params):
 def _cmd_logbuch_send_note_message(ctx, id, data, dry_run, extra_params):
     """Send a note message
 
-    Body fields (--data JSON): _id (string), number (integer), companyId (string), status (StatusStruct), type (string), chatId (string), blocks (array), childMessageIds (array), readByUserIds (array), metadata (MessageMetadata), accessLevel (AccessLevelStruct)"""
+    Body fields (--data JSON): _id (string), number (integer), companyId (string), status (StatusStruct), type (string), chatId (string), blocks (array), childMessageIds (array), readByUserIds (array), metadata (MessageMetadata), accessLevel (AccessLevelStruct)
+
+    Full schema: pland schema NoteMessage"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/chat/v2/" + id + "/sendNote",
@@ -135,7 +143,9 @@ def _cmd_logbuch_send_note_message(ctx, id, data, dry_run, extra_params):
 def _cmd_logbuch_send_thread_message(ctx, id, parentMessageId, data, dry_run, extra_params):
     """Send a thread message
 
-    Body fields (--data JSON): _id (string), number (integer), companyId (string), status (StatusStruct), type (string), chatId (string), blocks (array), childMessageIds (array), readByUserIds (array), metadata (MessageMetadata), accessLevel (AccessLevelStruct), parentMessageId (string)"""
+    Body fields (--data JSON): _id (string), number (integer), companyId (string), status (StatusStruct), type (string), chatId (string), blocks (array), childMessageIds (array), readByUserIds (array), metadata (MessageMetadata), accessLevel (AccessLevelStruct), parentMessageId (string)
+
+    Full schema: pland schema ChatMessage"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/chat/v2/" + id + "/sendThread",
@@ -211,7 +221,9 @@ def _cmd_logbuch_delete_message(ctx, id, messageid, data, dry_run, extra_params)
 def _cmd_logbuch_patch_message(ctx, id, messageid, data, dry_run, extra_params):
     """Update a message
 
-    Body fields (--data JSON): _id (string), number (integer), companyId (string), status (StatusStruct), type (string), chatId (string), blocks (array), childMessageIds (array), readByUserIds (array), metadata (MessageMetadata), accessLevel (AccessLevelStruct)"""
+    Body fields (--data JSON): _id (string), number (integer), companyId (string), status (StatusStruct), type (string), chatId (string), blocks (array), childMessageIds (array), readByUserIds (array), metadata (MessageMetadata), accessLevel (AccessLevelStruct)
+
+    Full schema: pland schema AbstractMessage"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='patch', path="/chat/v2/" + id + "/messages/" + messageid + "",
@@ -233,7 +245,9 @@ def _cmd_logbuch_patch_message(ctx, id, messageid, data, dry_run, extra_params):
 def _cmd_logbuch_pin_message(ctx, id, messageid, data, dry_run, extra_params):
     """Pin or unpin a message
 
-    Body fields (--data JSON): pinned (boolean)"""
+    Body fields (--data JSON): pinned (boolean)
+
+    Full schema: pland describe logbuch pin-message"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/chat/v2/" + id + "/messages/" + messageid + "/pin",

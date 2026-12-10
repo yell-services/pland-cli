@@ -54,7 +54,9 @@ def _cmd_documents_delete(ctx, id, data, dry_run, assume_yes, confirm_token, ext
 def _cmd_documents_update(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
     """Update document
 
-    Body fields (--data JSON): fileName (string, required), accessGroup (string, required), _id (string), number (integer), companyId (string), status (StatusStruct), url (string), name (string), objectId (string), userId (string), jobId (string), customerId (string), absenceId (string), equipmentId (string), taskId (string), taskTemplateId (string), formId (string), uploadId (string), aiAnalysis (AiAnalysisStruct), analyzeDocument (boolean), emailMessageId (string), emailAttachmentId (string), tags (array), expiresAt (string)"""
+    Body fields (--data JSON): fileName (string, required), accessGroup (string, required), _id (string), number (integer), companyId (string), status (StatusStruct), url (string), name (string), objectId (string), userId (string), jobId (string), customerId (string), absenceId (string), equipmentId (string), taskId (string), taskTemplateId (string), formId (string), uploadId (string), aiAnalysis (AiAnalysisStruct), analyzeDocument (boolean), emailMessageId (string), emailAttachmentId (string), tags (array), expiresAt (string)
+
+    Full schema: pland schema Document"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='patch', path="/documents/" + id + "",
@@ -141,7 +143,9 @@ def _cmd_documents_create(ctx, file_, dry_run, extra_params):
 def _cmd_documents_create_with_url(ctx, data, dry_run, extra_params):
     """Create document from URL
 
-    Body fields (--data JSON): url (string, required), fileName (string, required), accessGroup (string, required)"""
+    Body fields (--data JSON): url (string, required), fileName (string, required), accessGroup (string, required)
+
+    Full schema: pland describe documents create-with-url"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/documents/withUrl",
@@ -176,7 +180,9 @@ def _cmd_documents_get_tags(ctx, fetch_all, extra_params):
 def _cmd_documents_copy_chat_attachment_to(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
     """Save a chat attachment as a document of a record
 
-    Body fields (--data JSON): chatAttachmentIndex (integer), chatMessageId (string), r (any)"""
+    Body fields (--data JSON): chatAttachmentIndex (integer), chatMessageId (string), r (any)
+
+    Full schema: pland describe documents copy-chat-attachment-to"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/documents/copy",

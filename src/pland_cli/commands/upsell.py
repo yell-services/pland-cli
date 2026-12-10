@@ -37,7 +37,9 @@ def _cmd_upsell_request_faktura_from_admins(ctx, data, dry_run, assume_yes, conf
 def _cmd_upsell_track_interest(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
     """Record interest in a pland product offer (tracking only)
 
-    Body fields (--data JSON): action (string), source (string)"""
+    Body fields (--data JSON): action (string), source (string)
+
+    Full schema: pland describe upsell track-interest"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/upsell/interest",

@@ -19,7 +19,9 @@ def maps_group():
 def _cmd_maps_optimize_route(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
     """Find the best order of stops for a route
 
-    Body fields (--data JSON): destination (any), includeMap (boolean), start (any), stops (array)"""
+    Body fields (--data JSON): destination (any), includeMap (boolean), start (any), stops (array)
+
+    Full schema: pland describe maps optimize-route"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/maps/optimize",
@@ -39,7 +41,9 @@ def _cmd_maps_optimize_route(ctx, data, dry_run, assume_yes, confirm_token, extr
 def _cmd_maps_resolve_route(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
     """Resolve the points of a route
 
-    Body fields (--data JSON): destination (any), start (any), stops (array)"""
+    Body fields (--data JSON): destination (any), start (any), stops (array)
+
+    Full schema: pland describe maps resolve-route"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/maps/resolve",
@@ -59,7 +63,9 @@ def _cmd_maps_resolve_route(ctx, data, dry_run, assume_yes, confirm_token, extra
 def _cmd_maps_get_route(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
     """Render a map of a route
 
-    Body fields (--data JSON): start (any), stops (array)"""
+    Body fields (--data JSON): start (any), stops (array)
+
+    Full schema: pland describe maps get-route"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/maps/route-map",

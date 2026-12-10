@@ -138,14 +138,18 @@ def render_command(op: Operation) -> str:
     arglist = ", ".join(["ctx", *sig_params])
     lines.append(f"def {fn}({arglist}):")
     doc = op.summary
-    if takes_data and op.body_fields:
+    if takes_data and (op.body_fields or op.body_schema):
         fields = sorted(op.body_fields, key=lambda f: not f[2])  # required first
         shown = [f"{n} ({t}, required)" if r else f"{n} ({t})"
                  for n, t, r in fields[:_MAX_BODY_FIELDS]]
         more = len(fields) - _MAX_BODY_FIELDS
         if more > 0:
-            shown.append(f"… and {more} more: pland describe {op.group} {op.command}")
-        doc += "\n\n    Body fields (--data JSON): " + ", ".join(shown)
+            shown.append(f"… and {more} more")
+        if shown:
+            doc += "\n\n    Body fields (--data JSON): " + ", ".join(shown)
+        target = (f"schema {op.body_schema}" if op.body_schema
+                  else f"describe {op.group} {op.command}")
+        doc += f"\n\n    Full schema: pland {target}"
     lines.append(f'    """{doc}"""')
     lines.append("    from pland_cli._codegen.runtime import run_operation")
     qp = "{" + ", ".join(f'"{name}": {ident}' for name, ident in query_idents.items()) + "}"

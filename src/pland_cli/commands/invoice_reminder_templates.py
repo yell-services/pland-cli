@@ -71,7 +71,9 @@ def _cmd_invoice_reminder_templates_delete(ctx, id, data, dry_run, extra_params)
 def _cmd_invoice_reminder_templates_update(ctx, id, data, dry_run, extra_params):
     """Update invoice reminder template
 
-    Body fields (--data JSON): name (string, required), _id (string), number (integer), companyId (string), status (StatusStruct), title (string), paymentGoal (integer), prefix (string), headerText (string), footerText (string), emailSubject (string), emailBody (string), numberPrefix (string), backgroundImageUrl (string), autoCreateReminder (boolean), autoCreateReminderDays (integer), position (InvoicePosition)"""
+    Body fields (--data JSON): name (string, required), _id (string), number (integer), companyId (string), status (StatusStruct), title (string), paymentGoal (integer), prefix (string), headerText (string), footerText (string), emailSubject (string), emailBody (string), numberPrefix (string), backgroundImageUrl (string), autoCreateReminder (boolean), autoCreateReminderDays (integer), position (InvoicePosition)
+
+    Full schema: pland schema InvoiceReminderTemplate"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='patch', path="/invoiceReminders/templates/" + id + "",
@@ -110,7 +112,9 @@ def _cmd_invoice_reminder_templates_list(ctx, limit, offset, sort, status, fetch
 def _cmd_invoice_reminder_templates_create(ctx, data, dry_run, extra_params):
     """Create invoice reminder template
 
-    Body fields (--data JSON): name (string, required), _id (string), number (integer), companyId (string), status (StatusStruct), title (string), paymentGoal (integer), prefix (string), headerText (string), footerText (string), emailSubject (string), emailBody (string), numberPrefix (string), backgroundImageUrl (string), autoCreateReminder (boolean), autoCreateReminderDays (integer), position (InvoicePosition)"""
+    Body fields (--data JSON): name (string, required), _id (string), number (integer), companyId (string), status (StatusStruct), title (string), paymentGoal (integer), prefix (string), headerText (string), footerText (string), emailSubject (string), emailBody (string), numberPrefix (string), backgroundImageUrl (string), autoCreateReminder (boolean), autoCreateReminderDays (integer), position (InvoicePosition)
+
+    Full schema: pland schema InvoiceReminderTemplate"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/invoiceReminders/templates/",

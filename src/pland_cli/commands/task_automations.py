@@ -97,7 +97,9 @@ def _cmd_task_automations_get_setup(ctx, fetch_all, extra_params):
 def _cmd_task_automations_apply_setup(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
     """Set up several Paula automations at once
 
-    Body fields (--data JSON): tasks (array)"""
+    Body fields (--data JSON): tasks (array)
+
+    Full schema: pland describe task-automations apply-setup"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/task-automations/setup",
@@ -132,7 +134,9 @@ def _cmd_task_automations_list_awaiting_setup(ctx, fetch_all, extra_params):
 def _cmd_task_automations_preview_state_check(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
     """Preview the pre-check of a Paula automation
 
-    Body fields (--data JSON): task (any)"""
+    Body fields (--data JSON): task (any)
+
+    Full schema: pland describe task-automations preview-state-check"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/task-automations/state-check/preview",
@@ -198,7 +202,9 @@ def _cmd_task_automations_get(ctx, id, extra_params):
 def _cmd_task_automations_update(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
     """Update a Paula automation (on/off, autonomy)
 
-    Body fields (--data JSON): autonomy (string), enabled (boolean)"""
+    Body fields (--data JSON): autonomy (string), enabled (boolean)
+
+    Full schema: pland describe task-automations update"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='patch', path="/task-automations/" + id + "",

@@ -110,7 +110,9 @@ def _cmd_email_accounts_retrigger_signature(ctx, id, data, dry_run, assume_yes, 
 def _cmd_email_accounts_update_settings(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
     """Update sharing and Paula settings of an email account
 
-    Body fields (--data JSON): paulaActive (boolean), paulaCanCreateDrafts (boolean), paulaCanCreateTasks (boolean), paulaTaskRules (any), sharedWithUserIds (array)"""
+    Body fields (--data JSON): paulaActive (boolean), paulaCanCreateDrafts (boolean), paulaCanCreateTasks (boolean), paulaTaskRules (any), sharedWithUserIds (array)
+
+    Full schema: pland describe email-accounts update-settings"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='put', path="/emailAccounts/" + id + "/settings",
@@ -131,7 +133,9 @@ def _cmd_email_accounts_update_settings(ctx, id, data, dry_run, assume_yes, conf
 def _cmd_email_accounts_update_signature(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
     """Create or update a signature of an email account
 
-    Body fields (--data JSON): bodyHtml (string), id (string), isPrimary (boolean), name (string)"""
+    Body fields (--data JSON): bodyHtml (string), id (string), isPrimary (boolean), name (string)
+
+    Full schema: pland describe email-accounts update-signature"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='put', path="/emailAccounts/" + id + "/signature",
@@ -172,7 +176,9 @@ def _cmd_email_accounts_delete_signature(ctx, id, id_query, data, dry_run, assum
 def _cmd_email_accounts_update_signature_default(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
     """Set the default signature of an email account for users
 
-    Body fields (--data JSON): signatureId (string), userId (string), userIds (array)"""
+    Body fields (--data JSON): signatureId (string), userId (string), userIds (array)
+
+    Full schema: pland describe email-accounts update-signature-default"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='put', path="/emailAccounts/" + id + "/signatureDefault",
@@ -193,7 +199,9 @@ def _cmd_email_accounts_update_signature_default(ctx, id, data, dry_run, assume_
 def _cmd_email_accounts_update_style(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
     """Update the writing style guide of an email account
 
-    Body fields (--data JSON): styleGuide (string)"""
+    Body fields (--data JSON): styleGuide (string)
+
+    Full schema: pland describe email-accounts update-style"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='patch', path="/emailAccounts/" + id + "/style",

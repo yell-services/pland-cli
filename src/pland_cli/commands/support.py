@@ -69,7 +69,9 @@ def _cmd_support_get_billing_audit(ctx, id, extra_params):
 def _cmd_support_apply_billing_change(ctx, id, action, data, dry_run, assume_yes, confirm_token, extra_params):
     """Apply a change to how pland bills a company
 
-    Body fields (--data JSON): comment (string), input (any), previewHash (string)"""
+    Body fields (--data JSON): comment (string), input (any), previewHash (string)
+
+    Full schema: pland describe support apply-billing-change"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/support/companies/" + id + "/billing-references/" + action + "/apply",
@@ -91,7 +93,9 @@ def _cmd_support_apply_billing_change(ctx, id, action, data, dry_run, assume_yes
 def _cmd_support_preview_billing_change(ctx, id, action, data, dry_run, assume_yes, confirm_token, extra_params):
     """Preview a change to how pland bills a company
 
-    Body fields (--data JSON): input (any)"""
+    Body fields (--data JSON): input (any)
+
+    Full schema: pland describe support preview-billing-change"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/support/companies/" + id + "/billing-references/" + action + "/preview",
@@ -112,7 +116,9 @@ def _cmd_support_preview_billing_change(ctx, id, action, data, dry_run, assume_y
 def _cmd_support_set_company_user(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
     """Change which user pland support acts as in a company
 
-    Body fields (--data JSON): targetUserId (string)"""
+    Body fields (--data JSON): targetUserId (string)
+
+    Full schema: pland describe support set-company-user"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/support/companies/" + id + "/set-user",
@@ -166,7 +172,9 @@ def _cmd_support_generate_init_data(ctx, data, dry_run, assume_yes, confirm_toke
 def _cmd_support_send_intercom_event(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
     """Send a user event to Intercom
 
-    Body fields (--data JSON): metadata (any), name (string), userId (string)"""
+    Body fields (--data JSON): metadata (any), name (string), userId (string)
+
+    Full schema: pland describe support send-intercom-event"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/support/intercom/send-event",
@@ -186,7 +194,9 @@ def _cmd_support_send_intercom_event(ctx, data, dry_run, assume_yes, confirm_tok
 def _cmd_support_update_intercom_user(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
     """Update a user's data in Intercom
 
-    Body fields (--data JSON): data (any), userId (string)"""
+    Body fields (--data JSON): data (any), userId (string)
+
+    Full schema: pland describe support update-intercom-user"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/support/intercom/update-user",
@@ -296,7 +306,9 @@ def _cmd_support_get_registry_history(ctx, id, extra_params):
 def _cmd_support_rerate_all_company_calls(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
     """Re-run the AI rating of Paula calls of all companies
 
-    Body fields (--data JSON): version (string)"""
+    Body fields (--data JSON): version (string)
+
+    Full schema: pland describe support rerate-all-company-calls"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/support/rerate-all",
@@ -387,7 +399,9 @@ def _cmd_support_delete_token_billing_model_price(ctx, id, data, dry_run, assume
 def _cmd_support_patch_token_billing_policy(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
     """Change how Paula usage is turned into billed tokens
 
-    Body fields (--data JSON): billableUsageTypes (array), conversionMode (string), expectedRevision (any), grantMultiplier (number), rates (any), usageMultiplier (number), validFrom (any)"""
+    Body fields (--data JSON): billableUsageTypes (array), conversionMode (string), expectedRevision (any), grantMultiplier (number), rates (any), usageMultiplier (number), validFrom (any)
+
+    Full schema: pland describe support patch-token-billing-policy"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='patch', path="/support/token-billing/policy",
@@ -427,7 +441,9 @@ def _cmd_support_update_company_settings(ctx, id, data, dry_run, assume_yes, con
 def _cmd_support_set_company_is_demo(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
     """Mark a company as a demo company or not
 
-    Body fields (--data JSON): isDemo (boolean)"""
+    Body fields (--data JSON): isDemo (boolean)
+
+    Full schema: pland describe support set-company-is-demo"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='patch', path="/support/" + id + "/is-demo",
@@ -482,7 +498,9 @@ def _cmd_support_retry_paula_deprovisioning(ctx, id, data, dry_run, assume_yes, 
 def _cmd_support_generate_paula_company_description(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
     """Let AI write a company description for Paula
 
-    Body fields (--data JSON): url (string)"""
+    Body fields (--data JSON): url (string)
+
+    Full schema: pland describe support generate-paula-company-description"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/support/" + id + "/paula/generate-description",
@@ -503,7 +521,9 @@ def _cmd_support_generate_paula_company_description(ctx, id, data, dry_run, assu
 def _cmd_support_grant_paula_tokens(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
     """Credit free Paula tokens to a company
 
-    Body fields (--data JSON): note (string), tokens (integer)"""
+    Body fields (--data JSON): note (string), tokens (integer)
+
+    Full schema: pland describe support grant-paula-tokens"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/support/" + id + "/paula/grant-tokens",
@@ -543,7 +563,9 @@ def _cmd_support_normalize_paula_phones(ctx, id, data, dry_run, assume_yes, conf
 def _cmd_support_provision_paula_manually(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
     """Set the phone number of a company's Paula by hand
 
-    Body fields (--data JSON): number (string), sid (string)"""
+    Body fields (--data JSON): number (string), sid (string)
+
+    Full schema: pland describe support provision-paula-manually"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/support/" + id + "/paula/provisioning/manual",

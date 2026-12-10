@@ -43,7 +43,9 @@ def _cmd_banking_transactions_list(ctx, limit, offset, sort, bookingDateFrom, bo
 def _cmd_banking_transactions_create(ctx, data, dry_run, extra_params):
     """Create banking transaction
 
-    Body fields (--data JSON): _id (string), number (integer), companyId (string), status (StatusStruct), accountId (integer), externalId (integer), bankBookingDate (string), importDate (string), amount (number), currency (string), purpose (string), senderId (string), sender (BankingTransactionSender), type (string), counterpartName (string), counterpartIban (string), counterpartBic (string), invoiceId (string), invoiceIds (array), ignored (boolean)"""
+    Body fields (--data JSON): _id (string), number (integer), companyId (string), status (StatusStruct), accountId (integer), externalId (integer), bankBookingDate (string), importDate (string), amount (number), currency (string), purpose (string), senderId (string), sender (BankingTransactionSender), type (string), counterpartName (string), counterpartIban (string), counterpartBic (string), invoiceId (string), invoiceIds (array), ignored (boolean)
+
+    Full schema: pland schema BankingTransaction"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/transactions/",
@@ -117,7 +119,9 @@ def _cmd_banking_transactions_list_senders(ctx, limit, offset, sort, fetch_all, 
 def _cmd_banking_transactions_match_to_invoices(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
     """Match transaction to invoices
 
-    Body fields (--data JSON): invoiceIds (array, required)"""
+    Body fields (--data JSON): invoiceIds (array, required)
+
+    Full schema: pland describe banking-transactions match-to-invoices"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/transactions/" + id + "/match",
@@ -156,7 +160,9 @@ def _cmd_banking_transactions_unmatch(ctx, id, data, dry_run, assume_yes, confir
 def _cmd_banking_transactions_delete_many(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
     """Delete multiple transactions
 
-    Body fields (--data JSON): ids (array, required)"""
+    Body fields (--data JSON): ids (array, required)
+
+    Full schema: pland describe banking-transactions delete-many"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/transactions/delete",
@@ -191,7 +197,9 @@ def _cmd_banking_transactions_get_matching_invoices(ctx, id, extra_params):
 def _cmd_banking_transactions_ignore(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
     """Ignore/unignore transactions
 
-    Body fields (--data JSON): transactionIds (array, required), ignore (boolean, required)"""
+    Body fields (--data JSON): transactionIds (array, required), ignore (boolean, required)
+
+    Full schema: pland describe banking-transactions ignore"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/transactions/ignore",

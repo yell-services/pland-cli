@@ -19,7 +19,9 @@ def assignments_group():
 def _cmd_assignments_duplicate(ctx, data, dry_run, extra_params):
     """Duplicate assignments
 
-    Body fields (--data JSON): ids (array, required), data (object)"""
+    Body fields (--data JSON): ids (array, required), data (object)
+
+    Full schema: pland describe assignments duplicate"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/assignments/duplicate",
@@ -163,7 +165,9 @@ def _cmd_assignments_count_with_filter(ctx, status, ids, type, objectIds, object
 def _cmd_assignments_update_many(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
     """Update multiple assignments
 
-    Body fields (--data JSON): ids (array, required), data (Assignment, required), unset (array)"""
+    Body fields (--data JSON): ids (array, required), data (Assignment, required), unset (array)
+
+    Full schema: pland describe assignments update-many"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='patch', path="/assignments/many",
@@ -218,7 +222,9 @@ def _cmd_assignments_delete(ctx, id, data, dry_run, assume_yes, confirm_token, e
 def _cmd_assignments_update(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
     """Update assignment
 
-    Body fields (--data JSON): _id (string), number (integer), companyId (string), status (StatusStruct), chatId (string), objectId (string), customerId (string), title (string), iCalendar (ICalendarStruct), material (array), activityTypeId (string), comment (string), documentIds (array), billing (AssignmentBilling), quota (AssignmentQuota), autoGenerateInvoiceError (object), costUnit (string), jobChatId (string), useUserPayTypeOnly (boolean), linkedCache (array)"""
+    Body fields (--data JSON): _id (string), number (integer), companyId (string), status (StatusStruct), chatId (string), objectId (string), customerId (string), title (string), iCalendar (ICalendarStruct), material (array), activityTypeId (string), comment (string), documentIds (array), billing (AssignmentBilling), quota (AssignmentQuota), autoGenerateInvoiceError (object), costUnit (string), jobChatId (string), useUserPayTypeOnly (boolean), linkedCache (array)
+
+    Full schema: pland schema Assignment"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='patch', path="/assignments/" + id + "",
@@ -258,7 +264,9 @@ def _cmd_assignments_get_or_create_chat(ctx, id, data, dry_run, extra_params):
 def _cmd_assignments_set_end_date(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
     """Set assignment and jobs end date
 
-    Body fields (--data JSON): endDate (string, required)"""
+    Body fields (--data JSON): endDate (string, required)
+
+    Full schema: pland describe assignments set-end-date"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/assignments/" + id + "/setEndDateForAssignmentAndAllJobsOnAssignment",
@@ -311,7 +319,9 @@ def _cmd_assignments_generate_recurring_invoices(ctx, data, dry_run, assume_yes,
 def _cmd_assignments_create_invoices_for(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
     """Create invoices for assignments
 
-    Body fields (--data JSON): assignmentIds (array, required), timeFrame (object, required)"""
+    Body fields (--data JSON): assignmentIds (array, required), timeFrame (object, required)
+
+    Full schema: pland describe assignments create-invoices-for"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/assignments/createInvoices",
@@ -331,7 +341,9 @@ def _cmd_assignments_create_invoices_for(ctx, data, dry_run, assume_yes, confirm
 def _cmd_assignments_create_service_reports_for(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
     """Create service reports for assignments
 
-    Body fields (--data JSON): assignmentIds (array, required), timeFrame (object, required)"""
+    Body fields (--data JSON): assignmentIds (array, required), timeFrame (object, required)
+
+    Full schema: pland describe assignments create-service-reports-for"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/assignments/createServiceReports",
@@ -352,7 +364,9 @@ def _cmd_assignments_create_service_reports_for(ctx, data, dry_run, assume_yes, 
 def _cmd_assignments_realize_dynamic_positions(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
     """Realize dynamic positions
 
-    Body fields (--data JSON): positions (array, required), timeFrame (object)"""
+    Body fields (--data JSON): positions (array, required), timeFrame (object)
+
+    Full schema: pland describe assignments realize-dynamic-positions"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/assignments/" + id + "/realizeDynamicPositions",
@@ -387,7 +401,9 @@ def _cmd_assignments_get_partial_invoices_for(ctx, id, extra_params):
 def _cmd_assignments_get_next_invoice_date_preview(ctx, data, dry_run, extra_params):
     """Preview next invoice dates
 
-    Body fields (--data JSON): billing (object, required), assignmentId (string)"""
+    Body fields (--data JSON): billing (object, required), assignmentId (string)
+
+    Full schema: pland describe assignments get-next-invoice-date-preview"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/assignments/nextInvoiceDatePreview",
@@ -407,7 +423,9 @@ def _cmd_assignments_get_next_invoice_date_preview(ctx, data, dry_run, extra_par
 def _cmd_assignments_calculate_capacities(ctx, data, dry_run, extra_params):
     """Calculate assignment capacities
 
-    Body fields (--data JSON): assignmentIds (array, required), date (integer, required)"""
+    Body fields (--data JSON): assignmentIds (array, required), date (integer, required)
+
+    Full schema: pland describe assignments calculate-capacities"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/assignments/capacities",
@@ -427,7 +445,9 @@ def _cmd_assignments_calculate_capacities(ctx, data, dry_run, extra_params):
 def _cmd_assignments_calculate_covers(ctx, data, dry_run, extra_params):
     """Calculate assignment coverage
 
-    Body fields (--data JSON): assignmentIds (array, required), timeFrame (object, required)"""
+    Body fields (--data JSON): assignmentIds (array, required), timeFrame (object, required)
+
+    Full schema: pland describe assignments calculate-covers"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/assignments/calculateAssignmentCovers",
@@ -447,7 +467,9 @@ def _cmd_assignments_calculate_covers(ctx, data, dry_run, extra_params):
 def _cmd_assignments_update_product_prices(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
     """Update product prices
 
-    Body fields (--data JSON): productPriceUpdates (array)"""
+    Body fields (--data JSON): productPriceUpdates (array)
+
+    Full schema: pland describe assignments update-product-prices"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='patch', path="/assignments/updateProductPrices",
@@ -467,7 +489,9 @@ def _cmd_assignments_update_product_prices(ctx, data, dry_run, assume_yes, confi
 def _cmd_assignments_get_costs(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
     """Get cost figures of assignments in a time frame
 
-    Body fields (--data JSON): after (any), knownAssignmentIds (array), timeFrame (any)"""
+    Body fields (--data JSON): after (any), knownAssignmentIds (array), timeFrame (any)
+
+    Full schema: pland describe assignments get-costs"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/assignments/costs",
@@ -487,7 +511,9 @@ def _cmd_assignments_get_costs(ctx, data, dry_run, assume_yes, confirm_token, ex
 def _cmd_assignments_get_cost_details(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
     """Get the cost breakdown of one assignment
 
-    Body fields (--data JSON): assignmentId (string), timeFrame (any)"""
+    Body fields (--data JSON): assignmentId (string), timeFrame (any)
+
+    Full schema: pland describe assignments get-cost-details"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/assignments/costs/details",

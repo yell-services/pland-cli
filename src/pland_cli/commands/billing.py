@@ -19,7 +19,9 @@ def billing_group():
 def _cmd_billing_checkout_erp_upgrade(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
     """Start the checkout to book the ERP upgrade (paid)
 
-    Body fields (--data JSON): source (string)"""
+    Body fields (--data JSON): source (string)
+
+    Full schema: pland describe billing checkout-erp-upgrade"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/billing/erp/checkout",
@@ -39,7 +41,9 @@ def _cmd_billing_checkout_erp_upgrade(ctx, data, dry_run, assume_yes, confirm_to
 def _cmd_billing_set_paula_overage_limit(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
     """Set how much Paula usage beyond the plan is allowed (paid)
 
-    Body fields (--data JSON): allowedOverageCents (integer)"""
+    Body fields (--data JSON): allowedOverageCents (integer)
+
+    Full schema: pland describe billing set-paula-overage-limit"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='patch', path="/billing/overage-limit",
@@ -59,7 +63,9 @@ def _cmd_billing_set_paula_overage_limit(ctx, data, dry_run, assume_yes, confirm
 def _cmd_billing_checkout_paula_plan(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
     """Start the checkout to book a Paula plan (paid)
 
-    Body fields (--data JSON): plan (string), source (string)"""
+    Body fields (--data JSON): plan (string), source (string)
+
+    Full schema: pland describe billing checkout-paula-plan"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/billing/paula/checkout",
@@ -94,7 +100,9 @@ def _cmd_billing_list_payment_methods(ctx, fetch_all, extra_params):
 def _cmd_billing_track_plan_interest(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
     """Record interest in a pland plan (tracking only)
 
-    Body fields (--data JSON): action (string), plan (string), product (string), source (string)"""
+    Body fields (--data JSON): action (string), plan (string), product (string), source (string)
+
+    Full schema: pland describe billing track-plan-interest"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/billing/plan-interest",

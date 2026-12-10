@@ -55,7 +55,9 @@ def _cmd_offers_list(ctx, limit, offset, sort, status, name, ids, customer, obje
 def _cmd_offers_create(ctx, data, dry_run, extra_params):
     """Create offer
 
-    Body fields (--data JSON): documentType (string, required), positions (array, required), customerId (string, required), referenceId (string, required), issuedOn (string, required), currency (string, required), address (AddressStruct, required), _id (string), number (integer), companyId (string), status (StatusStruct), chatId (string), documentUrl (string), documentNumber (integer), useRappenrundung (boolean), objectId (string), statusTags (array), recipientId (string), ccRecipientIds (array), letterIds (array), numberPrefix (string), headerText (string), footerText (string), backgroundImageUrl (string), emailSubject (string), … and 16 more: pland describe offers create"""
+    Body fields (--data JSON): documentType (string, required), positions (array, required), customerId (string, required), referenceId (string, required), issuedOn (string, required), currency (string, required), address (AddressStruct, required), _id (string), number (integer), companyId (string), status (StatusStruct), chatId (string), documentUrl (string), documentNumber (integer), useRappenrundung (boolean), objectId (string), statusTags (array), recipientId (string), ccRecipientIds (array), letterIds (array), numberPrefix (string), headerText (string), footerText (string), backgroundImageUrl (string), emailSubject (string), … and 16 more
+
+    Full schema: pland schema Offer"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/offers/",
@@ -76,7 +78,9 @@ def _cmd_offers_create(ctx, data, dry_run, extra_params):
 def _cmd_offers_attach_documents_to(ctx, id, data, dry_run, extra_params):
     """Attach documents
 
-    Body fields (--data JSON): dokumentIds (array)"""
+    Body fields (--data JSON): dokumentIds (array)
+
+    Full schema: pland describe offers attach-documents-to"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/offers/" + id + "/attachDocuments",
@@ -214,7 +218,9 @@ def _cmd_offers_delete(ctx, id, data, dry_run, assume_yes, confirm_token, extra_
 def _cmd_offers_update(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
     """Update offer
 
-    Body fields (--data JSON): documentType (string, required), positions (array, required), customerId (string, required), referenceId (string, required), issuedOn (string, required), currency (string, required), address (AddressStruct, required), _id (string), number (integer), companyId (string), status (StatusStruct), chatId (string), documentUrl (string), documentNumber (integer), useRappenrundung (boolean), objectId (string), statusTags (array), recipientId (string), ccRecipientIds (array), letterIds (array), numberPrefix (string), headerText (string), footerText (string), backgroundImageUrl (string), emailSubject (string), … and 16 more: pland describe offers update"""
+    Body fields (--data JSON): documentType (string, required), positions (array, required), customerId (string, required), referenceId (string, required), issuedOn (string, required), currency (string, required), address (AddressStruct, required), _id (string), number (integer), companyId (string), status (StatusStruct), chatId (string), documentUrl (string), documentNumber (integer), useRappenrundung (boolean), objectId (string), statusTags (array), recipientId (string), ccRecipientIds (array), letterIds (array), numberPrefix (string), headerText (string), footerText (string), backgroundImageUrl (string), emailSubject (string), … and 16 more
+
+    Full schema: pland schema Offer"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='patch', path="/offers/" + id + "",
@@ -254,7 +260,9 @@ def _cmd_offers_get_or_create_chat(ctx, id, data, dry_run, extra_params):
 def _cmd_offers_create_preview(ctx, data, output, dry_run, extra_params):
     """Create offer preview
 
-    Body fields (--data JSON): documentType (string, required), positions (array, required), customerId (string, required), referenceId (string, required), issuedOn (string, required), currency (string, required), address (AddressStruct, required), _id (string), number (integer), companyId (string), status (StatusStruct), chatId (string), documentUrl (string), documentNumber (integer), useRappenrundung (boolean), objectId (string), statusTags (array), recipientId (string), ccRecipientIds (array), letterIds (array), numberPrefix (string), headerText (string), footerText (string), backgroundImageUrl (string), emailSubject (string), … and 16 more: pland describe offers create-preview"""
+    Body fields (--data JSON): documentType (string, required), positions (array, required), customerId (string, required), referenceId (string, required), issuedOn (string, required), currency (string, required), address (AddressStruct, required), _id (string), number (integer), companyId (string), status (StatusStruct), chatId (string), documentUrl (string), documentNumber (integer), useRappenrundung (boolean), objectId (string), statusTags (array), recipientId (string), ccRecipientIds (array), letterIds (array), numberPrefix (string), headerText (string), footerText (string), backgroundImageUrl (string), emailSubject (string), … and 16 more
+
+    Full schema: pland schema Offer"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/offers/preview",
@@ -274,7 +282,9 @@ def _cmd_offers_create_preview(ctx, data, output, dry_run, extra_params):
 def _cmd_offers_duplicate(ctx, data, dry_run, extra_params):
     """Duplicate offers
 
-    Body fields (--data JSON): fakturaDocumentIds (array)"""
+    Body fields (--data JSON): fakturaDocumentIds (array)
+
+    Full schema: pland describe offers duplicate"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/offers/duplicate",
@@ -295,7 +305,9 @@ def _cmd_offers_duplicate(ctx, data, dry_run, extra_params):
 def _cmd_offers_generate_combined_pdf(ctx, data, output, dry_run, extra_params):
     """Generate combined offers PDF
 
-    Body fields (--data JSON): fakturaDocumentIds (array)"""
+    Body fields (--data JSON): fakturaDocumentIds (array)
+
+    Full schema: pland describe offers generate-combined-pdf"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/offers/pdf",
@@ -334,7 +346,9 @@ def _cmd_offers_generate_zip(ctx, data, output, dry_run, extra_params):
 def _cmd_offers_send(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
     """Send offers
 
-    Body fields (--data JSON): fakturaDocumentIds (array, required), sendToEmail (string)"""
+    Body fields (--data JSON): fakturaDocumentIds (array, required), sendToEmail (string)
+
+    Full schema: pland describe offers send"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/offers/send",
@@ -354,7 +368,9 @@ def _cmd_offers_send(ctx, data, dry_run, assume_yes, confirm_token, extra_params
 def _cmd_offers_send_letters(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
     """Send offer letters
 
-    Body fields (--data JSON): fakturaDocumentIds (array)"""
+    Body fields (--data JSON): fakturaDocumentIds (array)
+
+    Full schema: pland describe offers send-letters"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/offers/sendLetter",
@@ -374,7 +390,9 @@ def _cmd_offers_send_letters(ctx, data, dry_run, assume_yes, confirm_token, extr
 def _cmd_offers_calculate_letter_price(ctx, data, dry_run, extra_params):
     """Calculate letter price
 
-    Body fields (--data JSON): fakturaDocumentIds (array), numberOfPages (integer)"""
+    Body fields (--data JSON): fakturaDocumentIds (array), numberOfPages (integer)
+
+    Full schema: pland describe offers calculate-letter-price"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/offers/letterPrice",
@@ -396,7 +414,9 @@ def _cmd_offers_calculate_letter_price(ctx, data, dry_run, extra_params):
 def _cmd_offers_generate_pdf(ctx, id, data, output, dry_run, extra_params):
     """Generate offer PDF
 
-    Body fields (--data JSON): logToHistory (boolean), forceToCreate (boolean)"""
+    Body fields (--data JSON): logToHistory (boolean), forceToCreate (boolean)
+
+    Full schema: pland describe offers generate-pdf"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/offers/" + id + "/pdf",
@@ -416,7 +436,9 @@ def _cmd_offers_generate_pdf(ctx, id, data, output, dry_run, extra_params):
 def _cmd_offers_set_fixed(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
     """Set offers to fixed/open
 
-    Body fields (--data JSON): fakturaDocumentIds (array), fixedAtDate (string)"""
+    Body fields (--data JSON): fakturaDocumentIds (array), fixedAtDate (string)
+
+    Full schema: pland describe offers set-fixed"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/offers/setFixed",
@@ -436,7 +458,9 @@ def _cmd_offers_set_fixed(ctx, data, dry_run, assume_yes, confirm_token, extra_p
 def _cmd_offers_set_to_accepted(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
     """Set offers to accepted
 
-    Body fields (--data JSON): fakturaDocumentIds (array), acceptedOnDate (string)"""
+    Body fields (--data JSON): fakturaDocumentIds (array), acceptedOnDate (string)
+
+    Full schema: pland describe offers set-to-accepted"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/offers/setToAccepted",
@@ -456,7 +480,9 @@ def _cmd_offers_set_to_accepted(ctx, data, dry_run, assume_yes, confirm_token, e
 def _cmd_offers_set_to_declined(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
     """Set offers to declined
 
-    Body fields (--data JSON): fakturaDocumentIds (array), declinedOnDate (string)"""
+    Body fields (--data JSON): fakturaDocumentIds (array), declinedOnDate (string)
+
+    Full schema: pland describe offers set-to-declined"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/offers/setToDeclined",
@@ -476,7 +502,9 @@ def _cmd_offers_set_to_declined(ctx, data, dry_run, assume_yes, confirm_token, e
 def _cmd_offers_generate_assignment_confirmations(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
     """Generate assignment confirmations
 
-    Body fields (--data JSON): fakturaDocumentIds (array)"""
+    Body fields (--data JSON): fakturaDocumentIds (array)
+
+    Full schema: pland describe offers generate-assignment-confirmations"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/offers/generateAssignmentConfirmations",
@@ -497,7 +525,9 @@ def _cmd_offers_generate_assignment_confirmations(ctx, data, dry_run, assume_yes
 def _cmd_offers_link_to_assignment(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
     """Link offer to assignment
 
-    Body fields (--data JSON): assignmentId (string)"""
+    Body fields (--data JSON): assignmentId (string)
+
+    Full schema: pland describe offers link-to-assignment"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/offers/" + id + "/createdAssignmentFromOffer",
@@ -518,7 +548,9 @@ def _cmd_offers_link_to_assignment(ctx, id, data, dry_run, assume_yes, confirm_t
 def _cmd_offers_link_to_invoice(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
     """Link offer to invoice
 
-    Body fields (--data JSON): invoiceId (string)"""
+    Body fields (--data JSON): invoiceId (string)
+
+    Full schema: pland describe offers link-to-invoice"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/offers/" + id + "/createdInvoiceFromOffer",

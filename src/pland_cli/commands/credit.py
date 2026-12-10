@@ -42,7 +42,9 @@ def _cmd_credit_list(ctx, limit, offset, creditTypeOf, assignmentIds, activityTy
 def _cmd_credit_create(ctx, data, dry_run, extra_params):
     """Create credit note
 
-    Body fields (--data JSON): documentType (string, required), positions (array, required), customerId (string, required), referenceId (string, required), issuedOn (string, required), currency (string, required), address (AddressStruct, required), _id (string), number (integer), companyId (string), status (StatusStruct), chatId (string), documentUrl (string), documentNumber (integer), useRappenrundung (boolean), objectId (string), statusTags (array), recipientId (string), ccRecipientIds (array), letterIds (array), numberPrefix (string), headerText (string), footerText (string), backgroundImageUrl (string), emailSubject (string), … and 9 more: pland describe credit create"""
+    Body fields (--data JSON): documentType (string, required), positions (array, required), customerId (string, required), referenceId (string, required), issuedOn (string, required), currency (string, required), address (AddressStruct, required), _id (string), number (integer), companyId (string), status (StatusStruct), chatId (string), documentUrl (string), documentNumber (integer), useRappenrundung (boolean), objectId (string), statusTags (array), recipientId (string), ccRecipientIds (array), letterIds (array), numberPrefix (string), headerText (string), footerText (string), backgroundImageUrl (string), emailSubject (string), … and 9 more
+
+    Full schema: pland schema Credit"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/credits/",
@@ -149,7 +151,9 @@ def _cmd_credit_delete(ctx, id, data, dry_run, assume_yes, confirm_token, extra_
 def _cmd_credit_update(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
     """Update credit note
 
-    Body fields (--data JSON): documentType (string, required), positions (array, required), customerId (string, required), referenceId (string, required), issuedOn (string, required), currency (string, required), address (AddressStruct, required), _id (string), number (integer), companyId (string), status (StatusStruct), chatId (string), documentUrl (string), documentNumber (integer), useRappenrundung (boolean), objectId (string), statusTags (array), recipientId (string), ccRecipientIds (array), letterIds (array), numberPrefix (string), headerText (string), footerText (string), backgroundImageUrl (string), emailSubject (string), … and 9 more: pland describe credit update"""
+    Body fields (--data JSON): documentType (string, required), positions (array, required), customerId (string, required), referenceId (string, required), issuedOn (string, required), currency (string, required), address (AddressStruct, required), _id (string), number (integer), companyId (string), status (StatusStruct), chatId (string), documentUrl (string), documentNumber (integer), useRappenrundung (boolean), objectId (string), statusTags (array), recipientId (string), ccRecipientIds (array), letterIds (array), numberPrefix (string), headerText (string), footerText (string), backgroundImageUrl (string), emailSubject (string), … and 9 more
+
+    Full schema: pland schema Credit"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='patch', path="/credits/" + id + "",
@@ -170,7 +174,9 @@ def _cmd_credit_update(ctx, id, data, dry_run, assume_yes, confirm_token, extra_
 def _cmd_credit_generate_pdf(ctx, id, data, dry_run, extra_params):
     """Generate credit note PDF
 
-    Body fields (--data JSON): logToHistory (boolean)"""
+    Body fields (--data JSON): logToHistory (boolean)
+
+    Full schema: pland describe credit generate-pdf"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/credits/" + id + "/pdf",
@@ -206,7 +212,9 @@ def _cmd_credit_list_referenced_faktura_documents_from(ctx, id, extra_params):
 def _cmd_credit_attach_documents_to(ctx, id, data, dry_run, extra_params):
     """Attach documents to credit note
 
-    Body fields (--data JSON): documentIds (array, required)"""
+    Body fields (--data JSON): documentIds (array, required)
+
+    Full schema: pland describe credit attach-documents-to"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/credits/" + id + "/attachDocuments",
@@ -264,7 +272,9 @@ def _cmd_credit_get_or_create_chat(ctx, id, data, dry_run, extra_params):
 def _cmd_credit_create_preview(ctx, data, dry_run, extra_params):
     """Create credit note preview
 
-    Body fields (--data JSON): documentType (string, required), positions (array, required), customerId (string, required), referenceId (string, required), issuedOn (string, required), currency (string, required), address (AddressStruct, required), _id (string), number (integer), companyId (string), status (StatusStruct), chatId (string), documentUrl (string), documentNumber (integer), useRappenrundung (boolean), objectId (string), statusTags (array), recipientId (string), ccRecipientIds (array), letterIds (array), numberPrefix (string), headerText (string), footerText (string), backgroundImageUrl (string), emailSubject (string), … and 9 more: pland describe credit create-preview"""
+    Body fields (--data JSON): documentType (string, required), positions (array, required), customerId (string, required), referenceId (string, required), issuedOn (string, required), currency (string, required), address (AddressStruct, required), _id (string), number (integer), companyId (string), status (StatusStruct), chatId (string), documentUrl (string), documentNumber (integer), useRappenrundung (boolean), objectId (string), statusTags (array), recipientId (string), ccRecipientIds (array), letterIds (array), numberPrefix (string), headerText (string), footerText (string), backgroundImageUrl (string), emailSubject (string), … and 9 more
+
+    Full schema: pland schema Credit"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/credits/preview",
@@ -284,7 +294,9 @@ def _cmd_credit_create_preview(ctx, data, dry_run, extra_params):
 def _cmd_credit_duplicate(ctx, data, dry_run, extra_params):
     """Duplicate credit note
 
-    Body fields (--data JSON): id (string, required)"""
+    Body fields (--data JSON): id (string, required)
+
+    Full schema: pland describe credit duplicate"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/credits/duplicate",
@@ -305,7 +317,9 @@ def _cmd_credit_duplicate(ctx, data, dry_run, extra_params):
 def _cmd_credit_generate_combined_pdf(ctx, data, output, dry_run, extra_params):
     """Generate combined credit PDF
 
-    Body fields (--data JSON): ids (array, required), filename (string)"""
+    Body fields (--data JSON): ids (array, required), filename (string)
+
+    Full schema: pland describe credit generate-combined-pdf"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/credits/pdf",
@@ -326,7 +340,9 @@ def _cmd_credit_generate_combined_pdf(ctx, data, output, dry_run, extra_params):
 def _cmd_credit_generate_zip(ctx, data, output, dry_run, extra_params):
     """Generate credit ZIP archive
 
-    Body fields (--data JSON): ids (array, required), includeAttachments (boolean), filename (string)"""
+    Body fields (--data JSON): ids (array, required), includeAttachments (boolean), filename (string)
+
+    Full schema: pland describe credit generate-zip"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/credits/zip",
@@ -346,7 +362,9 @@ def _cmd_credit_generate_zip(ctx, data, output, dry_run, extra_params):
 def _cmd_credit_send(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
     """Send credit notes
 
-    Body fields (--data JSON): fakturaDocumentIds (array, required), sendToEmail (string)"""
+    Body fields (--data JSON): fakturaDocumentIds (array, required), sendToEmail (string)
+
+    Full schema: pland describe credit send"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/credits/send",
@@ -366,7 +384,9 @@ def _cmd_credit_send(ctx, data, dry_run, assume_yes, confirm_token, extra_params
 def _cmd_credit_set_fixed(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
     """Set credit notes to fixed
 
-    Body fields (--data JSON): ids (array, required), fixedAtDate (string)"""
+    Body fields (--data JSON): ids (array, required), fixedAtDate (string)
+
+    Full schema: pland describe credit set-fixed"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/credits/setFixed",
@@ -386,7 +406,9 @@ def _cmd_credit_set_fixed(ctx, data, dry_run, assume_yes, confirm_token, extra_p
 def _cmd_credit_generate_xinvoice(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
     """Generate XRechnung XML for credit notes
 
-    Body fields (--data JSON): fakturaDocumentIds (array), setToDelivered (boolean), xInvoiceInfo (object)"""
+    Body fields (--data JSON): fakturaDocumentIds (array), setToDelivered (boolean), xInvoiceInfo (object)
+
+    Full schema: pland describe credit generate-xinvoice"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/credits/generateXInvoice",
@@ -406,7 +428,9 @@ def _cmd_credit_generate_xinvoice(ctx, data, dry_run, assume_yes, confirm_token,
 def _cmd_credit_generate_zugferd_pdf(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
     """Generate ZUGFeRD PDFs for credit notes
 
-    Body fields (--data JSON): fakturaDocumentIds (array), setToDelivered (boolean)"""
+    Body fields (--data JSON): fakturaDocumentIds (array), setToDelivered (boolean)
+
+    Full schema: pland describe credit generate-zugferd-pdf"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/credits/generateZugferdPdf",
@@ -426,7 +450,9 @@ def _cmd_credit_generate_zugferd_pdf(ctx, data, dry_run, assume_yes, confirm_tok
 def _cmd_credit_calculate_letter_price(ctx, data, dry_run, extra_params):
     """Calculate the cost of sending credit notes as letters
 
-    Body fields (--data JSON): fakturaDocumentIds (array)"""
+    Body fields (--data JSON): fakturaDocumentIds (array)
+
+    Full schema: pland describe credit calculate-letter-price"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/credits/letterPrice",
@@ -446,7 +472,9 @@ def _cmd_credit_calculate_letter_price(ctx, data, dry_run, extra_params):
 def _cmd_credit_send_letters(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
     """Send credit notes as physical letters
 
-    Body fields (--data JSON): fakturaDocumentIds (array)"""
+    Body fields (--data JSON): fakturaDocumentIds (array)
+
+    Full schema: pland describe credit send-letters"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/credits/sendLetter",
@@ -466,7 +494,9 @@ def _cmd_credit_send_letters(ctx, data, dry_run, assume_yes, confirm_token, extr
 def _cmd_credit_send_with_xrechnung(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
     """Send credit notes by email with XRechnung attachments
 
-    Body fields (--data JSON): sendToEmail (string), xInvoiceInfo (object), fakturaDocumentIds (array)"""
+    Body fields (--data JSON): sendToEmail (string), xInvoiceInfo (object), fakturaDocumentIds (array)
+
+    Full schema: pland describe credit send-with-xrechnung"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/credits/sendXRechnung",
@@ -486,7 +516,9 @@ def _cmd_credit_send_with_xrechnung(ctx, data, dry_run, assume_yes, confirm_toke
 def _cmd_credit_send_with_zugferd(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
     """Send credit notes by email as ZUGFeRD PDFs
 
-    Body fields (--data JSON): sendToEmail (string), fakturaDocumentIds (array)"""
+    Body fields (--data JSON): sendToEmail (string), fakturaDocumentIds (array)
+
+    Full schema: pland describe credit send-with-zugferd"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/credits/sendZugferd",

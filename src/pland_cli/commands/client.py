@@ -19,7 +19,9 @@ def client_group():
 def _cmd_client_create_unauthorized_complain(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
     """Create complaint
 
-    Body fields (--data JSON): roomDescription (string), desc (string), contactName (string), contact (object), priority (integer)"""
+    Body fields (--data JSON): roomDescription (string), desc (string), contactName (string), contact (object), priority (integer)
+
+    Full schema: pland describe client create-unauthorized-complain"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/client/complain",
@@ -187,7 +189,9 @@ def _cmd_client_decline_offer(ctx, id, zipCode, extra_params):
 def _cmd_client_create_unauthorized_task(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
     """Create task
 
-    Body fields (--data JSON): roomDescription (string), desc (string), contactName (string), email (string), telephone (string), priority (integer)"""
+    Body fields (--data JSON): roomDescription (string), desc (string), contactName (string), email (string), telephone (string), priority (integer)
+
+    Full schema: pland describe client create-unauthorized-task"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/client/task",
@@ -223,7 +227,9 @@ def _cmd_client_get_form(ctx, token, extra_params):
 def _cmd_client_preview_form(ctx, token, data, dry_run, extra_params):
     """Preview a publicly shared form with the given answers
 
-    Body fields (--data JSON): answers (any), filledByName (string)"""
+    Body fields (--data JSON): answers (any), filledByName (string)
+
+    Full schema: pland describe client preview-form"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/client/forms/" + token + "/preview",
@@ -244,7 +250,9 @@ def _cmd_client_preview_form(ctx, token, data, dry_run, extra_params):
 def _cmd_client_submit_form(ctx, token, data, dry_run, assume_yes, confirm_token, extra_params):
     """Submit a publicly shared form
 
-    Body fields (--data JSON): addresses (any), answers (any), filledByName (string), fillerSignatures (any)"""
+    Body fields (--data JSON): addresses (any), answers (any), filledByName (string), fillerSignatures (any)
+
+    Full schema: pland describe client submit-form"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/client/forms/" + token + "/submit",
@@ -299,7 +307,9 @@ def _cmd_client_get_sign_request(ctx, token, extra_params):
 def _cmd_client_submit_signature(ctx, token, data, dry_run, assume_yes, confirm_token, extra_params):
     """Sign a form document via the public signature link
 
-    Body fields (--data JSON): ack (boolean), documentId (string), name (string)"""
+    Body fields (--data JSON): ack (boolean), documentId (string), name (string)
+
+    Full schema: pland describe client submit-signature"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/client/sign/" + token + "",

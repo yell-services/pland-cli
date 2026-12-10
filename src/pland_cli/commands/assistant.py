@@ -55,7 +55,9 @@ def _cmd_assistant_list_conversations(ctx, conversationStatus, lastMessageAfter,
 def _cmd_assistant_create_conversation(ctx, data, dry_run, extra_params):
     """Start a new chat with the Paula assistant
 
-    Body fields (--data JSON): activeConnectionIds (array), documentIds (array), hiddenContext (any), language (string), message (string), suggestionKey (string), title (string), viewContext (any)"""
+    Body fields (--data JSON): activeConnectionIds (array), documentIds (array), hiddenContext (any), language (string), message (string), suggestionKey (string), title (string), viewContext (any)
+
+    Full schema: pland describe assistant create-conversation"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/assistant/conversations/",
@@ -91,7 +93,9 @@ def _cmd_assistant_get_conversation(ctx, id, extra_params):
 def _cmd_assistant_update_conversation_connections(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
     """Set which Paula connectors are active in a chat
 
-    Body fields (--data JSON): activeConnectionIds (array)"""
+    Body fields (--data JSON): activeConnectionIds (array)
+
+    Full schema: pland describe assistant update-conversation-connections"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='patch', path="/assistant/conversations/" + id + "",
@@ -112,7 +116,9 @@ def _cmd_assistant_update_conversation_connections(ctx, id, data, dry_run, assum
 def _cmd_assistant_submit_approval(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
     """Approve or reject an action Paula proposed in a chat
 
-    Body fields (--data JSON): decision (string), enableAutoApproveForType (boolean), messageId (string), rejectionReason (string)"""
+    Body fields (--data JSON): decision (string), enableAutoApproveForType (boolean), messageId (string), rejectionReason (string)
+
+    Full schema: pland describe assistant submit-approval"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/assistant/conversations/" + id + "/approval",
@@ -133,7 +139,9 @@ def _cmd_assistant_submit_approval(ctx, id, data, dry_run, assume_yes, confirm_t
 def _cmd_assistant_update_auto_approved_types(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
     """Turn auto-approval of a Paula action type on or off
 
-    Body fields (--data JSON): action (string), type (string)"""
+    Body fields (--data JSON): action (string), type (string)
+
+    Full schema: pland describe assistant update-auto-approved-types"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/assistant/conversations/" + id + "/auto-approve",
@@ -188,7 +196,9 @@ def _cmd_assistant_list_conversation_messages(ctx, id, extra_params):
 def _cmd_assistant_send_message(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
     """Send a message to Paula in a chat
 
-    Body fields (--data JSON): documentIds (array), language (string), message (string), selectedOption (any), subType (string), viewContext (any)"""
+    Body fields (--data JSON): documentIds (array), language (string), message (string), selectedOption (any), subType (string), viewContext (any)
+
+    Full schema: pland describe assistant send-message"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/assistant/conversations/" + id + "/messages",
@@ -210,7 +220,9 @@ def _cmd_assistant_send_message(ctx, id, data, dry_run, assume_yes, confirm_toke
 def _cmd_assistant_submit_message_feedback(ctx, id, messageid, data, dry_run, assume_yes, confirm_token, extra_params):
     """Rate one of Paula's answers
 
-    Body fields (--data JSON): comment (string), score (any)"""
+    Body fields (--data JSON): comment (string), score (any)
+
+    Full schema: pland describe assistant submit-message-feedback"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/assistant/conversations/" + id + "/messages/" + messageid + "/feedback",
@@ -231,7 +243,9 @@ def _cmd_assistant_submit_message_feedback(ctx, id, messageid, data, dry_run, as
 def _cmd_assistant_submit_question_answer(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
     """Answer a question Paula asked in a chat
 
-    Body fields (--data JSON): answers (any), messageId (string), outcome (string)"""
+    Body fields (--data JSON): answers (any), messageId (string), outcome (string)
+
+    Full schema: pland describe assistant submit-question-answer"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/assistant/conversations/" + id + "/question-answer",
@@ -299,7 +313,9 @@ def _cmd_assistant_list_seats(ctx, fetch_all, extra_params):
 def _cmd_assistant_add_seats(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
     """Give users a Paula assistant seat (books licences)
 
-    Body fields (--data JSON): userIds (array)"""
+    Body fields (--data JSON): userIds (array)
+
+    Full schema: pland describe assistant add-seats"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/assistant/seats/",
