@@ -10,6 +10,10 @@ from pland_cli._codegen.security import draftable_for, risk_of
 
 _PYTYPE = {"integer": "int", "number": "float", "boolean": "bool"}
 _MAX_BODY_FIELDS = 25
+_TS_NAME = re.compile(r"(from|to|start|end|until|dt[A-Z]\w*|\w*(From|To|Start|End|Until|Date|At|Time))")
+_TS_DESC = re.compile(r"timestamp|epoch|millisecond", re.IGNORECASE)
+_TS_UPPER = re.compile(r"(to|end|until)$", re.IGNORECASE)
+TS_HELP = "Accepts epoch ms, YYYY-MM-DD or ISO datetime (Europe/Berlin)."
 
 # Flags a generated leaf has itself or gets at runtime from cli.py (--json,
 # --profile, --fields); a query parameter spelled like one would shadow it.
@@ -21,6 +25,16 @@ def option_flags(name: str) -> list[str]:
     """Kebab-case flag first (what agents guess), then the 0.7.2 flag if it differs."""
     new, old = "--" + kebab(name), "--" + name.replace("_", "-")
     return [new] if new == old else [new, old]
+
+
+def timestamp_kind(param: dict) -> str | None:
+    """Bound kind ("lower" or "upper") of an epoch-ms integer parameter; None otherwise."""
+    name = param["name"]
+    if (param.get("schema") or {}).get("type") != "integer":
+        return None
+    if not (_TS_NAME.fullmatch(name) or _TS_DESC.search(param.get("description") or "")):
+        return None
+    return "upper" if _TS_UPPER.search(name) else "lower"
 
 
 def _ident(name: str) -> str:
@@ -84,19 +98,26 @@ def render_command(op: Operation) -> str:
             taken.add(flag)
         decls = ", ".join(f'"{f}"' for f in flags)
         schema = p.get("schema", {})
-        # json.dumps emits the literal including quotes and escapes " properly —
-        # a blind " -> ' swap would make JSON examples in help text unusable.
-        help_txt = json.dumps((p.get("description") or "")[:120], ensure_ascii=False)
+        help_txt = (p.get("description") or "")[:120]
+        kind = timestamp_kind(p)
         extra = ""
-        if "enum" in schema:
+        if kind:
+            extra = ", type=Timestamp(upper=True)" if kind == "upper" else ", type=Timestamp()"
+            help_txt = f"{help_txt} {TS_HELP}".lstrip()
+        elif opt == "sort":
+            extra = ", type=Sort()"
+        elif "enum" in schema:
             choices = ", ".join(f'"{c}"' for c in schema["enum"])
             extra = f", type=click.Choice([{choices}])"
         elif schema.get("type") in _PYTYPE:
             extra = f", type={_PYTYPE[schema['type']]}"
         # Click 8.3+ counts an explicit default=None as a value: required=True never fires.
         default = "required=True" if p.get("required") else "default=None"
+        # json.dumps emits the literal including quotes and escapes " properly —
+        # a blind " -> ' swap would make JSON examples in help text unusable.
+        help_lit = json.dumps(help_txt, ensure_ascii=False)
         lines.append(
-            f'@click.option({decls}, "{query_idents[opt]}", {default}{extra}, help={help_txt})'
+            f'@click.option({decls}, "{query_idents[opt]}", {default}{extra}, help={help_lit})'
         )
         sig_params.append(query_idents[opt])
 

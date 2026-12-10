@@ -73,3 +73,31 @@ def test_in_range_without_unapproved_omits_param(monkeypatch):
     )
     assert result.exit_code == 0
     assert seen["timeTrackingNotApproved"] is None
+
+
+def test_in_range_to_covers_the_whole_local_day_on_dst_days(monkeypatch):
+    from datetime import datetime
+
+    def ms(iso):
+        return int(datetime.fromisoformat(iso).timestamp() * 1000)
+
+    rows = [
+        {"_id": "spring-next-day", "trackingJobDate": ms("2026-03-30T00:30:00+02:00")},
+        {"_id": "autumn-last-hour", "trackingJobDate": ms("2026-10-25T23:30:00+01:00")},
+    ]
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        offset = int(request.url.params.get("offset", "0"))
+        return httpx.Response(200, json=rows if offset == 0 else [])
+
+    import pland_cli.enrichment.time_tracking as tt
+    monkeypatch.setattr(tt, "get_client", lambda ctx: _mk(handler))
+
+    def ids(frm, to):
+        result = CliRunner().invoke(
+            main, ["--json", "time-tracking", "in-range", "--from", frm, "--to", to])
+        assert result.exit_code == 0, result.output
+        return [r["_id"] for r in json.loads(result.output)]
+
+    assert ids("2026-03-29", "2026-03-29") == []  # 23 h day: ends at local midnight
+    assert ids("2026-10-25", "2026-10-25") == ["autumn-last-hour"]  # 25 h day

@@ -3,6 +3,8 @@ Regenerieren: python -m pland_cli._codegen.generate
 """
 import click
 
+from pland_cli._codegen.params import Sort, Timestamp  # noqa: F401
+
 
 @click.group("material-orders")
 def material_orders_group():
@@ -12,7 +14,7 @@ def material_orders_group():
 @material_orders_group.command("list")
 @click.option("--limit", "limit", default=None, type=int, help="")
 @click.option("--offset", "offset", default=None, type=int, help="")
-@click.option("--sort", "sort", default=None, help="Sort as JSON: {\"by\":\"<field>\",\"direction\":1} (1 asc, -1 desc). The spec's \"field:1\" form returns 400.")
+@click.option("--sort", "sort", default=None, type=Sort(), help="Sort order: field, -field (descending), field:asc|desc, or JSON {\"by\":\"<field>\",\"direction\":1}.")
 @click.option("--all", "fetch_all", is_flag=True, help="Paginate through all pages.")
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
@@ -34,9 +36,9 @@ def _cmd_material_orders_list(ctx, limit, offset, sort, fetch_all, extra_params)
 @click.option("--object-ids", "--objectIds", "objectIds", default=None, help="")
 @click.option("--object-managers", "--objectManagers", "objectManagers", default=None, help="")
 @click.option("--object-name", "--objectName", "objectName", default=None, help="")
-@click.option("--order-status", "--orderStatus", "orderStatus", default=None, help="")
-@click.option("--from", "from_", default=None, help="")
-@click.option("--to", "to", default=None, help="")
+@click.option("--order-status", "--orderStatus", "orderStatus", default=None, type=click.Choice(["all", "open", "faktured", "finished"]), help="")
+@click.option("--from", "from_", default=None, type=Timestamp(), help="Accepts epoch ms, YYYY-MM-DD or ISO datetime (Europe/Berlin).")
+@click.option("--to", "to", default=None, type=Timestamp(upper=True), help="Accepts epoch ms, YYYY-MM-DD or ISO datetime (Europe/Berlin).")
 @click.option("--customer-ids", "--customerIds", "customerIds", default=None, help="")
 @click.option("--search-orders", "--searchOrders", "searchOrders", default=None, help="")
 @click.option("--all", "fetch_all", is_flag=True, help="Paginate through all pages.")

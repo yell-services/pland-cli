@@ -3,6 +3,8 @@ Regenerieren: python -m pland_cli._codegen.generate
 """
 import click
 
+from pland_cli._codegen.params import Sort, Timestamp  # noqa: F401
+
 
 @click.group("salary")
 def salary_group():
@@ -12,13 +14,13 @@ def salary_group():
 @salary_group.command("list-salaries")
 @click.option("--limit", "limit", default=None, type=int, help="Maximum number of items to return")
 @click.option("--offset", "offset", default=None, type=int, help="Number of items to skip for pagination")
-@click.option("--sort", "sort", default=None, help="Sort as JSON: {\"by\":\"<field>\",\"direction\":1} (1 asc, -1 desc). The spec's \"field:1\" form returns 400.")
+@click.option("--sort", "sort", default=None, type=Sort(), help="Sort order: field, -field (descending), field:asc|desc, or JSON {\"by\":\"<field>\",\"direction\":1}.")
 @click.option("--object-name", "--objectName", "objectName", default=None, help="")
 @click.option("--status", "status", default=None, help="")
 @click.option("--ids", "ids", default=None, help="")
 @click.option("--user", "user", default=None, help="")
-@click.option("--from", "from_", default=None, help="")
-@click.option("--to", "to", default=None, help="")
+@click.option("--from", "from_", default=None, type=Timestamp(), help="Accepts epoch ms, YYYY-MM-DD or ISO datetime (Europe/Berlin).")
+@click.option("--to", "to", default=None, type=Timestamp(upper=True), help="Accepts epoch ms, YYYY-MM-DD or ISO datetime (Europe/Berlin).")
 @click.option("--object", "object", default=None, help="")
 @click.option("--object-ids", "--objectIds", "objectIds", default=None, help="")
 @click.option("--objects-by-name", "--objectsByName", "objectsByName", default=None, help="")
@@ -184,8 +186,8 @@ def _cmd_salary_get_groups(ctx, data, dry_run, extra_params):
     )
 
 @salary_group.command("get-overview-for-users")
-@click.option("--from", "from_", required=True, type=int, help="Start date for the salary period (UTC timestamp)")
-@click.option("--to", "to", required=True, type=int, help="End date for the salary period (UTC timestamp)")
+@click.option("--from", "from_", required=True, type=Timestamp(), help="Start date for the salary period (UTC timestamp) Accepts epoch ms, YYYY-MM-DD or ISO datetime (Europe/Berlin).")
+@click.option("--to", "to", required=True, type=Timestamp(upper=True), help="End date for the salary period (UTC timestamp) Accepts epoch ms, YYYY-MM-DD or ISO datetime (Europe/Berlin).")
 @click.option("--data", default=None, help="Request body as a JSON string.")
 @click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
 @click.option("--yes", is_flag=True, hidden=True, expose_value=False)
@@ -208,8 +210,8 @@ def _cmd_salary_get_overview_for_users(ctx, from_, to, data, dry_run, extra_para
     )
 
 @salary_group.command("get-overview-for-objects")
-@click.option("--from", "from_", required=True, type=int, help="Start date for the salary period (UTC timestamp)")
-@click.option("--to", "to", required=True, type=int, help="End date for the salary period (UTC timestamp)")
+@click.option("--from", "from_", required=True, type=Timestamp(), help="Start date for the salary period (UTC timestamp) Accepts epoch ms, YYYY-MM-DD or ISO datetime (Europe/Berlin).")
+@click.option("--to", "to", required=True, type=Timestamp(upper=True), help="End date for the salary period (UTC timestamp) Accepts epoch ms, YYYY-MM-DD or ISO datetime (Europe/Berlin).")
 @click.option("--data", default=None, help="Request body as a JSON string.")
 @click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
 @click.option("--yes", is_flag=True, hidden=True, expose_value=False)
@@ -233,8 +235,8 @@ def _cmd_salary_get_overview_for_objects(ctx, from_, to, data, dry_run, extra_pa
 
 @salary_group.command("get-user-absence-salaries")
 @click.argument("USERID")
-@click.option("--from", "from_", required=True, type=int, help="Start date for the salary period (UTC timestamp)")
-@click.option("--to", "to", required=True, type=int, help="End date for the salary period (UTC timestamp)")
+@click.option("--from", "from_", required=True, type=Timestamp(), help="Start date for the salary period (UTC timestamp) Accepts epoch ms, YYYY-MM-DD or ISO datetime (Europe/Berlin).")
+@click.option("--to", "to", required=True, type=Timestamp(upper=True), help="End date for the salary period (UTC timestamp) Accepts epoch ms, YYYY-MM-DD or ISO datetime (Europe/Berlin).")
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_salary_get_user_absence_salaries(ctx, userid, from_, to, extra_params):
@@ -250,8 +252,8 @@ def _cmd_salary_get_user_absence_salaries(ctx, userid, from_, to, extra_params):
 
 @salary_group.command("get-user-salaries")
 @click.argument("USERID")
-@click.option("--from", "from_", required=True, type=int, help="Start date for the salary period (UTC timestamp)")
-@click.option("--to", "to", required=True, type=int, help="End date for the salary period (UTC timestamp)")
+@click.option("--from", "from_", required=True, type=Timestamp(), help="Start date for the salary period (UTC timestamp) Accepts epoch ms, YYYY-MM-DD or ISO datetime (Europe/Berlin).")
+@click.option("--to", "to", required=True, type=Timestamp(upper=True), help="End date for the salary period (UTC timestamp) Accepts epoch ms, YYYY-MM-DD or ISO datetime (Europe/Berlin).")
 @click.option("--include-for-tracking-date", "--includeForTrackingDate", "includeForTrackingDate", default=None, type=bool, help="Include salaries based on tracking date instead of salary period")
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
@@ -267,8 +269,8 @@ def _cmd_salary_get_user_salaries(ctx, userid, from_, to, includeForTrackingDate
     )
 
 @salary_group.command("export-rows-in-background")
-@click.option("--from", "from_", required=True, type=int, help="Start date for the salary period (UTC timestamp)")
-@click.option("--to", "to", required=True, type=int, help="End date for the salary period (UTC timestamp)")
+@click.option("--from", "from_", required=True, type=Timestamp(), help="Start date for the salary period (UTC timestamp) Accepts epoch ms, YYYY-MM-DD or ISO datetime (Europe/Berlin).")
+@click.option("--to", "to", required=True, type=Timestamp(upper=True), help="End date for the salary period (UTC timestamp) Accepts epoch ms, YYYY-MM-DD or ISO datetime (Europe/Berlin).")
 @click.option("--data", default=None, help="Request body as a JSON string.")
 @click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
 @click.option("--yes", is_flag=True, hidden=True, expose_value=False)
@@ -291,8 +293,8 @@ def _cmd_salary_export_rows_in_background(ctx, from_, to, data, dry_run, extra_p
     )
 
 @salary_group.command("export-rows")
-@click.option("--from", "from_", required=True, type=int, help="Start date for the salary period (UTC timestamp)")
-@click.option("--to", "to", required=True, type=int, help="End date for the salary period (UTC timestamp)")
+@click.option("--from", "from_", required=True, type=Timestamp(), help="Start date for the salary period (UTC timestamp) Accepts epoch ms, YYYY-MM-DD or ISO datetime (Europe/Berlin).")
+@click.option("--to", "to", required=True, type=Timestamp(upper=True), help="End date for the salary period (UTC timestamp) Accepts epoch ms, YYYY-MM-DD or ISO datetime (Europe/Berlin).")
 @click.option("--data", default=None, help="Request body as a JSON string.")
 @click.option("--output", type=click.Path(), help="Write the response to a file.")
 @click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
@@ -317,8 +319,8 @@ def _cmd_salary_export_rows(ctx, from_, to, data, output, dry_run, extra_params)
 
 @salary_group.command("export-for-objects")
 @click.option("--export-type", "--exportType", "exportType", required=True, help="Type of export format (e.g., csv, excel, pdf)")
-@click.option("--from", "from_", required=True, type=int, help="Start date for the salary period (UTC timestamp)")
-@click.option("--to", "to", required=True, type=int, help="End date for the salary period (UTC timestamp)")
+@click.option("--from", "from_", required=True, type=Timestamp(), help="Start date for the salary period (UTC timestamp) Accepts epoch ms, YYYY-MM-DD or ISO datetime (Europe/Berlin).")
+@click.option("--to", "to", required=True, type=Timestamp(upper=True), help="End date for the salary period (UTC timestamp) Accepts epoch ms, YYYY-MM-DD or ISO datetime (Europe/Berlin).")
 @click.option("--data", default=None, help="Request body as a JSON string.")
 @click.option("--output", type=click.Path(), help="Write the response to a file.")
 @click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
@@ -409,8 +411,8 @@ def _cmd_salary_assign_time_tracking_to(ctx, data, dry_run, assume_yes, confirm_
 
 @salary_group.command("export-salaries-for-users")
 @click.option("--export-type", "--exportType", "exportType", default=None, help="Export format (e.g. csv, excel, pdf)")
-@click.option("--from", "from_", default=None, type=int, help="Start of the period (epoch milliseconds)")
-@click.option("--to", "to", default=None, type=int, help="End of the period (epoch milliseconds)")
+@click.option("--from", "from_", default=None, type=Timestamp(), help="Start of the period (epoch milliseconds) Accepts epoch ms, YYYY-MM-DD or ISO datetime (Europe/Berlin).")
+@click.option("--to", "to", default=None, type=Timestamp(upper=True), help="End of the period (epoch milliseconds) Accepts epoch ms, YYYY-MM-DD or ISO datetime (Europe/Berlin).")
 @click.option("--data", default=None, help="Request body as a JSON string.")
 @click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
 @click.option("--yes", is_flag=True, hidden=True, expose_value=False)

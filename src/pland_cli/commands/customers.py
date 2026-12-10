@@ -3,6 +3,8 @@ Regenerieren: python -m pland_cli._codegen.generate
 """
 import click
 
+from pland_cli._codegen.params import Sort, Timestamp  # noqa: F401
+
 
 @click.group("customers")
 def customers_group():
@@ -12,7 +14,7 @@ def customers_group():
 @customers_group.command("list")
 @click.option("--limit", "limit", default=None, type=int, help="Maximum number of items to return")
 @click.option("--offset", "offset", default=None, type=int, help="Number of items to skip for pagination")
-@click.option("--sort", "sort", default=None, help="Sort as JSON: {\"by\":\"<field>\",\"direction\":1} (1 asc, -1 desc). The spec's \"field:1\" form returns 400.")
+@click.option("--sort", "sort", default=None, type=Sort(), help="Sort order: field, -field (descending), field:asc|desc, or JSON {\"by\":\"<field>\",\"direction\":1}.")
 @click.option("--number", "number", default=None, type=int, help="")
 @click.option("--customer-has-assigned-object-manager", "--customerHasAssignedObjectManager", "customerHasAssignedObjectManager", default=None, help="")
 @click.option("--object-ids", "--objectIds", "objectIds", default=None, help="")
@@ -208,8 +210,8 @@ def _cmd_customers_get_or_create_chat(ctx, id, data, dry_run, extra_params):
 
 @customers_group.command("get-documentation")
 @click.argument("ID")
-@click.option("--time-start", "--timeStart", "timeStart", required=True, type=int, help="Start timestamp for documentation period")
-@click.option("--time-end", "--timeEnd", "timeEnd", required=True, type=int, help="End timestamp for documentation period")
+@click.option("--time-start", "--timeStart", "timeStart", required=True, type=Timestamp(), help="Start timestamp for documentation period Accepts epoch ms, YYYY-MM-DD or ISO datetime (Europe/Berlin).")
+@click.option("--time-end", "--timeEnd", "timeEnd", required=True, type=Timestamp(upper=True), help="End timestamp for documentation period Accepts epoch ms, YYYY-MM-DD or ISO datetime (Europe/Berlin).")
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_customers_get_documentation(ctx, id, timeStart, timeEnd, extra_params):

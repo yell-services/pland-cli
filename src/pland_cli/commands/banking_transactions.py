@@ -3,6 +3,8 @@ Regenerieren: python -m pland_cli._codegen.generate
 """
 import click
 
+from pland_cli._codegen.params import Sort, Timestamp  # noqa: F401
+
 
 @click.group("banking-transactions")
 def banking_transactions_group():
@@ -12,7 +14,7 @@ def banking_transactions_group():
 @banking_transactions_group.command("list")
 @click.option("--limit", "limit", default=None, type=int, help="Maximum number of items to return")
 @click.option("--offset", "offset", default=None, type=int, help="Number of items to skip for pagination")
-@click.option("--sort", "sort", default=None, help="Sort as JSON: {\"by\":\"<field>\",\"direction\":1} (1 asc, -1 desc). The spec's \"field:1\" form returns 400.")
+@click.option("--sort", "sort", default=None, type=Sort(), help="Sort order: field, -field (descending), field:asc|desc, or JSON {\"by\":\"<field>\",\"direction\":1}.")
 @click.option("--booking-date-from", "--bookingDateFrom", "bookingDateFrom", default=None, help="")
 @click.option("--booking-date-to", "--bookingDateTo", "bookingDateTo", default=None, help="")
 @click.option("--transaction-type-of", "--transactionTypeOf", "transactionTypeOf", default=None, help="")
@@ -93,7 +95,7 @@ def _cmd_banking_transactions_delete(ctx, id, data, dry_run, assume_yes, confirm
 @banking_transactions_group.command("list-senders")
 @click.option("--limit", "limit", default=None, type=int, help="Maximum number of items to return")
 @click.option("--offset", "offset", default=None, type=int, help="Number of items to skip for pagination")
-@click.option("--sort", "sort", default=None, help="Sort as JSON: {\"by\":\"<field>\",\"direction\":1} (1 asc, -1 desc). The spec's \"field:1\" form returns 400.")
+@click.option("--sort", "sort", default=None, type=Sort(), help="Sort order: field, -field (descending), field:asc|desc, or JSON {\"by\":\"<field>\",\"direction\":1}.")
 @click.option("--all", "fetch_all", is_flag=True, help="Paginate through all pages.")
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context

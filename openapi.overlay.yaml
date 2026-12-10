@@ -126,9 +126,10 @@ params:
     expect: 39   # in the merged layers; 4 of them sit on operations `remove` deletes
     set:
       # Stays under 120 characters — beyond that the renderer truncates help text.
+      # The CLI's Sort type turns the short forms into that JSON and rejects "field:1".
       description: >-
-        Sort as JSON: {"by":"<field>","direction":1} (1 asc, -1 desc).
-        The spec's "field:1" form returns 400.
+        Sort order: field, -field (descending), field:asc|desc,
+        or JSON {"by":"<field>","direction":1}.
 
 # --- Endpoints the API serves but the spec does not document ----------------
 # Found via a control probe: the response differs from the signature of a route

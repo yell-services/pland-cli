@@ -1,9 +1,24 @@
-from datetime import datetime
+from datetime import datetime, timedelta, timezone
 from zoneinfo import ZoneInfo
 
-from pland_cli.utils.timestamps import from_ms, parse_date, to_ms
+from pland_cli.utils.timestamps import end_of_day_ms, from_ms, parse_date, to_ms
 
 BERLIN = ZoneInfo("Europe/Berlin")
+EPOCH = datetime(1970, 1, 1, tzinfo=timezone.utc)
+
+
+def _ms(iso: str) -> int:
+    return (datetime.fromisoformat(iso) - EPOCH) // timedelta(milliseconds=1)
+
+
+def test_end_of_day_dst_short_day():
+    # 2026-03-29 has 23 hours in Berlin; a fixed 24 h would reach into the next day.
+    assert end_of_day_ms("2026-03-29") == _ms("2026-03-29T23:59:59.999+02:00")
+
+
+def test_end_of_day_dst_long_day():
+    # 2026-10-25 has 25 hours; a fixed 24 h would drop its last hour.
+    assert end_of_day_ms("2026-10-25") == _ms("2026-10-25T23:59:59.999+01:00")
 
 
 def test_roundtrip_ms():

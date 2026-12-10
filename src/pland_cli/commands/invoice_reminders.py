@@ -3,6 +3,8 @@ Regenerieren: python -m pland_cli._codegen.generate
 """
 import click
 
+from pland_cli._codegen.params import Sort, Timestamp  # noqa: F401
+
 
 @click.group("invoice-reminders")
 def invoice_reminders_group():
@@ -12,14 +14,14 @@ def invoice_reminders_group():
 @invoice_reminders_group.command("list")
 @click.option("--limit", "limit", default=None, type=int, help="Maximum number of items to return")
 @click.option("--offset", "offset", default=None, type=int, help="Number of items to skip for pagination")
-@click.option("--sort", "sort", default=None, help="Sort as JSON: {\"by\":\"<field>\",\"direction\":1} (1 asc, -1 desc). The spec's \"field:1\" form returns 400.")
+@click.option("--sort", "sort", default=None, type=Sort(), help="Sort order: field, -field (descending), field:asc|desc, or JSON {\"by\":\"<field>\",\"direction\":1}.")
 @click.option("--status", "status", default=None, help="")
 @click.option("--customer-id", "--customerId", "customerId", default=None, help="")
 @click.option("--object-ids", "--objectIds", "objectIds", default=None, help="")
 @click.option("--issued-on-from", "--issuedOnFrom", "issuedOnFrom", default=None, help="")
 @click.option("--issued-on-to", "--issuedOnTo", "issuedOnTo", default=None, help="")
 @click.option("--reference-ids", "--referenceIds", "referenceIds", default=None, help="")
-@click.option("--document-number", "--documentNumber", "documentNumber", default=None, help="")
+@click.option("--document-number", "--documentNumber", "documentNumber", default=None, type=int, help="")
 @click.option("--name", "name", default=None, help="")
 @click.option("--status-tags", "--statusTags", "statusTags", default=None, help="")
 @click.option("--general-fields", "--generalFields", "generalFields", default=None, help="")

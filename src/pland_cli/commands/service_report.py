@@ -3,6 +3,8 @@ Regenerieren: python -m pland_cli._codegen.generate
 """
 import click
 
+from pland_cli._codegen.params import Sort, Timestamp  # noqa: F401
+
 
 @click.group("service-report")
 def service_report_group():
@@ -12,7 +14,7 @@ def service_report_group():
 @service_report_group.command("list")
 @click.option("--limit", "limit", default=None, type=int, help="Maximum number of items to return")
 @click.option("--offset", "offset", default=None, type=int, help="Number of items to skip for pagination")
-@click.option("--service-report-type-of", "--serviceReportTypeOf", "serviceReportTypeOf", default=None, help="")
+@click.option("--service-report-type-of", "--serviceReportTypeOf", "serviceReportTypeOf", default=None, type=click.Choice(["all", "draft", "open", "overdue", "finished", "faktured"]), help="")
 @click.option("--assignment-ids", "--assignmentIds", "assignmentIds", default=None, help="")
 @click.option("--activity-type-id", "--activityTypeId", "activityTypeId", default=None, help="")
 @click.option("--customer-id", "--customerId", "customerId", default=None, help="")
@@ -127,7 +129,7 @@ def _cmd_service_report_get_last_number(ctx, fetch_all, extra_params):
     )
 
 @service_report_group.command("get-count")
-@click.option("--service-report-type-of", "--serviceReportTypeOf", "serviceReportTypeOf", default=None, help="")
+@click.option("--service-report-type-of", "--serviceReportTypeOf", "serviceReportTypeOf", default=None, type=click.Choice(["all", "draft", "open", "overdue", "finished", "faktured"]), help="")
 @click.option("--assignment-ids", "--assignmentIds", "assignmentIds", default=None, help="")
 @click.option("--activity-type-id", "--activityTypeId", "activityTypeId", default=None, help="")
 @click.option("--customer-id", "--customerId", "customerId", default=None, help="")

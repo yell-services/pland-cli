@@ -7,7 +7,7 @@ import click
 from pland_cli.enrichment._filters import filter_by_date_range
 from pland_cli.enrichment.registry import enrich, get_client
 from pland_cli.utils import output as out_mod
-from pland_cli.utils.timestamps import parse_date, to_ms
+from pland_cli.utils.timestamps import end_of_day_ms, parse_date, to_ms
 
 
 @enrich("salary", "for-object", new=True)
@@ -21,7 +21,7 @@ def salaries_for_object(ctx: click.Context, object_id: str, frm: str, to: str) -
     out_mod.set_json(ctx.obj.get("as_json", False))
     client = get_client(ctx)
     from_ms = to_ms(parse_date(frm))
-    to_ms_end = to_ms(parse_date(to)) + 86_400_000 - 1  # bis Tagesende
+    to_ms_end = end_of_day_ms(to)
     rows = list(filter_by_date_range(
         client, "/salaries/", {"objectId": object_id},
         from_ms=from_ms, to_ms=to_ms_end, date_field="from",
@@ -41,7 +41,7 @@ def salaries_monthly_report(ctx: click.Context, object_id: str, year: int, month
     client = get_client(ctx)
     last_day = calendar.monthrange(year, month)[1]
     from_ms = to_ms(parse_date(f"{year:04d}-{month:02d}-01"))
-    to_ms_end = to_ms(parse_date(f"{year:04d}-{month:02d}-{last_day:02d}")) + 86_400_000 - 1
+    to_ms_end = end_of_day_ms(f"{year:04d}-{month:02d}-{last_day:02d}")
     rows = list(filter_by_date_range(
         client, "/salaries/", {"objectId": object_id},
         from_ms=from_ms, to_ms=to_ms_end, date_field="from",

@@ -44,7 +44,9 @@ def extract_operations(spec: dict) -> list[Operation]:
             opid = op.get("operationId", "")
             params = op.get("parameters", [])
             path_params = [p for p in params if p.get("in") == "path"]
-            query_params = [p for p in params if p.get("in") == "query"]
+            # Filters such as from/dtStartTo point to an integer schema via $ref.
+            query_params = [{**p, "schema": _deref(p.get("schema") or {}, spec)}
+                            for p in params if p.get("in") == "query"]
             content = (op.get("requestBody") or {}).get("content", {})
             resp_cts = {
                 ct

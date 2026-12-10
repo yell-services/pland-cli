@@ -3,6 +3,8 @@ Regenerieren: python -m pland_cli._codegen.generate
 """
 import click
 
+from pland_cli._codegen.params import Sort, Timestamp  # noqa: F401
+
 
 @click.group("contacts")
 def contacts_group():
@@ -12,11 +14,11 @@ def contacts_group():
 @contacts_group.command("list")
 @click.option("--limit", "limit", default=None, type=int, help="Maximum number of items to return")
 @click.option("--offset", "offset", default=None, type=int, help="Number of items to offset for pagination")
-@click.option("--sort", "sort", default=None, help="Sort as JSON: {\"by\":\"<field>\",\"direction\":1} (1 asc, -1 desc). The spec's \"field:1\" form returns 400.")
+@click.option("--sort", "sort", default=None, type=Sort(), help="Sort order: field, -field (descending), field:asc|desc, or JSON {\"by\":\"<field>\",\"direction\":1}.")
 @click.option("--object-ids", "--objectIds", "objectIds", default=None, help="")
 @click.option("--customer-id", "--customerId", "customerId", default=None, help="")
 @click.option("--name", "name", default=None, help="")
-@click.option("--show-in-app", "--showInApp", "showInApp", default=None, help="")
+@click.option("--show-in-app", "--showInApp", "showInApp", default=None, type=bool, help="")
 @click.option("--general-field", "--generalField", "generalField", default=None, help="")
 @click.option("--all", "fetch_all", is_flag=True, help="Paginate through all pages.")
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")

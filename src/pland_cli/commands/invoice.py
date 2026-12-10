@@ -3,6 +3,8 @@ Regenerieren: python -m pland_cli._codegen.generate
 """
 import click
 
+from pland_cli._codegen.params import Sort, Timestamp  # noqa: F401
+
 
 @click.group("invoice")
 def invoice_group():
@@ -12,7 +14,7 @@ def invoice_group():
 @invoice_group.command("list")
 @click.option("--limit", "limit", default=None, type=int, help="Maximum number of items to return")
 @click.option("--offset", "offset", default=None, type=int, help="Number of items to skip for pagination")
-@click.option("--sort", "sort", default=None, help="Sort as JSON: {\"by\":\"<field>\",\"direction\":1} (1 asc, -1 desc). The spec's \"field:1\" form returns 400.")
+@click.option("--sort", "sort", default=None, type=Sort(), help="Sort order: field, -field (descending), field:asc|desc, or JSON {\"by\":\"<field>\",\"direction\":1}.")
 @click.option("--invoice-type-of", "--invoiceTypeOf", "invoiceTypeOf", default=None, help="")
 @click.option("--assignment-ids", "--assignmentIds", "assignmentIds", default=None, help="")
 @click.option("--activity-type-id", "--activityTypeId", "activityTypeId", default=None, help="")
@@ -28,7 +30,7 @@ def invoice_group():
 @click.option("--faktura-documents", "--fakturaDocuments", "fakturaDocuments", default=None, help="")
 @click.option("--issued-on-from", "--issuedOnFrom", "issuedOnFrom", default=None, help="")
 @click.option("--issued-on-to", "--issuedOnTo", "issuedOnTo", default=None, help="")
-@click.option("--document-number", "--documentNumber", "documentNumber", default=None, help="")
+@click.option("--document-number", "--documentNumber", "documentNumber", default=None, type=int, help="")
 @click.option("--faktura-document-names", "--fakturaDocumentNames", "fakturaDocumentNames", default=None, help="")
 @click.option("--document-prefix", "--documentPrefix", "documentPrefix", default=None, help="")
 @click.option("--general-field", "--generalField", "generalField", default=None, help="")
@@ -99,7 +101,7 @@ def _cmd_invoice_get_last_number(ctx, fetch_all, extra_params):
 @click.option("--faktura-documents", "--fakturaDocuments", "fakturaDocuments", default=None, help="")
 @click.option("--issued-on-from", "--issuedOnFrom", "issuedOnFrom", default=None, help="")
 @click.option("--issued-on-to", "--issuedOnTo", "issuedOnTo", default=None, help="")
-@click.option("--document-number", "--documentNumber", "documentNumber", default=None, help="")
+@click.option("--document-number", "--documentNumber", "documentNumber", default=None, type=int, help="")
 @click.option("--faktura-document-names", "--fakturaDocumentNames", "fakturaDocumentNames", default=None, help="")
 @click.option("--document-prefix", "--documentPrefix", "documentPrefix", default=None, help="")
 @click.option("--general-field", "--generalField", "generalField", default=None, help="")
@@ -342,8 +344,8 @@ def _cmd_invoice_generate_single_zugferd_pdf(ctx, data, output, dry_run, assume_
     )
 
 @invoice_group.command("export")
-@click.option("--from", "from_", required=True, type=int, help="Start date for export (UTC timestamp in milliseconds)")
-@click.option("--to", "to", required=True, type=int, help="End date for export (UTC timestamp in milliseconds)")
+@click.option("--from", "from_", required=True, type=Timestamp(), help="Start date for export (UTC timestamp in milliseconds) Accepts epoch ms, YYYY-MM-DD or ISO datetime (Europe/Berlin).")
+@click.option("--to", "to", required=True, type=Timestamp(upper=True), help="End date for export (UTC timestamp in milliseconds) Accepts epoch ms, YYYY-MM-DD or ISO datetime (Europe/Berlin).")
 @click.option("--data", default=None, help="Request body as a JSON string.")
 @click.option("--output", type=click.Path(), help="Write the response to a file.")
 @click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
@@ -947,10 +949,10 @@ def _cmd_invoice_get_template_usage(ctx, id, extra_params):
     )
 
 @invoice_group.command("generate-zip-async")
-@click.option("--from", "from_", default=None, type=int, help="Start of the time frame (epoch milliseconds)")
+@click.option("--from", "from_", default=None, type=Timestamp(), help="Start of the time frame (epoch milliseconds) Accepts epoch ms, YYYY-MM-DD or ISO datetime (Europe/Berlin).")
 @click.option("--general-fields", "--generalFields", "generalFields", default=None, help="Filter on any field (GeneralFieldFilter, as used by the list routes)")
 @click.option("--mode", "mode", default=None, help="Export mode")
-@click.option("--to", "to", default=None, type=int, help="End of the time frame (epoch milliseconds)")
+@click.option("--to", "to", default=None, type=Timestamp(upper=True), help="End of the time frame (epoch milliseconds) Accepts epoch ms, YYYY-MM-DD or ISO datetime (Europe/Berlin).")
 @click.option("--data", default=None, help="Request body as a JSON string.")
 @click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
 @click.option("--yes", is_flag=True, hidden=True, expose_value=False)

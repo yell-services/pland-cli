@@ -293,9 +293,9 @@ def test_generated_command_accepts_both_spellings(flag, monkeypatch, tmp_path):
     _cli_env(monkeypatch, tmp_path)
     with respx.mock:
         route = respx.get(f"{PROD}/invoices/").mock(return_value=httpx.Response(200, json=[]))
-        result = CliRunner().invoke(main, ["invoice", "list", flag, "X"])
+        result = CliRunner().invoke(main, ["invoice", "list", flag, "42"])
     assert result.exit_code == 0, result.output
-    assert route.calls.last.request.url.params["documentNumber"] == "X"
+    assert route.calls.last.request.url.params["documentNumber"] == "42"
 
 
 def test_help_shows_the_kebab_form_first():

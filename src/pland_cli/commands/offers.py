@@ -3,6 +3,8 @@ Regenerieren: python -m pland_cli._codegen.generate
 """
 import click
 
+from pland_cli._codegen.params import Sort, Timestamp  # noqa: F401
+
 
 @click.group("offers")
 def offers_group():
@@ -12,7 +14,7 @@ def offers_group():
 @offers_group.command("list")
 @click.option("--limit", "limit", default=None, type=int, help="Maximum number of items to return")
 @click.option("--offset", "offset", default=None, type=int, help="Number of items to skip for pagination")
-@click.option("--sort", "sort", default=None, help="Sort as JSON: {\"by\":\"<field>\",\"direction\":1} (1 asc, -1 desc). The spec's \"field:1\" form returns 400.")
+@click.option("--sort", "sort", default=None, type=Sort(), help="Sort order: field, -field (descending), field:asc|desc, or JSON {\"by\":\"<field>\",\"direction\":1}.")
 @click.option("--status", "status", default=None, help="")
 @click.option("--name", "name", default=None, help="")
 @click.option("--ids", "ids", default=None, help="")
@@ -24,10 +26,10 @@ def offers_group():
 @click.option("--faktura-documents", "--fakturaDocuments", "fakturaDocuments", default=None, help="")
 @click.option("--issued-on-from", "--issuedOnFrom", "issuedOnFrom", default=None, help="")
 @click.option("--issued-on-to", "--issuedOnTo", "issuedOnTo", default=None, help="")
-@click.option("--document-number", "--documentNumber", "documentNumber", default=None, help="")
+@click.option("--document-number", "--documentNumber", "documentNumber", default=None, type=int, help="")
 @click.option("--faktura-document-names", "--fakturaDocumentNames", "fakturaDocumentNames", default=None, help="")
 @click.option("--document-prefix", "--documentPrefix", "documentPrefix", default=None, help="")
-@click.option("--offer-type-of", "--offerTypeOf", "offerTypeOf", default=None, help="")
+@click.option("--offer-type-of", "--offerTypeOf", "offerTypeOf", default=None, type=click.Choice(["all", "draft", "open", "overdue", "accepted", "declined", "finished"]), help="")
 @click.option("--assignment-ids", "--assignmentIds", "assignmentIds", default=None, help="")
 @click.option("--activity-type-id", "--activityTypeId", "activityTypeId", default=None, help="")
 @click.option("--general-field", "--generalField", "generalField", default=None, help="")
@@ -141,7 +143,7 @@ def _cmd_offers_list_referenced_faktura_documents_for(ctx, id, extra_params):
 
 @offers_group.command("count")
 @click.option("--status", "status", default=None, help="")
-@click.option("--offer-type-of", "--offerTypeOf", "offerTypeOf", default=None, help="")
+@click.option("--offer-type-of", "--offerTypeOf", "offerTypeOf", default=None, type=click.Choice(["all", "draft", "open", "overdue", "accepted", "declined", "finished"]), help="")
 @click.option("--customer-id", "--customerId", "customerId", default=None, help="")
 @click.option("--all", "fetch_all", is_flag=True, help="Paginate through all pages.")
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")

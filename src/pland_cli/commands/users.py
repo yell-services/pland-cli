@@ -3,6 +3,8 @@ Regenerieren: python -m pland_cli._codegen.generate
 """
 import click
 
+from pland_cli._codegen.params import Sort, Timestamp  # noqa: F401
+
 
 @click.group("users")
 def users_group():
@@ -12,7 +14,7 @@ def users_group():
 @users_group.command("list")
 @click.option("--limit", "limit", default=None, type=int, help="Maximum number of users to return")
 @click.option("--offset", "offset", default=None, type=int, help="Number of users to skip for pagination")
-@click.option("--sort", "sort", default=None, help="Sort as JSON: {\"by\":\"<field>\",\"direction\":1} (1 asc, -1 desc). The spec's \"field:1\" form returns 400.")
+@click.option("--sort", "sort", default=None, type=Sort(), help="Sort order: field, -field (descending), field:asc|desc, or JSON {\"by\":\"<field>\",\"direction\":1}.")
 @click.option("--exclude-ids", "--excludeIds", "excludeIds", default=None, help="")
 @click.option("--works-on-object", "--worksOnObject", "worksOnObject", default=None, help="")
 @click.option("--based-on-object-manager", "--basedOnObjectManager", "basedOnObjectManager", default=None, help="")
@@ -24,7 +26,7 @@ def users_group():
 @click.option("--tags", "tags", default=None, help="")
 @click.option("--activity-type-id", "--activityTypeId", "activityTypeId", default=None, help="")
 @click.option("--worked-on-objects", "--workedOnObjects", "workedOnObjects", default=None, help="")
-@click.option("--currently-working", "--currentlyWorking", "currentlyWorking", default=None, help="")
+@click.option("--currently-working", "--currentlyWorking", "currentlyWorking", default=None, type=bool, help="")
 @click.option("--all", "fetch_all", is_flag=True, help="Paginate through all pages.")
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
@@ -103,7 +105,7 @@ def _cmd_users_get_distinct_values(ctx, fieldKey, fetch_all, extra_params):
 @click.option("--activity-type-id", "--activityTypeId", "activityTypeId", default=None, help="")
 @click.option("--worked-on-objects", "--workedOnObjects", "workedOnObjects", default=None, help="")
 @click.option("--works-on-object", "--worksOnObject", "worksOnObject", default=None, help="")
-@click.option("--currently-working", "--currentlyWorking", "currentlyWorking", default=None, help="")
+@click.option("--currently-working", "--currentlyWorking", "currentlyWorking", default=None, type=bool, help="")
 @click.option("--based-on-object-manager", "--basedOnObjectManager", "basedOnObjectManager", default=None, help="")
 @click.option("--all", "fetch_all", is_flag=True, help="Paginate through all pages.")
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
@@ -420,7 +422,7 @@ def _cmd_users_get_by_number(ctx, usernumber, extra_params):
 @click.option("--activity-type-id", "--activityTypeId", "activityTypeId", default=None, help="")
 @click.option("--worked-on-objects", "--workedOnObjects", "workedOnObjects", default=None, help="")
 @click.option("--works-on-object", "--worksOnObject", "worksOnObject", default=None, help="")
-@click.option("--currently-working", "--currentlyWorking", "currentlyWorking", default=None, help="")
+@click.option("--currently-working", "--currentlyWorking", "currentlyWorking", default=None, type=bool, help="")
 @click.option("--based-on-object-manager", "--basedOnObjectManager", "basedOnObjectManager", default=None, help="")
 @click.option("--all", "fetch_all", is_flag=True, help="Paginate through all pages.")
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
@@ -459,9 +461,9 @@ def _cmd_users_update_own_language(ctx, data, dry_run, assume_yes, confirm_token
     )
 
 @users_group.command("get-self-salaries")
-@click.option("--from", "from_", required=True, type=int, help="Start of the period (epoch milliseconds)")
+@click.option("--from", "from_", required=True, type=Timestamp(), help="Start of the period (epoch milliseconds) Accepts epoch ms, YYYY-MM-DD or ISO datetime (Europe/Berlin).")
 @click.option("--general-fields", "--generalFields", "generalFields", default=None, help="Filter on general (custom) fields, see GeneralFieldFilter")
-@click.option("--to", "to", required=True, type=int, help="End of the period (epoch milliseconds)")
+@click.option("--to", "to", required=True, type=Timestamp(upper=True), help="End of the period (epoch milliseconds) Accepts epoch ms, YYYY-MM-DD or ISO datetime (Europe/Berlin).")
 @click.option("--all", "fetch_all", is_flag=True, help="Paginate through all pages.")
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
@@ -500,9 +502,9 @@ def _cmd_users_update_tag_relation(ctx, data, dry_run, assume_yes, confirm_token
 
 @users_group.command("get-past-contract-versions")
 @click.argument("ID")
-@click.option("--at", "at", default=None, type=int, help="Point in time whose valid version is returned (epoch milliseconds)")
+@click.option("--at", "at", default=None, type=Timestamp(), help="Point in time whose valid version is returned (epoch milliseconds) Accepts epoch ms, YYYY-MM-DD or ISO datetime (Europe/Berlin).")
 @click.option("--include", "include", default=None, help="Which version groups to include (e.g. past, planned)")
-@click.option("--past-before", "--pastBefore", "pastBefore", default=None, type=int, help="Return past versions valid before this time (epoch milliseconds), for paging")
+@click.option("--past-before", "--pastBefore", "pastBefore", default=None, type=Timestamp(), help="Return past versions valid before this time (epoch milliseconds), for paging Accepts epoch ms, YYYY-MM-DD or ISO datetime (Europe/Berlin).")
 @click.option("--past-limit", "--pastLimit", "pastLimit", default=None, type=int, help="Maximum number of past versions to return")
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
@@ -605,7 +607,7 @@ def _cmd_users_delete_planned_contract_version(ctx, id, versionid, data, dry_run
 
 @users_group.command("get-leave-account")
 @click.argument("ID")
-@click.option("--as-of", "--asOf", "asOf", default=None, type=int, help="Date the balance is computed for (epoch milliseconds)")
+@click.option("--as-of", "--asOf", "asOf", default=None, type=Timestamp(), help="Date the balance is computed for (epoch milliseconds) Accepts epoch ms, YYYY-MM-DD or ISO datetime (Europe/Berlin).")
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_users_get_leave_account(ctx, id, asOf, extra_params):

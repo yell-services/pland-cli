@@ -3,6 +3,8 @@ Regenerieren: python -m pland_cli._codegen.generate
 """
 import click
 
+from pland_cli._codegen.params import Sort, Timestamp  # noqa: F401
+
 
 @click.group("absences")
 def absences_group():
@@ -12,7 +14,7 @@ def absences_group():
 @absences_group.command("list")
 @click.option("--limit", "limit", default=None, type=int, help="Maximum number of items to return")
 @click.option("--offset", "offset", default=None, type=int, help="Number of items to skip for pagination")
-@click.option("--sort", "sort", default=None, help="Sort as JSON: {\"by\":\"<field>\",\"direction\":1} (1 asc, -1 desc). The spec's \"field:1\" form returns 400.")
+@click.option("--sort", "sort", default=None, type=Sort(), help="Sort order: field, -field (descending), field:asc|desc, or JSON {\"by\":\"<field>\",\"direction\":1}.")
 @click.option("--user-ids-by-name", "--userIdsByName", "userIdsByName", default=None, help="")
 @click.option("--status", "status", default=None, help="")
 @click.option("--ids", "ids", default=None, help="")
@@ -22,12 +24,12 @@ def absences_group():
 @click.option("--not-finished", "--notFinished", "notFinished", default=None, help="")
 @click.option("--assigned", "assigned", default=None, help="")
 @click.option("--object", "object", default=None, help="")
-@click.option("--end", "end", default=None, help="")
-@click.option("--dt-end-from", "--dtEndFrom", "dtEndFrom", default=None, help="")
-@click.option("--dt-end-to", "--dtEndTo", "dtEndTo", default=None, help="")
-@click.option("--dt-start-to", "--dtStartTo", "dtStartTo", default=None, help="")
+@click.option("--end", "end", default=None, type=Timestamp(upper=True), help="Accepts epoch ms, YYYY-MM-DD or ISO datetime (Europe/Berlin).")
+@click.option("--dt-end-from", "--dtEndFrom", "dtEndFrom", default=None, type=Timestamp(), help="Accepts epoch ms, YYYY-MM-DD or ISO datetime (Europe/Berlin).")
+@click.option("--dt-end-to", "--dtEndTo", "dtEndTo", default=None, type=Timestamp(upper=True), help="Accepts epoch ms, YYYY-MM-DD or ISO datetime (Europe/Berlin).")
+@click.option("--dt-start-to", "--dtStartTo", "dtStartTo", default=None, type=Timestamp(upper=True), help="Accepts epoch ms, YYYY-MM-DD or ISO datetime (Europe/Berlin).")
 @click.option("--absence-pay-type", "--absencePayType", "absencePayType", default=None, help="")
-@click.option("--absence-type", "--absenceType", "absenceType", default=None, help="")
+@click.option("--absence-type", "--absenceType", "absenceType", default=None, type=click.Choice(["open", "approved", "declined", "assigned"]), help="")
 @click.option("--affected-object-ids", "--affectedObjectIds", "affectedObjectIds", default=None, help="")
 @click.option("--employment-user-ids", "--employmentUserIds", "employmentUserIds", default=None, help="")
 @click.option("--user-ids-by-tag", "--userIdsByTag", "userIdsByTag", default=None, help="")
@@ -128,14 +130,14 @@ def _cmd_absences_update(ctx, id, data, dry_run, assume_yes, confirm_token, extr
 @absences_group.command("list-personal")
 @click.option("--limit", "limit", default=None, type=int, help="Maximum number of absences to return")
 @click.option("--offset", "offset", default=None, type=int, help="Number of absences to skip for pagination")
-@click.option("--sort", "sort", default=None, help="Sort as JSON: {\"by\":\"<field>\",\"direction\":1} (1 asc, -1 desc). The spec's \"field:1\" form returns 400.")
+@click.option("--sort", "sort", default=None, type=Sort(), help="Sort order: field, -field (descending), field:asc|desc, or JSON {\"by\":\"<field>\",\"direction\":1}.")
 @click.option("--status", "status", default=None, help="")
 @click.option("--ids", "ids", default=None, help="")
 @click.option("--absence-pay-type", "--absencePayType", "absencePayType", default=None, help="")
-@click.option("--absence-type", "--absenceType", "absenceType", default=None, help="")
-@click.option("--dt-end-from", "--dtEndFrom", "dtEndFrom", default=None, help="")
-@click.option("--dt-end-to", "--dtEndTo", "dtEndTo", default=None, help="")
-@click.option("--dt-start-to", "--dtStartTo", "dtStartTo", default=None, help="")
+@click.option("--absence-type", "--absenceType", "absenceType", default=None, type=click.Choice(["open", "approved", "declined", "assigned"]), help="")
+@click.option("--dt-end-from", "--dtEndFrom", "dtEndFrom", default=None, type=Timestamp(), help="Accepts epoch ms, YYYY-MM-DD or ISO datetime (Europe/Berlin).")
+@click.option("--dt-end-to", "--dtEndTo", "dtEndTo", default=None, type=Timestamp(upper=True), help="Accepts epoch ms, YYYY-MM-DD or ISO datetime (Europe/Berlin).")
+@click.option("--dt-start-to", "--dtStartTo", "dtStartTo", default=None, type=Timestamp(upper=True), help="Accepts epoch ms, YYYY-MM-DD or ISO datetime (Europe/Berlin).")
 @click.option("--general-field", "--generalField", "generalField", default=None, help="")
 @click.option("--all", "fetch_all", is_flag=True, help="Paginate through all pages.")
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
@@ -296,8 +298,8 @@ def _cmd_absences_approve_many(ctx, data, dry_run, assume_yes, confirm_token, ex
     )
 
 @absences_group.command("get-capacities")
-@click.option("--from", "from_", required=True, type=int, help="Start of the period (epoch milliseconds)")
-@click.option("--to", "to", required=True, type=int, help="End of the period (epoch milliseconds)")
+@click.option("--from", "from_", required=True, type=Timestamp(), help="Start of the period (epoch milliseconds) Accepts epoch ms, YYYY-MM-DD or ISO datetime (Europe/Berlin).")
+@click.option("--to", "to", required=True, type=Timestamp(upper=True), help="End of the period (epoch milliseconds) Accepts epoch ms, YYYY-MM-DD or ISO datetime (Europe/Berlin).")
 @click.option("--all", "fetch_all", is_flag=True, help="Paginate through all pages.")
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context

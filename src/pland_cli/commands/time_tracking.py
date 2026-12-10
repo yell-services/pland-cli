@@ -3,6 +3,8 @@ Regenerieren: python -m pland_cli._codegen.generate
 """
 import click
 
+from pland_cli._codegen.params import Sort, Timestamp  # noqa: F401
+
 
 @click.group("time-tracking")
 def time_tracking_group():
@@ -94,10 +96,10 @@ def _cmd_time_tracking_get_active(ctx, fetch_all, extra_params):
 @time_tracking_group.command("filter")
 @click.option("--limit", "limit", default=None, type=int, help="Maximum number of entries to return")
 @click.option("--offset", "offset", default=None, type=int, help="Number of entries to skip for pagination")
-@click.option("--sort", "sort", default=None, help="Sort as JSON: {\"by\":\"<field>\",\"direction\":1} (1 asc, -1 desc). The spec's \"field:1\" form returns 400.")
+@click.option("--sort", "sort", default=None, type=Sort(), help="Sort order: field, -field (descending), field:asc|desc, or JSON {\"by\":\"<field>\",\"direction\":1}.")
 @click.option("--user-id", "--userId", "userId", default=None, help="")
-@click.option("--from", "from_", default=None, help="")
-@click.option("--to", "to", default=None, help="")
+@click.option("--from", "from_", default=None, type=Timestamp(), help="Accepts epoch ms, YYYY-MM-DD or ISO datetime (Europe/Berlin).")
+@click.option("--to", "to", default=None, type=Timestamp(upper=True), help="Accepts epoch ms, YYYY-MM-DD or ISO datetime (Europe/Berlin).")
 @click.option("--object-id", "--objectId", "objectId", default=None, help="")
 @click.option("--activity-type-id", "--activityTypeId", "activityTypeId", default=None, help="")
 @click.option("--status", "status", default=None, help="")
@@ -118,8 +120,8 @@ def _cmd_time_tracking_filter(ctx, limit, offset, sort, userId, from_, to, objec
 
 @time_tracking_group.command("list-from-user")
 @click.argument("USERID")
-@click.option("--from", "from_", required=True, type=int, help="Start timestamp (UTC) for the time range to query")
-@click.option("--to", "to", required=True, type=int, help="End timestamp (UTC) for the time range to query")
+@click.option("--from", "from_", required=True, type=Timestamp(), help="Start timestamp (UTC) for the time range to query Accepts epoch ms, YYYY-MM-DD or ISO datetime (Europe/Berlin).")
+@click.option("--to", "to", required=True, type=Timestamp(upper=True), help="End timestamp (UTC) for the time range to query Accepts epoch ms, YYYY-MM-DD or ISO datetime (Europe/Berlin).")
 @click.option("--include-for-tracking-date", "--includeForTrackingDate", "includeForTrackingDate", default=None, type=bool, help="Whether to include entries filtered by tracking date instead of time start")
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
@@ -221,8 +223,8 @@ def _cmd_time_tracking_add_manually(ctx, jobid, data, dry_run, extra_params):
 @click.option("--limit", "limit", default=None, type=int, help="Maximum number of entries to return")
 @click.option("--offset", "offset", default=None, type=int, help="Number of entries to skip for pagination")
 @click.option("--filter-user", "--FilterUser", "FilterUser", default=None, help="Filter by user ID")
-@click.option("--filter-from", "--FilterFrom", "FilterFrom", default=None, type=int, help="Filter entries from this date (UTC timestamp)")
-@click.option("--filter-to", "--FilterTo", "FilterTo", default=None, type=int, help="Filter entries until this date (UTC timestamp)")
+@click.option("--filter-from", "--FilterFrom", "FilterFrom", default=None, type=Timestamp(), help="Filter entries from this date (UTC timestamp) Accepts epoch ms, YYYY-MM-DD or ISO datetime (Europe/Berlin).")
+@click.option("--filter-to", "--FilterTo", "FilterTo", default=None, type=Timestamp(upper=True), help="Filter entries until this date (UTC timestamp) Accepts epoch ms, YYYY-MM-DD or ISO datetime (Europe/Berlin).")
 @click.option("--filter-object", "--FilterObject", "FilterObject", default=None, help="Filter by object ID")
 @click.option("--all", "fetch_all", is_flag=True, help="Paginate through all pages.")
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")

@@ -3,6 +3,8 @@ Regenerieren: python -m pland_cli._codegen.generate
 """
 import click
 
+from pland_cli._codegen.params import Sort, Timestamp  # noqa: F401
+
 
 @click.group("credit")
 def credit_group():
@@ -12,7 +14,7 @@ def credit_group():
 @credit_group.command("list")
 @click.option("--limit", "limit", default=None, type=int, help="Maximum number of items to return")
 @click.option("--offset", "offset", default=None, type=int, help="Number of items to skip for pagination")
-@click.option("--credit-type-of", "--creditTypeOf", "creditTypeOf", default=None, help="")
+@click.option("--credit-type-of", "--creditTypeOf", "creditTypeOf", default=None, type=click.Choice(["all", "draft", "created", "paid"]), help="")
 @click.option("--assignment-ids", "--assignmentIds", "assignmentIds", default=None, help="")
 @click.option("--activity-type-id", "--activityTypeId", "activityTypeId", default=None, help="")
 @click.option("--customer-id", "--customerId", "customerId", default=None, help="")
@@ -70,7 +72,7 @@ def _cmd_credit_get_last_number(ctx, fetch_all, extra_params):
     )
 
 @credit_group.command("get-count")
-@click.option("--credit-type-of", "--creditTypeOf", "creditTypeOf", default=None, help="")
+@click.option("--credit-type-of", "--creditTypeOf", "creditTypeOf", default=None, type=click.Choice(["all", "draft", "created", "paid"]), help="")
 @click.option("--assignment-ids", "--assignmentIds", "assignmentIds", default=None, help="")
 @click.option("--activity-type-id", "--activityTypeId", "activityTypeId", default=None, help="")
 @click.option("--customer-id", "--customerId", "customerId", default=None, help="")
