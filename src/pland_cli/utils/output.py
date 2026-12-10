@@ -30,8 +30,9 @@ def set_fields(spec: str | None) -> None:
 def project(data: Any, paths: list[str]) -> Any:
     """Keep only the dotted paths; a list projects each of its items.
 
-    A path that does not resolve is skipped: a dict that matched nothing comes
-    out as {} and is left out when nested, list items keep their place.
+    A path that does not resolve is skipped: a dict or list that matched
+    nothing comes out as {} or [{}, ...] and is left out when nested; list
+    items keep their place.
     """
     if isinstance(data, list):
         return [project(item, paths) for item in data]
@@ -48,9 +49,16 @@ def project(data: Any, paths: list[str]) -> Any:
         value = data[head]
         if "" in rests:
             picked[head] = value
-        elif isinstance(value, (dict, list)) and (sub := project(value, rests)) != {}:
+        elif isinstance(value, (dict, list)) and not _matched_nothing(sub := project(value, rests)):
             picked[head] = sub
     return picked
+
+
+def _matched_nothing(projected: Any) -> bool:
+    """{} or a list of only {}; [] and a partial match ([{"a": 1}, {}]) count as found."""
+    return projected == {} or (
+        isinstance(projected, list) and bool(projected) and all(i == {} for i in projected)
+    )
 
 
 def _top_level_keys(data: Any) -> list[str]:
@@ -66,8 +74,7 @@ def out(data: Any, *, project_fields: bool = True) -> None:
     """
     if FIELDS and project_fields:
         projected = project(data, FIELDS)
-        items = projected if isinstance(projected, list) else [projected]
-        if items and all(i == {} for i in items) and (keys := _top_level_keys(data)):
+        if _matched_nothing(projected) and (keys := _top_level_keys(data)):
             print(f"--fields matched nothing. Top-level keys: {', '.join(keys)}", file=sys.stderr)
         data = projected
     if USE_JSON:

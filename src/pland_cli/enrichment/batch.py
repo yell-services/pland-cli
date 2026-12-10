@@ -224,7 +224,9 @@ def batch_run(ctx: click.Context, file_: str, dry_run: bool, assume_yes: bool,
 
     succeeded, failures = execute(get_client(ctx), entries)
     if out_mod.USE_JSON:
-        out_mod.out({"succeeded": succeeded, "failed": len(failures), "failures": failures})
+        # the run report, and with failures the error report: --fields must not drop it
+        out_mod.out({"succeeded": succeeded, "failed": len(failures), "failures": failures},
+                    project_fields=False)
     else:
         click.echo(f"Done: {succeeded} succeeded, {len(failures)} failed")
         for failure in failures:

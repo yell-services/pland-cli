@@ -39,6 +39,7 @@ def test_project_through_nested_list():
 def test_project_unknown_paths_skipped():
     data = {"a": 1, "b": {"c": 2}}
     assert output.project(data, ["a", "zz", "a.deeper", "b.nope"]) == {"a": 1}
+    assert output.project(data, ["a.deeper"]) == {}
     # the whole value wins over a sub-path of it
     assert output.project(data, ["b", "b.c"]) == {"b": {"c": 2}}
 
@@ -50,6 +51,22 @@ def test_no_match_hints_top_level_keys(capsys):
     captured = capsys.readouterr()
     assert json.loads(captured.out) == {}
     assert "Top-level keys: _id, general" in captured.err
+
+
+def test_no_match_through_nested_list_hints(capsys):
+    output.set_json(True)
+    output.set_fields("data.zz")
+    output.out({"data": [{"a": 1}, {"a": 2}]})
+    captured = capsys.readouterr()
+    assert json.loads(captured.out) == {}
+    assert "Top-level keys: data" in captured.err
+
+    # a partial match is a match: items keep their place, no hint
+    output.set_fields("data.a")
+    output.out({"data": [{"a": 1}, {"b": 2}]})
+    captured = capsys.readouterr()
+    assert json.loads(captured.out) == {"data": [{"a": 1}, {}]}
+    assert captured.err == ""
 
 
 def test_fields_ignore_dry_run_out_ok_and_errors(capsys, tmp_path):

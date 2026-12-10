@@ -516,6 +516,22 @@ def test_failure_makes_exit_code_nonzero(tmp_path, monkeypatch):
     assert "1 failed" in result.output
 
 
+def test_fields_never_project_the_run_report(tmp_path, monkeypatch):
+    """With failures the summary is the error report; --fields must not drop it."""
+    monkeypatch.setattr("pland_cli.core.guard._audit_path", lambda: tmp_path / "a.jsonl")
+    client = _FakeClient(fail_on={"/jobs/bad"})
+    import pland_cli.enrichment.batch as batch_mod
+    monkeypatch.setattr(batch_mod, "get_client", lambda ctx: client)
+    file = _write(tmp_path, [
+        {"group": "jobs", "command": "view", "args": ["ok"]},
+        {"group": "jobs", "command": "view", "args": ["bad"]},
+    ])
+    result = CliRunner().invoke(main, ["batch", "run", "--file", file, "--fields", "_id"])
+    assert result.exit_code == 1
+    report = json.loads(result.stdout)
+    assert report["succeeded"] == 1 and [f["index"] for f in report["failures"]] == [1]
+
+
 def test_unknown_command_aborts_before_any_request(tmp_path, monkeypatch):
     client = _FakeClient()
     import pland_cli.enrichment.batch as batch_mod
