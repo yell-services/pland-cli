@@ -98,6 +98,10 @@ def resolve_entries(entries: list) -> list[ResolvedEntry]:
         data = raw.get("data")
         if data is not None and not isinstance(data, dict):
             raise click.ClickException(f"entry {i}: 'data' must be a JSON object")
+        # a GET sends no body, so a preview showing one would describe another request
+        if data is not None and op.method == "get":
+            raise click.ClickException(
+                f"entry {i}: '{op.group} {op.command}' is a GET and takes no 'data'")
         resolved.append(ResolvedEntry(
             index=i, group=op.group, command=op.command, method=op.method,
             path=path, risk=risk, data=data,
@@ -131,10 +135,9 @@ def execute(client, entries: list[ResolvedEntry]) -> tuple[int, list[dict]]:
     failures: list[dict] = []
     for entry in entries:
         try:
+            # the body exactly as the dry run shows it, DELETE included
             if entry.method == "get":
                 client.get(entry.path)
-            elif entry.method == "delete":
-                client.delete(entry.path)
             else:
                 getattr(client, entry.method)(entry.path, json=entry.data)
         except (PlandError, httpx.HTTPError) as exc:

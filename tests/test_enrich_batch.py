@@ -5,6 +5,7 @@ from pathlib import Path
 import click
 import httpx
 import pytest
+import respx
 from click.testing import CliRunner
 
 import pland_cli.commands as commands_pkg
@@ -115,6 +116,12 @@ def test_resolve_refuses_a_get_with_required_query_parameters():
 def test_resolve_rejects_non_object_data():
     with pytest.raises(click.ClickException, match="entry 0: 'data' must be a JSON object"):
         resolve_entries([{"group": "jobs", "command": "create", "data": 42}])
+
+
+def test_resolve_rejects_data_on_a_get():
+    """A GET sends no body; a preview showing one would not be the request that runs."""
+    with pytest.raises(click.ClickException, match="entry 0: 'jobs view' is a GET"):
+        resolve_entries([{"group": "jobs", "command": "view", "args": ["x"], "data": {"a": 1}}])
 
 
 def test_resolve_treats_null_args_as_no_path_arguments():
@@ -245,8 +252,8 @@ class _FakeClient:
         self._maybe_fail(path)
         return {}
 
-    def delete(self, path, params=None):
-        self.calls.append(("delete", path, None))
+    def delete(self, path, params=None, json=None):
+        self.calls.append(("delete", path, json))
         self._maybe_fail(path)
         return {}
 
@@ -612,3 +619,33 @@ def test_the_plan_names_the_token_to_pass(tmp_path, monkeypatch):
     result = CliRunner().invoke(main, ["batch", "run", "--file", file, "--dry-run"])
     assert result.exit_code == 0
     assert "--confirm releaseWithTimeTracking" in result.output
+
+
+@respx.mock
+@pytest.mark.parametrize("group, command, args, data", [
+    ("activity-types", "list", [], None),
+    ("activity-types", "create", [], {"name": "n"}),
+    ("activity-types", "update", ["a1"], {"name": "n"}),
+    ("jobs", "set-notification-mute", [], {"muted": True}),
+    # a DELETE takes --data since 0.8.0; batch must send what its preview shows
+    ("activity-types", "delete", ["a1"], {"reason": "r"}),
+])
+def test_batch_sends_the_body_its_dry_run_shows(tmp_path, monkeypatch, group, command, args, data):
+    monkeypatch.setenv("PLAND_API_KEY", "k")
+    monkeypatch.setenv("PLAND_BASE_URL", "https://api.test/v2")
+    monkeypatch.delenv("PLAND_PROFILE", raising=False)
+    monkeypatch.setattr("pland_cli.core.config.CONFIG_PATH", tmp_path / "none.toml")
+    monkeypatch.setattr("pland_cli.core.guard._audit_path", lambda: tmp_path / "a.jsonl")
+    entry = {"group": group, "command": command, "args": args}
+    if data is not None:
+        entry["data"] = data
+    file = _write(tmp_path, [entry])
+    dry = CliRunner().invoke(main, ["--json", "batch", "run", "--file", file, "--dry-run"])
+    preview = json.loads(dry.stdout)["operations"][0]
+    route = respx.route(method=preview["method"], url=preview["url"]).mock(
+        return_value=httpx.Response(200, json={}))
+    result = CliRunner().invoke(main, ["--json", "batch", "run", "--file", file])
+    assert result.exit_code == 0, result.output
+    sent = route.calls.last.request.content
+    assert (json.loads(sent) if sent else None) == preview["body"]
+    assert preview["body"] == data
