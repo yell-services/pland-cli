@@ -6,7 +6,7 @@ import pytest
 import respx
 from click.testing import CliRunner
 
-from pland_cli.cli import main
+from pland_cli.cli import main, repl_cmd
 from pland_cli.utils import output
 
 PROD = "https://cloud-api.pland.app/v2"
@@ -118,6 +118,8 @@ def test_every_leaf_takes_the_global_options():
         cmd = pending.pop()
         if isinstance(cmd, click.Group):
             pending.extend(cmd.commands.values())
+            continue
+        if cmd is repl_cmd:  # takes them before `repl` only, see test_repl
             continue
         flags = {flag for p in cmd.params for flag in p.opts}
         missing += [f"{cmd.name} {f}" for f in ("--json", "--profile", "--fields") if f not in flags]

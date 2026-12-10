@@ -169,6 +169,10 @@ def _add_global_options(root: click.Group, extra: list[click.Option] | None = No
         if isinstance(cmd, click.Group):
             pending.extend(cmd.commands.values())
             continue
+        if cmd is repl_cmd:
+            # click_repl re-runs main with the startup params on every line, so a
+            # late option here would be dropped silently: `pland --profile beta repl`
+            continue
         taken = {flag for p in cmd.params for flag in p.opts}
         cmd.params.extend(o for o in options if taken.isdisjoint(o.opts))
 
