@@ -81,6 +81,8 @@ def _cmd_company_disable_custom_email_settings(ctx, data, dry_run, assume_yes, c
 @company_group.command("consent-to-bank-integration")
 @click.option("--data", default=None, help="Request body as a JSON string.")
 @click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
+@click.option("--yes", is_flag=True, hidden=True, expose_value=False)
+@click.option("--confirm", metavar="TOKEN", hidden=True, expose_value=False)
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_company_consent_to_bank_integration(ctx, data, dry_run, extra_params):
@@ -97,6 +99,8 @@ def _cmd_company_consent_to_bank_integration(ctx, data, dry_run, extra_params):
 @company_group.command("set-logo")
 @click.option("--data", default=None, help="Request body as a JSON string.")
 @click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
+@click.option("--yes", is_flag=True, hidden=True, expose_value=False)
+@click.option("--confirm", metavar="TOKEN", hidden=True, expose_value=False)
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_company_set_logo(ctx, data, dry_run, extra_params):
@@ -128,6 +132,8 @@ def _cmd_company_list_number_ranges(ctx, fetch_all, extra_params):
 @company_group.command("preview-number-range")
 @click.option("--data", default=None, help="Request body as a JSON string.")
 @click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
+@click.option("--yes", is_flag=True, hidden=True, expose_value=False)
+@click.option("--confirm", metavar="TOKEN", hidden=True, expose_value=False)
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_company_preview_number_range(ctx, data, dry_run, extra_params):

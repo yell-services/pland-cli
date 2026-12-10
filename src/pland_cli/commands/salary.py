@@ -98,6 +98,8 @@ def _cmd_salary_update(ctx, id, data, dry_run, assume_yes, confirm_token, extra_
 @click.argument("ID")
 @click.option("--data", default=None, help="Request body as a JSON string.")
 @click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
+@click.option("--yes", is_flag=True, hidden=True, expose_value=False)
+@click.option("--confirm", metavar="TOKEN", hidden=True, expose_value=False)
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_salary_get_chat(ctx, id, data, dry_run, extra_params):
@@ -150,6 +152,8 @@ def _cmd_salary_release_using_job(ctx, data, dry_run, assume_yes, confirm_token,
 @salary_group.command("get-groups")
 @click.option("--data", default=None, help="Request body as a JSON string.")
 @click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
+@click.option("--yes", is_flag=True, hidden=True, expose_value=False)
+@click.option("--confirm", metavar="TOKEN", hidden=True, expose_value=False)
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_salary_get_groups(ctx, data, dry_run, extra_params):
@@ -168,6 +172,8 @@ def _cmd_salary_get_groups(ctx, data, dry_run, extra_params):
 @click.option("--to", "to", default=None, type=int, help="End date for the salary period (UTC timestamp)")
 @click.option("--data", default=None, help="Request body as a JSON string.")
 @click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
+@click.option("--yes", is_flag=True, hidden=True, expose_value=False)
+@click.option("--confirm", metavar="TOKEN", hidden=True, expose_value=False)
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_salary_get_overview_for_users(ctx, from_, to, data, dry_run, extra_params):
@@ -186,6 +192,8 @@ def _cmd_salary_get_overview_for_users(ctx, from_, to, data, dry_run, extra_para
 @click.option("--to", "to", default=None, type=int, help="End date for the salary period (UTC timestamp)")
 @click.option("--data", default=None, help="Request body as a JSON string.")
 @click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
+@click.option("--yes", is_flag=True, hidden=True, expose_value=False)
+@click.option("--confirm", metavar="TOKEN", hidden=True, expose_value=False)
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_salary_get_overview_for_objects(ctx, from_, to, data, dry_run, extra_params):
@@ -239,6 +247,8 @@ def _cmd_salary_get_user_salaries(ctx, userid, from_, to, includeForTrackingDate
 @click.option("--to", "to", default=None, type=int, help="End date for the salary period (UTC timestamp)")
 @click.option("--data", default=None, help="Request body as a JSON string.")
 @click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
+@click.option("--yes", is_flag=True, hidden=True, expose_value=False)
+@click.option("--confirm", metavar="TOKEN", hidden=True, expose_value=False)
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_salary_export_rows_in_background(ctx, from_, to, data, dry_run, extra_params):
@@ -258,6 +268,8 @@ def _cmd_salary_export_rows_in_background(ctx, from_, to, data, dry_run, extra_p
 @click.option("--data", default=None, help="Request body as a JSON string.")
 @click.option("--output", type=click.Path(), help="Write the response to a file.")
 @click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
+@click.option("--yes", is_flag=True, hidden=True, expose_value=False)
+@click.option("--confirm", metavar="TOKEN", hidden=True, expose_value=False)
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_salary_export_rows(ctx, from_, to, data, output, dry_run, extra_params):
@@ -278,6 +290,8 @@ def _cmd_salary_export_rows(ctx, from_, to, data, output, dry_run, extra_params)
 @click.option("--data", default=None, help="Request body as a JSON string.")
 @click.option("--output", type=click.Path(), help="Write the response to a file.")
 @click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
+@click.option("--yes", is_flag=True, hidden=True, expose_value=False)
+@click.option("--confirm", metavar="TOKEN", hidden=True, expose_value=False)
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_salary_export_for_objects(ctx, exportType, from_, to, data, output, dry_run, extra_params):
@@ -351,6 +365,8 @@ def _cmd_salary_assign_time_tracking_to(ctx, data, dry_run, assume_yes, confirm_
 @click.option("--to", "to", default=None, type=int, help="End of the period (epoch milliseconds)")
 @click.option("--data", default=None, help="Request body as a JSON string.")
 @click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
+@click.option("--yes", is_flag=True, hidden=True, expose_value=False)
+@click.option("--confirm", metavar="TOKEN", hidden=True, expose_value=False)
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_salary_export_salaries_for_users(ctx, exportType, from_, to, data, dry_run, extra_params):

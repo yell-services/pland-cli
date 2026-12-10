@@ -48,6 +48,8 @@ def _cmd_offers_list(ctx, limit, offset, sort, status, name, ids, customer, obje
 @offers_group.command("create")
 @click.option("--data", default=None, help="Request body as a JSON string.")
 @click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
+@click.option("--yes", is_flag=True, hidden=True, expose_value=False)
+@click.option("--confirm", metavar="TOKEN", hidden=True, expose_value=False)
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_offers_create(ctx, data, dry_run, extra_params):
@@ -65,6 +67,8 @@ def _cmd_offers_create(ctx, data, dry_run, extra_params):
 @click.argument("ID")
 @click.option("--data", default=None, help="Request body as a JSON string.")
 @click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
+@click.option("--yes", is_flag=True, hidden=True, expose_value=False)
+@click.option("--confirm", metavar="TOKEN", hidden=True, expose_value=False)
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_offers_attach_documents_to(ctx, id, data, dry_run, extra_params):
@@ -82,6 +86,8 @@ def _cmd_offers_attach_documents_to(ctx, id, data, dry_run, extra_params):
 @click.argument("ID")
 @click.option("--data", default=None, help="Request body as a JSON string.")
 @click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
+@click.option("--yes", is_flag=True, hidden=True, expose_value=False)
+@click.option("--confirm", metavar="TOKEN", hidden=True, expose_value=False)
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_offers_add_documents_to(ctx, id, data, dry_run, extra_params):
@@ -216,6 +222,8 @@ def _cmd_offers_update(ctx, id, data, dry_run, assume_yes, confirm_token, extra_
 @click.argument("ID")
 @click.option("--data", default=None, help="Request body as a JSON string.")
 @click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
+@click.option("--yes", is_flag=True, hidden=True, expose_value=False)
+@click.option("--confirm", metavar="TOKEN", hidden=True, expose_value=False)
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_offers_get_or_create_chat(ctx, id, data, dry_run, extra_params):
@@ -233,6 +241,8 @@ def _cmd_offers_get_or_create_chat(ctx, id, data, dry_run, extra_params):
 @click.option("--data", default=None, help="Request body as a JSON string.")
 @click.option("--output", type=click.Path(), help="Write the response to a file.")
 @click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
+@click.option("--yes", is_flag=True, hidden=True, expose_value=False)
+@click.option("--confirm", metavar="TOKEN", hidden=True, expose_value=False)
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_offers_create_preview(ctx, data, output, dry_run, extra_params):
@@ -249,6 +259,8 @@ def _cmd_offers_create_preview(ctx, data, output, dry_run, extra_params):
 @offers_group.command("duplicate")
 @click.option("--data", default=None, help="Request body as a JSON string.")
 @click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
+@click.option("--yes", is_flag=True, hidden=True, expose_value=False)
+@click.option("--confirm", metavar="TOKEN", hidden=True, expose_value=False)
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_offers_duplicate(ctx, data, dry_run, extra_params):
@@ -266,6 +278,8 @@ def _cmd_offers_duplicate(ctx, data, dry_run, extra_params):
 @click.option("--data", default=None, help="Request body as a JSON string.")
 @click.option("--output", type=click.Path(), help="Write the response to a file.")
 @click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
+@click.option("--yes", is_flag=True, hidden=True, expose_value=False)
+@click.option("--confirm", metavar="TOKEN", hidden=True, expose_value=False)
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_offers_generate_combined_pdf(ctx, data, output, dry_run, extra_params):
@@ -283,6 +297,8 @@ def _cmd_offers_generate_combined_pdf(ctx, data, output, dry_run, extra_params):
 @click.option("--data", default=None, help="Request body as a JSON string.")
 @click.option("--output", type=click.Path(), help="Write the response to a file.")
 @click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
+@click.option("--yes", is_flag=True, hidden=True, expose_value=False)
+@click.option("--confirm", metavar="TOKEN", hidden=True, expose_value=False)
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_offers_generate_zip(ctx, data, output, dry_run, extra_params):
@@ -335,6 +351,8 @@ def _cmd_offers_send_letters(ctx, data, dry_run, assume_yes, confirm_token, extr
 @offers_group.command("calculate-letter-price")
 @click.option("--data", default=None, help="Request body as a JSON string.")
 @click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
+@click.option("--yes", is_flag=True, hidden=True, expose_value=False)
+@click.option("--confirm", metavar="TOKEN", hidden=True, expose_value=False)
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_offers_calculate_letter_price(ctx, data, dry_run, extra_params):
@@ -353,6 +371,8 @@ def _cmd_offers_calculate_letter_price(ctx, data, dry_run, extra_params):
 @click.option("--data", default=None, help="Request body as a JSON string.")
 @click.option("--output", type=click.Path(), help="Write the response to a file.")
 @click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
+@click.option("--yes", is_flag=True, hidden=True, expose_value=False)
+@click.option("--confirm", metavar="TOKEN", hidden=True, expose_value=False)
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_offers_generate_pdf(ctx, id, data, output, dry_run, extra_params):
@@ -526,6 +546,8 @@ def _cmd_offers_get_template(ctx, templateid, extra_params):
 @click.argument("ID")
 @click.option("--data", default=None, help="Request body as a JSON string.")
 @click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
+@click.option("--yes", is_flag=True, hidden=True, expose_value=False)
+@click.option("--confirm", metavar="TOKEN", hidden=True, expose_value=False)
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_offers_get_pdf_url(ctx, id, data, dry_run, extra_params):

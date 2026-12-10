@@ -38,6 +38,8 @@ def _cmd_equipment_list(ctx, limit, offset, sort, equipmentBySerialNumberOrName,
 @equipment_group.command("create")
 @click.option("--data", default=None, help="Request body as a JSON string.")
 @click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
+@click.option("--yes", is_flag=True, hidden=True, expose_value=False)
+@click.option("--confirm", metavar="TOKEN", hidden=True, expose_value=False)
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_equipment_create(ctx, data, dry_run, extra_params):
@@ -142,6 +144,8 @@ def _cmd_equipment_update_many(ctx, data, dry_run, assume_yes, confirm_token, ex
 @click.argument("ID")
 @click.option("--data", default=None, help="Request body as a JSON string.")
 @click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
+@click.option("--yes", is_flag=True, hidden=True, expose_value=False)
+@click.option("--confirm", metavar="TOKEN", hidden=True, expose_value=False)
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_equipment_get_or_create_chat(ctx, id, data, dry_run, extra_params):

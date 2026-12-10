@@ -108,11 +108,14 @@ def render_command(op: Operation) -> str:
         lines.append('@click.option("--output", type=click.Path(), help="Write the response to a file.")')
         sig_params.append("output")
 
-    # Every write gets --dry-run; a free one has no gate to clear, so --yes and
-    # --confirm would only be flags that do nothing.
+    # Every write gets --dry-run. A free one has no gate to clear, but agents pass
+    # --yes/--confirm to it anyway: accept both hidden and ignore them.
     if writes:
         lines.append('@click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")')
         sig_params.append("dry_run")
+    if writes and not gated:
+        lines.append('@click.option("--yes", is_flag=True, hidden=True, expose_value=False)')
+        lines.append('@click.option("--confirm", metavar="TOKEN", hidden=True, expose_value=False)')
     if gated:
         lines.append('@click.option("--yes", "assume_yes", is_flag=True, help="Skip the confirmation (🟡 only; 🔴 needs a terminal or --confirm).")')
         sig_params.append("assume_yes")

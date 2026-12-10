@@ -30,6 +30,8 @@ def _cmd_articles_list(ctx, limit, offset, sort, fetch_all, extra_params):
 @articles_group.command("create-custom")
 @click.option("--data", default=None, help="Request body as a JSON string.")
 @click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
+@click.option("--yes", is_flag=True, hidden=True, expose_value=False)
+@click.option("--confirm", metavar="TOKEN", hidden=True, expose_value=False)
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_articles_create_custom(ctx, data, dry_run, extra_params):
@@ -77,6 +79,8 @@ def _cmd_articles_get(ctx, id, extra_params):
 @click.argument("ID")
 @click.option("--data", default=None, help="Request body as a JSON string.")
 @click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
+@click.option("--yes", is_flag=True, hidden=True, expose_value=False)
+@click.option("--confirm", metavar="TOKEN", hidden=True, expose_value=False)
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_articles_delete(ctx, id, data, dry_run, extra_params):
@@ -94,6 +98,8 @@ def _cmd_articles_delete(ctx, id, data, dry_run, extra_params):
 @click.argument("ID")
 @click.option("--data", default=None, help="Request body as a JSON string.")
 @click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
+@click.option("--yes", is_flag=True, hidden=True, expose_value=False)
+@click.option("--confirm", metavar="TOKEN", hidden=True, expose_value=False)
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_articles_update(ctx, id, data, dry_run, extra_params):
@@ -165,6 +171,8 @@ def _cmd_articles_is_default(ctx, id, extra_params):
 @click.argument("ID")
 @click.option("--data", default=None, help="Request body as a JSON string.")
 @click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
+@click.option("--yes", is_flag=True, hidden=True, expose_value=False)
+@click.option("--confirm", metavar="TOKEN", hidden=True, expose_value=False)
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_articles_remove_default(ctx, id, data, dry_run, extra_params):
@@ -212,6 +220,8 @@ def _cmd_articles_get_distinct_values_custom(ctx, fieldKey, fetch_all, extra_par
 @articles_group.command("update-amount-in-stock")
 @click.option("--data", default=None, help="Request body as a JSON string.")
 @click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
+@click.option("--yes", is_flag=True, hidden=True, expose_value=False)
+@click.option("--confirm", metavar="TOKEN", hidden=True, expose_value=False)
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_articles_update_amount_in_stock(ctx, data, dry_run, extra_params):

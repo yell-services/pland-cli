@@ -40,6 +40,8 @@ def _cmd_invoice_reminders_list(ctx, limit, offset, sort, status, customerId, ob
 @invoice_reminders_group.command("create")
 @click.option("--data", default=None, help="Request body as a JSON string.")
 @click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
+@click.option("--yes", is_flag=True, hidden=True, expose_value=False)
+@click.option("--confirm", metavar="TOKEN", hidden=True, expose_value=False)
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_invoice_reminders_create(ctx, data, dry_run, extra_params):
@@ -127,6 +129,8 @@ def _cmd_invoice_reminders_update(ctx, id, data, dry_run, assume_yes, confirm_to
 @click.option("--data", default=None, help="Request body as a JSON string.")
 @click.option("--output", type=click.Path(), help="Write the response to a file.")
 @click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
+@click.option("--yes", is_flag=True, hidden=True, expose_value=False)
+@click.option("--confirm", metavar="TOKEN", hidden=True, expose_value=False)
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_invoice_reminders_generate_combined_pdf(ctx, data, output, dry_run, extra_params):
@@ -143,6 +147,8 @@ def _cmd_invoice_reminders_generate_combined_pdf(ctx, data, output, dry_run, ext
 @invoice_reminders_group.command("create-preview")
 @click.option("--data", default=None, help="Request body as a JSON string.")
 @click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
+@click.option("--yes", is_flag=True, hidden=True, expose_value=False)
+@click.option("--confirm", metavar="TOKEN", hidden=True, expose_value=False)
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_invoice_reminders_create_preview(ctx, data, dry_run, extra_params):
@@ -179,6 +185,8 @@ def _cmd_invoice_reminders_send(ctx, data, dry_run, assume_yes, confirm_token, e
 @click.option("--data", default=None, help="Request body as a JSON string.")
 @click.option("--output", type=click.Path(), help="Write the response to a file.")
 @click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
+@click.option("--yes", is_flag=True, hidden=True, expose_value=False)
+@click.option("--confirm", metavar="TOKEN", hidden=True, expose_value=False)
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_invoice_reminders_generate_pdf(ctx, id, data, output, dry_run, extra_params):
@@ -211,6 +219,8 @@ def _cmd_invoice_reminders_list_referenced_faktura_documents_for(ctx, id, extra_
 @click.argument("ID")
 @click.option("--data", default=None, help="Request body as a JSON string.")
 @click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
+@click.option("--yes", is_flag=True, hidden=True, expose_value=False)
+@click.option("--confirm", metavar="TOKEN", hidden=True, expose_value=False)
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_invoice_reminders_attach_documents_to(ctx, id, data, dry_run, extra_params):
@@ -228,6 +238,8 @@ def _cmd_invoice_reminders_attach_documents_to(ctx, id, data, dry_run, extra_par
 @click.argument("ID")
 @click.option("--data", default=None, help="Request body as a JSON string.")
 @click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
+@click.option("--yes", is_flag=True, hidden=True, expose_value=False)
+@click.option("--confirm", metavar="TOKEN", hidden=True, expose_value=False)
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_invoice_reminders_add_documents_to(ctx, id, data, dry_run, extra_params):
@@ -245,6 +257,8 @@ def _cmd_invoice_reminders_add_documents_to(ctx, id, data, dry_run, extra_params
 @click.argument("ID")
 @click.option("--data", default=None, help="Request body as a JSON string.")
 @click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
+@click.option("--yes", is_flag=True, hidden=True, expose_value=False)
+@click.option("--confirm", metavar="TOKEN", hidden=True, expose_value=False)
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_invoice_reminders_get_or_create_chat(ctx, id, data, dry_run, extra_params):
@@ -279,6 +293,8 @@ def _cmd_invoice_reminders_create_from(ctx, data, dry_run, assume_yes, confirm_t
 @invoice_reminders_group.command("calculate-letter-price")
 @click.option("--data", default=None, help="Request body as a JSON string.")
 @click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
+@click.option("--yes", is_flag=True, hidden=True, expose_value=False)
+@click.option("--confirm", metavar="TOKEN", hidden=True, expose_value=False)
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_invoice_reminders_calculate_letter_price(ctx, data, dry_run, extra_params):
@@ -314,6 +330,8 @@ def _cmd_invoice_reminders_send_letters(ctx, data, dry_run, assume_yes, confirm_
 @click.argument("ID")
 @click.option("--data", default=None, help="Request body as a JSON string.")
 @click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
+@click.option("--yes", is_flag=True, hidden=True, expose_value=False)
+@click.option("--confirm", metavar="TOKEN", hidden=True, expose_value=False)
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_invoice_reminders_get_pdf_url(ctx, id, data, dry_run, extra_params):

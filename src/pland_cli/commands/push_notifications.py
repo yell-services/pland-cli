@@ -27,6 +27,8 @@ def _cmd_push_notifications_list(ctx, fetch_all, extra_params):
 @push_notifications_group.command("mark-as-read")
 @click.option("--data", default=None, help="Request body as a JSON string.")
 @click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
+@click.option("--yes", is_flag=True, hidden=True, expose_value=False)
+@click.option("--confirm", metavar="TOKEN", hidden=True, expose_value=False)
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_push_notifications_mark_as_read(ctx, data, dry_run, extra_params):
@@ -43,6 +45,8 @@ def _cmd_push_notifications_mark_as_read(ctx, data, dry_run, extra_params):
 @push_notifications_group.command("mark-as-unread")
 @click.option("--data", default=None, help="Request body as a JSON string.")
 @click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
+@click.option("--yes", is_flag=True, hidden=True, expose_value=False)
+@click.option("--confirm", metavar="TOKEN", hidden=True, expose_value=False)
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_push_notifications_mark_as_unread(ctx, data, dry_run, extra_params):
@@ -77,6 +81,8 @@ def _cmd_push_notifications_delete(ctx, data, dry_run, assume_yes, confirm_token
 @push_notifications_group.command("mark-all-as-read")
 @click.option("--data", default=None, help="Request body as a JSON string.")
 @click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
+@click.option("--yes", is_flag=True, hidden=True, expose_value=False)
+@click.option("--confirm", metavar="TOKEN", hidden=True, expose_value=False)
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_push_notifications_mark_all_as_read(ctx, data, dry_run, extra_params):

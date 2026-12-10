@@ -42,6 +42,8 @@ def _cmd_users_list(ctx, limit, offset, sort, excludeIds, worksOnObject, basedOn
 @users_group.command("create")
 @click.option("--data", default=None, help="Request body as a JSON string.")
 @click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
+@click.option("--yes", is_flag=True, hidden=True, expose_value=False)
+@click.option("--confirm", metavar="TOKEN", hidden=True, expose_value=False)
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_users_create(ctx, data, dry_run, extra_params):
@@ -188,6 +190,8 @@ def _cmd_users_update_many(ctx, data, dry_run, assume_yes, confirm_token, extra_
 @click.argument("ID")
 @click.option("--data", default=None, help="Request body as a JSON string.")
 @click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
+@click.option("--yes", is_flag=True, hidden=True, expose_value=False)
+@click.option("--confirm", metavar="TOKEN", hidden=True, expose_value=False)
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_users_get_chat(ctx, id, data, dry_run, extra_params):
@@ -224,6 +228,8 @@ def _cmd_users_generate_password(ctx, id, data, dry_run, assume_yes, confirm_tok
 @click.argument("TOKEN")
 @click.option("--data", default=None, help="Request body as a JSON string.")
 @click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
+@click.option("--yes", is_flag=True, hidden=True, expose_value=False)
+@click.option("--confirm", metavar="TOKEN", hidden=True, expose_value=False)
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_users_set_device_token(ctx, token, data, dry_run, extra_params):
@@ -241,6 +247,8 @@ def _cmd_users_set_device_token(ctx, token, data, dry_run, extra_params):
 @click.argument("TOKEN")
 @click.option("--data", default=None, help="Request body as a JSON string.")
 @click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
+@click.option("--yes", is_flag=True, hidden=True, expose_value=False)
+@click.option("--confirm", metavar="TOKEN", hidden=True, expose_value=False)
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_users_set_web_push_token(ctx, token, data, dry_run, extra_params):
@@ -276,6 +284,8 @@ def _cmd_users_send_smsto_all(ctx, data, dry_run, assume_yes, confirm_token, ext
 @click.argument("USERID")
 @click.option("--data", default=None, help="Request body as a JSON string.")
 @click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
+@click.option("--yes", is_flag=True, hidden=True, expose_value=False)
+@click.option("--confirm", metavar="TOKEN", hidden=True, expose_value=False)
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_users_set_home_location(ctx, userid, data, dry_run, extra_params):
@@ -293,6 +303,8 @@ def _cmd_users_set_home_location(ctx, userid, data, dry_run, extra_params):
 @click.argument("USERID")
 @click.option("--data", default=None, help="Request body as a JSON string.")
 @click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
+@click.option("--yes", is_flag=True, hidden=True, expose_value=False)
+@click.option("--confirm", metavar="TOKEN", hidden=True, expose_value=False)
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_users_set_profile_image(ctx, userid, data, dry_run, extra_params):
@@ -325,6 +337,8 @@ def _cmd_users_get_all_employment_types(ctx, filterPassiveUserGroups, fetch_all,
 @users_group.command("set-last-time-active")
 @click.option("--data", default=None, help="Request body as a JSON string.")
 @click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
+@click.option("--yes", is_flag=True, hidden=True, expose_value=False)
+@click.option("--confirm", metavar="TOKEN", hidden=True, expose_value=False)
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_users_set_last_time_active(ctx, data, dry_run, extra_params):
@@ -341,6 +355,8 @@ def _cmd_users_set_last_time_active(ctx, data, dry_run, extra_params):
 @users_group.command("filter")
 @click.option("--data", default=None, help="Request body as a JSON string.")
 @click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
+@click.option("--yes", is_flag=True, hidden=True, expose_value=False)
+@click.option("--confirm", metavar="TOKEN", hidden=True, expose_value=False)
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_users_filter(ctx, data, dry_run, extra_params):
@@ -492,6 +508,8 @@ def _cmd_users_publish_contract_version(ctx, id, data, dry_run, assume_yes, conf
 @click.argument("ID")
 @click.option("--data", default=None, help="Request body as a JSON string.")
 @click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
+@click.option("--yes", is_flag=True, hidden=True, expose_value=False)
+@click.option("--confirm", metavar="TOKEN", hidden=True, expose_value=False)
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_users_preview_contract_version_leave(ctx, id, data, dry_run, extra_params):

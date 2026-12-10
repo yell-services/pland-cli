@@ -49,6 +49,8 @@ def _cmd_invoice_list(ctx, limit, offset, sort, invoiceTypeOf, assignmentIds, ac
 @invoice_group.command("create")
 @click.option("--data", default=None, help="Request body as a JSON string.")
 @click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
+@click.option("--yes", is_flag=True, hidden=True, expose_value=False)
+@click.option("--confirm", metavar="TOKEN", hidden=True, expose_value=False)
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_invoice_create(ctx, data, dry_run, extra_params):
@@ -313,6 +315,8 @@ def _cmd_invoice_generate_single_zugferd_pdf(ctx, data, output, dry_run, assume_
 @click.option("--data", default=None, help="Request body as a JSON string.")
 @click.option("--output", type=click.Path(), help="Write the response to a file.")
 @click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
+@click.option("--yes", is_flag=True, hidden=True, expose_value=False)
+@click.option("--confirm", metavar="TOKEN", hidden=True, expose_value=False)
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_invoice_export(ctx, from_, to, data, output, dry_run, extra_params):
@@ -402,6 +406,8 @@ def _cmd_invoice_generate_remaining_payments(ctx, data, dry_run, assume_yes, con
 @invoice_group.command("get-dashboard-data")
 @click.option("--data", default=None, help="Request body as a JSON string.")
 @click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
+@click.option("--yes", is_flag=True, hidden=True, expose_value=False)
+@click.option("--confirm", metavar="TOKEN", hidden=True, expose_value=False)
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_invoice_get_dashboard_data(ctx, data, dry_run, extra_params):
@@ -436,6 +442,8 @@ def _cmd_invoice_delete_many(ctx, data, dry_run, assume_yes, confirm_token, extr
 @invoice_group.command("duplicate")
 @click.option("--data", default=None, help="Request body as a JSON string.")
 @click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
+@click.option("--yes", is_flag=True, hidden=True, expose_value=False)
+@click.option("--confirm", metavar="TOKEN", hidden=True, expose_value=False)
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_invoice_duplicate(ctx, data, dry_run, extra_params):
@@ -606,6 +614,8 @@ def _cmd_invoice_copy_einvoice_config(ctx, id, data, dry_run, assume_yes, confir
 @invoice_group.command("calculate-letter-price")
 @click.option("--data", default=None, help="Request body as a JSON string.")
 @click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
+@click.option("--yes", is_flag=True, hidden=True, expose_value=False)
+@click.option("--confirm", metavar="TOKEN", hidden=True, expose_value=False)
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_invoice_calculate_letter_price(ctx, data, dry_run, extra_params):
@@ -623,6 +633,8 @@ def _cmd_invoice_calculate_letter_price(ctx, data, dry_run, extra_params):
 @click.option("--data", default=None, help="Request body as a JSON string.")
 @click.option("--output", type=click.Path(), help="Write the response to a file.")
 @click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
+@click.option("--yes", is_flag=True, hidden=True, expose_value=False)
+@click.option("--confirm", metavar="TOKEN", hidden=True, expose_value=False)
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_invoice_generate_combined_pdf(ctx, data, output, dry_run, extra_params):
@@ -640,6 +652,8 @@ def _cmd_invoice_generate_combined_pdf(ctx, data, output, dry_run, extra_params)
 @click.option("--data", default=None, help="Request body as a JSON string.")
 @click.option("--output", type=click.Path(), help="Write the response to a file.")
 @click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
+@click.option("--yes", is_flag=True, hidden=True, expose_value=False)
+@click.option("--confirm", metavar="TOKEN", hidden=True, expose_value=False)
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_invoice_generate_preview(ctx, data, output, dry_run, extra_params):
@@ -823,6 +837,8 @@ def _cmd_invoice_get_template_usage(ctx, id, extra_params):
 @click.option("--to", "to", default=None, type=int, help="End of the time frame (epoch milliseconds)")
 @click.option("--data", default=None, help="Request body as a JSON string.")
 @click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
+@click.option("--yes", is_flag=True, hidden=True, expose_value=False)
+@click.option("--confirm", metavar="TOKEN", hidden=True, expose_value=False)
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_invoice_generate_zip_async(ctx, from_, generalFields, mode, to, data, dry_run, extra_params):
@@ -840,6 +856,8 @@ def _cmd_invoice_generate_zip_async(ctx, from_, generalFields, mode, to, data, d
 @click.argument("ID")
 @click.option("--data", default=None, help="Request body as a JSON string.")
 @click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
+@click.option("--yes", is_flag=True, hidden=True, expose_value=False)
+@click.option("--confirm", metavar="TOKEN", hidden=True, expose_value=False)
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_invoice_add_documents_to(ctx, id, data, dry_run, extra_params):
@@ -857,6 +875,8 @@ def _cmd_invoice_add_documents_to(ctx, id, data, dry_run, extra_params):
 @click.argument("ID")
 @click.option("--data", default=None, help="Request body as a JSON string.")
 @click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
+@click.option("--yes", is_flag=True, hidden=True, expose_value=False)
+@click.option("--confirm", metavar="TOKEN", hidden=True, expose_value=False)
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_invoice_attach_documents_to(ctx, id, data, dry_run, extra_params):
@@ -958,6 +978,8 @@ def _cmd_invoice_download_einvoice_report(ctx, id, extra_params):
 @click.argument("ID")
 @click.option("--data", default=None, help="Request body as a JSON string.")
 @click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
+@click.option("--yes", is_flag=True, hidden=True, expose_value=False)
+@click.option("--confirm", metavar="TOKEN", hidden=True, expose_value=False)
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_invoice_get_pdf_url(ctx, id, data, dry_run, extra_params):

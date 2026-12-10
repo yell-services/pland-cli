@@ -75,6 +75,8 @@ def _cmd_jobs_list_for_user(ctx, userid, extra_params):
 @jobs_group.command("check-user-capacity")
 @click.option("--data", default=None, help="Request body as a JSON string.")
 @click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
+@click.option("--yes", is_flag=True, hidden=True, expose_value=False)
+@click.option("--confirm", metavar="TOKEN", hidden=True, expose_value=False)
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_jobs_check_user_capacity(ctx, data, dry_run, extra_params):
@@ -106,6 +108,8 @@ def _cmd_jobs_list_for_object(ctx, objectid, extra_params):
 @jobs_group.command("create")
 @click.option("--data", default=None, help="Request body as a JSON string.")
 @click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
+@click.option("--yes", is_flag=True, hidden=True, expose_value=False)
+@click.option("--confirm", metavar="TOKEN", hidden=True, expose_value=False)
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_jobs_create(ctx, data, dry_run, extra_params):
@@ -198,6 +202,8 @@ def _cmd_jobs_patch(ctx, id, updateTeam, data, dry_run, assume_yes, confirm_toke
 @jobs_group.command("load-resources-and-calendar-data")
 @click.option("--data", default=None, help="Request body as a JSON string.")
 @click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
+@click.option("--yes", is_flag=True, hidden=True, expose_value=False)
+@click.option("--confirm", metavar="TOKEN", hidden=True, expose_value=False)
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_jobs_load_resources_and_calendar_data(ctx, data, dry_run, extra_params):
@@ -214,6 +220,8 @@ def _cmd_jobs_load_resources_and_calendar_data(ctx, data, dry_run, extra_params)
 @jobs_group.command("load-calendar-data")
 @click.option("--data", default=None, help="Request body as a JSON string.")
 @click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
+@click.option("--yes", is_flag=True, hidden=True, expose_value=False)
+@click.option("--confirm", metavar="TOKEN", hidden=True, expose_value=False)
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_jobs_load_calendar_data(ctx, data, dry_run, extra_params):
@@ -230,6 +238,8 @@ def _cmd_jobs_load_calendar_data(ctx, data, dry_run, extra_params):
 @jobs_group.command("in-time-frame")
 @click.option("--data", default=None, help="Request body as a JSON string.")
 @click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
+@click.option("--yes", is_flag=True, hidden=True, expose_value=False)
+@click.option("--confirm", metavar="TOKEN", hidden=True, expose_value=False)
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_jobs_in_time_frame(ctx, data, dry_run, extra_params):
@@ -267,6 +277,8 @@ def _cmd_jobs_change_accepted_status(ctx, id, type, data, dry_run, assume_yes, c
 @click.argument("ID")
 @click.option("--data", default=None, help="Request body as a JSON string.")
 @click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
+@click.option("--yes", is_flag=True, hidden=True, expose_value=False)
+@click.option("--confirm", metavar="TOKEN", hidden=True, expose_value=False)
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_jobs_mark_as_started(ctx, id, data, dry_run, extra_params):
@@ -332,6 +344,8 @@ def _cmd_jobs_get_status_list_for_object(ctx, objectid, from_, to, extra_params)
 @jobs_group.command("calculate-target-times-and-allowed-times-for-user-ids")
 @click.option("--data", default=None, help="Request body as a JSON string.")
 @click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
+@click.option("--yes", is_flag=True, hidden=True, expose_value=False)
+@click.option("--confirm", metavar="TOKEN", hidden=True, expose_value=False)
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_jobs_calculate_target_times_and_allowed_times_for_user_ids(ctx, data, dry_run, extra_params):
@@ -396,6 +410,8 @@ def _cmd_jobs_get_notification_mute(ctx, fetch_all, extra_params):
 @jobs_group.command("set-notification-mute")
 @click.option("--data", default=None, help="Request body as a JSON string.")
 @click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
+@click.option("--yes", is_flag=True, hidden=True, expose_value=False)
+@click.option("--confirm", metavar="TOKEN", hidden=True, expose_value=False)
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_jobs_set_notification_mute(ctx, data, dry_run, extra_params):

@@ -12,6 +12,8 @@ def authentication_group():
 @authentication_group.command("create-login")
 @click.option("--data", default=None, help="Request body as a JSON string.")
 @click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
+@click.option("--yes", is_flag=True, hidden=True, expose_value=False)
+@click.option("--confirm", metavar="TOKEN", hidden=True, expose_value=False)
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_authentication_create_login(ctx, data, dry_run, extra_params):
@@ -28,6 +30,8 @@ def _cmd_authentication_create_login(ctx, data, dry_run, extra_params):
 @authentication_group.command("create-auth-using-sms")
 @click.option("--data", default=None, help="Request body as a JSON string.")
 @click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
+@click.option("--yes", is_flag=True, hidden=True, expose_value=False)
+@click.option("--confirm", metavar="TOKEN", hidden=True, expose_value=False)
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_authentication_create_auth_using_sms(ctx, data, dry_run, extra_params):
@@ -62,6 +66,8 @@ def _cmd_authentication_create_change_password(ctx, data, dry_run, assume_yes, c
 @authentication_group.command("create-request-auth-code")
 @click.option("--data", default=None, help="Request body as a JSON string.")
 @click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
+@click.option("--yes", is_flag=True, hidden=True, expose_value=False)
+@click.option("--confirm", metavar="TOKEN", hidden=True, expose_value=False)
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_authentication_create_request_auth_code(ctx, data, dry_run, extra_params):
@@ -78,6 +84,8 @@ def _cmd_authentication_create_request_auth_code(ctx, data, dry_run, extra_param
 @authentication_group.command("create-password")
 @click.option("--data", default=None, help="Request body as a JSON string.")
 @click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
+@click.option("--yes", is_flag=True, hidden=True, expose_value=False)
+@click.option("--confirm", metavar="TOKEN", hidden=True, expose_value=False)
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_authentication_create_password(ctx, data, dry_run, extra_params):
@@ -94,6 +102,8 @@ def _cmd_authentication_create_password(ctx, data, dry_run, extra_params):
 @authentication_group.command("create-set")
 @click.option("--data", default=None, help="Request body as a JSON string.")
 @click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
+@click.option("--yes", is_flag=True, hidden=True, expose_value=False)
+@click.option("--confirm", metavar="TOKEN", hidden=True, expose_value=False)
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_authentication_create_set(ctx, data, dry_run, extra_params):

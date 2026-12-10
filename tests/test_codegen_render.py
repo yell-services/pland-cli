@@ -1,3 +1,5 @@
+import json
+
 import httpx
 import pytest
 import respx
@@ -314,3 +316,31 @@ def test_reserved_flag_raises():
     with pytest.raises(ValueError, match="flag collision in absences list: --fields"):
         render_command(op)
 
+
+
+@pytest.mark.parametrize("extra", [["--yes"], ["--confirm", "X"], ["--yes", "--confirm", "X"]])
+def test_a_free_write_accepts_a_no_op_yes_and_confirm(extra, monkeypatch, tmp_path):
+    """Agents pass --yes to free writes out of habit; it must not fail the call."""
+    from pland_cli.cli import main
+
+    _cli_env(monkeypatch, tmp_path)
+    with respx.mock:
+        route = respx.post(f"{PROD}/jobs/v2").mock(return_value=httpx.Response(200, json={}))
+        result = CliRunner().invoke(main, ["jobs", "create", "--data", '{"a":1}', *extra])
+    assert result.exit_code == 0, result.output
+    request = route.calls.last.request
+    assert json.loads(request.content) == {"a": 1}
+    assert not request.url.params
+
+
+def test_the_no_op_yes_and_confirm_stay_out_of_help():
+    from pland_cli.cli import main
+
+    result = CliRunner().invoke(main, ["jobs", "create", "--help"])
+    assert result.exit_code == 0
+    assert "--yes" not in result.output and "--confirm" not in result.output
+
+
+def test_a_read_has_no_yes_or_confirm():
+    code = render_command(_op(query_params=[{"name": "limit"}]))
+    assert '"--yes"' not in code and '"--confirm"' not in code

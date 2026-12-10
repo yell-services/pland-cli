@@ -28,6 +28,8 @@ def _cmd_logbuch_view_chat(ctx, id, extra_params):
 @click.argument("ID")
 @click.option("--data", default=None, help="Request body as a JSON string.")
 @click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
+@click.option("--yes", is_flag=True, hidden=True, expose_value=False)
+@click.option("--confirm", metavar="TOKEN", hidden=True, expose_value=False)
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_logbuch_subscribe_users_to_chat(ctx, id, data, dry_run, extra_params):
@@ -45,6 +47,8 @@ def _cmd_logbuch_subscribe_users_to_chat(ctx, id, data, dry_run, extra_params):
 @click.argument("ID")
 @click.option("--data", default=None, help="Request body as a JSON string.")
 @click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
+@click.option("--yes", is_flag=True, hidden=True, expose_value=False)
+@click.option("--confirm", metavar="TOKEN", hidden=True, expose_value=False)
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_logbuch_unsubscribe_users_from_chat(ctx, id, data, dry_run, extra_params):
@@ -77,6 +81,8 @@ def _cmd_logbuch_get_users_with_access_to_chat(ctx, id, extra_params):
 @click.argument("ID")
 @click.option("--data", default=None, help="Request body as a JSON string.")
 @click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
+@click.option("--yes", is_flag=True, hidden=True, expose_value=False)
+@click.option("--confirm", metavar="TOKEN", hidden=True, expose_value=False)
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_logbuch_send_chat_message(ctx, id, data, dry_run, extra_params):
@@ -94,6 +100,8 @@ def _cmd_logbuch_send_chat_message(ctx, id, data, dry_run, extra_params):
 @click.argument("ID")
 @click.option("--data", default=None, help="Request body as a JSON string.")
 @click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
+@click.option("--yes", is_flag=True, hidden=True, expose_value=False)
+@click.option("--confirm", metavar="TOKEN", hidden=True, expose_value=False)
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_logbuch_send_note_message(ctx, id, data, dry_run, extra_params):
@@ -112,6 +120,8 @@ def _cmd_logbuch_send_note_message(ctx, id, data, dry_run, extra_params):
 @click.option("--parent-message-id", "--parentMessageId", "parentMessageId", default=None, help="Parent message ID")
 @click.option("--data", default=None, help="Request body as a JSON string.")
 @click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
+@click.option("--yes", is_flag=True, hidden=True, expose_value=False)
+@click.option("--confirm", metavar="TOKEN", hidden=True, expose_value=False)
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_logbuch_send_thread_message(ctx, id, parentMessageId, data, dry_run, extra_params):
@@ -144,6 +154,8 @@ def _cmd_logbuch_list_for_chat(ctx, id, extra_params):
 @click.argument("ID")
 @click.option("--data", default=None, help="Request body as a JSON string.")
 @click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
+@click.option("--yes", is_flag=True, hidden=True, expose_value=False)
+@click.option("--confirm", metavar="TOKEN", hidden=True, expose_value=False)
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_logbuch_mark_messages_as_read(ctx, id, data, dry_run, extra_params):
@@ -162,6 +174,8 @@ def _cmd_logbuch_mark_messages_as_read(ctx, id, data, dry_run, extra_params):
 @click.argument("MESSAGEID")
 @click.option("--data", default=None, help="Request body as a JSON string.")
 @click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
+@click.option("--yes", is_flag=True, hidden=True, expose_value=False)
+@click.option("--confirm", metavar="TOKEN", hidden=True, expose_value=False)
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_logbuch_delete_message(ctx, id, messageid, data, dry_run, extra_params):
@@ -180,6 +194,8 @@ def _cmd_logbuch_delete_message(ctx, id, messageid, data, dry_run, extra_params)
 @click.argument("MESSAGEID")
 @click.option("--data", default=None, help="Request body as a JSON string.")
 @click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
+@click.option("--yes", is_flag=True, hidden=True, expose_value=False)
+@click.option("--confirm", metavar="TOKEN", hidden=True, expose_value=False)
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_logbuch_patch_message(ctx, id, messageid, data, dry_run, extra_params):
@@ -198,6 +214,8 @@ def _cmd_logbuch_patch_message(ctx, id, messageid, data, dry_run, extra_params):
 @click.argument("MESSAGEID")
 @click.option("--data", default=None, help="Request body as a JSON string.")
 @click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
+@click.option("--yes", is_flag=True, hidden=True, expose_value=False)
+@click.option("--confirm", metavar="TOKEN", hidden=True, expose_value=False)
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_logbuch_pin_message(ctx, id, messageid, data, dry_run, extra_params):
@@ -230,6 +248,8 @@ def _cmd_logbuch_list_removable_chat_channel_members(ctx, id, extra_params):
 @click.argument("ID")
 @click.option("--data", default=None, help="Request body as a JSON string.")
 @click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
+@click.option("--yes", is_flag=True, hidden=True, expose_value=False)
+@click.option("--confirm", metavar="TOKEN", hidden=True, expose_value=False)
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_logbuch_sync_chat_channel(ctx, id, data, dry_run, extra_params):

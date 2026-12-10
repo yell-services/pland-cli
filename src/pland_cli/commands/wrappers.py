@@ -28,6 +28,8 @@ def _cmd_wrappers_list(ctx, generalFields, fetch_all, extra_params):
 @wrappers_group.command("check-capacity")
 @click.option("--data", default=None, help="Request body as a JSON string.")
 @click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
+@click.option("--yes", is_flag=True, hidden=True, expose_value=False)
+@click.option("--confirm", metavar="TOKEN", hidden=True, expose_value=False)
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_wrappers_check_capacity(ctx, data, dry_run, extra_params):
@@ -173,6 +175,8 @@ def _cmd_wrappers_dissolve(ctx, id, data, dry_run, assume_yes, confirm_token, ex
 @click.argument("ID")
 @click.option("--data", default=None, help="Request body as a JSON string.")
 @click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
+@click.option("--yes", is_flag=True, hidden=True, expose_value=False)
+@click.option("--confirm", metavar="TOKEN", hidden=True, expose_value=False)
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_wrappers_duplicate(ctx, id, data, dry_run, extra_params):

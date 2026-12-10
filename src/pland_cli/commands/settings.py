@@ -565,6 +565,8 @@ def _cmd_settings_apply_einvoice_upgrade_direct_debit_file(ctx, data, dry_run, a
 @settings_group.command("preview-einvoice-upgrade-direct-debit-file")
 @click.option("--data", default=None, help="Request body as a JSON string.")
 @click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
+@click.option("--yes", is_flag=True, hidden=True, expose_value=False)
+@click.option("--confirm", metavar="TOKEN", hidden=True, expose_value=False)
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_settings_preview_einvoice_upgrade_direct_debit_file(ctx, data, dry_run, extra_params):
@@ -933,6 +935,8 @@ def _cmd_settings_set_einvoice_upgrade_import_mandate_reference_source(ctx, data
 @settings_group.command("preview-einvoice-upgrade-import")
 @click.option("--data", default=None, help="Request body as a JSON string.")
 @click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
+@click.option("--yes", is_flag=True, hidden=True, expose_value=False)
+@click.option("--confirm", metavar="TOKEN", hidden=True, expose_value=False)
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_settings_preview_einvoice_upgrade_import(ctx, data, dry_run, extra_params):

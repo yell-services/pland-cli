@@ -74,6 +74,8 @@ def _cmd_customer_objects_list(ctx, limit, offset, sort, active, customerId, obj
 @customer_objects_group.command("create")
 @click.option("--data", default=None, help="Request body as a JSON string.")
 @click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
+@click.option("--yes", is_flag=True, hidden=True, expose_value=False)
+@click.option("--confirm", metavar="TOKEN", hidden=True, expose_value=False)
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_customer_objects_create(ctx, data, dry_run, extra_params):
@@ -107,6 +109,8 @@ def _cmd_customer_objects_list_material(ctx, objectid, allWhenEmpty, extra_param
 @click.argument("OBJECTID")
 @click.option("--data", default=None, help="Request body as a JSON string.")
 @click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
+@click.option("--yes", is_flag=True, hidden=True, expose_value=False)
+@click.option("--confirm", metavar="TOKEN", hidden=True, expose_value=False)
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_customer_objects_add_material(ctx, objectid, data, dry_run, extra_params):
@@ -182,6 +186,8 @@ def _cmd_customer_objects_change_material_budget(ctx, objectid, articleid, budge
 @click.argument("OBJECTID")
 @click.option("--data", default=None, help="Request body as a JSON string.")
 @click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
+@click.option("--yes", is_flag=True, hidden=True, expose_value=False)
+@click.option("--confirm", metavar="TOKEN", hidden=True, expose_value=False)
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_customer_objects_set_location(ctx, objectid, data, dry_run, extra_params):

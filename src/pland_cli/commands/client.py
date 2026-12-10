@@ -31,6 +31,8 @@ def _cmd_client_create_unauthorized_complain(ctx, data, dry_run, assume_yes, con
 @click.argument("OBJECTID")
 @click.option("--file", "file_", type=click.Path(exists=True), help="File (multipart).")
 @click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
+@click.option("--yes", is_flag=True, hidden=True, expose_value=False)
+@click.option("--confirm", metavar="TOKEN", hidden=True, expose_value=False)
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_client_upload_to_complaint(ctx, objectid, file_, dry_run, extra_params):
@@ -48,6 +50,8 @@ def _cmd_client_upload_to_complaint(ctx, objectid, file_, dry_run, extra_params)
 @click.argument("OBJECTID")
 @click.option("--file", "file_", type=click.Path(exists=True), help="File (multipart).")
 @click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
+@click.option("--yes", is_flag=True, hidden=True, expose_value=False)
+@click.option("--confirm", metavar="TOKEN", hidden=True, expose_value=False)
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_client_upload_documents(ctx, objectid, file_, dry_run, extra_params):
@@ -208,6 +212,8 @@ def _cmd_client_get_form(ctx, token, extra_params):
 @click.argument("TOKEN")
 @click.option("--data", default=None, help="Request body as a JSON string.")
 @click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
+@click.option("--yes", is_flag=True, hidden=True, expose_value=False)
+@click.option("--confirm", metavar="TOKEN", hidden=True, expose_value=False)
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_client_preview_form(ctx, token, data, dry_run, extra_params):

@@ -47,6 +47,8 @@ def _cmd_assignment_confirmations_delete(ctx, id, data, dry_run, assume_yes, con
 @click.option("--data", default=None, help="Request body as a JSON string.")
 @click.option("--output", type=click.Path(), help="Write the response to a file.")
 @click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
+@click.option("--yes", is_flag=True, hidden=True, expose_value=False)
+@click.option("--confirm", metavar="TOKEN", hidden=True, expose_value=False)
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_assignment_confirmations_generate_combined_pdf(ctx, data, output, dry_run, extra_params):
@@ -63,6 +65,8 @@ def _cmd_assignment_confirmations_generate_combined_pdf(ctx, data, output, dry_r
 @assignment_confirmations_group.command("create-preview")
 @click.option("--data", default=None, help="Request body as a JSON string.")
 @click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
+@click.option("--yes", is_flag=True, hidden=True, expose_value=False)
+@click.option("--confirm", metavar="TOKEN", hidden=True, expose_value=False)
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_assignment_confirmations_create_preview(ctx, data, dry_run, extra_params):
@@ -99,6 +103,8 @@ def _cmd_assignment_confirmations_send(ctx, data, dry_run, assume_yes, confirm_t
 @click.option("--data", default=None, help="Request body as a JSON string.")
 @click.option("--output", type=click.Path(), help="Write the response to a file.")
 @click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
+@click.option("--yes", is_flag=True, hidden=True, expose_value=False)
+@click.option("--confirm", metavar="TOKEN", hidden=True, expose_value=False)
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_assignment_confirmations_generate_single_pdf(ctx, id, data, output, dry_run, extra_params):
@@ -131,6 +137,8 @@ def _cmd_assignment_confirmations_list_referenced_documents(ctx, id, extra_param
 @click.argument("ID")
 @click.option("--data", default=None, help="Request body as a JSON string.")
 @click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
+@click.option("--yes", is_flag=True, hidden=True, expose_value=False)
+@click.option("--confirm", metavar="TOKEN", hidden=True, expose_value=False)
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_assignment_confirmations_attach_documents_to(ctx, id, data, dry_run, extra_params):
@@ -148,6 +156,8 @@ def _cmd_assignment_confirmations_attach_documents_to(ctx, id, data, dry_run, ex
 @click.argument("ID")
 @click.option("--file", "file_", type=click.Path(exists=True), help="File (multipart).")
 @click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
+@click.option("--yes", is_flag=True, hidden=True, expose_value=False)
+@click.option("--confirm", metavar="TOKEN", hidden=True, expose_value=False)
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_assignment_confirmations_add_documents_to(ctx, id, file_, dry_run, extra_params):
@@ -164,6 +174,8 @@ def _cmd_assignment_confirmations_add_documents_to(ctx, id, file_, dry_run, extr
 @assignment_confirmations_group.command("calculate-letter-price")
 @click.option("--data", default=None, help="Request body as a JSON string.")
 @click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
+@click.option("--yes", is_flag=True, hidden=True, expose_value=False)
+@click.option("--confirm", metavar="TOKEN", hidden=True, expose_value=False)
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_assignment_confirmations_calculate_letter_price(ctx, data, dry_run, extra_params):
@@ -199,6 +211,8 @@ def _cmd_assignment_confirmations_send_letters(ctx, data, dry_run, assume_yes, c
 @click.argument("ID")
 @click.option("--data", default=None, help="Request body as a JSON string.")
 @click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
+@click.option("--yes", is_flag=True, hidden=True, expose_value=False)
+@click.option("--confirm", metavar="TOKEN", hidden=True, expose_value=False)
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_assignment_confirmations_get_pdf_url(ctx, id, data, dry_run, extra_params):
