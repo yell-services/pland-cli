@@ -63,7 +63,7 @@ Wenn du ein Agent bist und das hier liest, um die CLI zu nutzen:
    - `pland --help` (89 groups) · `pland <group> --help` · `pland schema <Name>`.
 4. **JSON is automatic** when stdout is not a terminal, errors included; `--json`
    still works. Global options (`--json`, `--profile`, `--fields`) go anywhere on
-   the line, and `--fields _id,general.name` keeps only the fields you need.
+   the line except after `repl` (`pland --profile beta repl`), and `--fields _id,general.name` keeps only the fields you need.
 5. **Skill installieren** (optional, tiefere Integration): `pland skill install --agent claude` (oder `--agent codex`).
 
 Options take both spellings (`--user-id` / `--userId`), date options take epoch ms,

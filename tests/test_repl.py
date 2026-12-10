@@ -40,10 +40,11 @@ def test_repl_runs_a_line_with_the_startup_profile(_env):
     assert '"u1"' in result.stdout
 
 
+@pytest.mark.parametrize("late", [["--profile", "beta"], ["--json"], ["--fields", "_id"]])
 @respx.mock
-def test_repl_rejects_a_late_global_option(_env):
+def test_repl_rejects_a_late_global_option(_env, late):
     # click_repl re-runs main with the startup params per line, so a late
-    # --profile on the repl leaf would be dropped silently
-    result = CliRunner().invoke(main, ["repl", "--profile", "beta"], input="users list\n")
+    # global option on the repl leaf would be dropped silently
+    result = CliRunner().invoke(main, ["repl", *late], input="users list\n")
     assert result.exit_code == 2
-    assert "--profile" in result.stderr
+    assert late[0] in result.stderr

@@ -11,17 +11,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - `pland repl` no longer takes `--json`, `--profile` or `--fields` after `repl`.
   The REPL runs every line with the options it started with, so
-  `pland repl --profile beta` sent its commands to prod without a word. It now
+  `pland repl --profile beta` sent its commands to the default profile without a word. It now
   fails with exit 2; put the option first: `pland --profile beta repl`.
 - Tested on Python 3.15.
-- The lock file moves to the latest releases, among them click 8.5.1, click-repl
+- The lock file moves to the latest releases older than three days, among them click 8.5.1, click-repl
   0.4.1, httpx 0.29.0, PyYAML 6.0.4 and certifi 2026.11.20 (which has the fix for
   GHSA-6q48-6c7w-9gw2). The minimum versions in `pyproject.toml` are unchanged.
 
 ### Fixed
 
 - `pland repl` runs commands again in the locked environment. With click-repl
-  0.3.0 and Click 8.4 or later every line failed with `AttributeError: property
+  0.3.0 and Click 8.2 or later every line failed with `AttributeError: property
   'protected_args' of 'Context' object has no setter`; click-repl 0.4.1 works,
   and a test now runs a REPL line. If you see that error, upgrade click-repl.
 

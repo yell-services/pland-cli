@@ -34,7 +34,7 @@ pland users active
 - `pland find <words>` — ranked matches with method, path, risk and source; German domain words work (`pland find urlaubskonto`)
 - `pland describe <group> <command>` — parameters with accepted formats, body fields, risk, source and a runnable `example`
 - `pland --help` (89 groups) · `pland <group> --help` · `pland schema <Name>`
-- Global options (`--json`, `--profile`, `--fields`) go anywhere on the line; `--fields _id,general.name` projects the response.
+- Global options (`--json`, `--profile`, `--fields`) go anywhere on the line, except after `repl` (`pland --profile beta repl`); `--fields _id,general.name` projects the response.
 - Options take both spellings (`--user-id` / `--userId`); date options take epoch ms, `YYYY-MM-DD` or ISO (Europe/Berlin); `--sort -issuedOn`.
 
 ## Source tiers

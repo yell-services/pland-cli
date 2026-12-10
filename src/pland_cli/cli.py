@@ -26,7 +26,10 @@ def _start_repl(ctx: click.Context) -> None:
 @click.command("repl")
 @click.pass_context
 def repl_cmd(ctx: click.Context) -> None:
-    """Start the interactive REPL."""
+    """Start the interactive REPL.
+
+    Global options go before repl: pland --profile beta repl
+    """
     _start_repl(ctx.parent or ctx)
 
 

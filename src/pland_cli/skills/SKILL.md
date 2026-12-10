@@ -31,7 +31,7 @@ pland auth set-key                          # oder persistent (~/.config/pland)
      (e.g. `pland schema Absence`).
 - **Output is JSON whenever stdout is not a terminal** (pipes, agent shells), errors
   included. `--json` still works and forces JSON on a terminal.
-- **Global options go anywhere:** `--json`, `--profile`, `--fields` before or after the command.
+- **Global options go anywhere:** `--json`, `--profile`, `--fields` before or after the command. Exception: `repl` takes them before it (`pland --profile beta repl`).
 - **`--fields _id,general.name`** keeps only those fields (dotted = nested; on a list, per
   item). Use it to keep big responses small. Dry-run previews and errors are never cut.
 - **Options:** both spellings work (`--user-id` = `--userId`). Date options take epoch ms,

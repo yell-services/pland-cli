@@ -14,7 +14,7 @@ export PLAND_API_KEY="<id>:<secret>"   # oder: pland auth set-key
   `pland describe <group> <command>` (parameters with formats, body, risk, source, a
   runnable `example`) → call. Also `pland <group> --help`, `pland schema <Name>`.
 - Output is JSON whenever stdout is not a terminal, errors included; `--json` still works.
-- Global options go anywhere: `--json`, `--profile`, `--fields`.
+- Global options go anywhere: `--json`, `--profile`, `--fields`. Exception: `repl` takes them before it (`pland --profile beta repl`).
 - `--fields _id,general.name` keeps only those fields (dotted = nested; per item on a list).
 - Options take both spellings (`--user-id` = `--userId`). Dates: epoch ms, `YYYY-MM-DD` or
   ISO (naive = Europe/Berlin); a bare date on an upper bound (`--to`, `--end`, …) ends that
