@@ -1,0 +1,5 @@
+{"type":"session_meta","payload":{"id":"s-codex","cwd":"/home/dev/projects/shop"}}
+{"type":"response_item","payload":{"type":"function_call","name":"exec_command","arguments":"{\"cmd\": \"pland absences list --json\"}","call_id":"c1"}}
+{"type":"response_item","payload":{"type":"function_call_output","call_id":"c1","output":"Chunk ID: a1\nWall time: 0.4 seconds\nProcess exited with code 0\nOutput:\n[]"}}
+{"type":"response_item","payload":{"type":"function_call","name":"shell","arguments":"{\"command\": [\"bash\", \"-lc\", \"pland customers get --id c-1\"]}","call_id":"c2"}}
+{"type":"response_item","payload":{"type":"function_call_output","call_id":"c2","output":"{\"output\": \"HTTP 404: Not Found\\n  Customer 'Secret Name' does not exist\\n\", \"metadata\": {\"exit_code\": 1}}"}}
