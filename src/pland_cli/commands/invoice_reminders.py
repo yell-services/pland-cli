@@ -21,7 +21,7 @@ def invoice_reminders_group():
 @click.option("--issued-on-from", "--issuedOnFrom", "issuedOnFrom", default=None, help="")
 @click.option("--issued-on-to", "--issuedOnTo", "issuedOnTo", default=None, help="")
 @click.option("--reference-ids", "--referenceIds", "referenceIds", default=None, help="")
-@click.option("--document-number", "--documentNumber", "documentNumber", default=None, type=int, help="")
+@click.option("--document-number", "--documentNumber", "documentNumber", default=None, help="")
 @click.option("--name", "name", default=None, help="")
 @click.option("--status-tags", "--statusTags", "statusTags", default=None, help="")
 @click.option("--general-fields", "--generalFields", "generalFields", default=None, help="")

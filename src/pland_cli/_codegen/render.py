@@ -99,6 +99,7 @@ def render_command(op: Operation) -> str:
         decls = ", ".join(f'"{f}"' for f in flags)
         schema = p.get("schema", {})
         help_txt = (p.get("description") or "")[:120]
+        from_ref = p.get("from_ref", False)
         kind = timestamp_kind(p)
         extra = ""
         if kind:
@@ -106,10 +107,14 @@ def render_command(op: Operation) -> str:
             help_txt = f"{help_txt} {TS_HELP}".lstrip()
         elif opt == "sort":
             extra = ", type=Sort()"
+        elif "enum" in schema and from_ref:
+            # Shared filter schemas may carry stale enums; the server validates.
+            help_txt = f"{help_txt} Allowed: {', '.join(map(str, schema['enum']))}.".lstrip()
         elif "enum" in schema:
             choices = ", ".join(f'"{c}"' for c in schema["enum"])
             extra = f", type=click.Choice([{choices}])"
-        elif schema.get("type") in _PYTYPE:
+        elif schema.get("type") == "boolean" or (schema.get("type") in _PYTYPE and not from_ref):
+            # A referenced number stays text as in 0.7.2: document numbers carry prefixes.
             extra = f", type={_PYTYPE[schema['type']]}"
         # Click 8.3+ counts an explicit default=None as a value: required=True never fires.
         default = "required=True" if p.get("required") else "default=None"

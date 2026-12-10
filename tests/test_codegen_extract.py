@@ -159,3 +159,20 @@ def test_operation_carries_original_tag():
     op = extract_operations(spec)[0]
     assert op.tag == "Time Tracking"
     assert op.group == "time-tracking"
+
+
+def test_query_param_ref_is_resolved_and_flagged():
+    spec = {
+        "paths": {"/absences/": {"get": {"parameters": [
+            {"name": "dtStartTo", "in": "query",
+             "schema": {"$ref": "#/components/schemas/FilterDTStartTo"}},
+            {"name": "limit", "in": "query", "schema": {"type": "integer"}},
+        ]}}},
+        "components": {"schemas": {"FilterDTStartTo": {"type": "integer", "format": "int64"}}},
+    }
+
+    by_name = {p["name"]: p for p in extract_operations(spec)[0].query_params}
+
+    assert by_name["dtStartTo"]["schema"] == {"type": "integer", "format": "int64"}
+    assert by_name["dtStartTo"]["from_ref"] is True
+    assert "from_ref" not in by_name["limit"]

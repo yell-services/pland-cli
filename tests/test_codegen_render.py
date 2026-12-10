@@ -293,9 +293,45 @@ def test_generated_command_accepts_both_spellings(flag, monkeypatch, tmp_path):
     _cli_env(monkeypatch, tmp_path)
     with respx.mock:
         route = respx.get(f"{PROD}/invoices/").mock(return_value=httpx.Response(200, json=[]))
-        result = CliRunner().invoke(main, ["invoice", "list", flag, "42"])
+        result = CliRunner().invoke(main, ["invoice", "list", flag, "X"])
     assert result.exit_code == 0, result.output
-    assert route.calls.last.request.url.params["documentNumber"] == "42"
+    assert route.calls.last.request.url.params["documentNumber"] == "X"
+
+
+def test_referenced_schemas_never_narrow_accepted_values():
+    """A resolved $ref types timestamps and booleans, but enums and numbers stay text."""
+    op = _op(query_params=[
+        {"name": "absenceType", "schema": {"type": "string", "enum": ["open", "approved"]},
+         "from_ref": True},
+        {"name": "documentNumber", "schema": {"type": "integer"}, "from_ref": True},
+        {"name": "wasRead", "schema": {"type": "boolean"}, "from_ref": True},
+        {"name": "status", "schema": {"type": "string", "enum": ["a", "b"]}},
+    ])
+    lines = {line.split('"')[1]: line for line in render_command(op).splitlines()
+             if line.startswith("@click.option(")}
+
+    assert "type=" not in lines["--absence-type"]
+    assert 'help="Allowed: open, approved."' in lines["--absence-type"]
+    assert "type=" not in lines["--document-number"]
+    assert "type=bool" in lines["--was-read"]
+    assert 'type=click.Choice(["a", "b"])' in lines["--status"]  # inline enums as in 0.7.2
+
+
+@pytest.mark.parametrize("args, name, value", [
+    (["absences", "list", "--absence-type", "pending-review"], "absenceType", "pending-review"),
+    (["invoice", "list", "--document-number", "RE-1"], "documentNumber", "RE-1"),
+])
+def test_referenced_filters_send_values_outside_the_spec_unchanged(
+        args, name, value, monkeypatch, tmp_path):
+    from pland_cli.cli import main
+
+    _cli_env(monkeypatch, tmp_path)
+    with respx.mock:
+        route = respx.get(url__startswith=f"{PROD}/{args[0]}").mock(
+            return_value=httpx.Response(200, json=[]))
+        result = CliRunner().invoke(main, args)
+    assert result.exit_code == 0, result.output
+    assert route.calls.last.request.url.params[name] == value
 
 
 def test_help_shows_the_kebab_form_first():

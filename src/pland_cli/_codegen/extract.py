@@ -44,9 +44,7 @@ def extract_operations(spec: dict) -> list[Operation]:
             opid = op.get("operationId", "")
             params = op.get("parameters", [])
             path_params = [p for p in params if p.get("in") == "path"]
-            # Filters such as from/dtStartTo point to an integer schema via $ref.
-            query_params = [{**p, "schema": _deref(p.get("schema") or {}, spec)}
-                            for p in params if p.get("in") == "query"]
+            query_params = [_query_param(p, spec) for p in params if p.get("in") == "query"]
             content = (op.get("requestBody") or {}).get("content", {})
             resp_cts = {
                 ct
@@ -91,6 +89,17 @@ def _deref(schema: dict, spec: dict) -> dict:
             return {}
         schema = node
     return schema
+
+
+def _query_param(param: dict, spec: dict) -> dict:
+    """The parameter with a ``$ref`` schema resolved and flagged ``from_ref``.
+
+    Filters such as from/dtStartTo point to an integer timestamp schema via $ref.
+    """
+    schema = param.get("schema") or {}
+    if "$ref" not in schema:
+        return param
+    return {**param, "schema": _deref(schema, spec), "from_ref": True}
 
 
 def _merged(schema: dict, spec: dict, depth: int = 0) -> tuple[dict, list[str]]:
