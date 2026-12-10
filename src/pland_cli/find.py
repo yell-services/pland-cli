@@ -1,0 +1,163 @@
+"""pland find: keyword search over every generated and enriched command."""
+from __future__ import annotations
+
+import re
+import sys
+from dataclasses import asdict, dataclass, field
+
+import click
+
+from pland_cli._codegen.extract import extract_operations
+from pland_cli._codegen.groups import GROUP_ALIASES, GROUP_HELP
+from pland_cli._codegen.security import risk_of
+from pland_cli._codegen.spec import load_spec
+from pland_cli.utils import output as out_mod
+
+# German domain words (normalized: lowercase, umlauts folded, no separators)
+# -> the English tokens the API, the command names and the summaries use.
+SYNONYMS: dict[str, list[str]] = {
+    "lohn": ["salary", "salaries", "wage", "payroll"],
+    "lohndaten": ["contract", "version", "payroll"],
+    "urlaub": ["vacation", "leave", "absence"],
+    "urlaubskonto": ["leave", "vacation", "account"],
+    "rechnung": ["invoice"],
+    "gutschrift": ["credit"],
+    "mahnung": ["reminder"],
+    "storno": ["cancel"],
+    "stornieren": ["cancel", "storno"],
+    "angebot": ["offer"],
+    "objekt": ["object"],
+    "mitarbeiter": ["user", "employee"],
+    "einsatz": ["job"],
+    "tour": ["wrapper", "wrappers"],
+    "zeiterfassung": ["time", "tracking", "timetracking"],
+    "stundenzettel": ["timesheet", "time", "tracking", "timetracking"],
+    "abwesenheit": ["absence"],
+    "formular": ["form"],
+    "nummernkreis": ["number", "range"],
+    "lastschrift": ["direct", "debit", "mandate"],
+    "erechnung": ["einvoice", "xrechnung", "zugferd"],
+    "kunde": ["customer"],
+    "auftrag": ["assignment"],
+    "zuschlag": ["surcharge"],
+}
+
+_UMLAUTS = str.maketrans({"ä": "ae", "ö": "oe", "ü": "ue", "ß": "ss"})
+_CAMEL = re.compile(r"(?<=[a-z0-9])(?=[A-Z])")
+_NON_WORD = re.compile(r"[^a-z0-9]+")
+_MIN_PREFIX = 3  # shorter terms ("e" of e-rechnung) match whole tokens only
+
+
+@dataclass
+class Entry:
+    group: str
+    command: str
+    summary: str
+    method: str
+    path: str
+    risk: str
+    source: str
+    # description, parameter names, group help and aliases: weight 1, never printed
+    keywords: str = field(default="", repr=False)
+
+
+def _words(text: str) -> list[str]:
+    return [w for w in _NON_WORD.split(text.lower().translate(_UMLAUTS)) if w]
+
+
+def normalize(text: str) -> list[str]:
+    """Lowercase tokens, umlauts folded, split on camelCase, -, /, _ and whitespace."""
+    return _words(_CAMEL.sub(" ", text))
+
+
+def _tokens(text: str) -> set[str]:
+    # whole words too, so XRechnung, ZUGFeRD and eInvoiceConfigs also match unsplit
+    return set(normalize(text)) | set(_words(text))
+
+
+def _terms(word: str) -> set[str]:
+    parts = normalize(word)
+    terms = {*parts, "".join(parts)}
+    for term in list(terms):
+        terms.update(SYNONYMS.get(term, []))
+    return terms - {""}
+
+
+def _matches(term: str, tokens: set[str]) -> bool:
+    if term in tokens:
+        return True
+    return len(term) >= _MIN_PREFIX and any(t.startswith(term) for t in tokens)
+
+
+def search(entries: list[Entry], words: list[str], limit: int = 15) -> list[Entry]:
+    """Entries ranked by matched terms: name 3, summary 2, path and keywords 1 each."""
+    terms: set[str] = set().union(*(_terms(w) for w in words))
+    scored = []
+    for e in entries:
+        fields = ((3, _tokens(f"{e.group} {e.command}")), (2, _tokens(e.summary)),
+                  (1, _tokens(f"{e.path} {e.keywords}")))
+        score = sum(w for t in terms for w, toks in fields if _matches(t, toks))
+        if score:
+            scored.append((-score, e.group, e.command, e))
+    scored.sort(key=lambda s: s[:3])
+    return [s[3] for s in scored[:limit]]
+
+
+def _group_keywords() -> dict[str, str]:
+    aliases: dict[str, list[str]] = {}
+    for alias, group in GROUP_ALIASES.items():
+        aliases.setdefault(group, []).append(alias)
+    return {g: " ".join([help_, *aliases.get(g, [])]) for g, help_ in GROUP_HELP.items()}
+
+
+def build_entries(root: click.Group) -> list[Entry]:
+    """Every operation of the spec, then the enriched commands of the Click tree."""
+    from pland_cli.enrichment.registry import OVERRIDES
+
+    spec = load_spec()
+    group_kw = _group_keywords()
+    entries = []
+    for op in extract_operations(spec):
+        description = spec["paths"][op.path][op.method].get("description") or ""
+        params = " ".join(p["name"] for p in op.path_params + op.query_params)
+        entries.append(Entry(
+            op.group, op.command, op.summary, op.method, op.path,
+            risk_of(op.method, op.path, op.tag), op.source,
+            f"{description} {params} {group_kw.get(op.group, '')}",
+        ))
+    for group, command, _new in OVERRIDES:
+        grp = root.commands.get(group)
+        cmd = grp.commands.get(command) if isinstance(grp, click.Group) else None
+        if cmd is None:
+            continue
+        summary, _, rest = (cmd.help or "").strip().partition("\n")
+        options = " ".join(p.name or "" for p in cmd.params if not getattr(p, "hidden", False))
+        # Enriched commands gate nothing themselves, except batch run, which gates
+        # by the operations in its file.
+        risk = "varies" if any("--confirm" in p.opts for p in cmd.params) else "free"
+        entries.append(Entry(group, command, summary, "", "", risk, "enriched",
+                             f"{rest} {options} {group_kw.get(group, '')}"))
+    return entries
+
+
+def format_line(e: Entry) -> str:
+    return f"pland {e.group} {e.command} — {e.summary} [{e.risk}] ({e.source})"
+
+
+@click.command("find")
+@click.argument("WORDS", nargs=-1, required=True)
+@click.pass_context
+def find_cmd(ctx: click.Context, words: tuple[str, ...]) -> None:
+    """Find commands by keyword, German domain words included (Lohn, Rechnung, Urlaub)."""
+    from pland_cli.cli import main as _root
+
+    out_mod.set_json(ctx.obj.get("as_json", False))
+    hits = search(build_entries(_root), list(words))
+    if not hits:
+        print("No command matches. Try other words, or see the groups with pland --help.",
+              file=sys.stderr)
+    if out_mod.USE_JSON or out_mod.FIELDS:
+        out_mod.out([{k: v for k, v in asdict(e).items() if k != "keywords"} for e in hits])
+    else:
+        for e in hits:
+            click.echo(format_line(e))

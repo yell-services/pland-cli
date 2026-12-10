@@ -1,13 +1,23 @@
 import click
+import pytest
 from click.testing import CliRunner
 
 from pland_cli.enrichment.registry import _REGISTRY, OVERRIDES, apply_enrichment, enrich
 
 
-def test_enrich_replaces_generated_command():
+@pytest.fixture
+def empty_registry():
+    """An empty registry for one test; the real enrichments come back after it (find reads them)."""
+    saved = ({g: dict(c) for g, c in _REGISTRY.items()}, list(OVERRIDES))
     _REGISTRY.clear()
     OVERRIDES.clear()
+    yield
+    _REGISTRY.clear()
+    _REGISTRY.update(saved[0])
+    OVERRIDES[:] = saved[1]
 
+
+def test_enrich_replaces_generated_command(empty_registry):
     @enrich("demo", "list")
     @click.command()
     def custom_list():
@@ -24,10 +34,7 @@ def test_enrich_replaces_generated_command():
     assert ("demo", "list", False) in OVERRIDES
 
 
-def test_enrich_new_adds_command():
-    _REGISTRY.clear()
-    OVERRIDES.clear()
-
+def test_enrich_new_adds_command(empty_registry):
     @enrich("demo", "report", new=True)
     @click.command()
     def report():
@@ -40,10 +47,7 @@ def test_enrich_new_adds_command():
     assert ("demo", "report", True) in OVERRIDES
 
 
-def test_apply_enrichment_marks_short_help():
-    _REGISTRY.clear()
-    OVERRIDES.clear()
-
+def test_apply_enrichment_marks_short_help(empty_registry):
     @enrich("demo", "report", new=True)
     @click.command()
     def report():
@@ -54,10 +58,7 @@ def test_apply_enrichment_marks_short_help():
     assert group.commands["report"].short_help == "(enriched) Does something useful."
 
 
-def test_mark_enriched_is_idempotent():
-    _REGISTRY.clear()
-    OVERRIDES.clear()
-
+def test_mark_enriched_is_idempotent(empty_registry):
     @enrich("demo", "report", new=True)
     @click.command()
     def report():

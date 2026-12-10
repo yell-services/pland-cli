@@ -4,6 +4,7 @@ import click
 
 from pland_cli._codegen.extract import extract_operations
 from pland_cli._codegen.spec import load_spec
+from pland_cli.find import find_cmd
 from pland_cli.utils import output as out_mod
 
 
@@ -55,3 +56,4 @@ def describe_cmd(ctx: click.Context, group: str, command: str) -> None:
 def register_meta(root: click.Group) -> None:
     root.add_command(schema_cmd)
     root.add_command(describe_cmd)
+    root.add_command(find_cmd)
