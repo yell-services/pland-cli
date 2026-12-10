@@ -1,6 +1,6 @@
 import pytest
 
-from pland_cli._codegen.security import classify, draftable_for
+from pland_cli._codegen.security import classify, draftable_for, risk_of
 
 
 @pytest.mark.parametrize("method,path,tag,expected", [
@@ -84,9 +84,19 @@ from pland_cli._codegen.security import classify, draftable_for
     ("post", "/absences/{id}/recalculatePaidTime/", "Absences", "critical"),
     ("post", "/salaries/lockMany/", "Salary", "critical"),
     ("patch", "/timetracking/{id}/", "Time Tracking", "critical"),
+    # The dashboard's real delete-all banking route is a GET; risk_of() hands
+    # GETs with a delete segment to classify().
+    ("get", "/integrations/banking/deleteAllBankingIntegrations", "Banking", "critical"),
 ])
 def test_classify(method, path, tag, expected):
     assert classify(method, path, tag) == expected
+
+def test_risk_of_frees_reads_unless_they_delete():
+    assert risk_of("get", "/salaries/{id}", "Salary") == "free"
+    assert risk_of("get", "/integrations/banking/deleteAllBankingIntegrations",
+                   "Banking") == "critical"
+    assert risk_of("delete", "/salaries/{id}", "Salary") == "critical"
+
 
 def test_draftable_only_for_draftable_deletes():
     assert draftable_for("delete", "/invoices/{id}", "Invoice") == "Invoice"

@@ -196,6 +196,19 @@ def classify(method: str, path: str, tag: str) -> str:
     return "confirm"
 
 
+def risk_of(method: str, path: str, tag: str) -> str:
+    """The tier a generated command and a batch entry enforce.
+
+    classify() reasons about writes and would fall through to its confirm
+    fail-safe for reads, so a GET is free — unless a path segment names a
+    deletion: pland's dashboard deletes every banking integration with a GET.
+    """
+    if method.lower() == "get" and not any(
+            seg.lower().startswith("delete") for seg in path.split("/")):
+        return "free"
+    return classify(method, path, tag)
+
+
 def draftable_for(method: str, path: str, tag: str) -> str | None:
     """Tag key for the draft lookup when this is a DELETE on a draftable
     resource; None otherwise."""

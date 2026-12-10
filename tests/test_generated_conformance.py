@@ -75,7 +75,7 @@ def test_confirmation_flags_only_where_there_is_a_gate():
     too: a gated command missing --confirm cannot be run by a caller without a
     TTY at all.
     """
-    from pland_cli._codegen.security import classify
+    from pland_cli._codegen.security import risk_of
 
     seen = 0
     for m in pkgutil.iter_modules(commands_pkg.__path__):
@@ -92,7 +92,7 @@ def test_confirmation_flags_only_where_there_is_a_gate():
     ops = extract_operations(load_spec())
     expected = sum(
         1 for op in ops
-        if op.method != "get" and classify(op.method, op.path, op.tag) in ("confirm", "critical")
+        if risk_of(op.method, op.path, op.tag) in ("confirm", "critical")
     )
     assert seen == expected, f"{seen} commands carry the flags, {expected} operations are gated"
 

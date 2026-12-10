@@ -5,7 +5,7 @@ import keyword
 import re
 
 from pland_cli._codegen.extract import Operation
-from pland_cli._codegen.security import classify, draftable_for
+from pland_cli._codegen.security import draftable_for, risk_of
 
 _PYTYPE = {"integer": "int", "number": "float", "boolean": "bool"}
 
@@ -34,9 +34,10 @@ def _path_ident(name: str) -> str:
 
 
 def render_command(op: Operation) -> str:
-    # GET is always read-only -> free (classify() only reasons about write ops
-    # and would fall through to its confirm fail-safe for reads).
-    risk = "free" if op.method == "get" else classify(op.method, op.path, op.tag)
+    risk = risk_of(op.method, op.path, op.tag)
+    # A gated GET (one that deletes) is handled like a write: --dry-run and the gate.
+    gated = risk in ("confirm", "critical")
+    writes = op.method != "get" or gated
     marker = {"confirm": "🟡 ", "critical": "🔴 "}.get(risk, "")
     if marker:
         short = json.dumps((marker + (op.summary or ""))[:100], ensure_ascii=False)
@@ -52,8 +53,14 @@ def render_command(op: Operation) -> str:
         lines.append(f'@click.argument("{arg.upper()}")')
         sig_params.append(_path_ident(arg))
 
+    path_idents = set(sig_params)
+    query_idents: dict[str, str] = {}
     for p in op.query_params:
         opt = p["name"]
+        # A query parameter may share its name with a path parameter
+        # (DELETE /emailAccounts/{id}/signature): the CLI keeps ID and --id,
+        # the Python names have to differ.
+        query_idents[opt] = _ident(opt) + ("_query" if _ident(opt) in path_idents else "")
         flag = "--" + opt.replace("_", "-")
         schema = p.get("schema", {})
         # json.dumps emits the literal including quotes and escapes " properly —
@@ -66,9 +73,9 @@ def render_command(op: Operation) -> str:
         elif schema.get("type") in _PYTYPE:
             extra = f", type={_PYTYPE[schema['type']]}"
         lines.append(
-            f'@click.option("{flag}", "{_ident(opt)}", default=None{extra}, help={help_txt})'
+            f'@click.option("{flag}", "{query_idents[opt]}", default=None{extra}, help={help_txt})'
         )
-        sig_params.append(_ident(opt))
+        sig_params.append(query_idents[opt])
 
     if op.is_multipart:
         lines.append('@click.option("--file", "file_", type=click.Path(exists=True), help="File (multipart).")')
@@ -83,8 +90,7 @@ def render_command(op: Operation) -> str:
 
     # Every write gets --dry-run; a free one has no gate to clear, so --yes and
     # --confirm would only be flags that do nothing.
-    gated = risk in ("confirm", "critical")
-    if op.method != "get":
+    if writes:
         lines.append('@click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")')
         sig_params.append("dry_run")
     if gated:
@@ -93,7 +99,7 @@ def render_command(op: Operation) -> str:
         lines.append('@click.option("--confirm", "confirm_token", metavar="TOKEN", help="Pass the confirmation token instead of typing it at a terminal. For a caller without a TTY that has the user\'s explicit go; the token still has to match.")')
         sig_params.append("confirm_token")
 
-    is_list_get = op.method == "get" and not op.path_params and not op.returns_binary
+    is_list_get = not writes and not op.path_params and not op.returns_binary
     if is_list_get:
         lines.append('@click.option("--all", "fetch_all", is_flag=True, help="Paginate through all pages.")')
         sig_params.append("fetch_all")
@@ -107,7 +113,7 @@ def render_command(op: Operation) -> str:
     lines.append(f"def {fn}({arglist}):")
     lines.append(f'    """{op.summary}"""')
     lines.append("    from pland_cli._codegen.runtime import run_operation")
-    qp = "{" + ", ".join(f'"{p["name"]}": {_ident(p["name"])}' for p in op.query_params) + "}"
+    qp = "{" + ", ".join(f'"{name}": {ident}' for name, ident in query_idents.items()) + "}"
     path_expr = '"' + op.path + '"'
     for p in op.path_params:
         path_expr = path_expr.replace("{" + p["name"] + "}", '" + ' + _path_ident(p["name"]) + ' + "')
@@ -118,7 +124,7 @@ def render_command(op: Operation) -> str:
     body_arg = "data" if op.has_json_body else "None"
     file_arg = "file_" if op.is_multipart else "None"
     out_arg = "output" if op.returns_binary else "None"
-    dry_arg = "dry_run" if op.method != "get" else "False"
+    dry_arg = "dry_run" if writes else "False"
     yes_arg = "assume_yes" if gated else "False"
     token_arg = "confirm_token" if gated else "None"
     draft = draftable_for(op.method, op.path, op.tag)

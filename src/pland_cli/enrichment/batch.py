@@ -11,7 +11,7 @@ import httpx
 
 from pland_cli._codegen.extract import Operation, extract_operations
 from pland_cli._codegen.runtime import dry_run_payload, resolve_base_url
-from pland_cli._codegen.security import classify
+from pland_cli._codegen.security import risk_of
 from pland_cli._codegen.spec import load_spec
 from pland_cli.core import guard
 from pland_cli.core.client import PlandError
@@ -92,11 +92,9 @@ def resolve_entries(entries: list) -> list[ResolvedEntry]:
                 f"entry {i}: '{op.group} {op.command}' requires query parameters {required_qp}, "
                 f"which a batch entry cannot express — run it individually"
             )
-        # GET is always read-only -> free (classify() only reasons about write ops
-        # and would fall through to its confirm fail-safe for reads). Mirrors
-        # _codegen/render.py:39 exactly, so classification cannot drift between
-        # generated commands and batch.
-        risk = "free" if op.method == "get" else classify(op.method, op.path, op.tag)
+        # The same function the generator bakes into each command, so the tier
+        # cannot drift between generated commands and batch.
+        risk = risk_of(op.method, op.path, op.tag)
         data = raw.get("data")
         if data is not None and not isinstance(data, dict):
             raise click.ClickException(f"entry {i}: 'data' must be a JSON object")

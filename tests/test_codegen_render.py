@@ -203,3 +203,47 @@ def test_a_write_command_offers_the_confirm_token_flag():
 def test_a_read_command_has_no_confirm_flag():
     op = _op(method="get", path="/salaries/{id}", group="salary", command="view")
     assert '"--confirm"' not in render_command(op)
+
+
+def test_a_get_that_deletes_is_gated_like_a_write():
+    """pland's dashboard deletes every banking integration with a GET.
+
+    Rendered as free, that would be an unguarded 🔴 action behind a read-looking
+    command, so such a GET goes through classify() and gets the write gate.
+    """
+    op = _op(method="get", path="/integrations/banking/deleteAllBankingIntegrations",
+             tag="Banking", group="banking", command="delete-all-integrations")
+    code = render_command(op)
+    assert 'risk="critical"' in code and "🔴" in code
+    assert '"--dry-run"' in code and "dry_run=dry_run" in code
+    assert '"--yes"' in code and "assume_yes=assume_yes" in code
+    assert '"--confirm"' in code and "confirm_token=confirm_token" in code
+    assert '"--all"' not in code
+
+
+def test_path_and_query_parameter_of_the_same_name_both_reach_the_request(monkeypatch):
+    """DELETE /emailAccounts/{id}/signature: account id in the path, signature id as ?id=.
+
+    The CLI keeps argument ID and option --id; the two need distinct Python names.
+    """
+    import click
+    from click.testing import CliRunner
+
+    from pland_cli._codegen import runtime
+
+    op = _op(method="delete", path="/emailAccounts/{id}/signature", tag="Email Accounts",
+             group="email-accounts", command="delete-signature",
+             path_params=[{"name": "id"}],
+             query_params=[{"name": "id", "schema": {"type": "string"}}])
+    code = render_command(op)
+    assert '@click.argument("ID")' in code and '@click.option("--id"' in code
+
+    namespace = {"click": click}
+    exec(f'@click.group("g")\ndef {_group_var(op.group)}():\n    pass\n' + code, namespace)
+    seen = {}
+    monkeypatch.setattr(runtime, "run_operation", lambda ctx, **kw: seen.update(kw))
+    result = CliRunner().invoke(namespace[_group_var(op.group)],
+                                ["delete-signature", "ACCOUNT", "--id", "SIGNATURE"])
+    assert result.exit_code == 0, result.output
+    assert seen["path"] == "/emailAccounts/ACCOUNT/signature"
+    assert seen["query"] == {"id": "SIGNATURE"}
