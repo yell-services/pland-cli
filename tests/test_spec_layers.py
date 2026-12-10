@@ -1,7 +1,8 @@
 import pytest
+import yaml
 
 from pland_cli._codegen.extract import extract_operations
-from pland_cli._codegen.spec import apply_overlay, load_spec, merge_layers
+from pland_cli._codegen.spec import LOADER, apply_overlay, load_spec, merge_layers
 
 
 def _q(name):
@@ -120,3 +121,7 @@ def test_real_spec_tags_every_operation():
     # legacy definitions with a path fix (trailing slash) keep their tier
     assert by_key[("get", "/invoiceReminders/templates/")].source == "legacy"
     assert by_key[("post", "/invoiceReminders/templates/")].source == "legacy"
+
+
+def test_spec_parses_with_libyaml_when_available():
+    assert LOADER is (yaml.CSafeLoader if yaml.__with_libyaml__ else yaml.SafeLoader)

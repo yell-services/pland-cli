@@ -6,6 +6,8 @@ from pathlib import Path
 import yaml
 
 _METHODS = ("get", "post", "put", "patch", "delete")
+# libyaml parses the spec layers ~5x faster than the pure-Python loader, same dicts
+LOADER = getattr(yaml, "CSafeLoader", yaml.SafeLoader)
 
 
 def _read(name: str) -> str | None:
@@ -155,7 +157,7 @@ def load_layers() -> dict:
             raise FileNotFoundError(
                 f"{name} not found — neither as a package resource nor at the repo root."
             )
-        layers.append(yaml.safe_load(raw))
+        layers.append(yaml.load(raw, Loader=LOADER))
     return merge_layers(*layers)
 
 
@@ -166,7 +168,7 @@ def load_spec(path: Path | None = None) -> dict:
     comparing against a single untouched file.
     """
     if path is not None:
-        return yaml.safe_load(Path(path).read_text(encoding="utf-8"))
+        return yaml.load(Path(path).read_text(encoding="utf-8"), Loader=LOADER)
     spec = load_layers()
     overlay = _read("openapi.overlay.yaml")
-    return apply_overlay(spec, yaml.safe_load(overlay)) if overlay else spec
+    return apply_overlay(spec, yaml.load(overlay, Loader=LOADER)) if overlay else spec
