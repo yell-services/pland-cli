@@ -39,7 +39,7 @@ pland users active
 
 ## Source tiers
 
-Each API command has a source: `documented` (74 operations, pland's current docs), `legacy` (404, documented by pland until 2026-11, still served), `discovered` (534, inferred from the pland dashboard and verified live on a date — their writes were never executed live, dry-run first), `enriched` (10 hand-written commands, prefer them).
+Each API command has a source: `documented` (74 operations, pland's current docs), `legacy` (404, documented by pland until 2026-11, still served), `discovered` (534, undocumented and verified live on a date, mostly the routes the pland dashboard calls — their writes were never executed live: dry-run first, ask before the first real call, never send a real write to learn a field name), `enriched` (10 hand-written commands, prefer them).
 
 ## Enriched commands (prefer over the generic ones)
 
@@ -59,5 +59,5 @@ pland --json pay-types wage <id>
 - Timestamps are Unix milliseconds.
 - Server-side `from`/`to` and `objectId` filters are unreliable — use the enriched commands (client-side filtered) instead.
 - For writes (POST/PATCH/PUT/DELETE), preview with `--dry-run` first, then run without the flag. It sends nothing and prints `{"dry_run": true, "method", "url", "path", "params", "body"}`; check `url` against the profile you meant. Reads have no `--dry-run`.
-- Writes are tiered free / 🟡 confirm / 🔴 critical (typed token; `--yes` does not clear it). 🔴 includes payroll, payroll data versions, vacation accounts, number ranges, signatures, company-wide settings and pland's own billing.
-- Errors are `{"ok": false, "error": {"status", "title", "detail"}}` on stderr; pland's title is always "There was an error :/", the cause is in `detail`. CLI-side errors have `"status": null`.
+- Writes are tiered free / 🟡 confirm / 🔴 critical (typed token; `--yes` does not clear it). 🔴 includes payroll, payroll data versions, vacation accounts, number ranges, signatures, company-wide settings, invoice corrections, pland's own billing, demo data and the customer's public token links (`/client/forms`, `/client/sign`, offer accept/decline); three GETs that act are gated too (`banking delete-all-integrations`, `client accept-offer`, `client decline-offer`).
+- Errors are `{"ok": false, "error": {"status", "title", "detail"}}` on stderr. API errors: pland's title is always "There was an error :/", the cause is in `detail`. CLI-side errors have `"status": null`, the message in `title` and `detail` empty or a hint; `describe`/`schema` with an unknown name answer `"status": 404`, exit 2.

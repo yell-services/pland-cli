@@ -79,7 +79,7 @@ Every API command carries its source, shown by `find`, `describe` and `--help`:
 |---|---:|---|
 | `documented` | 74 | in pland's current API docs |
 | `legacy` | 404 | documented by pland until 2026-11, still served |
-| `discovered` | 534 | inferred from the pland dashboard, route verified live on a given date; its writes were never executed live, so dry-run first |
+| `discovered` | 534 | undocumented, route verified live on a given date (mostly the routes the pland dashboard calls); its writes were never executed live, so dry-run first and ask before the first real call |
 | `enriched` | 10 commands | hand-written workarounds (below); prefer them |
 
 ### Enriched Commands (statt der generischen nutzen)
@@ -136,14 +136,16 @@ Schreibende Operationen sind nach Risiko gestuft: 🟢 frei · 🟡 Bestätigung
 vor versehentlichem Löschen durch Agenten. Jede Schreiboperation wird in
 `~/.local/state/pland/audit.jsonl` protokolliert.
 
-Of the 640 write operations, 158 are 🔴, 268 🟡 and 214 free. Besides payroll
+Of the 640 write operations, 159 are 🔴, 267 🟡 and 214 free. Besides payroll
 releases, time tracking approvals, deleting employees, mass deletions, account
 changes and invoice cancels, 🔴 covers payroll data versions, vacation accounts,
 entitlements and leave notices, number ranges, signatures, company-wide settings,
-e-invoice configurations, pland's own billing, seats and support area, payroll
-export configs and Paula agents. A bulk variant sits one tier above its
-single-item command, mailing a document or copying a template is at least 🟡, and
-a GET that deletes (`banking delete-all-integrations`) is gated like a write.
+e-invoice configurations, invoice corrections, pland's own billing, seats and
+support area, payroll export configs, Paula agents, demo data and the customer's
+public token links (`/client/forms`, `/client/sign`, offer accept/decline). A bulk
+variant sits one tier above its single-item command, mailing a document or copying
+a template is at least 🟡, and a GET that acts is gated like a write:
+`banking delete-all-integrations`, `client accept-offer` and `client decline-offer`.
 
 > **Gegen einen gekaperten Agenten** mit gültigem Key kann die CLI nicht hart
 > schützen (er könnte die API direkt ansprechen). Erzeuge den API-Key daher von
@@ -152,8 +154,8 @@ a GET that deletes (`banking delete-all-integrations`) is gated like a write.
 ### Dry runs
 
 Every write command takes `--dry-run`: the 640 generated POST/PATCH/PUT/DELETE
-commands, `documents upload`, `batch run`, and the one gated GET
-(`banking delete-all-integrations`).
+commands, `documents upload`, `batch run`, and the three gated GETs
+(`banking delete-all-integrations`, `client accept-offer`, `client decline-offer`).
 The request is built in full and then not sent: no risk gate, no API key needed,
 nothing reaches the network.
 

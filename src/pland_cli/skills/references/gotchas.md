@@ -221,27 +221,40 @@ Do not conclude from a missing collection route that a type is unreachable —
 check the documents it is generated from first. Verified 2026-08-15: all 11
 assignment confirmations in the company were found this way, from 221 offers.
 
-## Discovered commands: inferred, and their writes never ran
-About half the commands (source `discovered`) come from the routes the pland
-dashboard calls. Each route was confirmed live with a GET or the non-existent
-method `PROBE`, which never runs a handler, on the date `describe` shows as
-`verified`. Names, descriptions and body fields are read from the dashboard code,
-and **no discovered write has ever been executed**. Dry-run first, compare the
-body with `describe`, and let a 400 tell you a field name rather than guessing on
-live data.
+## Discovered commands: undocumented, and their writes never ran
+About half the commands (source `discovered`) are undocumented routes. Most come
+from the routes the pland dashboard calls, a few GETs from probing the API. Each
+route was confirmed live with a GET or the non-existent method `PROBE`, which
+never runs a handler, on the date `describe` shows as `verified`. Names,
+descriptions and body fields of the dashboard routes are read from the dashboard
+code, and **no discovered write has ever been executed**. Learn the body from
+`describe`, `pland schema <Name>` and `--dry-run`, never from a real call: a 400
+that names a missing field means the write was sent, and had the body been valid
+it would have run on the company's real data. A discovered write needs the
+user's explicit go-ahead like any other write.
 
 ## Jobs v2: the `job` wrapper
 `jobs patch` (`PATCH /jobs/{id}/v2`) wants the job fields inside `job`, with the
 edit options (`userIds`, `type`, `splitDate`, `exDate`, `changedFrom`,
 `changedTo`, `unset`) next to it. Inside `job`, **`targetTime` (seconds, at most
-86400) and `iCalendar` are required** — neither `--help` nor `describe` shows
-that. `iCalendar` is the recurrence (`ICalendarStruct`: `frequency`, `interval`,
-`dtstart`/`dtend` in epoch ms, `byDay`, …). A 4 h weekly job on Mondays:
+86400) and `iCalendar` are required** — `describe` lists `job` but not what is
+required inside it. `iCalendar` is the recurrence of the whole series
+(`ICalendarStruct`: `frequency`, `interval`, `dtstart`/`dtend` in epoch ms,
+`byDay`, …), so whatever you send replaces it. **Read the job first and send its
+current `iCalendar` back unchanged**, and its user in `userIds`, unless the user
+means to change the schedule or the assignment. Changing only the target time to
+4 h:
 
 ```
-pland jobs patch <JOB_ID> --data '{"job": {"targetTime": 14400, "iCalendar": {"frequency": "WEEKLY", "interval": 1, "dtstart": "<EPOCH_MS>", "byDay": ["MO"]}}, "userIds": ["<USER_ID>"], "type": "FUTURE"}' --dry-run
+pland --json jobs view <JOB_ID> --fields targetTime,iCalendar,userId
+#   -> {"targetTime": 7200, "iCalendar": {…}, "userId": "<USER_ID>"}
+pland jobs patch <JOB_ID> --data '{"job": {"targetTime": 14400, "iCalendar": {"frequency": "WEEKLY", "interval": 1, "dtstart": 1793865600000, "byDay": ["MO"]}}, "userIds": ["<USER_ID>"], "type": "FUTURE"}' --dry-run
 ```
 
+Put in the `iCalendar` object exactly as the read returned it, every key
+included; the one above only shows the shape. Written by hand, `dtstart` is a
+number (epoch ms), not a quoted string; pland returns it as a digit string and
+accepts that back unchanged.
 `userIds` replaces the assigned users; leaving it out unassigns all of them.
 `type` FUTURE (the default) can split a recurring series, THIS detaches one
 occurrence. `--update-team true` (a query parameter, not a body field) applies
@@ -289,14 +302,21 @@ Reads ask for no confirmation, but some GETs do more than read:
 - `templates download` with `--send-copy-to-email` also mails a copy of the
   filled document (what value the option takes is unverified).
 
-`banking delete-all-integrations` is a GET too, and it deletes every bank
-connection: it is gated as 🔴.
+Three GETs act and are gated as 🔴: `banking delete-all-integrations` deletes
+every bank connection, and `client accept-offer` / `client decline-offer` accept
+or decline an offer on the customer's behalf (the customer's token link, with
+the offer id and the customer's ZIP code).
 
-## Error messages: the title says nothing
-pland's error `message` is always "There was an error :/". The cause is in
-`errors[].message`, which the CLI puts into `error.detail` (pland's full body is
-under `error.raw`). Errors the CLI raises itself (no API key, unknown option,
-missing argument, refused confirmation) have `"status": null`.
+## Error messages: where the cause is
+API errors: pland's error `message` is always "There was an error :/". The cause
+is in `errors[].message`, which the CLI puts into `error.detail` (pland's full
+body is under `error.raw`).
+
+Errors the CLI raises itself (no API key, unknown option, missing argument,
+refused confirmation) have `"status": null` and the message in `error.title`;
+`error.detail` is empty or a hint such as "Try 'pland … --help'". `describe` and
+`schema` with an unknown name answer `"status": 404`, exit 2, with the name in
+`detail`.
 
 ## Schutzlayer für Schreibvorgänge
 DELETE/PATCH auf kritische Daten sind 🟡/🔴 markiert und verlangen Bestätigung.

@@ -29,10 +29,11 @@ export PLAND_API_KEY="<id>:<secret>"   # oder: pland auth set-key
 
 ## Source tiers
 `find`/`describe` show `source`, `--help` a `Source:` line: `documented` (pland's current
-docs), `legacy` (documented by pland until 2026-11, still served), `discovered` (inferred
-from the pland dashboard, route confirmed live on the `verified` date — its writes were
-never executed live, so dry-run first and check the body), `enriched` (hand-written, prefer
-it).
+docs), `legacy` (documented by pland until 2026-11, still served), `discovered`
+(undocumented, route confirmed live on the `verified` date, mostly from the pland
+dashboard — its writes were never executed live: dry-run first, check the body against
+`describe`, ask the user before the first real call, never send a real write to learn a
+field name), `enriched` (hand-written, prefer it).
 
 New in 0.8.0: payroll data versions (`users get-past-contract-versions`), vacation account
 (`users get-leave-account`), number ranges (`company list-number-ranges`), e-invoice,
@@ -53,10 +54,12 @@ Commands sind nach Risiko markiert: 🟡 (confirm) und 🔴 (critical) im `--hel
   vorher ausdrücklich einholen. Im Zweifel den User selbst bestätigen lassen.
 - Also 🔴 since 0.8.0: payroll data versions, vacation account, entitlements and leave
   notices (sending one is 🟡), number ranges, signatures, company-wide settings, e-invoice
-  configurations, pland's own billing, seats and support area, payroll export configs,
-  Paula agents. Bulk variants sit one tier above their single-item command. A GET can be
-  gated too: `banking delete-all-integrations` is 🔴.
-- A free write accepts `--yes` and ignores it.
+  configurations, invoice corrections, pland's own billing, seats and support area,
+  payroll export configs, Paula agents, demo data, the customer's public token links
+  (`/client/forms`, `/client/sign`, offer accept/decline). Bulk variants sit one tier above
+  their single-item command. GETs can be gated too: `banking delete-all-integrations`,
+  `client accept-offer` and `client decline-offer` are 🔴.
+- A free write accepts `--yes` and ignores it; that is no reason to pass it.
 - Vor jedem Schreiben erst `--dry-run` zeigen, dann fragen.
 - **Viele Schreibvorgänge:** `pland batch run --file ops.json` bündelt sie hinter
   **einer** Rückfrage (Stufe = höchstes Risiko in der Datei). Erst `--dry-run`
@@ -76,7 +79,9 @@ Commands sind nach Risiko markiert: 🟡 (confirm) und 🔴 (critical) im `--hel
 - `objectId` bei Invoices ignoriert → `pland invoice drafts --object-id <id>`.
 - Dokumente: `pland documents upload <pdf> --kind faktura|regular`.
 - `jobs patch` wraps job fields in `"job"`; `userIds` replaces the assigned users (leaving
-  it out unassigns all). Inside `job`, `targetTime` (seconds) and `iCalendar` are required.
+  it out unassigns all). Inside `job`, `targetTime` (seconds) and `iCalendar` are required,
+  and `iCalendar` replaces the series' recurrence: read the job first (`pland jobs view
+  <ID>`) and send its current `iCalendar` and user back unless they are meant to change.
 - Leave routes answer 409 while the leave ledger is off; Paula routes 403 while the
   assistant is off.
 - Removed in 0.8.0: `complaints` and 21 other commands (routes no longer served).
@@ -84,8 +89,9 @@ Commands sind nach Risiko markiert: 🟡 (confirm) und 🔴 (critical) im `--hel
 ## Fehlerformat
 Errors go to stderr as `{"ok": false, "error": {"status", "title", "detail"}}`, exit ≠ 0.
 API errors (exit 1): pland's `title` is always "There was an error :/", the cause is in
-`detail`. Config, usage and guard errors: `"status": null` (exit 3 for a missing API key,
-else 2).
+`detail`. Config, usage and guard errors: `"status": null`, the message in `title`,
+`detail` empty or a hint (exit 3 for a missing API key, else 2). `describe`/`schema` with
+an unknown name: `"status": 404`, exit 2.
 
 Vollständige Referenz: `references/commands.md` (generiert) — grep it, never load it whole.
 Workflows: `references/workflows.md`. Details: `references/gotchas.md`.

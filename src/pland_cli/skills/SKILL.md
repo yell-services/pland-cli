@@ -54,9 +54,11 @@ pland auth set-key                          # oder persistent (~/.config/pland)
 
 - `documented` — in pland's current API docs.
 - `legacy` — documented by pland until 2026-11, still served.
-- `discovered` — inferred from the pland dashboard; the route was confirmed live on the
-  `verified` date, but names, descriptions and bodies are inferred. **Discovered writes were
-  never executed live:** always `--dry-run` first and check the body against `describe`.
+- `discovered` — undocumented, verified live: the route was confirmed on the `verified`
+  date (most come from the routes the pland dashboard calls, a few GETs from probing), but
+  names, descriptions and bodies are inferred. **Discovered writes were never executed
+  live:** always `--dry-run` first, check the body against `describe`, and ask the user
+  before the first real call. Never send a real write to learn a field name from the 400.
 - `enriched` — hand-written (`(enriched)` in `--help`), works around unreliable server
   behaviour. Prefer it over the generic command.
 
@@ -94,10 +96,13 @@ Commands sind nach Risiko markiert: 🟡 (confirm) und 🔴 (critical) im `--hel
   wirklich getippten.
 - **Also 🔴 since 0.8.0:** payroll data versions, vacation account, entitlements and leave
   notices (sending one is 🟡), number ranges, signatures, company-wide settings (new writes
-  under `/settings` and `/company`), e-invoice configurations, pland's own billing, seats
-  and support area, payroll export configs and Paula agents. A bulk variant sits one tier
-  above its single-item command (`absences approve` 🟡, `absences approve-many` 🔴). A GET
-  can be gated too: `banking delete-all-integrations` deletes every bank connection and is 🔴.
+  under `/settings` and `/company`), e-invoice configurations, invoice corrections, pland's
+  own billing, seats and support area, payroll export configs, Paula agents, demo data
+  (`demo activate-data`) and the customer's public token links (`/client/forms`,
+  `/client/sign`, offer accept/decline). A bulk variant sits one tier above its single-item
+  command (`absences approve` 🟡, `absences approve-many` 🔴). A GET can be gated too:
+  `banking delete-all-integrations` deletes every bank connection, `client accept-offer` /
+  `client decline-offer` act for the customer; all three are 🔴.
 - A free write accepts `--yes` and ignores it; that is no reason to pass it.
 - Vor jedem Schreiben erst `--dry-run` zeigen, dann fragen.
 - **Viele Schreibvorgänge:** `pland batch run --file ops.json` bündelt sie hinter
@@ -123,7 +128,10 @@ Commands sind nach Risiko markiert: 🟡 (confirm) und 🔴 (critical) im `--hel
 - **Dokumente:** `pland documents upload <pdf> --kind faktura|regular` — `faktura` mergt an die Rechnung.
 - **`jobs patch`** wraps the job fields in `"job"`: `{"job": {…}, "userIds": […]}`, and
   `userIds` replaces the assigned users: leaving it out unassigns all of them. Inside
-  `job`, `targetTime` (seconds) and `iCalendar` are required (example in gotchas.md).
+  `job`, `targetTime` (seconds) and `iCalendar` are required, and `iCalendar` replaces
+  the recurrence of the series: read the job first (`pland jobs view <ID>`) and send its
+  current `iCalendar` and user back unchanged unless they are meant to change (example
+  in gotchas.md).
 - **Leave routes** (`/users/{id}/leave*`, `/leaveNotices*`) answer 409 while the company's
   leave ledger is off; Paula routes answer 403 while the assistant is off. Neither is a bug.
 - **Removed in 0.8.0:** the `complaints` group and 21 other commands whose routes pland no
@@ -152,4 +160,6 @@ in JSON whenever stdout is not a terminal.
   `title` is always "There was an error :/" — the cause is in `detail` (pland's
   `errors[].message`).
 - **Config, usage and guard errors** (no API key, unknown option, missing argument, a
-  refused confirmation) have `"status": null`; exit 3 for a missing API key, else 2.
+  refused confirmation) have `"status": null` and the message in `title`; `detail` is
+  empty or a hint. Exit 3 for a missing API key, else 2.
+- **`describe` / `schema` with an unknown name:** `"status": 404`, exit 2.
