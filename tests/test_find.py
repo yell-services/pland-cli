@@ -20,6 +20,15 @@ def test_find_rechnung_stornieren():
     assert ("post", "/invoices/setToCanceled") in top
 
 
+def test_find_german_plural():
+    assert ("customers", "list") in [(e.group, e.command) for e in _top(["kunden"], 5)]
+
+
+def test_find_german_verb():
+    top = [(e.group, e.command) for e in _top(["rechnung", "versenden"], 5)]
+    assert ("invoice", "send") in top
+
+
 def test_find_urlaub_finds_absences():
     assert "absences" in {e.group for e in _top(["urlaub"], 15)}
 

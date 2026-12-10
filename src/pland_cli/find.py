@@ -13,8 +13,9 @@ from pland_cli._codegen.security import risk_of
 from pland_cli._codegen.spec import load_spec
 from pland_cli.utils import output as out_mod
 
-# German domain words (normalized: lowercase, umlauts folded, no separators)
-# -> the English tokens the API, the command names and the summaries use.
+# German domain words and verbs (normalized: lowercase, umlauts folded, no
+# separators) -> the English tokens the API, the command names and the summaries
+# use. A key also covers words it starts with (Rechnungen, Lohnabrechnung).
 SYNONYMS: dict[str, list[str]] = {
     "lohn": ["salary", "salaries", "wage", "payroll"],
     "lohndaten": ["contract", "version", "payroll"],
@@ -40,6 +41,27 @@ SYNONYMS: dict[str, list[str]] = {
     "kunde": ["customer"],
     "auftrag": ["assignment"],
     "zuschlag": ["surcharge"],
+    # compounds the prefix rule misses or sends elsewhere
+    "arbeitszeit": ["time", "tracking", "timetracking"],
+    "krank": ["sick", "absence"],
+    "stundenlohn": ["hourly", "wage"],
+    "rechnungsnummer": ["invoice", "number"],
+    # verbs -> the action words of command names
+    "senden": ["send"],
+    "versenden": ["send"],
+    "annehmen": ["accept"],
+    "ablehnen": ["decline", "reject"],
+    "genehmigen": ["approve"],
+    "freigeben": ["release", "approve"],
+    "anlegen": ["create"],
+    "erstellen": ["create"],
+    "loeschen": ["delete"],
+    "aendern": ["update"],
+    "bearbeiten": ["update"],
+    "herunterladen": ["download"],
+    "hochladen": ["upload"],
+    "archivieren": ["archive"],
+    "beantragen": ["request", "create"],
 }
 
 _UMLAUTS = str.maketrans({"ä": "ae", "ö": "oe", "ü": "ue", "ß": "ss"})
@@ -75,11 +97,19 @@ def _tokens(text: str) -> set[str]:
     return set(normalize(text)) | set(_words(text))
 
 
+def _synonyms(term: str) -> list[str]:
+    """The term's own entry, else that of the longest 4+ char key it starts with."""
+    if term in SYNONYMS:
+        return SYNONYMS[term]
+    keys = [k for k in SYNONYMS if len(k) >= 4 and term.startswith(k)]
+    return SYNONYMS[max(keys, key=len)] if keys else []
+
+
 def _terms(word: str) -> set[str]:
     parts = normalize(word)
     terms = {*parts, "".join(parts)}
     for term in list(terms):
-        terms.update(SYNONYMS.get(term, []))
+        terms.update(_synonyms(term))
     return terms - {""}
 
 
@@ -90,7 +120,11 @@ def _matches(term: str, tokens: set[str]) -> bool:
 
 
 def search(entries: list[Entry], words: list[str], limit: int = 15) -> list[Entry]:
-    """Entries ranked by matched terms: name 3, summary 2, path and keywords 1 each."""
+    """Entries ranked by matched terms: name 3, summary 2, path and keywords 1 each.
+
+    Ties go by group, then a group's list commands first (a bare noun such as
+    Kunden cannot tell list from count or delete), then command.
+    """
     terms: set[str] = set().union(*(_terms(w) for w in words))
     scored = []
     for e in entries:
@@ -98,9 +132,9 @@ def search(entries: list[Entry], words: list[str], limit: int = 15) -> list[Entr
                   (1, _tokens(f"{e.path} {e.keywords}")))
         score = sum(w for t in terms for w, toks in fields if _matches(t, toks))
         if score:
-            scored.append((-score, e.group, e.command, e))
-    scored.sort(key=lambda s: s[:3])
-    return [s[3] for s in scored[:limit]]
+            scored.append((-score, e.group, not e.command.startswith("list"), e.command, e))
+    scored.sort(key=lambda s: s[:4])
+    return [s[4] for s in scored[:limit]]
 
 
 def _group_keywords() -> dict[str, str]:
