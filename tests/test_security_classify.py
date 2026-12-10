@@ -102,6 +102,14 @@ from pland_cli._codegen.security import classify, draftable_for, risk_of
     # Export configurations shape the payroll export (DATEV Lohn).
     ("post", "/export-configs/", "Export Configs", "critical"),
     ("patch", "/export-configs/{id}", "Export Configs", "critical"),
+    # §6.4 floor: mailing a document and copying a template ask first. Rule 1
+    # would read "/pdf" into the first, rule 14 "duplicate" into the second.
+    ("post", "/forms/{id}/pdf/email", "Forms", "confirm"),
+    ("post", "/forms/templates/{id}/duplicate", "Forms", "confirm"),
+    # §6.4: a bulk variant sits one tier above its single-item counterpart.
+    ("post", "/serviceReports/setToFaktured", "ServiceReport", "critical"),
+    ("patch", "/emails/many", "Emails", "critical"),
+    ("post", "/objects/removeArticleFromAll/{id}", "Customer Objects", "critical"),
 ])
 def test_classify(method, path, tag, expected):
     assert classify(method, path, tag) == expected

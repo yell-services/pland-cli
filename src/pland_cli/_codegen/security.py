@@ -43,6 +43,7 @@ _CRITICAL_AREA_RE = re.compile(
     r"|/invoices/[^/]+/corrections(/|$)"
     r"|/absences/([^/]+/)?recalculatepaidtime$"
     r"|/paula/agents/[^/]+$"
+    r"|/objects/removearticlefromall(/|$)"
 )
 # Writes under /company that predate 0.8.0 keep their tier.
 _COMPANY_LEGACY = {
@@ -50,10 +51,13 @@ _COMPANY_LEGACY = {
     ("post", "/company/disablecustomemailsettings"), ("post", "/company/emailsettings"),
     ("patch", "/company/info"),
 }
-# Payroll writes and bulk absence actions on resources whose other writes stay lower.
+# Payroll writes, and bulk variants one tier above their single-item counterpart
+# (design §6.4), on resources whose other writes stay lower. Removing an article
+# from every object's material list sits in _CRITICAL_AREA_RE (its path has an id).
 _CRITICAL_PATHS = {
     "/salaries/lockmany", "/salaries/assigntimetracking", "/surcharges/updatepaytypes",
     "/absences/approve", "/absences/createformultipleusers",
+    "/servicereports/settofaktured", "/emails/many",
 }
 
 
@@ -86,6 +90,11 @@ def classify(method: str, path: str, tag: str) -> str:
     # Paula automations act on their own; their bulk deletes stay with rule 8.
     if (_under(bare, "/task-automations") or bare.startswith("/paula/workflows")) \
             and last != "delete":
+        return "confirm"
+
+    # §6.4 floor: mailing a document and copying a template ask first. Rule 1
+    # would read "/pdf" into .../pdf/email, rule 14 "duplicate" into a template copy.
+    if last == "email" or re.search(r"/templates/[^/]+/duplicate$", bare):
         return "confirm"
 
     # 1) Semantisch lesend trotz POST -> free

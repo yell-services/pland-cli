@@ -109,7 +109,7 @@ def _cmd_emails_generate_draft(ctx, data, dry_run, assume_yes, confirm_token, ex
         confirm_token=confirm_token,
     )
 
-@emails_group.command("update-many", short_help="🟡 Update several emails at once")
+@emails_group.command("update-many", short_help="🔴 Update several emails at once")
 @click.option("--data", default=None, help="Request body as a JSON string.")
 @click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
 @click.option("--yes", "assume_yes", is_flag=True, help="Skip the confirmation (🟡 only; 🔴 needs a terminal or --confirm).")
@@ -123,7 +123,7 @@ def _cmd_emails_update_many(ctx, data, dry_run, assume_yes, confirm_token, extra
         ctx, method='patch', path="/emails/many",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
-        risk="confirm", draftable=None, assume_yes=assume_yes,
+        risk="critical", draftable=None, assume_yes=assume_yes,
         confirm_token=confirm_token,
     )
 

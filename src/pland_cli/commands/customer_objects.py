@@ -365,7 +365,7 @@ def _cmd_customer_objects_get_last_number(ctx, fetch_all, extra_params):
         confirm_token=None,
     )
 
-@customer_objects_group.command("remove-article-from-all", short_help="🟡 Remove an article from the material lists of customer objects")
+@customer_objects_group.command("remove-article-from-all", short_help="🔴 Remove an article from the material lists of customer objects")
 @click.argument("ID")
 @click.option("--data", default=None, help="Request body as a JSON string.")
 @click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
@@ -380,7 +380,7 @@ def _cmd_customer_objects_remove_article_from_all(ctx, id, data, dry_run, assume
         ctx, method='post', path="/objects/removeArticleFromAll/" + id + "",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
-        risk="confirm", draftable=None, assume_yes=assume_yes,
+        risk="critical", draftable=None, assume_yes=assume_yes,
         confirm_token=confirm_token,
     )
 

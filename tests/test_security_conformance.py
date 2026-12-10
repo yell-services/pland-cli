@@ -26,11 +26,13 @@ def test_distribution_matches_spec():
     # trailing-slash path, where rule 14 makes it free like every create on a
     # resource root (30 -> 25 / 167 -> 163 / 122 -> 107).
     # 0.8.0: discovered routes add 345 writes (128 critical, 53 free, 164 confirm)
-    # (25 -> 153 / 163 -> 216 / 107 -> 271).
-    assert c["critical"] == 153, c
-    assert c["free"] == 216, c
+    # (25 -> 153 / 163 -> 216 / 107 -> 271). Then the 🟡 floor (a PDF mailed, a
+    # template duplicated: free -> confirm) and three bulk variants one tier above
+    # their single item (confirm -> critical): 153 -> 156 / 216 -> 214 / 271 -> 270.
+    assert c["critical"] == 156, c
+    assert c["free"] == 214, c
     # 123 -> 122: the overlay drops PATCH /company, a 🟡 the API cannot serve.
-    assert c["confirm"] == 271, c
+    assert c["confirm"] == 270, c
     # 0.8.0: four spec layers added two GETs, so only the 24 dropped writes count.
     # 0.8.0: discovered routes (295 -> 640).
     assert sum(c.values()) == 640, c

@@ -38,6 +38,15 @@ _CRITICAL = re.compile(
     re.IGNORECASE,
 )
 
+# §6.4 "🟡 at least": sending, Paula automations that act on their own,
+# template archive/copy.
+_CONFIRM_FLOOR = re.compile(
+    r".*/(send[^/]*|resend|email|compose|reply)$"
+    r"|/task-automations(/|$)|/paula/workflows"
+    r"|.*/templates/.*/(archive|copy|duplicate)$",
+    re.IGNORECASE,
+)
+
 
 # Read once per module: the merged spec takes seconds to load.
 @cache
@@ -139,3 +148,10 @@ def test_anti_goal_writes_are_critical():
         if risk != expected:
             wrong.append(f"{method.upper()} {path}: {risk} (want {expected})")
     assert not wrong
+
+
+def test_confirm_floor_holds():
+    free = [f"{method.upper()} {path}" for method, path, op in _discovered()
+            if method != "get" and _CONFIRM_FLOOR.match(path)
+            and classify(method, path, op["tags"][0]) == "free"]
+    assert not free
