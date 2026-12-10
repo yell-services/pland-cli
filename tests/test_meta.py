@@ -1,9 +1,16 @@
 import json
 import re
+import shlex
+import subprocess
 
+import click
+import respx
 from click.testing import CliRunner
 
+from pland_cli._codegen.extract import extract_operations
+from pland_cli._codegen.spec import load_spec
 from pland_cli.cli import main
+from pland_cli.meta import describe
 
 DESCRIBE_KEYS = ["group", "command", "method", "path", "risk", "source", "verified", "summary",
                  "description", "path_params", "query_params", "body_fields", "response_fields",
@@ -57,7 +64,7 @@ def test_describe_timestamp_and_required_params():
     to = next(p for p in d["query_params"] if p["name"] == "to")
     assert (to["type"], to["required"]) == ("timestamp", True)
     assert "epoch ms" in to["formats"]
-    assert d["example"] == "pland users get-self-salaries --from <from> --to <to>"
+    assert d["example"] == "pland users get-self-salaries --from 2026-01-01 --to 2026-01-01"
 
 
 def test_describe_discovered_shows_verified():
@@ -66,7 +73,7 @@ def test_describe_discovered_shows_verified():
     assert d["source"] == "discovered"
     assert re.fullmatch(r"\d{4}-\d{2}-\d{2}", d["verified"])
     assert [p["name"] for p in d["path_params"]] == ["id"]
-    assert d["example"] == "pland users get-past-contract-versions <ID>"
+    assert d["example"] == "pland users get-past-contract-versions ID"
 
 
 def test_describe_shows_body_without_server_set_fields():
@@ -77,7 +84,60 @@ def test_describe_shows_body_without_server_set_fields():
     assert not names & {"_id", "companyId", "number", "status", "documentUrl"}
     assert {"name": "customerId", "type": "string", "required": True} in d["body_fields"]
     assert d["example"].startswith("pland invoice create --data '{")
-    assert '"customerId": "<string>"' in d["example"]
+    body = json.loads(shlex.split(d["example"])[-1])
+    assert set(body) == {f["name"] for f in d["body_fields"] if f["required"]}
+    assert (body["customerId"], body["positions"], body["address"]) == ("", [], {})
+
+
+def test_describe_example_without_required_body_fields_sends_three():
+    d = _describe("absences", "update")
+
+    body = json.loads(shlex.split(d["example"])[-1])
+    assert not any(f["required"] for f in d["body_fields"])
+    assert list(body) == [f["name"] for f in d["body_fields"][:3]]
+    assert d["example"].startswith("pland absences update ID --data '{")
+
+
+def test_describe_example_names_path_arguments_after_the_api():
+    d = _describe("users", "move-planned-contract-version")
+
+    assert d["example"].startswith("pland users move-planned-contract-version ID VERSION_ID")
+
+
+@respx.mock  # no route: a request would fail the test
+def test_every_example_runs_as_printed(tmp_path, monkeypatch):
+    monkeypatch.chdir(tmp_path)
+    (tmp_path / "FILE").write_text("[]")  # file placeholders must exist for click.Path/File
+    ops = {(op.group, op.command): op for op in extract_operations(load_spec())}
+    examples = [describe(grp, cmd, ops)["example"]
+                for grp in main.commands.values() if isinstance(grp, click.Group)
+                for cmd in grp.commands.values()]
+    assert len(examples) > len(ops)
+
+    script = tmp_path / "examples.sh"
+    script.write_text("\n".join(examples) + "\n")
+    syntax = subprocess.run(["bash", "-n", str(script)], capture_output=True, text=True)
+    assert syntax.returncode == 0, syntax.stderr
+
+    failures = []
+    # auth set-key and bootstrap prompt for the credentials their examples leave out on purpose
+    with CliRunner().isolation(input="typed\n" * 10):
+        for line in examples:
+            prog, group, command, *args = shlex.split(line)
+            if "--data" in args:
+                assert isinstance(json.loads(args[args.index("--data") + 1]), dict), line
+            root = click.Context(main, info_name=prog, obj={})
+            grp = main.get_command(root, group)
+            cmd = grp.get_command(root, command)
+            parent = click.Context(grp, info_name=group, parent=root)
+            try:
+                # parses arguments, required options and the Timestamp/Sort/Choice types;
+                # invokes nothing, so no request goes out
+                with cmd.make_context(command, args, parent=parent):
+                    pass
+            except click.ClickException as e:
+                failures.append(f"{line}: {e.format_message()}")
+    assert not failures, "\n".join(failures)
 
 
 def test_describe_one_of_body():
@@ -109,7 +169,7 @@ def test_describe_enriched_omits_global_options():
     frm = next(o for o in d["options"] if o["name"] == "frm")
     assert "--from" in frm["flags"]
     assert d["risk"] == "free"
-    assert d["example"].startswith("pland absences in-range ")
+    assert d["example"] == "pland absences in-range --from 2026-01-01 --to 2026-01-01"
 
 
 def test_help_shows_source_line():

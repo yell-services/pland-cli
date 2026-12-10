@@ -6,6 +6,7 @@ import shlex
 import click
 
 from pland_cli._codegen.extract import Operation, extract_operations
+from pland_cli._codegen.naming import kebab
 from pland_cli._codegen.render import option_flags, timestamp_kind
 from pland_cli._codegen.security import risk_of
 from pland_cli._codegen.spec import load_spec
@@ -14,6 +15,10 @@ from pland_cli.utils import output as out_mod
 
 _TS_FORMATS = ["epoch ms", "YYYY-MM-DD", "ISO datetime (naive = Europe/Berlin)"]
 _SORT_FORMATS = ["field", "-field", "field:asc", "field:desc", 'JSON {"by": "field", "direction": 1}']
+# Example values: bare shell words the option types accept, and a body of the right shape.
+_SAMPLE_DATE = "2026-01-01"
+_JSON_SAMPLE: dict[str, object] = {"string": "", "integer": 0, "number": 0, "boolean": False,
+                                   "array": [], "object": {}}
 
 
 @click.command("schema")
@@ -52,33 +57,66 @@ def _query_param(p: dict) -> dict:
             "formats": formats}
 
 
-def _example(group: str, command: str, cmd: click.Command, extra: list[str]) -> str:
-    """The command line with its arguments and required options as placeholders."""
+def _sample(type_: str, choices: list[str], placeholder: str) -> str:
+    """A value of this type that parses as printed; strings get the placeholder."""
+    if type_ == "timestamp":
+        return _SAMPLE_DATE
+    if type_ == "sort":
+        return "-_id"
+    if choices:
+        return shlex.quote(choices[0])
+    if type_ in ("integer", "number", "float"):
+        return "1"
+    if type_ == "boolean":
+        return "true"
+    if type_ in ("path", "file"):
+        return "FILE"
+    return placeholder
+
+
+def _op_example(op: Operation, query: list[dict]) -> str:
+    """The command line with path arguments, required options and the body filled in."""
+    parts = ["pland", op.group, op.command,
+             *(kebab(p["name"]).replace("-", "_").upper() for p in op.path_params)]
+    for q in query:
+        if q["required"]:
+            parts += [q["flags"][0], _sample(q["type"], q["formats"], "VALUE")]
+    if op.is_multipart:
+        parts += ["--file", "FILE"]
+    elif op.body_fields:
+        fields = [f for f in op.body_fields if f[2]] or op.body_fields[:3]
+        # a $ref (capitalised schema name) is an object in every body of the spec
+        body = {n: _JSON_SAMPLE.get(t, {} if t[:1].isupper() else "") for n, t, _ in fields}
+        parts += ["--data", shlex.quote(json.dumps(body))]
+    return " ".join(parts)
+
+
+def _click_example(group: str, command: str, cmd: click.Command) -> str:
+    """The command line with arguments and required options of a hand-written command."""
     parts = ["pland", group, command]
     for p in cmd.params:
+        choices = [str(c) for c in getattr(p.type, "choices", [])]
         if isinstance(p, click.Argument):
-            parts.append(f"<{p.human_readable_name}>")
+            parts.append(_sample(p.type.name, choices, (p.name or "").upper()))
         elif p.required:
-            parts += [p.opts[0], f"<{p.opts[0].lstrip('-')}>"]
-    return " ".join(parts + extra)
+            # enriched date options are text that their help says is YYYY-MM-DD
+            date = "YYYY-MM-DD" in (getattr(p, "help", None) or "")
+            parts += [p.opts[0], _SAMPLE_DATE if date else _sample(p.type.name, choices, "VALUE")]
+    return " ".join(parts)
 
 
-def _describe_op(op: Operation, cmd: click.Command) -> dict:
-    extra = []
-    if op.is_multipart:
-        extra = ["--file", "<path>"]
-    elif required := {n: f"<{t}>" for n, t, r in op.body_fields if r}:
-        extra = ["--data", shlex.quote(json.dumps(required, ensure_ascii=False))]
+def _describe_op(op: Operation) -> dict:
+    query = [_query_param(p) for p in op.query_params]
     return {
         "group": op.group, "command": op.command, "method": op.method, "path": op.path,
         "risk": risk_of(op.method, op.path, op.tag), "source": op.source,
         "verified": op.verified, "summary": op.summary, "description": op.description,
         "path_params": [{"name": p["name"], "description": p.get("description") or ""}
                         for p in op.path_params],
-        "query_params": [_query_param(p) for p in op.query_params],
+        "query_params": query,
         "body_fields": [{"name": n, "type": t, "required": r} for n, t, r in op.body_fields],
         "response_fields": op.response_fields,
-        "example": _example(op.group, op.command, cmd, extra),
+        "example": _op_example(op, query),
     }
 
 
@@ -94,7 +132,7 @@ def _describe_click(group: str, command: str, cmd: click.Command) -> dict:
                      "description": p.help or ""}
                     for p in cmd.params if isinstance(p, click.Option) and not p.hidden],
         "arguments": [p.name for p in cmd.params if isinstance(p, click.Argument)],
-        "example": _example(group, command, cmd, []),
+        "example": _click_example(group, command, cmd),
     }
 
 
@@ -105,22 +143,28 @@ def _describe_click(group: str, command: str, cmd: click.Command) -> dict:
 def describe_cmd(ctx: click.Context, group: str, command: str) -> None:
     """Show everything a call needs: parameters with formats, body, risk, source, an example."""
     from pland_cli.cli import main as _root
-    from pland_cli.enrichment.registry import OVERRIDES
 
     out_mod.set_json(ctx.obj.get("as_json", False))
     # the lookup the CLI itself does: group aliases (tours, objects) and get/get-by-id
     grp = _root.get_command(ctx, group)
     cmd = grp.get_command(ctx, command) if isinstance(grp, click.Group) else None
-    if grp is None or cmd is None:
+    if not isinstance(grp, click.Group) or cmd is None:
         out_mod.out_err(404, "Unbekannter Command", f"{group} {command}", exit_code=2)
         return
-    group, command = grp.name or group, cmd.name or command
-    if (group, command) not in {(g, c) for g, c, _ in OVERRIDES}:
-        for op in extract_operations(load_spec()):
-            if op.group == group and op.command == command:
-                out_mod.out(_describe_op(op, cmd))
-                return
-    out_mod.out(_describe_click(group, command, cmd))
+    ops = {(op.group, op.command): op for op in extract_operations(load_spec())}
+    out_mod.out(describe(grp, cmd, ops))
+
+
+def describe(grp: click.Group, cmd: click.Command,
+             ops: dict[tuple[str, str], Operation]) -> dict:
+    """describe's output for a resolved command; ops by (group, command)."""
+    from pland_cli.enrichment.registry import OVERRIDES
+
+    group, command = grp.name or "", cmd.name or ""
+    op = ops.get((group, command))
+    if op and (group, command) not in {(g, c) for g, c, _ in OVERRIDES}:
+        return _describe_op(op)
+    return _describe_click(group, command, cmd)
 
 
 def register_meta(root: click.Group) -> None:
