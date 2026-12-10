@@ -247,3 +247,11 @@ def test_path_and_query_parameter_of_the_same_name_both_reach_the_request(monkey
     assert result.exit_code == 0, result.output
     assert seen["path"] == "/emailAccounts/ACCOUNT/signature"
     assert seen["query"] == {"id": "SIGNATURE"}
+
+
+def test_a_write_without_a_documented_body_still_offers_data():
+    """Many dashboard routes have no known body fields; --data must still reach them."""
+    op = _op(method="patch", path="/wrappers/{id}", tag="Wrappers", group="wrappers",
+             command="update", path_params=[{"name": "id"}])
+    code = render_command(op)
+    assert '@click.option("--data"' in code and "data=data" in code

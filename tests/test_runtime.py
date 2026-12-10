@@ -38,6 +38,17 @@ def test_post_parses_data_json(capsys):
     assert json.loads(capsys.readouterr().out) == {"_id": "n"}
 
 
+def test_delete_sends_a_data_body(capsys):
+    def handler(request):
+        assert request.method == "DELETE"
+        assert json.loads(request.content) == {"ids": ["a"]}
+        return httpx.Response(200, json={"ok": True})
+
+    run_operation(_ctx(handler), method="delete", path="/emails/x",
+                  query={}, extra_params=None, data='{"ids": ["a"]}', file_=None, output=None)
+    assert json.loads(capsys.readouterr().out) == {"ok": True}
+
+
 def test_binary_output_writes_file(tmp_path):
     def handler(request):
         return httpx.Response(200, content=b"PKzip", headers={"content-type": "application/zip"})

@@ -67,6 +67,24 @@ def test_every_write_command_offers_dry_run():
     assert checked == len(writes), "not every write operation was reached"
 
 
+def test_every_write_command_offers_data():
+    """A write whose body fields nobody documented still needs a way to send one."""
+    ops = extract_operations(load_spec())
+    writes = {(op.group, op.command) for op in ops if op.method != "get" and not op.is_multipart}
+    checked, missing = 0, []
+    for m in pkgutil.iter_modules(commands_pkg.__path__):
+        mod = importlib.import_module(f"pland_cli.commands.{m.name}")
+        group_var = [v for k, v in vars(mod).items() if k.endswith("_group")][0]
+        for cmd_name, cmd in group_var.commands.items():
+            if (group_var.name, cmd_name) not in writes:
+                continue
+            checked += 1
+            if not any(p.name == "data" for p in cmd.params):
+                missing.append(f"{group_var.name} {cmd_name}")
+    assert not missing, f"{len(missing)} write commands without --data: {missing[:10]}"
+    assert checked == len(writes), "not every write operation was reached"
+
+
 def test_confirmation_flags_only_where_there_is_a_gate():
     """--yes and --confirm exist exactly on the commands that can be gated.
 

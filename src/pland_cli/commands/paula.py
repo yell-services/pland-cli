@@ -147,18 +147,19 @@ def _cmd_paula_update_connector(ctx, id, data, dry_run, assume_yes, confirm_toke
 
 @paula_group.command("delete-connector", short_help="🟡 Delete a Paula connector")
 @click.argument("ID")
+@click.option("--data", default=None, help="Request body as a JSON string.")
 @click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
 @click.option("--yes", "assume_yes", is_flag=True, help="Skip the confirmation (🟡 only; 🔴 needs a terminal or --confirm).")
 @click.option("--confirm", "confirm_token", metavar="TOKEN", help="Pass the confirmation token instead of typing it at a terminal. For a caller without a TTY that has the user's explicit go; the token still has to match.")
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
-def _cmd_paula_delete_connector(ctx, id, dry_run, assume_yes, confirm_token, extra_params):
+def _cmd_paula_delete_connector(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
     """Delete a Paula connector"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='delete', path="/paula/connectors/" + id + "",
         query={}, extra_params=extra_params, fetch_all=False,
-        data=None, file_=None, output=None, dry_run=dry_run,
+        data=data, file_=None, output=None, dry_run=dry_run,
         risk="confirm", draftable=None, assume_yes=assume_yes,
         confirm_token=confirm_token,
     )
@@ -184,18 +185,19 @@ def _cmd_paula_start_connector_oauth(ctx, id, data, dry_run, assume_yes, confirm
 
 @paula_group.command("refresh-connector", short_help="🟡 Reload a connector's tools from the external service")
 @click.argument("ID")
+@click.option("--data", default=None, help="Request body as a JSON string.")
 @click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
 @click.option("--yes", "assume_yes", is_flag=True, help="Skip the confirmation (🟡 only; 🔴 needs a terminal or --confirm).")
 @click.option("--confirm", "confirm_token", metavar="TOKEN", help="Pass the confirmation token instead of typing it at a terminal. For a caller without a TTY that has the user's explicit go; the token still has to match.")
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
-def _cmd_paula_refresh_connector(ctx, id, dry_run, assume_yes, confirm_token, extra_params):
+def _cmd_paula_refresh_connector(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
     """Reload a connector's tools from the external service"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/paula/connectors/" + id + "/refresh",
         query={}, extra_params=extra_params, fetch_all=False,
-        data=None, file_=None, output=None, dry_run=dry_run,
+        data=data, file_=None, output=None, dry_run=dry_run,
         risk="confirm", draftable=None, assume_yes=assume_yes,
         confirm_token=confirm_token,
     )
@@ -217,16 +219,17 @@ def _cmd_paula_list_opening_hours(ctx, generalFields, fetch_all, extra_params):
     )
 
 @paula_group.command("create-opening-hours")
+@click.option("--data", default=None, help="Request body as a JSON string.")
 @click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
-def _cmd_paula_create_opening_hours(ctx, dry_run, extra_params):
+def _cmd_paula_create_opening_hours(ctx, data, dry_run, extra_params):
     """Create opening hours for the Paula phone assistant"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/paula/openingHours/",
         query={}, extra_params=extra_params, fetch_all=False,
-        data=None, file_=None, output=None, dry_run=dry_run,
+        data=data, file_=None, output=None, dry_run=dry_run,
         risk="free", draftable=None, assume_yes=False,
         confirm_token=None,
     )
@@ -248,18 +251,19 @@ def _cmd_paula_get_opening_hours(ctx, id, extra_params):
 
 @paula_group.command("update-opening-hours", short_help="🟡 Update opening hours of the Paula phone assistant")
 @click.argument("ID")
+@click.option("--data", default=None, help="Request body as a JSON string.")
 @click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
 @click.option("--yes", "assume_yes", is_flag=True, help="Skip the confirmation (🟡 only; 🔴 needs a terminal or --confirm).")
 @click.option("--confirm", "confirm_token", metavar="TOKEN", help="Pass the confirmation token instead of typing it at a terminal. For a caller without a TTY that has the user's explicit go; the token still has to match.")
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
-def _cmd_paula_update_opening_hours(ctx, id, dry_run, assume_yes, confirm_token, extra_params):
+def _cmd_paula_update_opening_hours(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
     """Update opening hours of the Paula phone assistant"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='patch', path="/paula/openingHours/" + id + "",
         query={}, extra_params=extra_params, fetch_all=False,
-        data=None, file_=None, output=None, dry_run=dry_run,
+        data=data, file_=None, output=None, dry_run=dry_run,
         risk="confirm", draftable=None, assume_yes=assume_yes,
         confirm_token=confirm_token,
     )
@@ -281,18 +285,19 @@ def _cmd_paula_list_workflows(ctx, generalFields, fetch_all, extra_params):
     )
 
 @paula_group.command("create-workflow", short_help="🟡 Create a workflow that Paula follows on its own")
+@click.option("--data", default=None, help="Request body as a JSON string.")
 @click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
 @click.option("--yes", "assume_yes", is_flag=True, help="Skip the confirmation (🟡 only; 🔴 needs a terminal or --confirm).")
 @click.option("--confirm", "confirm_token", metavar="TOKEN", help="Pass the confirmation token instead of typing it at a terminal. For a caller without a TTY that has the user's explicit go; the token still has to match.")
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
-def _cmd_paula_create_workflow(ctx, dry_run, assume_yes, confirm_token, extra_params):
+def _cmd_paula_create_workflow(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
     """Create a workflow that Paula follows on its own"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/paula/workflows/",
         query={}, extra_params=extra_params, fetch_all=False,
-        data=None, file_=None, output=None, dry_run=dry_run,
+        data=data, file_=None, output=None, dry_run=dry_run,
         risk="confirm", draftable=None, assume_yes=assume_yes,
         confirm_token=confirm_token,
     )

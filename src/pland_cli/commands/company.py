@@ -61,33 +61,35 @@ def _cmd_company_set_custom_email_settings(ctx, data, dry_run, assume_yes, confi
     )
 
 @company_group.command("disable-custom-email-settings", short_help="🟡 Disable custom email settings")
+@click.option("--data", default=None, help="Request body as a JSON string.")
 @click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
 @click.option("--yes", "assume_yes", is_flag=True, help="Skip the confirmation (🟡 only; 🔴 needs a terminal or --confirm).")
 @click.option("--confirm", "confirm_token", metavar="TOKEN", help="Pass the confirmation token instead of typing it at a terminal. For a caller without a TTY that has the user's explicit go; the token still has to match.")
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
-def _cmd_company_disable_custom_email_settings(ctx, dry_run, assume_yes, confirm_token, extra_params):
+def _cmd_company_disable_custom_email_settings(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
     """Disable custom email settings"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/company/disableCustomEmailSettings",
         query={}, extra_params=extra_params, fetch_all=False,
-        data=None, file_=None, output=None, dry_run=dry_run,
+        data=data, file_=None, output=None, dry_run=dry_run,
         risk="confirm", draftable=None, assume_yes=assume_yes,
         confirm_token=confirm_token,
     )
 
 @company_group.command("consent-to-bank-integration")
+@click.option("--data", default=None, help="Request body as a JSON string.")
 @click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
-def _cmd_company_consent_to_bank_integration(ctx, dry_run, extra_params):
+def _cmd_company_consent_to_bank_integration(ctx, data, dry_run, extra_params):
     """Consent to bank integration"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/company/consentToBankIntegration",
         query={}, extra_params=extra_params, fetch_all=False,
-        data=None, file_=None, output=None, dry_run=dry_run,
+        data=data, file_=None, output=None, dry_run=dry_run,
         risk="free", draftable=None, assume_yes=False,
         confirm_token=None,
     )
@@ -124,106 +126,112 @@ def _cmd_company_list_number_ranges(ctx, fetch_all, extra_params):
     )
 
 @company_group.command("preview-number-range")
+@click.option("--data", default=None, help="Request body as a JSON string.")
 @click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
-def _cmd_company_preview_number_range(ctx, dry_run, extra_params):
+def _cmd_company_preview_number_range(ctx, data, dry_run, extra_params):
     """Preview the numbers a number range format produces"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/company/numberRanges/preview",
         query={}, extra_params=extra_params, fetch_all=False,
-        data=None, file_=None, output=None, dry_run=dry_run,
+        data=data, file_=None, output=None, dry_run=dry_run,
         risk="free", draftable=None, assume_yes=False,
         confirm_token=None,
     )
 
 @company_group.command("save-active-number-range", short_help="🔴 Change the active format of a number range")
 @click.argument("KEY")
+@click.option("--data", default=None, help="Request body as a JSON string.")
 @click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
 @click.option("--yes", "assume_yes", is_flag=True, help="Skip the confirmation (🟡 only; 🔴 needs a terminal or --confirm).")
 @click.option("--confirm", "confirm_token", metavar="TOKEN", help="Pass the confirmation token instead of typing it at a terminal. For a caller without a TTY that has the user's explicit go; the token still has to match.")
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
-def _cmd_company_save_active_number_range(ctx, key, dry_run, assume_yes, confirm_token, extra_params):
+def _cmd_company_save_active_number_range(ctx, key, data, dry_run, assume_yes, confirm_token, extra_params):
     """Change the active format of a number range"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='put', path="/company/numberRanges/" + key + "/active",
         query={}, extra_params=extra_params, fetch_all=False,
-        data=None, file_=None, output=None, dry_run=dry_run,
+        data=data, file_=None, output=None, dry_run=dry_run,
         risk="critical", draftable=None, assume_yes=assume_yes,
         confirm_token=confirm_token,
     )
 
 @company_group.command("save-scheduled-number-range", short_help="🔴 Schedule a change of a number range")
 @click.argument("KEY")
+@click.option("--data", default=None, help="Request body as a JSON string.")
 @click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
 @click.option("--yes", "assume_yes", is_flag=True, help="Skip the confirmation (🟡 only; 🔴 needs a terminal or --confirm).")
 @click.option("--confirm", "confirm_token", metavar="TOKEN", help="Pass the confirmation token instead of typing it at a terminal. For a caller without a TTY that has the user's explicit go; the token still has to match.")
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
-def _cmd_company_save_scheduled_number_range(ctx, key, dry_run, assume_yes, confirm_token, extra_params):
+def _cmd_company_save_scheduled_number_range(ctx, key, data, dry_run, assume_yes, confirm_token, extra_params):
     """Schedule a change of a number range"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='put', path="/company/numberRanges/" + key + "/scheduled",
         query={}, extra_params=extra_params, fetch_all=False,
-        data=None, file_=None, output=None, dry_run=dry_run,
+        data=data, file_=None, output=None, dry_run=dry_run,
         risk="critical", draftable=None, assume_yes=assume_yes,
         confirm_token=confirm_token,
     )
 
 @company_group.command("discard-scheduled-number-range", short_help="🔴 Discard the scheduled change of a number range")
 @click.argument("KEY")
+@click.option("--data", default=None, help="Request body as a JSON string.")
 @click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
 @click.option("--yes", "assume_yes", is_flag=True, help="Skip the confirmation (🟡 only; 🔴 needs a terminal or --confirm).")
 @click.option("--confirm", "confirm_token", metavar="TOKEN", help="Pass the confirmation token instead of typing it at a terminal. For a caller without a TTY that has the user's explicit go; the token still has to match.")
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
-def _cmd_company_discard_scheduled_number_range(ctx, key, dry_run, assume_yes, confirm_token, extra_params):
+def _cmd_company_discard_scheduled_number_range(ctx, key, data, dry_run, assume_yes, confirm_token, extra_params):
     """Discard the scheduled change of a number range"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='delete', path="/company/numberRanges/" + key + "/scheduled",
         query={}, extra_params=extra_params, fetch_all=False,
-        data=None, file_=None, output=None, dry_run=dry_run,
+        data=data, file_=None, output=None, dry_run=dry_run,
         risk="critical", draftable=None, assume_yes=assume_yes,
         confirm_token=confirm_token,
     )
 
 @company_group.command("accept-number-range-suggestion", short_help="🔴 Accept the suggested format of a number range")
 @click.argument("KEY")
+@click.option("--data", default=None, help="Request body as a JSON string.")
 @click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
 @click.option("--yes", "assume_yes", is_flag=True, help="Skip the confirmation (🟡 only; 🔴 needs a terminal or --confirm).")
 @click.option("--confirm", "confirm_token", metavar="TOKEN", help="Pass the confirmation token instead of typing it at a terminal. For a caller without a TTY that has the user's explicit go; the token still has to match.")
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
-def _cmd_company_accept_number_range_suggestion(ctx, key, dry_run, assume_yes, confirm_token, extra_params):
+def _cmd_company_accept_number_range_suggestion(ctx, key, data, dry_run, assume_yes, confirm_token, extra_params):
     """Accept the suggested format of a number range"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/company/numberRanges/" + key + "/suggestion/accept",
         query={}, extra_params=extra_params, fetch_all=False,
-        data=None, file_=None, output=None, dry_run=dry_run,
+        data=data, file_=None, output=None, dry_run=dry_run,
         risk="critical", draftable=None, assume_yes=assume_yes,
         confirm_token=confirm_token,
     )
 
 @company_group.command("decline-number-range-suggestion", short_help="🔴 Decline the suggested format of a number range")
 @click.argument("KEY")
+@click.option("--data", default=None, help="Request body as a JSON string.")
 @click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
 @click.option("--yes", "assume_yes", is_flag=True, help="Skip the confirmation (🟡 only; 🔴 needs a terminal or --confirm).")
 @click.option("--confirm", "confirm_token", metavar="TOKEN", help="Pass the confirmation token instead of typing it at a terminal. For a caller without a TTY that has the user's explicit go; the token still has to match.")
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
-def _cmd_company_decline_number_range_suggestion(ctx, key, dry_run, assume_yes, confirm_token, extra_params):
+def _cmd_company_decline_number_range_suggestion(ctx, key, data, dry_run, assume_yes, confirm_token, extra_params):
     """Decline the suggested format of a number range"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/company/numberRanges/" + key + "/suggestion/decline",
         query={}, extra_params=extra_params, fetch_all=False,
-        data=None, file_=None, output=None, dry_run=dry_run,
+        data=data, file_=None, output=None, dry_run=dry_run,
         risk="critical", draftable=None, assume_yes=assume_yes,
         confirm_token=confirm_token,
     )

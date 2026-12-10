@@ -134,36 +134,38 @@ def _cmd_time_tracking_sync_offline(ctx, data, dry_run, extra_params):
 
 @time_tracking_group.command("cancel", short_help="🔴 Cancel time tracking entry")
 @click.argument("ID")
+@click.option("--data", default=None, help="Request body as a JSON string.")
 @click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
 @click.option("--yes", "assume_yes", is_flag=True, help="Skip the confirmation (🟡 only; 🔴 needs a terminal or --confirm).")
 @click.option("--confirm", "confirm_token", metavar="TOKEN", help="Pass the confirmation token instead of typing it at a terminal. For a caller without a TTY that has the user's explicit go; the token still has to match.")
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
-def _cmd_time_tracking_cancel(ctx, id, dry_run, assume_yes, confirm_token, extra_params):
+def _cmd_time_tracking_cancel(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
     """Cancel time tracking entry"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/timetracking/" + id + "/cancel",
         query={}, extra_params=extra_params, fetch_all=False,
-        data=None, file_=None, output=None, dry_run=dry_run,
+        data=data, file_=None, output=None, dry_run=dry_run,
         risk="critical", draftable=None, assume_yes=assume_yes,
         confirm_token=confirm_token,
     )
 
 @time_tracking_group.command("un-cancel", short_help="🔴 Restore cancelled time tracking entry")
 @click.argument("ID")
+@click.option("--data", default=None, help="Request body as a JSON string.")
 @click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
 @click.option("--yes", "assume_yes", is_flag=True, help="Skip the confirmation (🟡 only; 🔴 needs a terminal or --confirm).")
 @click.option("--confirm", "confirm_token", metavar="TOKEN", help="Pass the confirmation token instead of typing it at a terminal. For a caller without a TTY that has the user's explicit go; the token still has to match.")
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
-def _cmd_time_tracking_un_cancel(ctx, id, dry_run, assume_yes, confirm_token, extra_params):
+def _cmd_time_tracking_un_cancel(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
     """Restore cancelled time tracking entry"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/timetracking/" + id + "/unCancel",
         query={}, extra_params=extra_params, fetch_all=False,
-        data=None, file_=None, output=None, dry_run=dry_run,
+        data=data, file_=None, output=None, dry_run=dry_run,
         risk="critical", draftable=None, assume_yes=assume_yes,
         confirm_token=confirm_token,
     )

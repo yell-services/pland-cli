@@ -128,18 +128,19 @@ def _cmd_emails_update_many(ctx, data, dry_run, assume_yes, confirm_token, extra
     )
 
 @emails_group.command("trigger-sync", short_help="🟡 Sync the mailboxes now")
+@click.option("--data", default=None, help="Request body as a JSON string.")
 @click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
 @click.option("--yes", "assume_yes", is_flag=True, help="Skip the confirmation (🟡 only; 🔴 needs a terminal or --confirm).")
 @click.option("--confirm", "confirm_token", metavar="TOKEN", help="Pass the confirmation token instead of typing it at a terminal. For a caller without a TTY that has the user's explicit go; the token still has to match.")
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
-def _cmd_emails_trigger_sync(ctx, dry_run, assume_yes, confirm_token, extra_params):
+def _cmd_emails_trigger_sync(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
     """Sync the mailboxes now"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/emails/sync",
         query={}, extra_params=extra_params, fetch_all=False,
-        data=None, file_=None, output=None, dry_run=dry_run,
+        data=data, file_=None, output=None, dry_run=dry_run,
         risk="confirm", draftable=None, assume_yes=assume_yes,
         confirm_token=confirm_token,
     )
@@ -177,18 +178,19 @@ def _cmd_emails_get(ctx, id, extra_params):
 
 @emails_group.command("delete", short_help="🟡 Delete an email")
 @click.argument("ID")
+@click.option("--data", default=None, help="Request body as a JSON string.")
 @click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
 @click.option("--yes", "assume_yes", is_flag=True, help="Skip the confirmation (🟡 only; 🔴 needs a terminal or --confirm).")
 @click.option("--confirm", "confirm_token", metavar="TOKEN", help="Pass the confirmation token instead of typing it at a terminal. For a caller without a TTY that has the user's explicit go; the token still has to match.")
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
-def _cmd_emails_delete(ctx, id, dry_run, assume_yes, confirm_token, extra_params):
+def _cmd_emails_delete(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
     """Delete an email"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='delete', path="/emails/" + id + "",
         query={}, extra_params=extra_params, fetch_all=False,
-        data=None, file_=None, output=None, dry_run=dry_run,
+        data=data, file_=None, output=None, dry_run=dry_run,
         risk="confirm", draftable=None, assume_yes=assume_yes,
         confirm_token=confirm_token,
     )
@@ -268,18 +270,19 @@ def _cmd_emails_set_important(ctx, id, data, dry_run, assume_yes, confirm_token,
 
 @emails_group.command("permanently-delete", short_help="🟡 Delete an email permanently")
 @click.argument("ID")
+@click.option("--data", default=None, help="Request body as a JSON string.")
 @click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
 @click.option("--yes", "assume_yes", is_flag=True, help="Skip the confirmation (🟡 only; 🔴 needs a terminal or --confirm).")
 @click.option("--confirm", "confirm_token", metavar="TOKEN", help="Pass the confirmation token instead of typing it at a terminal. For a caller without a TTY that has the user's explicit go; the token still has to match.")
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
-def _cmd_emails_permanently_delete(ctx, id, dry_run, assume_yes, confirm_token, extra_params):
+def _cmd_emails_permanently_delete(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
     """Delete an email permanently"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='delete', path="/emails/" + id + "/permanent",
         query={}, extra_params=extra_params, fetch_all=False,
-        data=None, file_=None, output=None, dry_run=dry_run,
+        data=data, file_=None, output=None, dry_run=dry_run,
         risk="confirm", draftable=None, assume_yes=assume_yes,
         confirm_token=confirm_token,
     )
@@ -324,54 +327,57 @@ def _cmd_emails_send_reply(ctx, id, data, dry_run, assume_yes, confirm_token, ex
 
 @emails_group.command("restore", short_help="🟡 Restore a deleted email")
 @click.argument("ID")
+@click.option("--data", default=None, help="Request body as a JSON string.")
 @click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
 @click.option("--yes", "assume_yes", is_flag=True, help="Skip the confirmation (🟡 only; 🔴 needs a terminal or --confirm).")
 @click.option("--confirm", "confirm_token", metavar="TOKEN", help="Pass the confirmation token instead of typing it at a terminal. For a caller without a TTY that has the user's explicit go; the token still has to match.")
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
-def _cmd_emails_restore(ctx, id, dry_run, assume_yes, confirm_token, extra_params):
+def _cmd_emails_restore(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
     """Restore a deleted email"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/emails/" + id + "/restore",
         query={}, extra_params=extra_params, fetch_all=False,
-        data=None, file_=None, output=None, dry_run=dry_run,
+        data=data, file_=None, output=None, dry_run=dry_run,
         risk="confirm", draftable=None, assume_yes=assume_yes,
         confirm_token=confirm_token,
     )
 
 @emails_group.command("sync-draft-to-mailbox", short_help="🟡 Copy an email draft to the mailbox")
 @click.argument("ID")
+@click.option("--data", default=None, help="Request body as a JSON string.")
 @click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
 @click.option("--yes", "assume_yes", is_flag=True, help="Skip the confirmation (🟡 only; 🔴 needs a terminal or --confirm).")
 @click.option("--confirm", "confirm_token", metavar="TOKEN", help="Pass the confirmation token instead of typing it at a terminal. For a caller without a TTY that has the user's explicit go; the token still has to match.")
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
-def _cmd_emails_sync_draft_to_mailbox(ctx, id, dry_run, assume_yes, confirm_token, extra_params):
+def _cmd_emails_sync_draft_to_mailbox(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
     """Copy an email draft to the mailbox"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/emails/" + id + "/syncDraft",
         query={}, extra_params=extra_params, fetch_all=False,
-        data=None, file_=None, output=None, dry_run=dry_run,
+        data=data, file_=None, output=None, dry_run=dry_run,
         risk="confirm", draftable=None, assume_yes=assume_yes,
         confirm_token=confirm_token,
     )
 
 @emails_group.command("update-contact", short_help="🟡 Assign the sender of an email to a contact")
 @click.argument("ID")
+@click.option("--data", default=None, help="Request body as a JSON string.")
 @click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
 @click.option("--yes", "assume_yes", is_flag=True, help="Skip the confirmation (🟡 only; 🔴 needs a terminal or --confirm).")
 @click.option("--confirm", "confirm_token", metavar="TOKEN", help="Pass the confirmation token instead of typing it at a terminal. For a caller without a TTY that has the user's explicit go; the token still has to match.")
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
-def _cmd_emails_update_contact(ctx, id, dry_run, assume_yes, confirm_token, extra_params):
+def _cmd_emails_update_contact(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
     """Assign the sender of an email to a contact"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/emails/" + id + "/updateContact",
         query={}, extra_params=extra_params, fetch_all=False,
-        data=None, file_=None, output=None, dry_run=dry_run,
+        data=data, file_=None, output=None, dry_run=dry_run,
         risk="confirm", draftable=None, assume_yes=assume_yes,
         confirm_token=confirm_token,
     )

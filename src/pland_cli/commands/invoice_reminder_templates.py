@@ -43,16 +43,17 @@ def _cmd_invoice_reminder_templates_get(ctx, id, extra_params):
 
 @invoice_reminder_templates_group.command("delete")
 @click.argument("ID")
+@click.option("--data", default=None, help="Request body as a JSON string.")
 @click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
-def _cmd_invoice_reminder_templates_delete(ctx, id, dry_run, extra_params):
+def _cmd_invoice_reminder_templates_delete(ctx, id, data, dry_run, extra_params):
     """Delete invoice reminder template"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='delete', path="/invoiceReminders/templates/" + id + "",
         query={}, extra_params=extra_params, fetch_all=False,
-        data=None, file_=None, output=None, dry_run=dry_run,
+        data=data, file_=None, output=None, dry_run=dry_run,
         risk="free", draftable=None, assume_yes=False,
         confirm_token=None,
     )

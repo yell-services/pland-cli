@@ -150,5 +150,5 @@ class PlandClient:
     def put(self, path: str, json: Any = None, params: dict | None = None) -> Any:
         return self._request("PUT", path, json=json, params=params)
 
-    def delete(self, path: str, params: dict | None = None) -> Any:
-        return self._request("DELETE", path, params=params)
+    def delete(self, path: str, params: dict | None = None, json: Any = None) -> Any:
+        return self._request("DELETE", path, params=params, json=json)

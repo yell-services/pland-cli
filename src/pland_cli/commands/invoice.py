@@ -144,18 +144,19 @@ def _cmd_invoice_get(ctx, id, extra_params):
 
 @invoice_group.command("delete", short_help="🟡 Delete invoice")
 @click.argument("ID")
+@click.option("--data", default=None, help="Request body as a JSON string.")
 @click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
 @click.option("--yes", "assume_yes", is_flag=True, help="Skip the confirmation (🟡 only; 🔴 needs a terminal or --confirm).")
 @click.option("--confirm", "confirm_token", metavar="TOKEN", help="Pass the confirmation token instead of typing it at a terminal. For a caller without a TTY that has the user's explicit go; the token still has to match.")
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
-def _cmd_invoice_delete(ctx, id, dry_run, assume_yes, confirm_token, extra_params):
+def _cmd_invoice_delete(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
     """Delete invoice"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='delete', path="/invoices/" + id + "",
         query={}, extra_params=extra_params, fetch_all=False,
-        data=None, file_=None, output=None, dry_run=dry_run,
+        data=data, file_=None, output=None, dry_run=dry_run,
         risk="confirm", draftable="Invoice", assume_yes=assume_yes,
         confirm_token=confirm_token,
     )
@@ -566,18 +567,19 @@ def _cmd_invoice_update_einvoice_config(ctx, id, data, dry_run, assume_yes, conf
 
 @invoice_group.command("delete-einvoice-config", short_help="🔴 Delete an unused e-invoice configuration")
 @click.argument("ID")
+@click.option("--data", default=None, help="Request body as a JSON string.")
 @click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
 @click.option("--yes", "assume_yes", is_flag=True, help="Skip the confirmation (🟡 only; 🔴 needs a terminal or --confirm).")
 @click.option("--confirm", "confirm_token", metavar="TOKEN", help="Pass the confirmation token instead of typing it at a terminal. For a caller without a TTY that has the user's explicit go; the token still has to match.")
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
-def _cmd_invoice_delete_einvoice_config(ctx, id, dry_run, assume_yes, confirm_token, extra_params):
+def _cmd_invoice_delete_einvoice_config(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
     """Delete an unused e-invoice configuration"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='delete', path="/invoices/eInvoiceConfigs/" + id + "",
         query={}, extra_params=extra_params, fetch_all=False,
-        data=None, file_=None, output=None, dry_run=dry_run,
+        data=data, file_=None, output=None, dry_run=dry_run,
         risk="critical", draftable="Invoice", assume_yes=assume_yes,
         confirm_token=confirm_token,
     )
@@ -635,17 +637,18 @@ def _cmd_invoice_generate_combined_pdf(ctx, data, output, dry_run, extra_params)
     )
 
 @invoice_group.command("generate-preview")
+@click.option("--data", default=None, help="Request body as a JSON string.")
 @click.option("--output", type=click.Path(), help="Write the response to a file.")
 @click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
-def _cmd_invoice_generate_preview(ctx, output, dry_run, extra_params):
+def _cmd_invoice_generate_preview(ctx, data, output, dry_run, extra_params):
     """Render a draft invoice as a PDF preview"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/invoices/preview",
         query={}, extra_params=extra_params, fetch_all=False,
-        data=None, file_=None, output=output, dry_run=dry_run,
+        data=data, file_=None, output=output, dry_run=dry_run,
         risk="free", draftable=None, assume_yes=False,
         confirm_token=None,
     )
@@ -885,18 +888,19 @@ def _cmd_invoice_get_correction_draft(ctx, id, full, extra_params):
 
 @invoice_group.command("create-correction", short_help="🔴 Create a correction for an invoice")
 @click.argument("ID")
+@click.option("--data", default=None, help="Request body as a JSON string.")
 @click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
 @click.option("--yes", "assume_yes", is_flag=True, help="Skip the confirmation (🟡 only; 🔴 needs a terminal or --confirm).")
 @click.option("--confirm", "confirm_token", metavar="TOKEN", help="Pass the confirmation token instead of typing it at a terminal. For a caller without a TTY that has the user's explicit go; the token still has to match.")
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
-def _cmd_invoice_create_correction(ctx, id, dry_run, assume_yes, confirm_token, extra_params):
+def _cmd_invoice_create_correction(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
     """Create a correction for an invoice"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/invoices/" + id + "/corrections",
         query={}, extra_params=extra_params, fetch_all=False,
-        data=None, file_=None, output=None, dry_run=dry_run,
+        data=data, file_=None, output=None, dry_run=dry_run,
         risk="critical", draftable=None, assume_yes=assume_yes,
         confirm_token=confirm_token,
     )
@@ -918,18 +922,19 @@ def _cmd_invoice_get_missing_einvoice_values(ctx, id, extra_params):
 
 @invoice_group.command("recheck-einvoice", short_help="🟡 Re-run the e-invoice check of an invoice")
 @click.argument("ID")
+@click.option("--data", default=None, help="Request body as a JSON string.")
 @click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
 @click.option("--yes", "assume_yes", is_flag=True, help="Skip the confirmation (🟡 only; 🔴 needs a terminal or --confirm).")
 @click.option("--confirm", "confirm_token", metavar="TOKEN", help="Pass the confirmation token instead of typing it at a terminal. For a caller without a TTY that has the user's explicit go; the token still has to match.")
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
-def _cmd_invoice_recheck_einvoice(ctx, id, dry_run, assume_yes, confirm_token, extra_params):
+def _cmd_invoice_recheck_einvoice(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
     """Re-run the e-invoice check of an invoice"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/invoices/" + id + "/eInvoiceRecheck",
         query={}, extra_params=extra_params, fetch_all=False,
-        data=None, file_=None, output=None, dry_run=dry_run,
+        data=data, file_=None, output=None, dry_run=dry_run,
         risk="confirm", draftable=None, assume_yes=assume_yes,
         confirm_token=confirm_token,
     )
@@ -951,16 +956,17 @@ def _cmd_invoice_download_einvoice_report(ctx, id, extra_params):
 
 @invoice_group.command("get-pdf-url")
 @click.argument("ID")
+@click.option("--data", default=None, help="Request body as a JSON string.")
 @click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
-def _cmd_invoice_get_pdf_url(ctx, id, dry_run, extra_params):
+def _cmd_invoice_get_pdf_url(ctx, id, data, dry_run, extra_params):
     """Get a download URL for the PDF of an invoice"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/invoices/" + id + "/pdfUrl",
         query={}, extra_params=extra_params, fetch_all=False,
-        data=None, file_=None, output=None, dry_run=dry_run,
+        data=data, file_=None, output=None, dry_run=dry_run,
         risk="free", draftable=None, assume_yes=False,
         confirm_token=None,
     )

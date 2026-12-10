@@ -118,7 +118,7 @@ def run_operation(ctx: click.Context, *, method: str, path: str, query: dict,
         elif method == "put":
             result = client.put(path, json=body, params=params)
         else:
-            result = client.delete(path, params=params)
+            result = client.delete(path, params=params, json=body)
     except PlandError as e:
         out_mod.out_err(e.status, e.title, e.detail, e.raw)
         return

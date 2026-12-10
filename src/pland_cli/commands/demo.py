@@ -10,33 +10,35 @@ def demo_group():
     pass
 
 @demo_group.command("create-company")
+@click.option("--data", default=None, help="Request body as a JSON string.")
 @click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
-def _cmd_demo_create_company(ctx, dry_run, extra_params):
+def _cmd_demo_create_company(ctx, data, dry_run, extra_params):
     """Create a pland demo company"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/demo/",
         query={}, extra_params=extra_params, fetch_all=False,
-        data=None, file_=None, output=None, dry_run=dry_run,
+        data=data, file_=None, output=None, dry_run=dry_run,
         risk="free", draftable=None, assume_yes=False,
         confirm_token=None,
     )
 
 @demo_group.command("activate-data", short_help="🟡 Fill the current company with pland's demo data")
+@click.option("--data", default=None, help="Request body as a JSON string.")
 @click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
 @click.option("--yes", "assume_yes", is_flag=True, help="Skip the confirmation (🟡 only; 🔴 needs a terminal or --confirm).")
 @click.option("--confirm", "confirm_token", metavar="TOKEN", help="Pass the confirmation token instead of typing it at a terminal. For a caller without a TTY that has the user's explicit go; the token still has to match.")
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
-def _cmd_demo_activate_data(ctx, dry_run, assume_yes, confirm_token, extra_params):
+def _cmd_demo_activate_data(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
     """Fill the current company with pland's demo data"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/demo/data",
         query={}, extra_params=extra_params, fetch_all=False,
-        data=None, file_=None, output=None, dry_run=dry_run,
+        data=data, file_=None, output=None, dry_run=dry_run,
         risk="confirm", draftable=None, assume_yes=assume_yes,
         confirm_token=confirm_token,
     )

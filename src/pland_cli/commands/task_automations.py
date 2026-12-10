@@ -25,18 +25,19 @@ def _cmd_task_automations_list(ctx, fetch_all, extra_params):
     )
 
 @task_automations_group.command("create", short_help="🟡 Create an automation that Paula runs on its own")
+@click.option("--data", default=None, help="Request body as a JSON string.")
 @click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
 @click.option("--yes", "assume_yes", is_flag=True, help="Skip the confirmation (🟡 only; 🔴 needs a terminal or --confirm).")
 @click.option("--confirm", "confirm_token", metavar="TOKEN", help="Pass the confirmation token instead of typing it at a terminal. For a caller without a TTY that has the user's explicit go; the token still has to match.")
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
-def _cmd_task_automations_create(ctx, dry_run, assume_yes, confirm_token, extra_params):
+def _cmd_task_automations_create(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
     """Create an automation that Paula runs on its own"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/task-automations/",
         query={}, extra_params=extra_params, fetch_all=False,
-        data=None, file_=None, output=None, dry_run=dry_run,
+        data=data, file_=None, output=None, dry_run=dry_run,
         risk="confirm", draftable=None, assume_yes=assume_yes,
         confirm_token=confirm_token,
     )
@@ -203,36 +204,38 @@ def _cmd_task_automations_update(ctx, id, data, dry_run, assume_yes, confirm_tok
 
 @task_automations_group.command("delete", short_help="🟡 Delete a Paula automation")
 @click.argument("ID")
+@click.option("--data", default=None, help="Request body as a JSON string.")
 @click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
 @click.option("--yes", "assume_yes", is_flag=True, help="Skip the confirmation (🟡 only; 🔴 needs a terminal or --confirm).")
 @click.option("--confirm", "confirm_token", metavar="TOKEN", help="Pass the confirmation token instead of typing it at a terminal. For a caller without a TTY that has the user's explicit go; the token still has to match.")
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
-def _cmd_task_automations_delete(ctx, id, dry_run, assume_yes, confirm_token, extra_params):
+def _cmd_task_automations_delete(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
     """Delete a Paula automation"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='delete', path="/task-automations/" + id + "",
         query={}, extra_params=extra_params, fetch_all=False,
-        data=None, file_=None, output=None, dry_run=dry_run,
+        data=data, file_=None, output=None, dry_run=dry_run,
         risk="confirm", draftable=None, assume_yes=assume_yes,
         confirm_token=confirm_token,
     )
 
 @task_automations_group.command("run-now", short_help="🟡 Run a Paula automation now")
 @click.argument("ID")
+@click.option("--data", default=None, help="Request body as a JSON string.")
 @click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
 @click.option("--yes", "assume_yes", is_flag=True, help="Skip the confirmation (🟡 only; 🔴 needs a terminal or --confirm).")
 @click.option("--confirm", "confirm_token", metavar="TOKEN", help="Pass the confirmation token instead of typing it at a terminal. For a caller without a TTY that has the user's explicit go; the token still has to match.")
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
-def _cmd_task_automations_run_now(ctx, id, dry_run, assume_yes, confirm_token, extra_params):
+def _cmd_task_automations_run_now(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
     """Run a Paula automation now"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/task-automations/" + id + "/run-now",
         query={}, extra_params=extra_params, fetch_all=False,
-        data=None, file_=None, output=None, dry_run=dry_run,
+        data=data, file_=None, output=None, dry_run=dry_run,
         risk="confirm", draftable=None, assume_yes=assume_yes,
         confirm_token=confirm_token,
     )
@@ -254,18 +257,19 @@ def _cmd_task_automations_get_trial(ctx, id, extra_params):
 
 @task_automations_group.command("start-trial", short_help="🟡 Start a trial run of a Paula automation")
 @click.argument("ID")
+@click.option("--data", default=None, help="Request body as a JSON string.")
 @click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
 @click.option("--yes", "assume_yes", is_flag=True, help="Skip the confirmation (🟡 only; 🔴 needs a terminal or --confirm).")
 @click.option("--confirm", "confirm_token", metavar="TOKEN", help="Pass the confirmation token instead of typing it at a terminal. For a caller without a TTY that has the user's explicit go; the token still has to match.")
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
-def _cmd_task_automations_start_trial(ctx, id, dry_run, assume_yes, confirm_token, extra_params):
+def _cmd_task_automations_start_trial(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
     """Start a trial run of a Paula automation"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/task-automations/" + id + "/trial",
         query={}, extra_params=extra_params, fetch_all=False,
-        data=None, file_=None, output=None, dry_run=dry_run,
+        data=data, file_=None, output=None, dry_run=dry_run,
         risk="confirm", draftable=None, assume_yes=assume_yes,
         confirm_token=confirm_token,
     )

@@ -26,18 +26,19 @@ def _cmd_export_configs_list(ctx, generalFields, fetch_all, extra_params):
     )
 
 @export_configs_group.command("create", short_help="🔴 Create a payroll export configuration")
+@click.option("--data", default=None, help="Request body as a JSON string.")
 @click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
 @click.option("--yes", "assume_yes", is_flag=True, help="Skip the confirmation (🟡 only; 🔴 needs a terminal or --confirm).")
 @click.option("--confirm", "confirm_token", metavar="TOKEN", help="Pass the confirmation token instead of typing it at a terminal. For a caller without a TTY that has the user's explicit go; the token still has to match.")
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
-def _cmd_export_configs_create(ctx, dry_run, assume_yes, confirm_token, extra_params):
+def _cmd_export_configs_create(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
     """Create a payroll export configuration"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/export-configs/",
         query={}, extra_params=extra_params, fetch_all=False,
-        data=None, file_=None, output=None, dry_run=dry_run,
+        data=data, file_=None, output=None, dry_run=dry_run,
         risk="critical", draftable=None, assume_yes=assume_yes,
         confirm_token=confirm_token,
     )
@@ -59,36 +60,38 @@ def _cmd_export_configs_get(ctx, id, extra_params):
 
 @export_configs_group.command("update", short_help="🔴 Update a payroll export configuration")
 @click.argument("ID")
+@click.option("--data", default=None, help="Request body as a JSON string.")
 @click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
 @click.option("--yes", "assume_yes", is_flag=True, help="Skip the confirmation (🟡 only; 🔴 needs a terminal or --confirm).")
 @click.option("--confirm", "confirm_token", metavar="TOKEN", help="Pass the confirmation token instead of typing it at a terminal. For a caller without a TTY that has the user's explicit go; the token still has to match.")
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
-def _cmd_export_configs_update(ctx, id, dry_run, assume_yes, confirm_token, extra_params):
+def _cmd_export_configs_update(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
     """Update a payroll export configuration"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='patch', path="/export-configs/" + id + "",
         query={}, extra_params=extra_params, fetch_all=False,
-        data=None, file_=None, output=None, dry_run=dry_run,
+        data=data, file_=None, output=None, dry_run=dry_run,
         risk="critical", draftable=None, assume_yes=assume_yes,
         confirm_token=confirm_token,
     )
 
 @export_configs_group.command("delete", short_help="🔴 Delete a payroll export configuration")
 @click.argument("ID")
+@click.option("--data", default=None, help="Request body as a JSON string.")
 @click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
 @click.option("--yes", "assume_yes", is_flag=True, help="Skip the confirmation (🟡 only; 🔴 needs a terminal or --confirm).")
 @click.option("--confirm", "confirm_token", metavar="TOKEN", help="Pass the confirmation token instead of typing it at a terminal. For a caller without a TTY that has the user's explicit go; the token still has to match.")
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
-def _cmd_export_configs_delete(ctx, id, dry_run, assume_yes, confirm_token, extra_params):
+def _cmd_export_configs_delete(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
     """Delete a payroll export configuration"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='delete', path="/export-configs/" + id + "",
         query={}, extra_params=extra_params, fetch_all=False,
-        data=None, file_=None, output=None, dry_run=dry_run,
+        data=data, file_=None, output=None, dry_run=dry_run,
         risk="critical", draftable=None, assume_yes=assume_yes,
         confirm_token=confirm_token,
     )

@@ -142,16 +142,17 @@ def _cmd_logbuch_list_for_chat(ctx, id, extra_params):
 
 @logbuch_group.command("mark-messages-as-read")
 @click.argument("ID")
+@click.option("--data", default=None, help="Request body as a JSON string.")
 @click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
-def _cmd_logbuch_mark_messages_as_read(ctx, id, dry_run, extra_params):
+def _cmd_logbuch_mark_messages_as_read(ctx, id, data, dry_run, extra_params):
     """Mark messages as read"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/chat/v2/" + id + "/markMessagesAsRead",
         query={}, extra_params=extra_params, fetch_all=False,
-        data=None, file_=None, output=None, dry_run=dry_run,
+        data=data, file_=None, output=None, dry_run=dry_run,
         risk="free", draftable=None, assume_yes=False,
         confirm_token=None,
     )
@@ -159,16 +160,17 @@ def _cmd_logbuch_mark_messages_as_read(ctx, id, dry_run, extra_params):
 @logbuch_group.command("delete-message")
 @click.argument("ID")
 @click.argument("MESSAGEID")
+@click.option("--data", default=None, help="Request body as a JSON string.")
 @click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
-def _cmd_logbuch_delete_message(ctx, id, messageid, dry_run, extra_params):
+def _cmd_logbuch_delete_message(ctx, id, messageid, data, dry_run, extra_params):
     """Delete a message"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='delete', path="/chat/v2/" + id + "/messages/" + messageid + "",
         query={}, extra_params=extra_params, fetch_all=False,
-        data=None, file_=None, output=None, dry_run=dry_run,
+        data=data, file_=None, output=None, dry_run=dry_run,
         risk="free", draftable=None, assume_yes=False,
         confirm_token=None,
     )
@@ -226,16 +228,17 @@ def _cmd_logbuch_list_removable_chat_channel_members(ctx, id, extra_params):
 
 @logbuch_group.command("sync-chat-channel")
 @click.argument("ID")
+@click.option("--data", default=None, help="Request body as a JSON string.")
 @click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
-def _cmd_logbuch_sync_chat_channel(ctx, id, dry_run, extra_params):
+def _cmd_logbuch_sync_chat_channel(ctx, id, data, dry_run, extra_params):
     """Sync a chat channel"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/chat/" + id + "/sync",
         query={}, extra_params=extra_params, fetch_all=False,
-        data=None, file_=None, output=None, dry_run=dry_run,
+        data=data, file_=None, output=None, dry_run=dry_run,
         risk="free", draftable=None, assume_yes=False,
         confirm_token=None,
     )

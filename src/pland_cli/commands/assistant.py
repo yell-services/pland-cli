@@ -10,18 +10,19 @@ def assistant_group():
     pass
 
 @assistant_group.command("confirm-compliance", short_help="🟡 Confirm the Paula assistant's compliance notice")
+@click.option("--data", default=None, help="Request body as a JSON string.")
 @click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
 @click.option("--yes", "assume_yes", is_flag=True, help="Skip the confirmation (🟡 only; 🔴 needs a terminal or --confirm).")
 @click.option("--confirm", "confirm_token", metavar="TOKEN", help="Pass the confirmation token instead of typing it at a terminal. For a caller without a TTY that has the user's explicit go; the token still has to match.")
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
-def _cmd_assistant_confirm_compliance(ctx, dry_run, assume_yes, confirm_token, extra_params):
+def _cmd_assistant_confirm_compliance(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
     """Confirm the Paula assistant's compliance notice"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/assistant/compliance/confirm",
         query={}, extra_params=extra_params, fetch_all=False,
-        data=None, file_=None, output=None, dry_run=dry_run,
+        data=data, file_=None, output=None, dry_run=dry_run,
         risk="confirm", draftable=None, assume_yes=assume_yes,
         confirm_token=confirm_token,
     )
@@ -134,18 +135,19 @@ def _cmd_assistant_update_auto_approved_types(ctx, id, data, dry_run, assume_yes
 
 @assistant_group.command("cancel-conversation", short_help="🟡 Stop what Paula is currently doing in a chat")
 @click.argument("ID")
+@click.option("--data", default=None, help="Request body as a JSON string.")
 @click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
 @click.option("--yes", "assume_yes", is_flag=True, help="Skip the confirmation (🟡 only; 🔴 needs a terminal or --confirm).")
 @click.option("--confirm", "confirm_token", metavar="TOKEN", help="Pass the confirmation token instead of typing it at a terminal. For a caller without a TTY that has the user's explicit go; the token still has to match.")
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
-def _cmd_assistant_cancel_conversation(ctx, id, dry_run, assume_yes, confirm_token, extra_params):
+def _cmd_assistant_cancel_conversation(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
     """Stop what Paula is currently doing in a chat"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/assistant/conversations/" + id + "/cancel",
         query={}, extra_params=extra_params, fetch_all=False,
-        data=None, file_=None, output=None, dry_run=dry_run,
+        data=data, file_=None, output=None, dry_run=dry_run,
         risk="confirm", draftable=None, assume_yes=assume_yes,
         confirm_token=confirm_token,
     )
@@ -239,18 +241,19 @@ def _cmd_assistant_get_quota(ctx, fetch_all, extra_params):
     )
 
 @assistant_group.command("request-seat", short_help="🟡 Ask the admins for a Paula assistant seat")
+@click.option("--data", default=None, help="Request body as a JSON string.")
 @click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
 @click.option("--yes", "assume_yes", is_flag=True, help="Skip the confirmation (🟡 only; 🔴 needs a terminal or --confirm).")
 @click.option("--confirm", "confirm_token", metavar="TOKEN", help="Pass the confirmation token instead of typing it at a terminal. For a caller without a TTY that has the user's explicit go; the token still has to match.")
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
-def _cmd_assistant_request_seat(ctx, dry_run, assume_yes, confirm_token, extra_params):
+def _cmd_assistant_request_seat(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
     """Ask the admins for a Paula assistant seat"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/assistant/seat-request",
         query={}, extra_params=extra_params, fetch_all=False,
-        data=None, file_=None, output=None, dry_run=dry_run,
+        data=data, file_=None, output=None, dry_run=dry_run,
         risk="confirm", draftable=None, assume_yes=assume_yes,
         confirm_token=confirm_token,
     )
@@ -324,18 +327,19 @@ def _cmd_assistant_list_seat_usage_conversations(ctx, startDate, endDate, fetch_
 
 @assistant_group.command("remove-seat", short_help="🔴 Remove a Paula assistant seat")
 @click.argument("ID")
+@click.option("--data", default=None, help="Request body as a JSON string.")
 @click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
 @click.option("--yes", "assume_yes", is_flag=True, help="Skip the confirmation (🟡 only; 🔴 needs a terminal or --confirm).")
 @click.option("--confirm", "confirm_token", metavar="TOKEN", help="Pass the confirmation token instead of typing it at a terminal. For a caller without a TTY that has the user's explicit go; the token still has to match.")
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
-def _cmd_assistant_remove_seat(ctx, id, dry_run, assume_yes, confirm_token, extra_params):
+def _cmd_assistant_remove_seat(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
     """Remove a Paula assistant seat"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='delete', path="/assistant/seats/" + id + "",
         query={}, extra_params=extra_params, fetch_all=False,
-        data=None, file_=None, output=None, dry_run=dry_run,
+        data=data, file_=None, output=None, dry_run=dry_run,
         risk="critical", draftable=None, assume_yes=assume_yes,
         confirm_token=confirm_token,
     )
@@ -357,52 +361,55 @@ def _cmd_assistant_list_suggestions(ctx, language, fetch_all, extra_params):
     )
 
 @assistant_group.command("request-tokens", short_help="🟡 Ask for more Paula tokens when the quota runs out")
+@click.option("--data", default=None, help="Request body as a JSON string.")
 @click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
 @click.option("--yes", "assume_yes", is_flag=True, help="Skip the confirmation (🟡 only; 🔴 needs a terminal or --confirm).")
 @click.option("--confirm", "confirm_token", metavar="TOKEN", help="Pass the confirmation token instead of typing it at a terminal. For a caller without a TTY that has the user's explicit go; the token still has to match.")
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
-def _cmd_assistant_request_tokens(ctx, dry_run, assume_yes, confirm_token, extra_params):
+def _cmd_assistant_request_tokens(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
     """Ask for more Paula tokens when the quota runs out"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/assistant/token-request",
         query={}, extra_params=extra_params, fetch_all=False,
-        data=None, file_=None, output=None, dry_run=dry_run,
+        data=data, file_=None, output=None, dry_run=dry_run,
         risk="confirm", draftable=None, assume_yes=assume_yes,
         confirm_token=confirm_token,
     )
 
 @assistant_group.command("transcribe-voice", short_help="🟡 Transcribe a voice recording for a Paula chat")
+@click.option("--data", default=None, help="Request body as a JSON string.")
 @click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
 @click.option("--yes", "assume_yes", is_flag=True, help="Skip the confirmation (🟡 only; 🔴 needs a terminal or --confirm).")
 @click.option("--confirm", "confirm_token", metavar="TOKEN", help="Pass the confirmation token instead of typing it at a terminal. For a caller without a TTY that has the user's explicit go; the token still has to match.")
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
-def _cmd_assistant_transcribe_voice(ctx, dry_run, assume_yes, confirm_token, extra_params):
+def _cmd_assistant_transcribe_voice(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
     """Transcribe a voice recording for a Paula chat"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/assistant/transcribe",
         query={}, extra_params=extra_params, fetch_all=False,
-        data=None, file_=None, output=None, dry_run=dry_run,
+        data=data, file_=None, output=None, dry_run=dry_run,
         risk="confirm", draftable=None, assume_yes=assume_yes,
         confirm_token=confirm_token,
     )
 
 @assistant_group.command("transcribe-voice-stream", short_help="🟡 Transcribe a voice recording as a stream")
+@click.option("--data", default=None, help="Request body as a JSON string.")
 @click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
 @click.option("--yes", "assume_yes", is_flag=True, help="Skip the confirmation (🟡 only; 🔴 needs a terminal or --confirm).")
 @click.option("--confirm", "confirm_token", metavar="TOKEN", help="Pass the confirmation token instead of typing it at a terminal. For a caller without a TTY that has the user's explicit go; the token still has to match.")
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
-def _cmd_assistant_transcribe_voice_stream(ctx, dry_run, assume_yes, confirm_token, extra_params):
+def _cmd_assistant_transcribe_voice_stream(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
     """Transcribe a voice recording as a stream"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/assistant/transcribe-stream",
         query={}, extra_params=extra_params, fetch_all=False,
-        data=None, file_=None, output=None, dry_run=dry_run,
+        data=data, file_=None, output=None, dry_run=dry_run,
         risk="confirm", draftable=None, assume_yes=assume_yes,
         confirm_token=confirm_token,
     )
@@ -423,35 +430,37 @@ def _cmd_assistant_get_whatsapp_status(ctx, fetch_all, extra_params):
     )
 
 @assistant_group.command("disconnect-whatsapp", short_help="🟡 Disconnect WhatsApp from the Paula assistant")
+@click.option("--data", default=None, help="Request body as a JSON string.")
 @click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
 @click.option("--yes", "assume_yes", is_flag=True, help="Skip the confirmation (🟡 only; 🔴 needs a terminal or --confirm).")
 @click.option("--confirm", "confirm_token", metavar="TOKEN", help="Pass the confirmation token instead of typing it at a terminal. For a caller without a TTY that has the user's explicit go; the token still has to match.")
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
-def _cmd_assistant_disconnect_whatsapp(ctx, dry_run, assume_yes, confirm_token, extra_params):
+def _cmd_assistant_disconnect_whatsapp(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
     """Disconnect WhatsApp from the Paula assistant"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='delete', path="/assistant/whatsapp",
         query={}, extra_params=extra_params, fetch_all=False,
-        data=None, file_=None, output=None, dry_run=dry_run,
+        data=data, file_=None, output=None, dry_run=dry_run,
         risk="confirm", draftable=None, assume_yes=assume_yes,
         confirm_token=confirm_token,
     )
 
 @assistant_group.command("create-whatsapp-link", short_help="🟡 Create a link that connects WhatsApp with Paula")
+@click.option("--data", default=None, help="Request body as a JSON string.")
 @click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
 @click.option("--yes", "assume_yes", is_flag=True, help="Skip the confirmation (🟡 only; 🔴 needs a terminal or --confirm).")
 @click.option("--confirm", "confirm_token", metavar="TOKEN", help="Pass the confirmation token instead of typing it at a terminal. For a caller without a TTY that has the user's explicit go; the token still has to match.")
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
-def _cmd_assistant_create_whatsapp_link(ctx, dry_run, assume_yes, confirm_token, extra_params):
+def _cmd_assistant_create_whatsapp_link(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
     """Create a link that connects WhatsApp with Paula"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/assistant/whatsapp/link",
         query={}, extra_params=extra_params, fetch_all=False,
-        data=None, file_=None, output=None, dry_run=dry_run,
+        data=data, file_=None, output=None, dry_run=dry_run,
         risk="confirm", draftable=None, assume_yes=assume_yes,
         confirm_token=confirm_token,
     )

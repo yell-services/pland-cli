@@ -101,18 +101,19 @@ def _cmd_material_orders_get(ctx, id, extra_params):
 
 @material_orders_group.command("delete", short_help="🟡 Delete order")
 @click.argument("ID")
+@click.option("--data", default=None, help="Request body as a JSON string.")
 @click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
 @click.option("--yes", "assume_yes", is_flag=True, help="Skip the confirmation (🟡 only; 🔴 needs a terminal or --confirm).")
 @click.option("--confirm", "confirm_token", metavar="TOKEN", help="Pass the confirmation token instead of typing it at a terminal. For a caller without a TTY that has the user's explicit go; the token still has to match.")
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
-def _cmd_material_orders_delete(ctx, id, dry_run, assume_yes, confirm_token, extra_params):
+def _cmd_material_orders_delete(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
     """Delete order"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='delete', path="/orders/" + id + "",
         query={}, extra_params=extra_params, fetch_all=False,
-        data=None, file_=None, output=None, dry_run=dry_run,
+        data=data, file_=None, output=None, dry_run=dry_run,
         risk="confirm", draftable=None, assume_yes=assume_yes,
         confirm_token=confirm_token,
     )
@@ -138,16 +139,17 @@ def _cmd_material_orders_update(ctx, id, data, dry_run, assume_yes, confirm_toke
 
 @material_orders_group.command("get-or-create-chat")
 @click.argument("ID")
+@click.option("--data", default=None, help="Request body as a JSON string.")
 @click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
-def _cmd_material_orders_get_or_create_chat(ctx, id, dry_run, extra_params):
+def _cmd_material_orders_get_or_create_chat(ctx, id, data, dry_run, extra_params):
     """Get/create material order chat"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/orders/" + id + "/chat",
         query={}, extra_params=extra_params, fetch_all=False,
-        data=None, file_=None, output=None, dry_run=dry_run,
+        data=data, file_=None, output=None, dry_run=dry_run,
         risk="free", draftable=None, assume_yes=False,
         confirm_token=None,
     )
@@ -156,18 +158,19 @@ def _cmd_material_orders_get_or_create_chat(ctx, id, dry_run, extra_params):
 @click.argument("ID")
 @click.argument("TYPE")
 @click.argument("ORDERITEMID")
+@click.option("--data", default=None, help="Request body as a JSON string.")
 @click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
 @click.option("--yes", "assume_yes", is_flag=True, help="Skip the confirmation (🟡 only; 🔴 needs a terminal or --confirm).")
 @click.option("--confirm", "confirm_token", metavar="TOKEN", help="Pass the confirmation token instead of typing it at a terminal. For a caller without a TTY that has the user's explicit go; the token still has to match.")
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
-def _cmd_material_orders_remove_item(ctx, id, type, orderitemid, dry_run, assume_yes, confirm_token, extra_params):
+def _cmd_material_orders_remove_item(ctx, id, type, orderitemid, data, dry_run, assume_yes, confirm_token, extra_params):
     """Remove order item"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='delete', path="/orders/" + id + "/" + type + "/" + orderitemid + "",
         query={}, extra_params=extra_params, fetch_all=False,
-        data=None, file_=None, output=None, dry_run=dry_run,
+        data=data, file_=None, output=None, dry_run=dry_run,
         risk="confirm", draftable=None, assume_yes=assume_yes,
         confirm_token=confirm_token,
     )
@@ -176,18 +179,19 @@ def _cmd_material_orders_remove_item(ctx, id, type, orderitemid, dry_run, assume
 @click.argument("ID")
 @click.argument("ARTICLEID")
 @click.argument("BUDGET")
+@click.option("--data", default=None, help="Request body as a JSON string.")
 @click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
 @click.option("--yes", "assume_yes", is_flag=True, help="Skip the confirmation (🟡 only; 🔴 needs a terminal or --confirm).")
 @click.option("--confirm", "confirm_token", metavar="TOKEN", help="Pass the confirmation token instead of typing it at a terminal. For a caller without a TTY that has the user's explicit go; the token still has to match.")
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
-def _cmd_material_orders_change_budget(ctx, id, articleid, budget, dry_run, assume_yes, confirm_token, extra_params):
+def _cmd_material_orders_change_budget(ctx, id, articleid, budget, data, dry_run, assume_yes, confirm_token, extra_params):
     """Change order items budget or adds article if missing"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='patch', path="/orders/" + id + "/" + articleid + "/" + budget + "",
         query={}, extra_params=extra_params, fetch_all=False,
-        data=None, file_=None, output=None, dry_run=dry_run,
+        data=data, file_=None, output=None, dry_run=dry_run,
         risk="confirm", draftable=None, assume_yes=assume_yes,
         confirm_token=confirm_token,
     )
@@ -210,18 +214,19 @@ def _cmd_material_orders_get_pdf(ctx, id, output, extra_params):
 
 @material_orders_group.command("set-finished", short_help="🟡 Mark a material order as finished")
 @click.argument("ID")
+@click.option("--data", default=None, help="Request body as a JSON string.")
 @click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
 @click.option("--yes", "assume_yes", is_flag=True, help="Skip the confirmation (🟡 only; 🔴 needs a terminal or --confirm).")
 @click.option("--confirm", "confirm_token", metavar="TOKEN", help="Pass the confirmation token instead of typing it at a terminal. For a caller without a TTY that has the user's explicit go; the token still has to match.")
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
-def _cmd_material_orders_set_finished(ctx, id, dry_run, assume_yes, confirm_token, extra_params):
+def _cmd_material_orders_set_finished(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
     """Mark a material order as finished"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='patch', path="/orders/" + id + "/finish",
         query={}, extra_params=extra_params, fetch_all=False,
-        data=None, file_=None, output=None, dry_run=dry_run,
+        data=data, file_=None, output=None, dry_run=dry_run,
         risk="confirm", draftable=None, assume_yes=assume_yes,
         confirm_token=confirm_token,
     )

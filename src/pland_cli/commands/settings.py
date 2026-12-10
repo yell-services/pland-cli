@@ -46,35 +46,37 @@ def _cmd_settings_set_absence_emails_text(ctx, data, dry_run, assume_yes, confir
     )
 
 @settings_group.command("set-absence-vacation", short_help="🔴 Save the vacation settings")
+@click.option("--data", default=None, help="Request body as a JSON string.")
 @click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
 @click.option("--yes", "assume_yes", is_flag=True, help="Skip the confirmation (🟡 only; 🔴 needs a terminal or --confirm).")
 @click.option("--confirm", "confirm_token", metavar="TOKEN", help="Pass the confirmation token instead of typing it at a terminal. For a caller without a TTY that has the user's explicit go; the token still has to match.")
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
-def _cmd_settings_set_absence_vacation(ctx, dry_run, assume_yes, confirm_token, extra_params):
+def _cmd_settings_set_absence_vacation(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
     """Save the vacation settings"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/settings/absences/vacation",
         query={}, extra_params=extra_params, fetch_all=False,
-        data=None, file_=None, output=None, dry_run=dry_run,
+        data=data, file_=None, output=None, dry_run=dry_run,
         risk="critical", draftable=None, assume_yes=assume_yes,
         confirm_token=confirm_token,
     )
 
 @settings_group.command("create-access-group", short_help="🔴 Create an access group")
+@click.option("--data", default=None, help="Request body as a JSON string.")
 @click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
 @click.option("--yes", "assume_yes", is_flag=True, help="Skip the confirmation (🟡 only; 🔴 needs a terminal or --confirm).")
 @click.option("--confirm", "confirm_token", metavar="TOKEN", help="Pass the confirmation token instead of typing it at a terminal. For a caller without a TTY that has the user's explicit go; the token still has to match.")
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
-def _cmd_settings_create_access_group(ctx, dry_run, assume_yes, confirm_token, extra_params):
+def _cmd_settings_create_access_group(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
     """Create an access group"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/settings/accessGroups/",
         query={}, extra_params=extra_params, fetch_all=False,
-        data=None, file_=None, output=None, dry_run=dry_run,
+        data=data, file_=None, output=None, dry_run=dry_run,
         risk="critical", draftable=None, assume_yes=assume_yes,
         confirm_token=confirm_token,
     )
@@ -112,18 +114,19 @@ def _cmd_settings_get_access_group(ctx, id, extra_params):
 
 @settings_group.command("update-access-group", short_help="🔴 Update an access group")
 @click.argument("ID")
+@click.option("--data", default=None, help="Request body as a JSON string.")
 @click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
 @click.option("--yes", "assume_yes", is_flag=True, help="Skip the confirmation (🟡 only; 🔴 needs a terminal or --confirm).")
 @click.option("--confirm", "confirm_token", metavar="TOKEN", help="Pass the confirmation token instead of typing it at a terminal. For a caller without a TTY that has the user's explicit go; the token still has to match.")
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
-def _cmd_settings_update_access_group(ctx, id, dry_run, assume_yes, confirm_token, extra_params):
+def _cmd_settings_update_access_group(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
     """Update an access group"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='patch', path="/settings/accessGroups/" + id + "",
         query={}, extra_params=extra_params, fetch_all=False,
-        data=None, file_=None, output=None, dry_run=dry_run,
+        data=data, file_=None, output=None, dry_run=dry_run,
         risk="critical", draftable=None, assume_yes=assume_yes,
         confirm_token=confirm_token,
     )
@@ -542,50 +545,53 @@ def _cmd_settings_set_einvoice_upgrade_direct_debit_excluded(ctx, id, data, dry_
     )
 
 @settings_group.command("apply-einvoice-upgrade-direct-debit-file", short_help="🔴 Apply an uploaded direct debit mandate file")
+@click.option("--data", default=None, help="Request body as a JSON string.")
 @click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
 @click.option("--yes", "assume_yes", is_flag=True, help="Skip the confirmation (🟡 only; 🔴 needs a terminal or --confirm).")
 @click.option("--confirm", "confirm_token", metavar="TOKEN", help="Pass the confirmation token instead of typing it at a terminal. For a caller without a TTY that has the user's explicit go; the token still has to match.")
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
-def _cmd_settings_apply_einvoice_upgrade_direct_debit_file(ctx, dry_run, assume_yes, confirm_token, extra_params):
+def _cmd_settings_apply_einvoice_upgrade_direct_debit_file(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
     """Apply an uploaded direct debit mandate file"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/settings/eInvoiceUpgrade/directDebit/file/apply",
         query={}, extra_params=extra_params, fetch_all=False,
-        data=None, file_=None, output=None, dry_run=dry_run,
+        data=data, file_=None, output=None, dry_run=dry_run,
         risk="critical", draftable=None, assume_yes=assume_yes,
         confirm_token=confirm_token,
     )
 
 @settings_group.command("preview-einvoice-upgrade-direct-debit-file")
+@click.option("--data", default=None, help="Request body as a JSON string.")
 @click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
-def _cmd_settings_preview_einvoice_upgrade_direct_debit_file(ctx, dry_run, extra_params):
+def _cmd_settings_preview_einvoice_upgrade_direct_debit_file(ctx, data, dry_run, extra_params):
     """Preview an uploaded direct debit mandate file"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/settings/eInvoiceUpgrade/directDebit/file/preview",
         query={}, extra_params=extra_params, fetch_all=False,
-        data=None, file_=None, output=None, dry_run=dry_run,
+        data=data, file_=None, output=None, dry_run=dry_run,
         risk="free", draftable=None, assume_yes=False,
         confirm_token=None,
     )
 
 @settings_group.command("read-einvoice-upgrade-direct-debit-file", short_help="🔴 Read a direct debit mandate file")
+@click.option("--data", default=None, help="Request body as a JSON string.")
 @click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
 @click.option("--yes", "assume_yes", is_flag=True, help="Skip the confirmation (🟡 only; 🔴 needs a terminal or --confirm).")
 @click.option("--confirm", "confirm_token", metavar="TOKEN", help="Pass the confirmation token instead of typing it at a terminal. For a caller without a TTY that has the user's explicit go; the token still has to match.")
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
-def _cmd_settings_read_einvoice_upgrade_direct_debit_file(ctx, dry_run, assume_yes, confirm_token, extra_params):
+def _cmd_settings_read_einvoice_upgrade_direct_debit_file(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
     """Read a direct debit mandate file"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/settings/eInvoiceUpgrade/directDebit/file/read",
         query={}, extra_params=extra_params, fetch_all=False,
-        data=None, file_=None, output=None, dry_run=dry_run,
+        data=data, file_=None, output=None, dry_run=dry_run,
         risk="critical", draftable=None, assume_yes=assume_yes,
         confirm_token=confirm_token,
     )
@@ -624,18 +630,19 @@ def _cmd_settings_apply_einvoice_upgrade_mandates(ctx, data, dry_run, assume_yes
     )
 
 @settings_group.command("reopen-einvoice-upgrade-direct-debit", short_help="🔴 Reopen the direct debit step of the e-invoice upgrade")
+@click.option("--data", default=None, help="Request body as a JSON string.")
 @click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
 @click.option("--yes", "assume_yes", is_flag=True, help="Skip the confirmation (🟡 only; 🔴 needs a terminal or --confirm).")
 @click.option("--confirm", "confirm_token", metavar="TOKEN", help="Pass the confirmation token instead of typing it at a terminal. For a caller without a TTY that has the user's explicit go; the token still has to match.")
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
-def _cmd_settings_reopen_einvoice_upgrade_direct_debit(ctx, dry_run, assume_yes, confirm_token, extra_params):
+def _cmd_settings_reopen_einvoice_upgrade_direct_debit(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
     """Reopen the direct debit step of the e-invoice upgrade"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/settings/eInvoiceUpgrade/directDebit/reopen",
         query={}, extra_params=extra_params, fetch_all=False,
-        data=None, file_=None, output=None, dry_run=dry_run,
+        data=data, file_=None, output=None, dry_run=dry_run,
         risk="critical", draftable=None, assume_yes=assume_yes,
         confirm_token=confirm_token,
     )
@@ -707,18 +714,19 @@ def _cmd_settings_set_einvoice_upgrade_extra_fields_answer(ctx, data, dry_run, a
     )
 
 @settings_group.command("apply-einvoice-upgrade-extra-fields", short_help="🔴 Apply the extra fields setup of the e-invoice upgrade")
+@click.option("--data", default=None, help="Request body as a JSON string.")
 @click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
 @click.option("--yes", "assume_yes", is_flag=True, help="Skip the confirmation (🟡 only; 🔴 needs a terminal or --confirm).")
 @click.option("--confirm", "confirm_token", metavar="TOKEN", help="Pass the confirmation token instead of typing it at a terminal. For a caller without a TTY that has the user's explicit go; the token still has to match.")
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
-def _cmd_settings_apply_einvoice_upgrade_extra_fields(ctx, dry_run, assume_yes, confirm_token, extra_params):
+def _cmd_settings_apply_einvoice_upgrade_extra_fields(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
     """Apply the extra fields setup of the e-invoice upgrade"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/settings/eInvoiceUpgrade/extraFields/apply",
         query={}, extra_params=extra_params, fetch_all=False,
-        data=None, file_=None, output=None, dry_run=dry_run,
+        data=data, file_=None, output=None, dry_run=dry_run,
         risk="critical", draftable=None, assume_yes=assume_yes,
         confirm_token=confirm_token,
     )
@@ -743,35 +751,37 @@ def _cmd_settings_set_einvoice_upgrade_extra_fields_assignment_template(ctx, id,
     )
 
 @settings_group.command("resolve-einvoice-upgrade-extra-fields", short_help="🔴 Resolve the extra fields choice of the e-invoice upgrade")
+@click.option("--data", default=None, help="Request body as a JSON string.")
 @click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
 @click.option("--yes", "assume_yes", is_flag=True, help="Skip the confirmation (🟡 only; 🔴 needs a terminal or --confirm).")
 @click.option("--confirm", "confirm_token", metavar="TOKEN", help="Pass the confirmation token instead of typing it at a terminal. For a caller without a TTY that has the user's explicit go; the token still has to match.")
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
-def _cmd_settings_resolve_einvoice_upgrade_extra_fields(ctx, dry_run, assume_yes, confirm_token, extra_params):
+def _cmd_settings_resolve_einvoice_upgrade_extra_fields(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
     """Resolve the extra fields choice of the e-invoice upgrade"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/settings/eInvoiceUpgrade/extraFields/resolve",
         query={}, extra_params=extra_params, fetch_all=False,
-        data=None, file_=None, output=None, dry_run=dry_run,
+        data=data, file_=None, output=None, dry_run=dry_run,
         risk="critical", draftable=None, assume_yes=assume_yes,
         confirm_token=confirm_token,
     )
 
 @settings_group.command("set-einvoice-upgrade-standard-terms", short_help="🔴 Set the standard terms of the e-invoice")
+@click.option("--data", default=None, help="Request body as a JSON string.")
 @click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
 @click.option("--yes", "assume_yes", is_flag=True, help="Skip the confirmation (🟡 only; 🔴 needs a terminal or --confirm).")
 @click.option("--confirm", "confirm_token", metavar="TOKEN", help="Pass the confirmation token instead of typing it at a terminal. For a caller without a TTY that has the user's explicit go; the token still has to match.")
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
-def _cmd_settings_set_einvoice_upgrade_standard_terms(ctx, dry_run, assume_yes, confirm_token, extra_params):
+def _cmd_settings_set_einvoice_upgrade_standard_terms(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
     """Set the standard terms of the e-invoice"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='put', path="/settings/eInvoiceUpgrade/extraFields/standardTerms",
         query={}, extra_params=extra_params, fetch_all=False,
-        data=None, file_=None, output=None, dry_run=dry_run,
+        data=data, file_=None, output=None, dry_run=dry_run,
         risk="critical", draftable=None, assume_yes=assume_yes,
         confirm_token=confirm_token,
     )
@@ -797,36 +807,38 @@ def _cmd_settings_list_einvoice_upgrade_extra_fields_targets(ctx, level, limit, 
 
 @settings_group.command("update-einvoice-upgrade-extra-fields-config", short_help="🔴 Update an e-invoice extra fields configuration")
 @click.argument("ID")
+@click.option("--data", default=None, help="Request body as a JSON string.")
 @click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
 @click.option("--yes", "assume_yes", is_flag=True, help="Skip the confirmation (🟡 only; 🔴 needs a terminal or --confirm).")
 @click.option("--confirm", "confirm_token", metavar="TOKEN", help="Pass the confirmation token instead of typing it at a terminal. For a caller without a TTY that has the user's explicit go; the token still has to match.")
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
-def _cmd_settings_update_einvoice_upgrade_extra_fields_config(ctx, id, dry_run, assume_yes, confirm_token, extra_params):
+def _cmd_settings_update_einvoice_upgrade_extra_fields_config(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
     """Update an e-invoice extra fields configuration"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='patch', path="/settings/eInvoiceUpgrade/extraFields/" + id + "",
         query={}, extra_params=extra_params, fetch_all=False,
-        data=None, file_=None, output=None, dry_run=dry_run,
+        data=data, file_=None, output=None, dry_run=dry_run,
         risk="critical", draftable=None, assume_yes=assume_yes,
         confirm_token=confirm_token,
     )
 
 @settings_group.command("delete-einvoice-upgrade-extra-fields-config", short_help="🔴 Delete an e-invoice extra fields configuration")
 @click.argument("ID")
+@click.option("--data", default=None, help="Request body as a JSON string.")
 @click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
 @click.option("--yes", "assume_yes", is_flag=True, help="Skip the confirmation (🟡 only; 🔴 needs a terminal or --confirm).")
 @click.option("--confirm", "confirm_token", metavar="TOKEN", help="Pass the confirmation token instead of typing it at a terminal. For a caller without a TTY that has the user's explicit go; the token still has to match.")
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
-def _cmd_settings_delete_einvoice_upgrade_extra_fields_config(ctx, id, dry_run, assume_yes, confirm_token, extra_params):
+def _cmd_settings_delete_einvoice_upgrade_extra_fields_config(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
     """Delete an e-invoice extra fields configuration"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='delete', path="/settings/eInvoiceUpgrade/extraFields/" + id + "",
         query={}, extra_params=extra_params, fetch_all=False,
-        data=None, file_=None, output=None, dry_run=dry_run,
+        data=data, file_=None, output=None, dry_run=dry_run,
         risk="critical", draftable=None, assume_yes=assume_yes,
         confirm_token=confirm_token,
     )
@@ -883,18 +895,19 @@ def _cmd_settings_save_einvoice_upgrade_general(ctx, data, dry_run, assume_yes, 
     )
 
 @settings_group.command("apply-einvoice-upgrade-import", short_help="🔴 Apply the import of the e-invoice upgrade")
+@click.option("--data", default=None, help="Request body as a JSON string.")
 @click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
 @click.option("--yes", "assume_yes", is_flag=True, help="Skip the confirmation (🟡 only; 🔴 needs a terminal or --confirm).")
 @click.option("--confirm", "confirm_token", metavar="TOKEN", help="Pass the confirmation token instead of typing it at a terminal. For a caller without a TTY that has the user's explicit go; the token still has to match.")
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
-def _cmd_settings_apply_einvoice_upgrade_import(ctx, dry_run, assume_yes, confirm_token, extra_params):
+def _cmd_settings_apply_einvoice_upgrade_import(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
     """Apply the import of the e-invoice upgrade"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/settings/eInvoiceUpgrade/import/apply",
         query={}, extra_params=extra_params, fetch_all=False,
-        data=None, file_=None, output=None, dry_run=dry_run,
+        data=data, file_=None, output=None, dry_run=dry_run,
         risk="critical", draftable=None, assume_yes=assume_yes,
         confirm_token=confirm_token,
     )
@@ -918,84 +931,89 @@ def _cmd_settings_set_einvoice_upgrade_import_mandate_reference_source(ctx, data
     )
 
 @settings_group.command("preview-einvoice-upgrade-import")
+@click.option("--data", default=None, help="Request body as a JSON string.")
 @click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
-def _cmd_settings_preview_einvoice_upgrade_import(ctx, dry_run, extra_params):
+def _cmd_settings_preview_einvoice_upgrade_import(ctx, data, dry_run, extra_params):
     """Preview the import of the e-invoice upgrade"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/settings/eInvoiceUpgrade/import/preview",
         query={}, extra_params=extra_params, fetch_all=False,
-        data=None, file_=None, output=None, dry_run=dry_run,
+        data=data, file_=None, output=None, dry_run=dry_run,
         risk="free", draftable=None, assume_yes=False,
         confirm_token=None,
     )
 
 @settings_group.command("read-einvoice-upgrade-import", short_help="🔴 Read the import files of the e-invoice upgrade")
+@click.option("--data", default=None, help="Request body as a JSON string.")
 @click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
 @click.option("--yes", "assume_yes", is_flag=True, help="Skip the confirmation (🟡 only; 🔴 needs a terminal or --confirm).")
 @click.option("--confirm", "confirm_token", metavar="TOKEN", help="Pass the confirmation token instead of typing it at a terminal. For a caller without a TTY that has the user's explicit go; the token still has to match.")
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
-def _cmd_settings_read_einvoice_upgrade_import(ctx, dry_run, assume_yes, confirm_token, extra_params):
+def _cmd_settings_read_einvoice_upgrade_import(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
     """Read the import files of the e-invoice upgrade"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/settings/eInvoiceUpgrade/import/read",
         query={}, extra_params=extra_params, fetch_all=False,
-        data=None, file_=None, output=None, dry_run=dry_run,
+        data=data, file_=None, output=None, dry_run=dry_run,
         risk="critical", draftable=None, assume_yes=assume_yes,
         confirm_token=confirm_token,
     )
 
 @settings_group.command("confirm-einvoice-upgrade-own-marking", short_help="🔴 Confirm the customer marking step of the e-invoice upgrade")
+@click.option("--data", default=None, help="Request body as a JSON string.")
 @click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
 @click.option("--yes", "assume_yes", is_flag=True, help="Skip the confirmation (🟡 only; 🔴 needs a terminal or --confirm).")
 @click.option("--confirm", "confirm_token", metavar="TOKEN", help="Pass the confirmation token instead of typing it at a terminal. For a caller without a TTY that has the user's explicit go; the token still has to match.")
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
-def _cmd_settings_confirm_einvoice_upgrade_own_marking(ctx, dry_run, assume_yes, confirm_token, extra_params):
+def _cmd_settings_confirm_einvoice_upgrade_own_marking(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
     """Confirm the customer marking step of the e-invoice upgrade"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/settings/eInvoiceUpgrade/ownMarking/confirm",
         query={}, extra_params=extra_params, fetch_all=False,
-        data=None, file_=None, output=None, dry_run=dry_run,
+        data=data, file_=None, output=None, dry_run=dry_run,
         risk="critical", draftable=None, assume_yes=assume_yes,
         confirm_token=confirm_token,
     )
 
 @settings_group.command("reopen-einvoice-upgrade-own-marking", short_help="🔴 Reopen the customer marking step of the e-invoice upgrade")
+@click.option("--data", default=None, help="Request body as a JSON string.")
 @click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
 @click.option("--yes", "assume_yes", is_flag=True, help="Skip the confirmation (🟡 only; 🔴 needs a terminal or --confirm).")
 @click.option("--confirm", "confirm_token", metavar="TOKEN", help="Pass the confirmation token instead of typing it at a terminal. For a caller without a TTY that has the user's explicit go; the token still has to match.")
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
-def _cmd_settings_reopen_einvoice_upgrade_own_marking(ctx, dry_run, assume_yes, confirm_token, extra_params):
+def _cmd_settings_reopen_einvoice_upgrade_own_marking(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
     """Reopen the customer marking step of the e-invoice upgrade"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/settings/eInvoiceUpgrade/ownMarking/reopen",
         query={}, extra_params=extra_params, fetch_all=False,
-        data=None, file_=None, output=None, dry_run=dry_run,
+        data=data, file_=None, output=None, dry_run=dry_run,
         risk="critical", draftable=None, assume_yes=assume_yes,
         confirm_token=confirm_token,
     )
 
 @settings_group.command("switch-einvoice-upgrade-private-only", short_help="🔴 Mark the company as invoicing private persons only")
+@click.option("--data", default=None, help="Request body as a JSON string.")
 @click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
 @click.option("--yes", "assume_yes", is_flag=True, help="Skip the confirmation (🟡 only; 🔴 needs a terminal or --confirm).")
 @click.option("--confirm", "confirm_token", metavar="TOKEN", help="Pass the confirmation token instead of typing it at a terminal. For a caller without a TTY that has the user's explicit go; the token still has to match.")
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
-def _cmd_settings_switch_einvoice_upgrade_private_only(ctx, dry_run, assume_yes, confirm_token, extra_params):
+def _cmd_settings_switch_einvoice_upgrade_private_only(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
     """Mark the company as invoicing private persons only"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/settings/eInvoiceUpgrade/privateOnly",
         query={}, extra_params=extra_params, fetch_all=False,
-        data=None, file_=None, output=None, dry_run=dry_run,
+        data=data, file_=None, output=None, dry_run=dry_run,
         risk="critical", draftable=None, assume_yes=assume_yes,
         confirm_token=confirm_token,
     )
@@ -1020,52 +1038,55 @@ def _cmd_settings_probe_einvoice_upgrade(ctx, data, dry_run, assume_yes, confirm
 
 @settings_group.command("probe-einvoice-upgrade-customer", short_help="🔴 Recheck the e-invoice master data of a customer")
 @click.argument("ID")
+@click.option("--data", default=None, help="Request body as a JSON string.")
 @click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
 @click.option("--yes", "assume_yes", is_flag=True, help="Skip the confirmation (🟡 only; 🔴 needs a terminal or --confirm).")
 @click.option("--confirm", "confirm_token", metavar="TOKEN", help="Pass the confirmation token instead of typing it at a terminal. For a caller without a TTY that has the user's explicit go; the token still has to match.")
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
-def _cmd_settings_probe_einvoice_upgrade_customer(ctx, id, dry_run, assume_yes, confirm_token, extra_params):
+def _cmd_settings_probe_einvoice_upgrade_customer(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
     """Recheck the e-invoice master data of a customer"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/settings/eInvoiceUpgrade/probe/customer/" + id + "",
         query={}, extra_params=extra_params, fetch_all=False,
-        data=None, file_=None, output=None, dry_run=dry_run,
+        data=data, file_=None, output=None, dry_run=dry_run,
         risk="critical", draftable=None, assume_yes=assume_yes,
         confirm_token=confirm_token,
     )
 
 @settings_group.command("start-einvoice-upgrade", short_help="🔴 Start the e-invoice upgrade")
+@click.option("--data", default=None, help="Request body as a JSON string.")
 @click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
 @click.option("--yes", "assume_yes", is_flag=True, help="Skip the confirmation (🟡 only; 🔴 needs a terminal or --confirm).")
 @click.option("--confirm", "confirm_token", metavar="TOKEN", help="Pass the confirmation token instead of typing it at a terminal. For a caller without a TTY that has the user's explicit go; the token still has to match.")
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
-def _cmd_settings_start_einvoice_upgrade(ctx, dry_run, assume_yes, confirm_token, extra_params):
+def _cmd_settings_start_einvoice_upgrade(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
     """Start the e-invoice upgrade"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/settings/eInvoiceUpgrade/start",
         query={}, extra_params=extra_params, fetch_all=False,
-        data=None, file_=None, output=None, dry_run=dry_run,
+        data=data, file_=None, output=None, dry_run=dry_run,
         risk="critical", draftable=None, assume_yes=assume_yes,
         confirm_token=confirm_token,
     )
 
 @settings_group.command("switch-to-einvoice-v2", short_help="🔴 Switch the company to e-invoicing v2")
+@click.option("--data", default=None, help="Request body as a JSON string.")
 @click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
 @click.option("--yes", "assume_yes", is_flag=True, help="Skip the confirmation (🟡 only; 🔴 needs a terminal or --confirm).")
 @click.option("--confirm", "confirm_token", metavar="TOKEN", help="Pass the confirmation token instead of typing it at a terminal. For a caller without a TTY that has the user's explicit go; the token still has to match.")
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
-def _cmd_settings_switch_to_einvoice_v2(ctx, dry_run, assume_yes, confirm_token, extra_params):
+def _cmd_settings_switch_to_einvoice_v2(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
     """Switch the company to e-invoicing v2"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/settings/eInvoiceUpgrade/switch",
         query={}, extra_params=extra_params, fetch_all=False,
-        data=None, file_=None, output=None, dry_run=dry_run,
+        data=data, file_=None, output=None, dry_run=dry_run,
         risk="critical", draftable=None, assume_yes=assume_yes,
         confirm_token=confirm_token,
     )
@@ -1203,18 +1224,19 @@ def _cmd_settings_start_leave_migration(ctx, data, dry_run, assume_yes, confirm_
     )
 
 @settings_group.command("request-leave-migration-from-admins", short_help="🔴 Ask the admins to run the leave migration")
+@click.option("--data", default=None, help="Request body as a JSON string.")
 @click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
 @click.option("--yes", "assume_yes", is_flag=True, help="Skip the confirmation (🟡 only; 🔴 needs a terminal or --confirm).")
 @click.option("--confirm", "confirm_token", metavar="TOKEN", help="Pass the confirmation token instead of typing it at a terminal. For a caller without a TTY that has the user's explicit go; the token still has to match.")
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
-def _cmd_settings_request_leave_migration_from_admins(ctx, dry_run, assume_yes, confirm_token, extra_params):
+def _cmd_settings_request_leave_migration_from_admins(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
     """Ask the admins to run the leave migration"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/settings/leave/migration/interest",
         query={}, extra_params=extra_params, fetch_all=False,
-        data=None, file_=None, output=None, dry_run=dry_run,
+        data=data, file_=None, output=None, dry_run=dry_run,
         risk="critical", draftable=None, assume_yes=assume_yes,
         confirm_token=confirm_token,
     )
@@ -1349,18 +1371,19 @@ def _cmd_settings_get_time_tracking(ctx, fetch_all, extra_params):
     )
 
 @settings_group.command("update-time-tracking", short_help="🔴 Update the time tracking settings")
+@click.option("--data", default=None, help="Request body as a JSON string.")
 @click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
 @click.option("--yes", "assume_yes", is_flag=True, help="Skip the confirmation (🟡 only; 🔴 needs a terminal or --confirm).")
 @click.option("--confirm", "confirm_token", metavar="TOKEN", help="Pass the confirmation token instead of typing it at a terminal. For a caller without a TTY that has the user's explicit go; the token still has to match.")
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
-def _cmd_settings_update_time_tracking(ctx, dry_run, assume_yes, confirm_token, extra_params):
+def _cmd_settings_update_time_tracking(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
     """Update the time tracking settings"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/settings/timeTracking",
         query={}, extra_params=extra_params, fetch_all=False,
-        data=None, file_=None, output=None, dry_run=dry_run,
+        data=data, file_=None, output=None, dry_run=dry_run,
         risk="critical", draftable=None, assume_yes=assume_yes,
         confirm_token=confirm_token,
     )

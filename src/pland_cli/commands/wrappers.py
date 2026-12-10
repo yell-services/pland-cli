@@ -42,18 +42,19 @@ def _cmd_wrappers_check_capacity(ctx, data, dry_run, extra_params):
     )
 
 @wrappers_group.command("create-from-template", short_help="🟡 Create a tour from a tour template")
+@click.option("--data", default=None, help="Request body as a JSON string.")
 @click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
 @click.option("--yes", "assume_yes", is_flag=True, help="Skip the confirmation (🟡 only; 🔴 needs a terminal or --confirm).")
 @click.option("--confirm", "confirm_token", metavar="TOKEN", help="Pass the confirmation token instead of typing it at a terminal. For a caller without a TTY that has the user's explicit go; the token still has to match.")
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
-def _cmd_wrappers_create_from_template(ctx, dry_run, assume_yes, confirm_token, extra_params):
+def _cmd_wrappers_create_from_template(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
     """Create a tour from a tour template"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/wrappers/fromTemplate",
         query={}, extra_params=extra_params, fetch_all=False,
-        data=None, file_=None, output=None, dry_run=dry_run,
+        data=data, file_=None, output=None, dry_run=dry_run,
         risk="confirm", draftable=None, assume_yes=assume_yes,
         confirm_token=confirm_token,
     )
@@ -93,36 +94,38 @@ def _cmd_wrappers_get(ctx, id, extra_params):
 
 @wrappers_group.command("update", short_help="🟡 Update a tour")
 @click.argument("ID")
+@click.option("--data", default=None, help="Request body as a JSON string.")
 @click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
 @click.option("--yes", "assume_yes", is_flag=True, help="Skip the confirmation (🟡 only; 🔴 needs a terminal or --confirm).")
 @click.option("--confirm", "confirm_token", metavar="TOKEN", help="Pass the confirmation token instead of typing it at a terminal. For a caller without a TTY that has the user's explicit go; the token still has to match.")
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
-def _cmd_wrappers_update(ctx, id, dry_run, assume_yes, confirm_token, extra_params):
+def _cmd_wrappers_update(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
     """Update a tour"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='patch', path="/wrappers/" + id + "",
         query={}, extra_params=extra_params, fetch_all=False,
-        data=None, file_=None, output=None, dry_run=dry_run,
+        data=data, file_=None, output=None, dry_run=dry_run,
         risk="confirm", draftable=None, assume_yes=assume_yes,
         confirm_token=confirm_token,
     )
 
 @wrappers_group.command("delete", short_help="🟡 Delete a tour")
 @click.argument("ID")
+@click.option("--data", default=None, help="Request body as a JSON string.")
 @click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
 @click.option("--yes", "assume_yes", is_flag=True, help="Skip the confirmation (🟡 only; 🔴 needs a terminal or --confirm).")
 @click.option("--confirm", "confirm_token", metavar="TOKEN", help="Pass the confirmation token instead of typing it at a terminal. For a caller without a TTY that has the user's explicit go; the token still has to match.")
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
-def _cmd_wrappers_delete(ctx, id, dry_run, assume_yes, confirm_token, extra_params):
+def _cmd_wrappers_delete(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
     """Delete a tour"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='delete', path="/wrappers/" + id + "",
         query={}, extra_params=extra_params, fetch_all=False,
-        data=None, file_=None, output=None, dry_run=dry_run,
+        data=data, file_=None, output=None, dry_run=dry_run,
         risk="confirm", draftable=None, assume_yes=assume_yes,
         confirm_token=confirm_token,
     )
@@ -130,52 +133,55 @@ def _cmd_wrappers_delete(ctx, id, dry_run, assume_yes, confirm_token, extra_para
 @wrappers_group.command("detach-job", short_help="🟡 Detach a job from a tour")
 @click.argument("ID")
 @click.argument("DETACHID")
+@click.option("--data", default=None, help="Request body as a JSON string.")
 @click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
 @click.option("--yes", "assume_yes", is_flag=True, help="Skip the confirmation (🟡 only; 🔴 needs a terminal or --confirm).")
 @click.option("--confirm", "confirm_token", metavar="TOKEN", help="Pass the confirmation token instead of typing it at a terminal. For a caller without a TTY that has the user's explicit go; the token still has to match.")
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
-def _cmd_wrappers_detach_job(ctx, id, detachid, dry_run, assume_yes, confirm_token, extra_params):
+def _cmd_wrappers_detach_job(ctx, id, detachid, data, dry_run, assume_yes, confirm_token, extra_params):
     """Detach a job from a tour"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/wrappers/" + id + "/detach/" + detachid + "",
         query={}, extra_params=extra_params, fetch_all=False,
-        data=None, file_=None, output=None, dry_run=dry_run,
+        data=data, file_=None, output=None, dry_run=dry_run,
         risk="confirm", draftable=None, assume_yes=assume_yes,
         confirm_token=confirm_token,
     )
 
 @wrappers_group.command("dissolve", short_help="🟡 Dissolve a tour")
 @click.argument("ID")
+@click.option("--data", default=None, help="Request body as a JSON string.")
 @click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
 @click.option("--yes", "assume_yes", is_flag=True, help="Skip the confirmation (🟡 only; 🔴 needs a terminal or --confirm).")
 @click.option("--confirm", "confirm_token", metavar="TOKEN", help="Pass the confirmation token instead of typing it at a terminal. For a caller without a TTY that has the user's explicit go; the token still has to match.")
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
-def _cmd_wrappers_dissolve(ctx, id, dry_run, assume_yes, confirm_token, extra_params):
+def _cmd_wrappers_dissolve(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
     """Dissolve a tour"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/wrappers/" + id + "/dissolve",
         query={}, extra_params=extra_params, fetch_all=False,
-        data=None, file_=None, output=None, dry_run=dry_run,
+        data=data, file_=None, output=None, dry_run=dry_run,
         risk="confirm", draftable=None, assume_yes=assume_yes,
         confirm_token=confirm_token,
     )
 
 @wrappers_group.command("duplicate")
 @click.argument("ID")
+@click.option("--data", default=None, help="Request body as a JSON string.")
 @click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
-def _cmd_wrappers_duplicate(ctx, id, dry_run, extra_params):
+def _cmd_wrappers_duplicate(ctx, id, data, dry_run, extra_params):
     """Duplicate a tour"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/wrappers/" + id + "/duplicate",
         query={}, extra_params=extra_params, fetch_all=False,
-        data=None, file_=None, output=None, dry_run=dry_run,
+        data=data, file_=None, output=None, dry_run=dry_run,
         risk="free", draftable=None, assume_yes=False,
         confirm_token=None,
     )

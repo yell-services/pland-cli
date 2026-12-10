@@ -112,35 +112,37 @@ def _cmd_billing_list_plans(ctx, fetch_all, extra_params):
     )
 
 @billing_group.command("create-portal-session", short_help="🔴 Open a session in the pland subscription's billing portal")
+@click.option("--data", default=None, help="Request body as a JSON string.")
 @click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
 @click.option("--yes", "assume_yes", is_flag=True, help="Skip the confirmation (🟡 only; 🔴 needs a terminal or --confirm).")
 @click.option("--confirm", "confirm_token", metavar="TOKEN", help="Pass the confirmation token instead of typing it at a terminal. For a caller without a TTY that has the user's explicit go; the token still has to match.")
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
-def _cmd_billing_create_portal_session(ctx, dry_run, assume_yes, confirm_token, extra_params):
+def _cmd_billing_create_portal_session(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
     """Open a session in the pland subscription's billing portal"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/billing/portal-session",
         query={}, extra_params=extra_params, fetch_all=False,
-        data=None, file_=None, output=None, dry_run=dry_run,
+        data=data, file_=None, output=None, dry_run=dry_run,
         risk="critical", draftable=None, assume_yes=assume_yes,
         confirm_token=confirm_token,
     )
 
 @billing_group.command("refresh-plans", short_help="🔴 Reload the company's pland plans from the billing system")
+@click.option("--data", default=None, help="Request body as a JSON string.")
 @click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
 @click.option("--yes", "assume_yes", is_flag=True, help="Skip the confirmation (🟡 only; 🔴 needs a terminal or --confirm).")
 @click.option("--confirm", "confirm_token", metavar="TOKEN", help="Pass the confirmation token instead of typing it at a terminal. For a caller without a TTY that has the user's explicit go; the token still has to match.")
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
-def _cmd_billing_refresh_plans(ctx, dry_run, assume_yes, confirm_token, extra_params):
+def _cmd_billing_refresh_plans(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
     """Reload the company's pland plans from the billing system"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/billing/refresh",
         query={}, extra_params=extra_params, fetch_all=False,
-        data=None, file_=None, output=None, dry_run=dry_run,
+        data=data, file_=None, output=None, dry_run=dry_run,
         risk="critical", draftable=None, assume_yes=assume_yes,
         confirm_token=confirm_token,
     )

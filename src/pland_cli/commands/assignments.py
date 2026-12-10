@@ -58,16 +58,17 @@ def _cmd_assignments_list(ctx, limit, offset, sort, status, ids, type, objectIds
     )
 
 @assignments_group.command("create")
+@click.option("--data", default=None, help="Request body as a JSON string.")
 @click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
-def _cmd_assignments_create(ctx, dry_run, extra_params):
+def _cmd_assignments_create(ctx, data, dry_run, extra_params):
     """Create an assignment"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/assignments/",
         query={}, extra_params=extra_params, fetch_all=False,
-        data=None, file_=None, output=None, dry_run=dry_run,
+        data=data, file_=None, output=None, dry_run=dry_run,
         risk="free", draftable=None, assume_yes=False,
         confirm_token=None,
     )
@@ -181,18 +182,19 @@ def _cmd_assignments_view(ctx, id, extra_params):
 
 @assignments_group.command("delete", short_help="🟡 Delete assignment")
 @click.argument("ID")
+@click.option("--data", default=None, help="Request body as a JSON string.")
 @click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
 @click.option("--yes", "assume_yes", is_flag=True, help="Skip the confirmation (🟡 only; 🔴 needs a terminal or --confirm).")
 @click.option("--confirm", "confirm_token", metavar="TOKEN", help="Pass the confirmation token instead of typing it at a terminal. For a caller without a TTY that has the user's explicit go; the token still has to match.")
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
-def _cmd_assignments_delete(ctx, id, dry_run, assume_yes, confirm_token, extra_params):
+def _cmd_assignments_delete(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
     """Delete assignment"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='delete', path="/assignments/" + id + "",
         query={}, extra_params=extra_params, fetch_all=False,
-        data=None, file_=None, output=None, dry_run=dry_run,
+        data=data, file_=None, output=None, dry_run=dry_run,
         risk="confirm", draftable=None, assume_yes=assume_yes,
         confirm_token=confirm_token,
     )
@@ -218,16 +220,17 @@ def _cmd_assignments_update(ctx, id, data, dry_run, assume_yes, confirm_token, e
 
 @assignments_group.command("get-or-create-chat")
 @click.argument("ID")
+@click.option("--data", default=None, help="Request body as a JSON string.")
 @click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
-def _cmd_assignments_get_or_create_chat(ctx, id, dry_run, extra_params):
+def _cmd_assignments_get_or_create_chat(ctx, id, data, dry_run, extra_params):
     """Get or create assignment chat"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/assignments/" + id + "/chat",
         query={}, extra_params=extra_params, fetch_all=False,
-        data=None, file_=None, output=None, dry_run=dry_run,
+        data=data, file_=None, output=None, dry_run=dry_run,
         risk="free", draftable=None, assume_yes=False,
         confirm_token=None,
     )
@@ -267,18 +270,19 @@ def _cmd_assignments_get_user(ctx, id, extra_params):
     )
 
 @assignments_group.command("generate-recurring-invoices", short_help="🟡 Generate recurring invoices (Debug)")
+@click.option("--data", default=None, help="Request body as a JSON string.")
 @click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
 @click.option("--yes", "assume_yes", is_flag=True, help="Skip the confirmation (🟡 only; 🔴 needs a terminal or --confirm).")
 @click.option("--confirm", "confirm_token", metavar="TOKEN", help="Pass the confirmation token instead of typing it at a terminal. For a caller without a TTY that has the user's explicit go; the token still has to match.")
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
-def _cmd_assignments_generate_recurring_invoices(ctx, dry_run, assume_yes, confirm_token, extra_params):
+def _cmd_assignments_generate_recurring_invoices(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
     """Generate recurring invoices (Debug)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/assignments/generateRecurringInvoices",
         query={}, extra_params=extra_params, fetch_all=False,
-        data=None, file_=None, output=None, dry_run=dry_run,
+        data=data, file_=None, output=None, dry_run=dry_run,
         risk="confirm", draftable=None, assume_yes=assume_yes,
         confirm_token=confirm_token,
     )
@@ -457,18 +461,19 @@ def _cmd_assignments_get_cost_details(ctx, data, dry_run, assume_yes, confirm_to
 
 @assignments_group.command("recheck-einvoice-preview", short_help="🟡 Check an assignment's invoice data against the e-invoice rules")
 @click.argument("ASSIGNMENTID")
+@click.option("--data", default=None, help="Request body as a JSON string.")
 @click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
 @click.option("--yes", "assume_yes", is_flag=True, help="Skip the confirmation (🟡 only; 🔴 needs a terminal or --confirm).")
 @click.option("--confirm", "confirm_token", metavar="TOKEN", help="Pass the confirmation token instead of typing it at a terminal. For a caller without a TTY that has the user's explicit go; the token still has to match.")
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
-def _cmd_assignments_recheck_einvoice_preview(ctx, assignmentid, dry_run, assume_yes, confirm_token, extra_params):
+def _cmd_assignments_recheck_einvoice_preview(ctx, assignmentid, data, dry_run, assume_yes, confirm_token, extra_params):
     """Check an assignment's invoice data against the e-invoice rules"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/assignments/" + assignmentid + "/eInvoicePreview",
         query={}, extra_params=extra_params, fetch_all=False,
-        data=None, file_=None, output=None, dry_run=dry_run,
+        data=data, file_=None, output=None, dry_run=dry_run,
         risk="confirm", draftable=None, assume_yes=assume_yes,
         confirm_token=confirm_token,
     )

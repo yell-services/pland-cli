@@ -26,16 +26,17 @@ def _cmd_forms_list(ctx, generalFields, fetch_all, extra_params):
     )
 
 @forms_group.command("create-from-template")
+@click.option("--data", default=None, help="Request body as a JSON string.")
 @click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
-def _cmd_forms_create_from_template(ctx, dry_run, extra_params):
+def _cmd_forms_create_from_template(ctx, data, dry_run, extra_params):
     """Create a form from a form template"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/forms/",
         query={}, extra_params=extra_params, fetch_all=False,
-        data=None, file_=None, output=None, dry_run=dry_run,
+        data=data, file_=None, output=None, dry_run=dry_run,
         risk="free", draftable=None, assume_yes=False,
         confirm_token=None,
     )
@@ -75,16 +76,17 @@ def _cmd_forms_list_templates(ctx, generalFields, fetch_all, extra_params):
     )
 
 @forms_group.command("create-template")
+@click.option("--data", default=None, help="Request body as a JSON string.")
 @click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
-def _cmd_forms_create_template(ctx, dry_run, extra_params):
+def _cmd_forms_create_template(ctx, data, dry_run, extra_params):
     """Create a form template"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/forms/templates/",
         query={}, extra_params=extra_params, fetch_all=False,
-        data=None, file_=None, output=None, dry_run=dry_run,
+        data=data, file_=None, output=None, dry_run=dry_run,
         risk="free", draftable=None, assume_yes=False,
         confirm_token=None,
     )
@@ -124,18 +126,19 @@ def _cmd_forms_list_system_templates(ctx, fetch_all, extra_params):
 
 @forms_group.command("copy-system-template", short_help="🟡 Copy a ready-made form template")
 @click.argument("KEY")
+@click.option("--data", default=None, help="Request body as a JSON string.")
 @click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
 @click.option("--yes", "assume_yes", is_flag=True, help="Skip the confirmation (🟡 only; 🔴 needs a terminal or --confirm).")
 @click.option("--confirm", "confirm_token", metavar="TOKEN", help="Pass the confirmation token instead of typing it at a terminal. For a caller without a TTY that has the user's explicit go; the token still has to match.")
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
-def _cmd_forms_copy_system_template(ctx, key, dry_run, assume_yes, confirm_token, extra_params):
+def _cmd_forms_copy_system_template(ctx, key, data, dry_run, assume_yes, confirm_token, extra_params):
     """Copy a ready-made form template"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/forms/templates/system/" + key + "/copy",
         query={}, extra_params=extra_params, fetch_all=False,
-        data=None, file_=None, output=None, dry_run=dry_run,
+        data=data, file_=None, output=None, dry_run=dry_run,
         risk="confirm", draftable=None, assume_yes=assume_yes,
         confirm_token=confirm_token,
     )
@@ -157,72 +160,76 @@ def _cmd_forms_get_template(ctx, id, extra_params):
 
 @forms_group.command("update-template", short_help="🟡 Update a form template")
 @click.argument("ID")
+@click.option("--data", default=None, help="Request body as a JSON string.")
 @click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
 @click.option("--yes", "assume_yes", is_flag=True, help="Skip the confirmation (🟡 only; 🔴 needs a terminal or --confirm).")
 @click.option("--confirm", "confirm_token", metavar="TOKEN", help="Pass the confirmation token instead of typing it at a terminal. For a caller without a TTY that has the user's explicit go; the token still has to match.")
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
-def _cmd_forms_update_template(ctx, id, dry_run, assume_yes, confirm_token, extra_params):
+def _cmd_forms_update_template(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
     """Update a form template"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='patch', path="/forms/templates/" + id + "",
         query={}, extra_params=extra_params, fetch_all=False,
-        data=None, file_=None, output=None, dry_run=dry_run,
+        data=data, file_=None, output=None, dry_run=dry_run,
         risk="confirm", draftable=None, assume_yes=assume_yes,
         confirm_token=confirm_token,
     )
 
 @forms_group.command("delete-template", short_help="🟡 Delete a form template")
 @click.argument("ID")
+@click.option("--data", default=None, help="Request body as a JSON string.")
 @click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
 @click.option("--yes", "assume_yes", is_flag=True, help="Skip the confirmation (🟡 only; 🔴 needs a terminal or --confirm).")
 @click.option("--confirm", "confirm_token", metavar="TOKEN", help="Pass the confirmation token instead of typing it at a terminal. For a caller without a TTY that has the user's explicit go; the token still has to match.")
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
-def _cmd_forms_delete_template(ctx, id, dry_run, assume_yes, confirm_token, extra_params):
+def _cmd_forms_delete_template(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
     """Delete a form template"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='delete', path="/forms/templates/" + id + "",
         query={}, extra_params=extra_params, fetch_all=False,
-        data=None, file_=None, output=None, dry_run=dry_run,
+        data=data, file_=None, output=None, dry_run=dry_run,
         risk="confirm", draftable=None, assume_yes=assume_yes,
         confirm_token=confirm_token,
     )
 
 @forms_group.command("duplicate-template", short_help="🟡 Duplicate a form template")
 @click.argument("ID")
+@click.option("--data", default=None, help="Request body as a JSON string.")
 @click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
 @click.option("--yes", "assume_yes", is_flag=True, help="Skip the confirmation (🟡 only; 🔴 needs a terminal or --confirm).")
 @click.option("--confirm", "confirm_token", metavar="TOKEN", help="Pass the confirmation token instead of typing it at a terminal. For a caller without a TTY that has the user's explicit go; the token still has to match.")
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
-def _cmd_forms_duplicate_template(ctx, id, dry_run, assume_yes, confirm_token, extra_params):
+def _cmd_forms_duplicate_template(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
     """Duplicate a form template"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/forms/templates/" + id + "/duplicate",
         query={}, extra_params=extra_params, fetch_all=False,
-        data=None, file_=None, output=None, dry_run=dry_run,
+        data=data, file_=None, output=None, dry_run=dry_run,
         risk="confirm", draftable=None, assume_yes=assume_yes,
         confirm_token=confirm_token,
     )
 
 @forms_group.command("generate-from-template", short_help="🟡 Generate forms from a form template")
 @click.argument("ID")
+@click.option("--data", default=None, help="Request body as a JSON string.")
 @click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
 @click.option("--yes", "assume_yes", is_flag=True, help="Skip the confirmation (🟡 only; 🔴 needs a terminal or --confirm).")
 @click.option("--confirm", "confirm_token", metavar="TOKEN", help="Pass the confirmation token instead of typing it at a terminal. For a caller without a TTY that has the user's explicit go; the token still has to match.")
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
-def _cmd_forms_generate_from_template(ctx, id, dry_run, assume_yes, confirm_token, extra_params):
+def _cmd_forms_generate_from_template(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
     """Generate forms from a form template"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/forms/templates/" + id + "/generate",
         query={}, extra_params=extra_params, fetch_all=False,
-        data=None, file_=None, output=None, dry_run=dry_run,
+        data=data, file_=None, output=None, dry_run=dry_run,
         risk="confirm", draftable=None, assume_yes=assume_yes,
         confirm_token=confirm_token,
     )
@@ -260,36 +267,38 @@ def _cmd_forms_get(ctx, id, extra_params):
 
 @forms_group.command("update", short_help="🟡 Update a form")
 @click.argument("ID")
+@click.option("--data", default=None, help="Request body as a JSON string.")
 @click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
 @click.option("--yes", "assume_yes", is_flag=True, help="Skip the confirmation (🟡 only; 🔴 needs a terminal or --confirm).")
 @click.option("--confirm", "confirm_token", metavar="TOKEN", help="Pass the confirmation token instead of typing it at a terminal. For a caller without a TTY that has the user's explicit go; the token still has to match.")
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
-def _cmd_forms_update(ctx, id, dry_run, assume_yes, confirm_token, extra_params):
+def _cmd_forms_update(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
     """Update a form"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='patch', path="/forms/" + id + "",
         query={}, extra_params=extra_params, fetch_all=False,
-        data=None, file_=None, output=None, dry_run=dry_run,
+        data=data, file_=None, output=None, dry_run=dry_run,
         risk="confirm", draftable=None, assume_yes=assume_yes,
         confirm_token=confirm_token,
     )
 
 @forms_group.command("delete", short_help="🟡 Delete a form")
 @click.argument("ID")
+@click.option("--data", default=None, help="Request body as a JSON string.")
 @click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
 @click.option("--yes", "assume_yes", is_flag=True, help="Skip the confirmation (🟡 only; 🔴 needs a terminal or --confirm).")
 @click.option("--confirm", "confirm_token", metavar="TOKEN", help="Pass the confirmation token instead of typing it at a terminal. For a caller without a TTY that has the user's explicit go; the token still has to match.")
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
-def _cmd_forms_delete(ctx, id, dry_run, assume_yes, confirm_token, extra_params):
+def _cmd_forms_delete(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
     """Delete a form"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='delete', path="/forms/" + id + "",
         query={}, extra_params=extra_params, fetch_all=False,
-        data=None, file_=None, output=None, dry_run=dry_run,
+        data=data, file_=None, output=None, dry_run=dry_run,
         risk="confirm", draftable=None, assume_yes=assume_yes,
         confirm_token=confirm_token,
     )
@@ -330,16 +339,17 @@ def _cmd_forms_get_fill_link(ctx, id, extra_params):
 
 @forms_group.command("generate-pdf")
 @click.argument("ID")
+@click.option("--data", default=None, help="Request body as a JSON string.")
 @click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
-def _cmd_forms_generate_pdf(ctx, id, dry_run, extra_params):
+def _cmd_forms_generate_pdf(ctx, id, data, dry_run, extra_params):
     """Generate the PDF of a form"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/forms/" + id + "/pdf",
         query={}, extra_params=extra_params, fetch_all=False,
-        data=None, file_=None, output=None, dry_run=dry_run,
+        data=data, file_=None, output=None, dry_run=dry_run,
         risk="free", draftable=None, assume_yes=False,
         confirm_token=None,
     )
@@ -384,18 +394,19 @@ def _cmd_forms_apply_prefill_deviation(ctx, id, data, dry_run, assume_yes, confi
 
 @forms_group.command("revoke-share-link", short_help="🟡 Revoke the share link of a form")
 @click.argument("ID")
+@click.option("--data", default=None, help="Request body as a JSON string.")
 @click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
 @click.option("--yes", "assume_yes", is_flag=True, help="Skip the confirmation (🟡 only; 🔴 needs a terminal or --confirm).")
 @click.option("--confirm", "confirm_token", metavar="TOKEN", help="Pass the confirmation token instead of typing it at a terminal. For a caller without a TTY that has the user's explicit go; the token still has to match.")
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
-def _cmd_forms_revoke_share_link(ctx, id, dry_run, assume_yes, confirm_token, extra_params):
+def _cmd_forms_revoke_share_link(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
     """Revoke the share link of a form"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='delete', path="/forms/" + id + "/share",
         query={}, extra_params=extra_params, fetch_all=False,
-        data=None, file_=None, output=None, dry_run=dry_run,
+        data=data, file_=None, output=None, dry_run=dry_run,
         risk="confirm", draftable=None, assume_yes=assume_yes,
         confirm_token=confirm_token,
     )
@@ -475,18 +486,19 @@ def _cmd_forms_resend_signature(ctx, id, data, dry_run, assume_yes, confirm_toke
 
 @forms_group.command("revoke-signature", short_help="🔴 Revoke a signature request")
 @click.argument("ID")
+@click.option("--data", default=None, help="Request body as a JSON string.")
 @click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
 @click.option("--yes", "assume_yes", is_flag=True, help="Skip the confirmation (🟡 only; 🔴 needs a terminal or --confirm).")
 @click.option("--confirm", "confirm_token", metavar="TOKEN", help="Pass the confirmation token instead of typing it at a terminal. For a caller without a TTY that has the user's explicit go; the token still has to match.")
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
-def _cmd_forms_revoke_signature(ctx, id, dry_run, assume_yes, confirm_token, extra_params):
+def _cmd_forms_revoke_signature(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
     """Revoke a signature request"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/forms/" + id + "/signature/revoke",
         query={}, extra_params=extra_params, fetch_all=False,
-        data=None, file_=None, output=None, dry_run=dry_run,
+        data=data, file_=None, output=None, dry_run=dry_run,
         risk="critical", draftable=None, assume_yes=assume_yes,
         confirm_token=confirm_token,
     )
@@ -513,18 +525,19 @@ def _cmd_forms_sign_in_person(ctx, id, data, dry_run, assume_yes, confirm_token,
 @forms_group.command("update-signer", short_help="🟡 Update a form signer")
 @click.argument("ID")
 @click.argument("SIGNERID")
+@click.option("--data", default=None, help="Request body as a JSON string.")
 @click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
 @click.option("--yes", "assume_yes", is_flag=True, help="Skip the confirmation (🟡 only; 🔴 needs a terminal or --confirm).")
 @click.option("--confirm", "confirm_token", metavar="TOKEN", help="Pass the confirmation token instead of typing it at a terminal. For a caller without a TTY that has the user's explicit go; the token still has to match.")
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
-def _cmd_forms_update_signer(ctx, id, signerid, dry_run, assume_yes, confirm_token, extra_params):
+def _cmd_forms_update_signer(ctx, id, signerid, data, dry_run, assume_yes, confirm_token, extra_params):
     """Update a form signer"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='patch', path="/forms/" + id + "/signers/" + signerid + "",
         query={}, extra_params=extra_params, fetch_all=False,
-        data=None, file_=None, output=None, dry_run=dry_run,
+        data=data, file_=None, output=None, dry_run=dry_run,
         risk="confirm", draftable=None, assume_yes=assume_yes,
         confirm_token=confirm_token,
     )
@@ -550,18 +563,19 @@ def _cmd_forms_update_status(ctx, id, data, dry_run, assume_yes, confirm_token, 
 
 @forms_group.command("unprocess", short_help="🟡 Reopen a processed form")
 @click.argument("ID")
+@click.option("--data", default=None, help="Request body as a JSON string.")
 @click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
 @click.option("--yes", "assume_yes", is_flag=True, help="Skip the confirmation (🟡 only; 🔴 needs a terminal or --confirm).")
 @click.option("--confirm", "confirm_token", metavar="TOKEN", help="Pass the confirmation token instead of typing it at a terminal. For a caller without a TTY that has the user's explicit go; the token still has to match.")
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
-def _cmd_forms_unprocess(ctx, id, dry_run, assume_yes, confirm_token, extra_params):
+def _cmd_forms_unprocess(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
     """Reopen a processed form"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/forms/" + id + "/unprocess",
         query={}, extra_params=extra_params, fetch_all=False,
-        data=None, file_=None, output=None, dry_run=dry_run,
+        data=data, file_=None, output=None, dry_run=dry_run,
         risk="confirm", draftable=None, assume_yes=assume_yes,
         confirm_token=confirm_token,
     )

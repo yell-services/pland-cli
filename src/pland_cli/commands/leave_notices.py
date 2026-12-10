@@ -44,18 +44,19 @@ def _cmd_leave_notices_send(ctx, data, dry_run, assume_yes, confirm_token, extra
 
 @leave_notices_group.command("acknowledge", short_help="🔴 Acknowledge a leave notice as the employee")
 @click.argument("ID")
+@click.option("--data", default=None, help="Request body as a JSON string.")
 @click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
 @click.option("--yes", "assume_yes", is_flag=True, help="Skip the confirmation (🟡 only; 🔴 needs a terminal or --confirm).")
 @click.option("--confirm", "confirm_token", metavar="TOKEN", help="Pass the confirmation token instead of typing it at a terminal. For a caller without a TTY that has the user's explicit go; the token still has to match.")
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
-def _cmd_leave_notices_acknowledge(ctx, id, dry_run, assume_yes, confirm_token, extra_params):
+def _cmd_leave_notices_acknowledge(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
     """Acknowledge a leave notice as the employee"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/leaveNotices/" + id + "/acknowledge",
         query={}, extra_params=extra_params, fetch_all=False,
-        data=None, file_=None, output=None, dry_run=dry_run,
+        data=data, file_=None, output=None, dry_run=dry_run,
         risk="critical", draftable=None, assume_yes=assume_yes,
         confirm_token=confirm_token,
     )
@@ -81,18 +82,19 @@ def _cmd_leave_notices_record_letter(ctx, id, data, dry_run, assume_yes, confirm
 
 @leave_notices_group.command("mark-opened", short_help="🔴 Mark a leave notice as opened")
 @click.argument("ID")
+@click.option("--data", default=None, help="Request body as a JSON string.")
 @click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
 @click.option("--yes", "assume_yes", is_flag=True, help="Skip the confirmation (🟡 only; 🔴 needs a terminal or --confirm).")
 @click.option("--confirm", "confirm_token", metavar="TOKEN", help="Pass the confirmation token instead of typing it at a terminal. For a caller without a TTY that has the user's explicit go; the token still has to match.")
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
-def _cmd_leave_notices_mark_opened(ctx, id, dry_run, assume_yes, confirm_token, extra_params):
+def _cmd_leave_notices_mark_opened(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
     """Mark a leave notice as opened"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/leaveNotices/" + id + "/open",
         query={}, extra_params=extra_params, fetch_all=False,
-        data=None, file_=None, output=None, dry_run=dry_run,
+        data=data, file_=None, output=None, dry_run=dry_run,
         risk="critical", draftable=None, assume_yes=assume_yes,
         confirm_token=confirm_token,
     )

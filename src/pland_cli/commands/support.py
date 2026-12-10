@@ -133,18 +133,19 @@ def _cmd_support_list_company_users(ctx, id, generalFields, extra_params):
     )
 
 @support_group.command("generate-init-data", short_help="🔴 Create the standard data and settings for the company")
+@click.option("--data", default=None, help="Request body as a JSON string.")
 @click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
 @click.option("--yes", "assume_yes", is_flag=True, help="Skip the confirmation (🟡 only; 🔴 needs a terminal or --confirm).")
 @click.option("--confirm", "confirm_token", metavar="TOKEN", help="Pass the confirmation token instead of typing it at a terminal. For a caller without a TTY that has the user's explicit go; the token still has to match.")
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
-def _cmd_support_generate_init_data(ctx, dry_run, assume_yes, confirm_token, extra_params):
+def _cmd_support_generate_init_data(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
     """Create the standard data and settings for the company"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/support/initdata",
         query={}, extra_params=extra_params, fetch_all=False,
-        data=None, file_=None, output=None, dry_run=dry_run,
+        data=data, file_=None, output=None, dry_run=dry_run,
         risk="critical", draftable=None, assume_yes=assume_yes,
         confirm_token=confirm_token,
     )
@@ -309,54 +310,57 @@ def _cmd_support_get_token_billing(ctx, fetch_all, extra_params):
     )
 
 @support_group.command("seed-token-billing-model-prices", short_help="🔴 Fill in the default token prices of AI models")
+@click.option("--data", default=None, help="Request body as a JSON string.")
 @click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
 @click.option("--yes", "assume_yes", is_flag=True, help="Skip the confirmation (🟡 only; 🔴 needs a terminal or --confirm).")
 @click.option("--confirm", "confirm_token", metavar="TOKEN", help="Pass the confirmation token instead of typing it at a terminal. For a caller without a TTY that has the user's explicit go; the token still has to match.")
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
-def _cmd_support_seed_token_billing_model_prices(ctx, dry_run, assume_yes, confirm_token, extra_params):
+def _cmd_support_seed_token_billing_model_prices(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
     """Fill in the default token prices of AI models"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/support/token-billing/model-prices/seed",
         query={}, extra_params=extra_params, fetch_all=False,
-        data=None, file_=None, output=None, dry_run=dry_run,
+        data=data, file_=None, output=None, dry_run=dry_run,
         risk="critical", draftable=None, assume_yes=assume_yes,
         confirm_token=confirm_token,
     )
 
 @support_group.command("put-token-billing-model-price", short_help="🔴 Set the token price of an AI model")
 @click.argument("ID")
+@click.option("--data", default=None, help="Request body as a JSON string.")
 @click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
 @click.option("--yes", "assume_yes", is_flag=True, help="Skip the confirmation (🟡 only; 🔴 needs a terminal or --confirm).")
 @click.option("--confirm", "confirm_token", metavar="TOKEN", help="Pass the confirmation token instead of typing it at a terminal. For a caller without a TTY that has the user's explicit go; the token still has to match.")
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
-def _cmd_support_put_token_billing_model_price(ctx, id, dry_run, assume_yes, confirm_token, extra_params):
+def _cmd_support_put_token_billing_model_price(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
     """Set the token price of an AI model"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='put', path="/support/token-billing/model-prices/" + id + "",
         query={}, extra_params=extra_params, fetch_all=False,
-        data=None, file_=None, output=None, dry_run=dry_run,
+        data=data, file_=None, output=None, dry_run=dry_run,
         risk="critical", draftable=None, assume_yes=assume_yes,
         confirm_token=confirm_token,
     )
 
 @support_group.command("delete-token-billing-model-price", short_help="🔴 Delete the token price of an AI model")
 @click.argument("ID")
+@click.option("--data", default=None, help="Request body as a JSON string.")
 @click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
 @click.option("--yes", "assume_yes", is_flag=True, help="Skip the confirmation (🟡 only; 🔴 needs a terminal or --confirm).")
 @click.option("--confirm", "confirm_token", metavar="TOKEN", help="Pass the confirmation token instead of typing it at a terminal. For a caller without a TTY that has the user's explicit go; the token still has to match.")
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
-def _cmd_support_delete_token_billing_model_price(ctx, id, dry_run, assume_yes, confirm_token, extra_params):
+def _cmd_support_delete_token_billing_model_price(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
     """Delete the token price of an AI model"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='delete', path="/support/token-billing/model-prices/" + id + "",
         query={}, extra_params=extra_params, fetch_all=False,
-        data=None, file_=None, output=None, dry_run=dry_run,
+        data=data, file_=None, output=None, dry_run=dry_run,
         risk="critical", draftable=None, assume_yes=assume_yes,
         confirm_token=confirm_token,
     )
@@ -381,18 +385,19 @@ def _cmd_support_patch_token_billing_policy(ctx, data, dry_run, assume_yes, conf
 
 @support_group.command("update-company-settings", short_help="🔴 Change a company's support-only settings")
 @click.argument("ID")
+@click.option("--data", default=None, help="Request body as a JSON string.")
 @click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
 @click.option("--yes", "assume_yes", is_flag=True, help="Skip the confirmation (🟡 only; 🔴 needs a terminal or --confirm).")
 @click.option("--confirm", "confirm_token", metavar="TOKEN", help="Pass the confirmation token instead of typing it at a terminal. For a caller without a TTY that has the user's explicit go; the token still has to match.")
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
-def _cmd_support_update_company_settings(ctx, id, dry_run, assume_yes, confirm_token, extra_params):
+def _cmd_support_update_company_settings(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
     """Change a company's support-only settings"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='patch', path="/support/" + id + "/general-settings",
         query={}, extra_params=extra_params, fetch_all=False,
-        data=None, file_=None, output=None, dry_run=dry_run,
+        data=data, file_=None, output=None, dry_run=dry_run,
         risk="critical", draftable=None, assume_yes=assume_yes,
         confirm_token=confirm_token,
     )
@@ -433,18 +438,19 @@ def _cmd_support_get_paula_billing(ctx, id, extra_params):
 
 @support_group.command("retry-paula-deprovisioning", short_help="🔴 Retry removing a company's Paula phone setup")
 @click.argument("ID")
+@click.option("--data", default=None, help="Request body as a JSON string.")
 @click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
 @click.option("--yes", "assume_yes", is_flag=True, help="Skip the confirmation (🟡 only; 🔴 needs a terminal or --confirm).")
 @click.option("--confirm", "confirm_token", metavar="TOKEN", help="Pass the confirmation token instead of typing it at a terminal. For a caller without a TTY that has the user's explicit go; the token still has to match.")
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
-def _cmd_support_retry_paula_deprovisioning(ctx, id, dry_run, assume_yes, confirm_token, extra_params):
+def _cmd_support_retry_paula_deprovisioning(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
     """Retry removing a company's Paula phone setup"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/support/" + id + "/paula/deprovisioning/retry",
         query={}, extra_params=extra_params, fetch_all=False,
-        data=None, file_=None, output=None, dry_run=dry_run,
+        data=data, file_=None, output=None, dry_run=dry_run,
         risk="critical", draftable=None, assume_yes=assume_yes,
         confirm_token=confirm_token,
     )
@@ -489,18 +495,19 @@ def _cmd_support_grant_paula_tokens(ctx, id, data, dry_run, assume_yes, confirm_
 
 @support_group.command("normalize-paula-phones", short_help="🔴 Normalise a company's stored phone numbers for Paula")
 @click.argument("ID")
+@click.option("--data", default=None, help="Request body as a JSON string.")
 @click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
 @click.option("--yes", "assume_yes", is_flag=True, help="Skip the confirmation (🟡 only; 🔴 needs a terminal or --confirm).")
 @click.option("--confirm", "confirm_token", metavar="TOKEN", help="Pass the confirmation token instead of typing it at a terminal. For a caller without a TTY that has the user's explicit go; the token still has to match.")
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
-def _cmd_support_normalize_paula_phones(ctx, id, dry_run, assume_yes, confirm_token, extra_params):
+def _cmd_support_normalize_paula_phones(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
     """Normalise a company's stored phone numbers for Paula"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/support/" + id + "/paula/normalize-phones",
         query={}, extra_params=extra_params, fetch_all=False,
-        data=None, file_=None, output=None, dry_run=dry_run,
+        data=data, file_=None, output=None, dry_run=dry_run,
         risk="critical", draftable=None, assume_yes=assume_yes,
         confirm_token=confirm_token,
     )
@@ -526,18 +533,19 @@ def _cmd_support_provision_paula_manually(ctx, id, data, dry_run, assume_yes, co
 
 @support_group.command("retry-paula-provisioning", short_help="🔴 Retry setting up a company's Paula phone assistant")
 @click.argument("ID")
+@click.option("--data", default=None, help="Request body as a JSON string.")
 @click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
 @click.option("--yes", "assume_yes", is_flag=True, help="Skip the confirmation (🟡 only; 🔴 needs a terminal or --confirm).")
 @click.option("--confirm", "confirm_token", metavar="TOKEN", help="Pass the confirmation token instead of typing it at a terminal. For a caller without a TTY that has the user's explicit go; the token still has to match.")
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
-def _cmd_support_retry_paula_provisioning(ctx, id, dry_run, assume_yes, confirm_token, extra_params):
+def _cmd_support_retry_paula_provisioning(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
     """Retry setting up a company's Paula phone assistant"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/support/" + id + "/paula/provisioning/retry",
         query={}, extra_params=extra_params, fetch_all=False,
-        data=None, file_=None, output=None, dry_run=dry_run,
+        data=data, file_=None, output=None, dry_run=dry_run,
         risk="critical", draftable=None, assume_yes=assume_yes,
         confirm_token=confirm_token,
     )

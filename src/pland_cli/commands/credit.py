@@ -117,18 +117,19 @@ def _cmd_credit_get(ctx, id, extra_params):
 
 @credit_group.command("delete", short_help="🟡 Delete credit note")
 @click.argument("ID")
+@click.option("--data", default=None, help="Request body as a JSON string.")
 @click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
 @click.option("--yes", "assume_yes", is_flag=True, help="Skip the confirmation (🟡 only; 🔴 needs a terminal or --confirm).")
 @click.option("--confirm", "confirm_token", metavar="TOKEN", help="Pass the confirmation token instead of typing it at a terminal. For a caller without a TTY that has the user's explicit go; the token still has to match.")
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
-def _cmd_credit_delete(ctx, id, dry_run, assume_yes, confirm_token, extra_params):
+def _cmd_credit_delete(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
     """Delete credit note"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='delete', path="/credits/" + id + "",
         query={}, extra_params=extra_params, fetch_all=False,
-        data=None, file_=None, output=None, dry_run=dry_run,
+        data=data, file_=None, output=None, dry_run=dry_run,
         risk="confirm", draftable="Credit", assume_yes=assume_yes,
         confirm_token=confirm_token,
     )
@@ -220,16 +221,17 @@ def _cmd_credit_add_documents_to(ctx, id, file_, dry_run, extra_params):
 
 @credit_group.command("get-or-create-chat")
 @click.argument("ID")
+@click.option("--data", default=None, help="Request body as a JSON string.")
 @click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
-def _cmd_credit_get_or_create_chat(ctx, id, dry_run, extra_params):
+def _cmd_credit_get_or_create_chat(ctx, id, data, dry_run, extra_params):
     """Get or create credit note chat"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/credits/" + id + "/chat",
         query={}, extra_params=extra_params, fetch_all=False,
-        data=None, file_=None, output=None, dry_run=dry_run,
+        data=data, file_=None, output=None, dry_run=dry_run,
         risk="free", draftable=None, assume_yes=False,
         confirm_token=None,
     )
@@ -459,16 +461,17 @@ def _cmd_credit_download_einvoice_report(ctx, id, extra_params):
 
 @credit_group.command("get-pdf-url")
 @click.argument("ID")
+@click.option("--data", default=None, help="Request body as a JSON string.")
 @click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
-def _cmd_credit_get_pdf_url(ctx, id, dry_run, extra_params):
+def _cmd_credit_get_pdf_url(ctx, id, data, dry_run, extra_params):
     """Get a download URL for the PDF of a credit note"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/credits/" + id + "/pdfUrl",
         query={}, extra_params=extra_params, fetch_all=False,
-        data=None, file_=None, output=None, dry_run=dry_run,
+        data=data, file_=None, output=None, dry_run=dry_run,
         risk="free", draftable=None, assume_yes=False,
         confirm_token=None,
     )

@@ -38,6 +38,8 @@ def render_command(op: Operation) -> str:
     # A gated GET (one that deletes) is handled like a write: --dry-run and the gate.
     gated = risk in ("confirm", "critical")
     writes = op.method != "get" or gated
+    # Many routes have no documented body fields; a write still takes one.
+    takes_data = not op.is_multipart and (op.has_json_body or op.method != "get")
     marker = {"confirm": "🟡 ", "critical": "🔴 "}.get(risk, "")
     if marker:
         short = json.dumps((marker + (op.summary or ""))[:100], ensure_ascii=False)
@@ -80,7 +82,7 @@ def render_command(op: Operation) -> str:
     if op.is_multipart:
         lines.append('@click.option("--file", "file_", type=click.Path(exists=True), help="File (multipart).")')
         sig_params.append("file_")
-    elif op.has_json_body:
+    elif takes_data:
         lines.append('@click.option("--data", default=None, help="Request body as a JSON string.")')
         sig_params.append("data")
 
@@ -121,7 +123,7 @@ def render_command(op: Operation) -> str:
     lines.append(f"        ctx, method={op.method!r}, path={path_expr},")
     fetch_arg = "fetch_all" if is_list_get else "False"
     lines.append(f"        query={qp}, extra_params=extra_params, fetch_all={fetch_arg},")
-    body_arg = "data" if op.has_json_body else "None"
+    body_arg = "data" if takes_data else "None"
     file_arg = "file_" if op.is_multipart else "None"
     out_arg = "output" if op.returns_binary else "None"
     dry_arg = "dry_run" if writes else "False"
