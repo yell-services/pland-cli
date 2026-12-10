@@ -30,12 +30,14 @@ remove:
   /salaries/jobOccurrencesWithoutSalaries: [get]
   /surcharges/count: [get]
   /surcharges/distinctValues: [get]
-  # Not "Failed to parse Id" but "Method not allowed. Must be one of: POST".
   # /invoiceReminders/ was listed here too and that was wrong: on 2026-08-14 a
   # plain GET returned the reminder list. Whatever the earlier probe hit, the
   # route serves GET — removing it cost us the only way to reach a reminder by
   # its invoice, because nothing on the invoice carries the reminder id.
-  /invoiceReminders/templates: [get]
+  # Without the trailing slash the API falls into /invoiceReminders/{id}
+  # (PROBE: "Must be one of: PATCH, DELETE, GET"); both operations live on
+  # /invoiceReminders/templates/ — see the paths entry below.
+  /invoiceReminders/templates: [get, post]
 
   # Paths with {id} need a second oracle. When the route exists, an invalid ID
   # reaches the ID parser and the API reports "Error parsing ObjectId string" /
@@ -63,6 +65,45 @@ remove:
   # without trouble, so this is the API surface, not the setting.
   /company: [patch]
 
+  # Probed 2026-12-10 with the non-existent method PROBE, which never runs a
+  # handler: the router answers "Not found." when no route matches and "Method
+  # not allowed. Must be one of: ..." with the registered methods when one does.
+  # Placeholders were filled with a dummy ObjectId. Each operation below either
+  # hit "Not found." or a route that does not list its method.
+  # scripts/discover/probe.py dead reruns the check.
+  /complaints/: [get, post]
+  /complaints/{id}: [get, patch, delete]
+  /complaints/count: [get]
+  /complaints/countNewEntities: [get]
+  /complaints/distinctValues: [get]
+  /complaints/generationsLeft: [get]
+  /complaints/{complaintId}/assign: [post]
+  /complaints/{complaintId}/resolve: [post]
+  /users/{userId}/complaints: [get]
+  /users/{userId}/countComplaints: [get]
+  /client/{companyId}/users/: [post]
+  /client/{companyId}/users/{userId}: [post]
+  /invoices/settings/createLinkToConnectStripeAccount: [get]
+  /invoices/{id}/createPaymentLink: [get]
+  /orders/{id}/finishOrder: [patch]
+  /serviceReports/{id}/duplicate: [post]
+  /serviceReports/{id}/generatePDF: [post]
+  /serviceReports/{id}/chat: [get]
+  /serviceReports/createPreview: [post]
+  /serviceReports/generateCombinedPDF: [post]
+  /serviceReports/generateZip: [post]
+  /serviceReports/setMultipleToFaktured: [post]
+  /timetracking/{id}/customTime: [post]
+  /timetracking/{id}/customTimeByAdmin: [post]
+  /timetracking/{id}/targetTime: [post]
+  /timetracking/{id}/workingTime: [post]
+  /timetracking/syncBatch: [post]
+  /users/{id}/setEndDateForUserAndAllJobsOfUser: [post]
+  /absences/approve-multiple: [post]
+  /absences/{id}: [put]
+  /activityTypes/withAssignment: [post]
+  /chat/{id}: [delete]
+
 # --- Query parameters the spec gets wrong -----------------------------------
 # Corrections by parameter name, across all paths. `expect` is the number of
 # matches in the merged spec layers — if it differs, something moved upstream
@@ -82,7 +123,7 @@ params:
   # endpoints carrying a sort parameter, the colon form on none of them
   # (three ignore the parameter silently).
   sort:
-    expect: 39   # in the merged layers; 3 of them sit on operations `remove` deletes
+    expect: 39   # in the merged layers; 4 of them sit on operations `remove` deletes
     set:
       # Stays under 120 characters — beyond that the renderer truncates help text.
       description: >-
@@ -445,6 +486,7 @@ paths:
   # from — so the invoice side belongs in the set.
   '/invoices/{id}/referencedFakturaDocuments':
     get:
+      x-pland-verified: 2026-08-15
       tags: [Invoice]
       operationId: getInvoiceReferencedFakturaDocuments
       summary: Get referenced documents for invoice
@@ -474,6 +516,7 @@ paths:
   # the server's order is not stable; core.pagination injects a sort already.
   /stornos/:
     get:
+      x-pland-verified: 2026-08-15
       tags: [Invoice Storno]
       operationId: listStornos
       summary: List storno documents
@@ -487,6 +530,7 @@ paths:
 
   /stornos/count:
     get:
+      x-pland-verified: 2026-08-15
       tags: [Invoice Storno]
       operationId: countStornos
       summary: Count storno documents
@@ -495,6 +539,7 @@ paths:
 
   /stornos/distinctValues:
     get:
+      x-pland-verified: 2026-08-15
       tags: [Invoice Storno]
       operationId: getStornoDistinctValues
       summary: Distinct values for a storno field
@@ -518,6 +563,70 @@ paths:
            description: Number of items to skip for pagination}
       responses:
         '200': {description: List of pay type templates}
+
+  # The spec documents both operations without the trailing slash, where the API
+  # falls into /invoiceReminders/{id}. With the slash, PROBE answers "Must be
+  # one of: POST, GET" (2026-12-10). Both operations are the legacy definitions;
+  # `sort` already carries the `params` correction, which does not reach entries
+  # in this section.
+  /invoiceReminders/templates/:
+    get:
+      x-pland-verified: 2026-12-10
+      tags: [Invoice Reminder Templates]
+      summary: 'List invoice reminder templates'
+      description: 'List all invoice reminder templates with optional filtering, pagination,
+        and sorting'
+      operationId: listInvoiceReminderTemplates
+      parameters:
+        - {name: limit, in: query, description: 'Maximum number of items to return',
+           required: false, schema: {type: integer, default: 100, maximum: 1000, minimum: 1}}
+        - {name: offset, in: query, description: 'Number of items to skip for pagination',
+           required: false, schema: {type: integer, default: 0, minimum: 0}}
+        - name: sort
+          in: query
+          description: >-
+            Sort as JSON: {"by":"<field>","direction":1} (1 asc, -1 desc).
+            The spec's "field:1" form returns 400.
+          required: false
+          schema: {type: string, example: 'name:1'}
+        - {name: status, in: query, schema: {$ref: '#/components/schemas/FilterStatus'}}
+      responses:
+        '200':
+          description: 'List of invoice reminder templates'
+          content:
+            application/json:
+              schema:
+                type: array
+                items: {$ref: '#/components/schemas/InvoiceReminderTemplate'}
+        '401': {description: Unauthorized}
+        '403': {description: Forbidden}
+      security:
+        - API-Key: []
+        - Bearer-Auth: []
+    post:
+      x-pland-verified: 2026-12-10
+      tags: [Invoice Reminder Templates]
+      summary: 'Create invoice reminder template'
+      description: 'Create a new invoice reminder template'
+      operationId: createInvoiceReminderTemplate
+      requestBody:
+        description: 'Invoice reminder template data'
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/InvoiceReminderTemplate'}
+      responses:
+        '201':
+          description: 'Invoice reminder template created successfully'
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/InvoiceReminderTemplate'}
+        '400': {description: 'Invalid input'}
+        '401': {description: Unauthorized}
+        '403': {description: Forbidden}
+      security:
+        - API-Key: []
+        - Bearer-Auth: []
 
 # --- Corrections to components/schemas --------------------------------------
 # Merged per top-level key, so an entry that fixes `required` leaves the

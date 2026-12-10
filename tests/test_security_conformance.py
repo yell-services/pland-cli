@@ -21,9 +21,13 @@ def test_distribution_matches_spec():
     c = Counter(classify(m, p, t) for m, p, t in _write_ops())
     # Verteilung (verifiziert gegen die aktuelle Spec). Bei Spec-Updates bewusst anpassen.
     # 29 -> 30 / 168 -> 167: setToCanceled is critical again (see security.py).
-    assert c["critical"] == 30, c
-    assert c["free"] == 167, c
+    # 0.8.0: the overlay drops 24 writes the API no longer serves (5 critical,
+    # 5 free, 14 confirm) and moves the reminder-template create to its
+    # trailing-slash path, where rule 14 makes it free like every create on a
+    # resource root (30 -> 25 / 167 -> 163 / 122 -> 107).
+    assert c["critical"] == 25, c
+    assert c["free"] == 163, c
     # 123 -> 122: the overlay drops PATCH /company, a 🟡 the API cannot serve.
-    assert c["confirm"] == 122, c
-    # 0.8.0: four spec layers — unchanged, upstream's two new operations are GETs.
-    assert sum(c.values()) == 319, c
+    assert c["confirm"] == 107, c
+    # 0.8.0: four spec layers added two GETs, so only the 24 dropped writes count.
+    assert sum(c.values()) == 295, c

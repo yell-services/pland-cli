@@ -77,25 +77,6 @@ def _cmd_absences_get(ctx, id, extra_params):
         confirm_token=None,
     )
 
-@absences_group.command("update-full", short_help="🟡 Update absence (full)")
-@click.argument("ID")
-@click.option("--data", default=None, help="Request body as a JSON string.")
-@click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
-@click.option("--yes", "assume_yes", is_flag=True, help="Skip the confirmation (🟡 only; 🔴 needs a terminal or --confirm).")
-@click.option("--confirm", "confirm_token", metavar="TOKEN", help="Pass the confirmation token instead of typing it at a terminal. For a caller without a TTY that has the user's explicit go; the token still has to match.")
-@click.option("--extra-params", default=None, help="Additional query params as JSON.")
-@click.pass_context
-def _cmd_absences_update_full(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Update absence (full)"""
-    from pland_cli._codegen.runtime import run_operation
-    run_operation(
-        ctx, method='put', path="/absences/" + id + "",
-        query={}, extra_params=extra_params, fetch_all=False,
-        data=data, file_=None, output=None, dry_run=dry_run,
-        risk="confirm", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
-    )
-
 @absences_group.command("delete", short_help="🟡 Delete absence")
 @click.argument("ID")
 @click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
@@ -173,24 +154,6 @@ def _cmd_absences_approve(ctx, id, dry_run, assume_yes, confirm_token, extra_par
         ctx, method='post', path="/absences/" + id + "/approve",
         query={}, extra_params=extra_params, fetch_all=False,
         data=None, file_=None, output=None, dry_run=dry_run,
-        risk="confirm", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
-    )
-
-@absences_group.command("approve-multiple", short_help="🟡 Approve multiple absences")
-@click.option("--data", default=None, help="Request body as a JSON string.")
-@click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
-@click.option("--yes", "assume_yes", is_flag=True, help="Skip the confirmation (🟡 only; 🔴 needs a terminal or --confirm).")
-@click.option("--confirm", "confirm_token", metavar="TOKEN", help="Pass the confirmation token instead of typing it at a terminal. For a caller without a TTY that has the user's explicit go; the token still has to match.")
-@click.option("--extra-params", default=None, help="Additional query params as JSON.")
-@click.pass_context
-def _cmd_absences_approve_multiple(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Approve multiple absences"""
-    from pland_cli._codegen.runtime import run_operation
-    run_operation(
-        ctx, method='post', path="/absences/approve-multiple",
-        query={}, extra_params=extra_params, fetch_all=False,
-        data=data, file_=None, output=None, dry_run=dry_run,
         risk="confirm", draftable=None, assume_yes=assume_yes,
         confirm_token=confirm_token,
     )

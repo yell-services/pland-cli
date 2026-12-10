@@ -9,22 +9,6 @@ def activity_types_group():
     """activity-types-Operationen."""
     pass
 
-@activity_types_group.command("create-with-assignment")
-@click.option("--data", default=None, help="Request body as a JSON string.")
-@click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
-@click.option("--extra-params", default=None, help="Additional query params as JSON.")
-@click.pass_context
-def _cmd_activity_types_create_with_assignment(ctx, data, dry_run, extra_params):
-    """Create activity type with assignment"""
-    from pland_cli._codegen.runtime import run_operation
-    run_operation(
-        ctx, method='post', path="/activityTypes/withAssignment",
-        query={}, extra_params=extra_params, fetch_all=False,
-        data=data, file_=None, output=None, dry_run=dry_run,
-        risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
-    )
-
 @activity_types_group.command("list")
 @click.option("--limit", "limit", default=None, type=int, help="Maximum number of items to return")
 @click.option("--offset", "offset", default=None, type=int, help="Number of items to skip for pagination")

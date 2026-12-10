@@ -5,7 +5,6 @@
 | Command | Methode | Beschreibung |
 |---|---|---|
 | `pland absences approve` | POST | Approve absence |
-| `pland absences approve-multiple` | POST | Approve multiple absences |
 | `pland absences assign-replacements` | POST | Assign absence replacements |
 | `pland absences cancel` | POST | Cancel absence |
 | `pland absences count` | GET | Count absences |
@@ -19,14 +18,12 @@
 | `pland absences list` | GET | List Absence |
 | `pland absences list-personal` | GET | List personal absences |
 | `pland absences update` | PATCH | Update absence |
-| `pland absences update-full` | PUT | Update absence (full) |
 
 ## activity-types
 
 | Command | Methode | Beschreibung |
 |---|---|---|
 | `pland activity-types create` | POST | Create activity type |
-| `pland activity-types create-with-assignment` | POST | Create activity type with assignment |
 | `pland activity-types delete` | DELETE | Delete activity type |
 | `pland activity-types get` | GET | Get activity type |
 | `pland activity-types list` | GET | List activity types |
@@ -137,7 +134,6 @@
 |---|---|---|
 | `pland chat-legacy add-channel-members` | POST | Add channel members |
 | `pland chat-legacy create-channel` | POST | Create chat channel |
-| `pland chat-legacy delete-channel` | DELETE | Delete chat channel |
 | `pland chat-legacy get-user-token` | GET | Get chat user token |
 | `pland chat-legacy remove-channel-members` | POST | Remove channel members |
 | `pland chat-legacy send-invite-sms` | POST | Send chat invite SMS |
@@ -150,14 +146,12 @@
 | `pland client accept-offer` | GET | Accept offer |
 | `pland client create-unauthorized-complain` | POST | Create complaint |
 | `pland client create-unauthorized-task` | POST | Create task |
-| `pland client create-user-unauthorized` | POST | Create user (unauthorized) |
 | `pland client decline-offer` | GET | Decline offer |
 | `pland client get-company-info-unauthorized` | GET | Get company info |
 | `pland client get-credit` | GET | Get credit document |
 | `pland client get-invoice` | GET | Get invoice document |
 | `pland client get-object-documentation` | GET | Get object documentation |
 | `pland client get-offer` | GET | Get offer document |
-| `pland client update-user-unauthorized` | POST | Update user (unauthorized) |
 | `pland client upload-documents` | POST | Upload documents |
 | `pland client upload-to-complaint` | POST | Upload complaint image |
 
@@ -171,24 +165,6 @@
 | `pland company set-custom-email-settings` | POST | Set custom email settings |
 | `pland company set-info` | PATCH | Set company info |
 | `pland company set-logo` | POST | Set company logo |
-
-## complaints
-
-| Command | Methode | Beschreibung |
-|---|---|---|
-| `pland complaints assign` | POST | Assign complaint to user |
-| `pland complaints count` | GET | Count complaints |
-| `pland complaints count-new` | GET | Count new complaints |
-| `pland complaints count-user` | GET | Count user complaints |
-| `pland complaints create` | POST | Create complaint |
-| `pland complaints delete` | DELETE | Delete complaint |
-| `pland complaints get` | GET | Get complaint by ID |
-| `pland complaints get-distinct-values` | GET | Get complaint distinct values |
-| `pland complaints get-generations-left` | GET | Get remaining AI generations |
-| `pland complaints get-user` | GET | Get user complaints |
-| `pland complaints list` | GET | List complaints |
-| `pland complaints resolve` | POST | Resolve complaint |
-| `pland complaints update` | PATCH | Update complaint |
 
 ## contacts
 
@@ -345,8 +321,6 @@
 |---|---|---|
 | `pland invoice count` | GET | Count invoices |
 | `pland invoice create` | POST | Create invoice |
-| `pland invoice create-payment-link` | GET | Create payment link for invoice |
-| `pland invoice create-stripe-account-link` | GET | Create Stripe account connection link |
 | `pland invoice delete` | DELETE | Delete invoice |
 | `pland invoice export` | POST | Export invoices |
 | `pland invoice generate-multiple-zugferd-pdfs` | POST | Generate ZUGFeRD PDFs for multiple invoices |
@@ -376,6 +350,7 @@
 | `pland invoice-reminder-templates delete` | DELETE | Delete invoice reminder template |
 | `pland invoice-reminder-templates get` | GET | Get invoice reminder template |
 | `pland invoice-reminder-templates get-distinct-values` | GET | Get distinct field values |
+| `pland invoice-reminder-templates list` | GET | List invoice reminder templates |
 | `pland invoice-reminder-templates update` | PATCH | Update invoice reminder template |
 
 ## invoice-reminders
@@ -477,7 +452,6 @@
 | `pland material-orders count` | GET | Count orders |
 | `pland material-orders count-new` | GET | Count new orders |
 | `pland material-orders delete` | DELETE | Delete order |
-| `pland material-orders finish` | PATCH | Mark order as finished |
 | `pland material-orders get` | GET | Get order by ID |
 | `pland material-orders get-distinct-values` | GET | Get distinct values for orders |
 | `pland material-orders get-or-create-chat` | POST | Get/create material order chat |
@@ -645,22 +619,15 @@
 | `pland service-report attach-documents-to` | POST | Attach documents to service report |
 | `pland service-report create` | POST | Create service report |
 | `pland service-report create-from-app` | POST | Create service report from app |
-| `pland service-report create-preview` | POST | Create service report preview |
 | `pland service-report delete` | DELETE | Delete service report |
-| `pland service-report duplicate` | POST | Duplicate service report |
-| `pland service-report generate-combined-pdf` | POST | Generate combined service report PDF |
-| `pland service-report generate-pdf` | POST | Generate service report PDF |
-| `pland service-report generate-zip` | POST | Generate service report ZIP archive |
 | `pland service-report get` | GET | Get service report |
 | `pland service-report get-count` | GET | Get service report count |
 | `pland service-report get-distinct-values` | GET | Distinct values for a service report field |
 | `pland service-report get-last-number` | GET | Get last service report number |
-| `pland service-report get-or-create-chat` | GET | Get or create service report chat |
 | `pland service-report get-user` | GET | Get user service reports |
 | `pland service-report list` | GET | List service reports |
 | `pland service-report list-referenced-faktura-documents` | GET | List referenced faktura documents |
 | `pland service-report set-fixed` | POST | Set service reports to fixed |
-| `pland service-report set-multiple-to-faktured` | POST | Set multiple service reports to faktured |
 | `pland service-report set-to-faktured` | POST | Set service report to faktured |
 | `pland service-report set-to-finished` | POST | Set service reports to finished |
 | `pland service-report sign` | POST | Sign service report |
@@ -750,15 +717,10 @@
 | `pland time-tracking get-active` | GET | Get active time tracking status |
 | `pland time-tracking get-not-approved-stamps` | GET | Get not approved time tracking entries |
 | `pland time-tracking list-from-user` | GET | Get time tracking entries for a user |
-| `pland time-tracking release-by-custom` | POST | Release time tracking with custom time (deprecated) |
-| `pland time-tracking release-by-custom-by-admin` | POST | Release time tracking with custom time by admin (deprecated) |
-| `pland time-tracking release-by-target` | POST | Release time tracking by target time (deprecated) |
-| `pland time-tracking release-by-working` | POST | Release time tracking by working time (deprecated) |
 | `pland time-tracking start-for-job` | POST | Start time tracking for a job |
 | `pland time-tracking start-simple` | POST | Start simple time tracking |
 | `pland time-tracking stop` | POST | Stop active time tracking |
 | `pland time-tracking sync-offline` | POST | Sync single offline time tracking |
-| `pland time-tracking sync-offline-batch` | POST | Sync multiple offline time tracking entries |
 | `pland time-tracking un-cancel` | POST | Restore cancelled time tracking entry |
 
 ## upload
@@ -791,7 +753,6 @@
 | `pland users list` | GET | List users |
 | `pland users send-smsto-all` | POST | Send SMS credentials to all users |
 | `pland users set-device-token` | POST | Set device token for push notifications |
-| `pland users set-end-date-for-and-all-jobs` | POST | Set end date for user and their jobs |
 | `pland users set-home-location` | POST | Set user home location |
 | `pland users set-last-time-active` | POST | Update user last active time |
 | `pland users set-profile-image` | POST | Set user profile image |

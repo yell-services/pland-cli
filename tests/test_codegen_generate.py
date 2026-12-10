@@ -93,8 +93,11 @@ def test_overlay_removes_renames_and_adds():
     spec = load_spec()
     # remove: the route does not exist live ("Failed to parse Id: count")
     assert "/surcharges/count" not in spec["paths"]
-    # remove: only GET goes away, POST stays
-    assert set(spec["paths"]["/invoiceReminders/templates"]) == {"post"}
+    # remove: PROBE answers "Not found." for the whole complaints area
+    assert "/complaints/" not in spec["paths"]
+    # the templates route needs its trailing slash; without it the API falls into /{id}
+    assert set(spec["paths"]["/invoiceReminders/templates/"]) == {"get", "post"}
+    assert "/invoiceReminders/templates" not in spec["paths"]
     # ...and the sibling collection keeps its GET: it serves the reminder list
     assert set(spec["paths"]["/invoiceReminders/"]) == {"get", "post"}
     # params: the API expects fieldKey, the spec said field

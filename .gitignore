@@ -53,3 +53,6 @@ docs/superpowers/
 
 # Local git worktrees for isolated development
 .worktrees/
+
+# Output of the live discovery probes (scripts/discover/)
+scripts/discover/out/

@@ -215,36 +215,6 @@ def _cmd_invoice_set_canceled(ctx, data, dry_run, assume_yes, confirm_token, ext
         confirm_token=confirm_token,
     )
 
-@invoice_group.command("create-stripe-account-link")
-@click.option("--all", "fetch_all", is_flag=True, help="Paginate through all pages.")
-@click.option("--extra-params", default=None, help="Additional query params as JSON.")
-@click.pass_context
-def _cmd_invoice_create_stripe_account_link(ctx, fetch_all, extra_params):
-    """Create Stripe account connection link"""
-    from pland_cli._codegen.runtime import run_operation
-    run_operation(
-        ctx, method='get', path="/invoices/settings/createLinkToConnectStripeAccount",
-        query={}, extra_params=extra_params, fetch_all=fetch_all,
-        data=None, file_=None, output=None, dry_run=False,
-        risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
-    )
-
-@invoice_group.command("create-payment-link")
-@click.argument("ID")
-@click.option("--extra-params", default=None, help="Additional query params as JSON.")
-@click.pass_context
-def _cmd_invoice_create_payment_link(ctx, id, extra_params):
-    """Create payment link for invoice"""
-    from pland_cli._codegen.runtime import run_operation
-    run_operation(
-        ctx, method='get', path="/invoices/" + id + "/createPaymentLink",
-        query={}, extra_params=extra_params, fetch_all=False,
-        data=None, file_=None, output=None, dry_run=False,
-        risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
-    )
-
 @invoice_group.command("link-to-credit", short_help="🟡 Link invoice to credit")
 @click.argument("ID")
 @click.option("--data", default=None, help="Request body as a JSON string.")

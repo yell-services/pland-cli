@@ -158,8 +158,8 @@ def test_runtime_risk_matches_generated_risk():
         expected = resolve_entries([entry])[0].risk
         assert generated[func] == expected, f"{group} {command}"
         checked += 1
-    # Exact, not a floor: 528 generated commands map onto a spec operation and
-    # 44 of them carry a required query parameter. If either number moves, the
+    # Exact, not a floor: 494 generated commands map onto a spec operation and
+    # 43 of them carry a required query parameter. If either number moves, the
     # comparison surface changed and this test must be re-read, not re-tuned.
     # Moved twice by the overlay: the /stornos/ collection added `list` and
     # `count` to the comparison and `get-distinct-values` to the refused
@@ -168,8 +168,11 @@ def test_runtime_risk_matches_generated_risk():
     # overlay dropped PATCH /company, whose handler the API cannot resolve
     # (482/44 -> 481/44). 0.8.0 merged the fresh upstream spec, whose two new
     # GETs (documents `get-tags`, tasks `get-forms`) need no query parameter
-    # (481/44 -> 483/44).
-    assert (checked, refused) == (483, 44), f"compared {checked}, refused {refused}"
+    # (481/44 -> 483/44). Then the overlay dropped 35 operations the API no
+    # longer serves, one of them the refused complaints `get-distinct-values`,
+    # and the reminder templates gained `list` on their trailing-slash path
+    # (483/44 -> 450/43).
+    assert (checked, refused) == (450, 43), f"compared {checked}, refused {refused}"
 
 
 def _entry(i, group, command, method, path, risk):
