@@ -7,7 +7,7 @@ from pland_cli._codegen.params import Sort, Timestamp  # noqa: F401
 from pland_cli.aliases import ResourceGroup
 
 
-@click.group("wrapper-templates", cls=ResourceGroup)
+@click.group("wrapper-templates", cls=ResourceGroup, short_help="Tour templates (Tourvorlagen; called wrapper templates in the API).")
 def wrapper_templates_group():
     """Tour templates (Tourvorlagen; called wrapper templates in the API)."""
     pass

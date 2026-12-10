@@ -7,7 +7,7 @@ from pland_cli._codegen.params import Sort, Timestamp  # noqa: F401
 from pland_cli.aliases import ResourceGroup
 
 
-@click.group("billing", cls=ResourceGroup)
+@click.group("billing", cls=ResourceGroup, short_help="The company's own pland subscription: plans, payment methods, Paula usage, checkout.")
 def billing_group():
     """The company's own pland subscription: plans, payment methods, Paula usage, checkout."""
     pass

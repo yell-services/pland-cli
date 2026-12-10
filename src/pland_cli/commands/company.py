@@ -7,7 +7,7 @@ from pland_cli._codegen.params import Sort, Timestamp  # noqa: F401
 from pland_cli.aliases import ResourceGroup
 
 
-@click.group("company", cls=ResourceGroup)
+@click.group("company", cls=ResourceGroup, short_help="Company data (Firmendaten), logo, email settings and number ranges (Nummernkreise).")
 def company_group():
     """Company data (Firmendaten), logo, email settings and number ranges (Nummernkreise)."""
     pass

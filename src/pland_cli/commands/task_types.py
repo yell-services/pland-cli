@@ -7,7 +7,7 @@ from pland_cli._codegen.params import Sort, Timestamp  # noqa: F401
 from pland_cli.aliases import ResourceGroup
 
 
-@click.group("task-types", cls=ResourceGroup)
+@click.group("task-types", cls=ResourceGroup, short_help="Task types (Aufgabentypen).")
 def task_types_group():
     """Task types (Aufgabentypen)."""
     pass

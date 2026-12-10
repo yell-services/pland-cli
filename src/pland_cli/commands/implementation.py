@@ -7,7 +7,7 @@ from pland_cli._codegen.params import Sort, Timestamp  # noqa: F401
 from pland_cli.aliases import ResourceGroup
 
 
-@click.group("implementation", cls=ResourceGroup)
+@click.group("implementation", cls=ResourceGroup, short_help="Onboarding progress (Einführung) of all users: invited, logged in, assigned to jobs.")
 def implementation_group():
     """Onboarding progress (Einführung) of all users: invited, logged in, assigned to jobs."""
     pass

@@ -7,7 +7,7 @@ from pland_cli._codegen.params import Sort, Timestamp  # noqa: F401
 from pland_cli.aliases import ResourceGroup
 
 
-@click.group("authentication", cls=ResourceGroup)
+@click.group("authentication", cls=ResourceGroup, short_help="Login, SMS codes and password reset or change of a pland user.")
 def authentication_group():
     """Login, SMS codes and password reset or change of a pland user."""
     pass

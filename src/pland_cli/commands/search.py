@@ -7,7 +7,7 @@ from pland_cli._codegen.params import Sort, Timestamp  # noqa: F401
 from pland_cli.aliases import ResourceGroup
 
 
-@click.group("search", cls=ResourceGroup)
+@click.group("search", cls=ResourceGroup, short_help="Global search across all record types.")
 def search_group():
     """Global search across all record types."""
     pass

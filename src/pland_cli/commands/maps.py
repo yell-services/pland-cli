@@ -7,7 +7,7 @@ from pland_cli._codegen.params import Sort, Timestamp  # noqa: F401
 from pland_cli.aliases import ResourceGroup
 
 
-@click.group("maps", cls=ResourceGroup)
+@click.group("maps", cls=ResourceGroup, short_help="Route maps: best order of stops, resolve points, render a map.")
 def maps_group():
     """Route maps: best order of stops, resolve points, render a map."""
     pass

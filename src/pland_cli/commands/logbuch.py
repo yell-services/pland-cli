@@ -7,7 +7,7 @@ from pland_cli._codegen.params import Sort, Timestamp  # noqa: F401
 from pland_cli.aliases import ResourceGroup
 
 
-@click.group("logbuch", cls=ResourceGroup)
+@click.group("logbuch", cls=ResourceGroup, short_help="Logbuch, the record chat: messages, notes, threads, pins, subscribers.")
 def logbuch_group():
     """Logbuch, the record chat: messages, notes, threads, pins, subscribers."""
     pass

@@ -7,7 +7,7 @@ from pland_cli._codegen.params import Sort, Timestamp  # noqa: F401
 from pland_cli.aliases import ResourceGroup
 
 
-@click.group("settings", cls=ResourceGroup)
+@click.group("settings", cls=ResourceGroup, short_help="Company settings: e-invoice upgrade, direct debit, leave policy and migration, access groups, time tracking.")
 def settings_group():
     """Company settings: e-invoice upgrade, direct debit, leave policy and migration, access groups, time tracking."""
     pass

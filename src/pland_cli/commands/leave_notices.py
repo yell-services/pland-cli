@@ -7,7 +7,7 @@ from pland_cli._codegen.params import Sort, Timestamp  # noqa: F401
 from pland_cli.aliases import ResourceGroup
 
 
-@click.group("leave-notices", cls=ResourceGroup)
+@click.group("leave-notices", cls=ResourceGroup, short_help="Leave notices: tell employees about remaining vacation and when it expires (Urlaubsverfall).")
 def leave_notices_group():
     """Leave notices: tell employees about remaining vacation and when it expires (Urlaubsverfall)."""
     pass

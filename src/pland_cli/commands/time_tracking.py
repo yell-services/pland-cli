@@ -7,7 +7,7 @@ from pland_cli._codegen.params import Sort, Timestamp  # noqa: F401
 from pland_cli.aliases import ResourceGroup
 
 
-@click.group("time-tracking", cls=ResourceGroup)
+@click.group("time-tracking", cls=ResourceGroup, short_help="Time tracking (Zeiterfassung): start, stop, entries per user or job, approval state.")
 def time_tracking_group():
     """Time tracking (Zeiterfassung): start, stop, entries per user or job, approval state."""
     pass

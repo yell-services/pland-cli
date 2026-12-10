@@ -71,7 +71,7 @@ GROUP_HELP: dict[str, str] = {
     "logbuch": "Logbuch, the record chat: messages, notes, threads, pins, subscribers.",
     "maps": "Route maps: best order of stops, resolve points, render a map.",
     "material-orders": "Material orders (Materialbestellungen; API path orders): items, budget, "
-                       "PDF, finish.",
+                       "PDF, mark as finished.",
     "notifications": "In-app notifications (Benachrichtigungen) of the current user: list, count, "
                      "read state.",
     "nps": "pland's own NPS survey: answer or skip.",

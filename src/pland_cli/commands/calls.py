@@ -7,7 +7,7 @@ from pland_cli._codegen.params import Sort, Timestamp  # noqa: F401
 from pland_cli.aliases import ResourceGroup
 
 
-@click.group("calls", cls=ResourceGroup)
+@click.group("calls", cls=ResourceGroup, short_help="Phone calls Paula, the AI phone assistant, answered: list, read state, rating.")
 def calls_group():
     """Phone calls Paula, the AI phone assistant, answered: list, read state, rating."""
     pass

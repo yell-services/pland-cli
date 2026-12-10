@@ -7,7 +7,7 @@ from pland_cli._codegen.params import Sort, Timestamp  # noqa: F401
 from pland_cli.aliases import ResourceGroup
 
 
-@click.group("templates", cls=ResourceGroup)
+@click.group("templates", cls=ResourceGroup, short_help="Document templates (Vorlagen), and documents generated from them.")
 def templates_group():
     """Document templates (Vorlagen), and documents generated from them."""
     pass

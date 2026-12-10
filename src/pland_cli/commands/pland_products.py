@@ -7,7 +7,7 @@ from pland_cli._codegen.params import Sort, Timestamp  # noqa: F401
 from pland_cli.aliases import ResourceGroup
 
 
-@click.group("pland-products", cls=ResourceGroup)
+@click.group("pland-products", cls=ResourceGroup, short_help="pland staff only: book or cancel pland products and demo invitations for a company.")
 def pland_products_group():
     """pland staff only: book or cancel pland products and demo invitations for a company."""
     pass

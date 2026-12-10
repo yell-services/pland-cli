@@ -7,7 +7,7 @@ from pland_cli._codegen.params import Sort, Timestamp  # noqa: F401
 from pland_cli.aliases import ResourceGroup
 
 
-@click.group("invoice", cls=ResourceGroup)
+@click.group("invoice", cls=ResourceGroup, short_help="Invoices (Rechnungen): create, finalize, PDF, send, cancel, e-invoice (XRechnung, ZUGFeRD) configurations.")
 def invoice_group():
     """Invoices (Rechnungen): create, finalize, PDF, send, cancel, e-invoice (XRechnung, ZUGFeRD) configurations."""
     pass

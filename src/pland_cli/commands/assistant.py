@@ -7,7 +7,7 @@ from pland_cli._codegen.params import Sort, Timestamp  # noqa: F401
 from pland_cli.aliases import ResourceGroup
 
 
-@click.group("assistant", cls=ResourceGroup)
+@click.group("assistant", cls=ResourceGroup, short_help="Paula, the AI chat assistant: chats, messages, approvals, seats, WhatsApp link.")
 def assistant_group():
     """Paula, the AI chat assistant: chats, messages, approvals, seats, WhatsApp link."""
     pass

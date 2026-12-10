@@ -7,7 +7,7 @@ from pland_cli._codegen.params import Sort, Timestamp  # noqa: F401
 from pland_cli.aliases import ResourceGroup
 
 
-@click.group("service-products", cls=ResourceGroup)
+@click.group("service-products", cls=ResourceGroup, short_help="Service products (Leistungen): products billed by time or effort, with a wage cost factor.")
 def service_products_group():
     """Service products (Leistungen): products billed by time or effort, with a wage cost factor."""
     pass

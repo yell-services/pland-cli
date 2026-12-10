@@ -7,7 +7,7 @@ from pland_cli._codegen.params import Sort, Timestamp  # noqa: F401
 from pland_cli.aliases import ResourceGroup
 
 
-@click.group("offers", cls=ResourceGroup)
+@click.group("offers", cls=ResourceGroup, short_help="Offers (Angebote): create, PDF, send, accept or decline, link to assignments and invoices.")
 def offers_group():
     """Offers (Angebote): create, PDF, send, accept or decline, link to assignments and invoices."""
     pass

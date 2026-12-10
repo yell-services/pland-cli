@@ -7,7 +7,7 @@ from pland_cli._codegen.params import Sort, Timestamp  # noqa: F401
 from pland_cli.aliases import ResourceGroup
 
 
-@click.group("export-configs", cls=ResourceGroup)
+@click.group("export-configs", cls=ResourceGroup, short_help="Payroll export configurations (e.g. DATEV Lohn): how salary data is exported.")
 def export_configs_group():
     """Payroll export configurations (e.g. DATEV Lohn): how salary data is exported."""
     pass

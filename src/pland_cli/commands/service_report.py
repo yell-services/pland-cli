@@ -7,7 +7,7 @@ from pland_cli._codegen.params import Sort, Timestamp  # noqa: F401
 from pland_cli.aliases import ResourceGroup
 
 
-@click.group("service-report", cls=ResourceGroup)
+@click.group("service-report", cls=ResourceGroup, short_help="Service reports (Leistungsnachweise; API path serviceReports): create, sign, PDF, send, invoice.")
 def service_report_group():
     """Service reports (Leistungsnachweise; API path serviceReports): create, sign, PDF, send, invoice."""
     pass

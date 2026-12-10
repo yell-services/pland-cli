@@ -7,7 +7,7 @@ from pland_cli._codegen.params import Sort, Timestamp  # noqa: F401
 from pland_cli.aliases import ResourceGroup
 
 
-@click.group("task-automations", cls=ResourceGroup)
+@click.group("task-automations", cls=ResourceGroup, short_help="Paula automations: tasks Paula runs on its own, schedules, trial runs, limits.")
 def task_automations_group():
     """Paula automations: tasks Paula runs on its own, schedules, trial runs, limits."""
     pass

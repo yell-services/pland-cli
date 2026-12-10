@@ -7,7 +7,7 @@ from pland_cli._codegen.params import Sort, Timestamp  # noqa: F401
 from pland_cli.aliases import ResourceGroup
 
 
-@click.group("exports", cls=ResourceGroup)
+@click.group("exports", cls=ResourceGroup, short_help="Background exports (Exportliste), e.g. invoice ZIPs and payroll exports: state, accept, cancel.")
 def exports_group():
     """Background exports (Exportliste), e.g. invoice ZIPs and payroll exports: state, accept, cancel."""
     pass

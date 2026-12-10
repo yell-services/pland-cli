@@ -7,9 +7,9 @@ from pland_cli._codegen.params import Sort, Timestamp  # noqa: F401
 from pland_cli.aliases import ResourceGroup
 
 
-@click.group("material-orders", cls=ResourceGroup)
+@click.group("material-orders", cls=ResourceGroup, short_help="Material orders (Materialbestellungen; API path orders): items, budget, PDF, mark as finished.")
 def material_orders_group():
-    """Material orders (Materialbestellungen; API path orders): items, budget, PDF, finish."""
+    """Material orders (Materialbestellungen; API path orders): items, budget, PDF, mark as finished."""
     pass
 
 @material_orders_group.command("list")

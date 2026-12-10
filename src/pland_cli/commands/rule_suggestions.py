@@ -7,7 +7,7 @@ from pland_cli._codegen.params import Sort, Timestamp  # noqa: F401
 from pland_cli.aliases import ResourceGroup
 
 
-@click.group("rule-suggestions", cls=ResourceGroup)
+@click.group("rule-suggestions", cls=ResourceGroup, short_help="Rules Paula suggested from earlier decisions: accept or dismiss.")
 def rule_suggestions_group():
     """Rules Paula suggested from earlier decisions: accept or dismiss."""
     pass

@@ -7,7 +7,7 @@ from pland_cli._codegen.params import Sort, Timestamp  # noqa: F401
 from pland_cli.aliases import ResourceGroup
 
 
-@click.group("email-accounts", cls=ResourceGroup)
+@click.group("email-accounts", cls=ResourceGroup, short_help="Connected email accounts: connect, signatures, writing style, sharing.")
 def email_accounts_group():
     """Connected email accounts: connect, signatures, writing style, sharing."""
     pass

@@ -7,7 +7,7 @@ from pland_cli._codegen.params import Sort, Timestamp  # noqa: F401
 from pland_cli.aliases import ResourceGroup
 
 
-@click.group("equipment", cls=ResourceGroup)
+@click.group("equipment", cls=ResourceGroup, short_help="Equipment (Geräte, Maschinen): master data and chat.")
 def equipment_group():
     """Equipment (Geräte, Maschinen): master data and chat."""
     pass

@@ -7,7 +7,7 @@ from pland_cli._codegen.params import Sort, Timestamp  # noqa: F401
 from pland_cli.aliases import ResourceGroup
 
 
-@click.group("customers", cls=ResourceGroup)
+@click.group("customers", cls=ResourceGroup, short_help="Customers (Kunden): master data, end date, documentation.")
 def customers_group():
     """Customers (Kunden): master data, end date, documentation."""
     pass

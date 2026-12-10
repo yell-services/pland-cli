@@ -7,7 +7,7 @@ from pland_cli._codegen.params import Sort, Timestamp  # noqa: F401
 from pland_cli.aliases import ResourceGroup
 
 
-@click.group("pay-type-templates", cls=ResourceGroup)
+@click.group("pay-type-templates", cls=ResourceGroup, short_help="Ready-made pay type templates (Lohnarten-Vorlagen): preview and apply.")
 def pay_type_templates_group():
     """Ready-made pay type templates (Lohnarten-Vorlagen): preview and apply."""
     pass

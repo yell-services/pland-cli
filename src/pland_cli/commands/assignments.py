@@ -7,7 +7,7 @@ from pland_cli._codegen.params import Sort, Timestamp  # noqa: F401
 from pland_cli.aliases import ResourceGroup
 
 
-@click.group("assignments", cls=ResourceGroup)
+@click.group("assignments", cls=ResourceGroup, short_help="Assignments (Aufträge): customer orders with their jobs, prices, recurring invoices and costs.")
 def assignments_group():
     """Assignments (Aufträge): customer orders with their jobs, prices, recurring invoices and costs."""
     pass

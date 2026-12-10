@@ -7,7 +7,7 @@ from pland_cli._codegen.params import Sort, Timestamp  # noqa: F401
 from pland_cli.aliases import ResourceGroup
 
 
-@click.group("documents", cls=ResourceGroup)
+@click.group("documents", cls=ResourceGroup, short_help="Documents (Dokumente) of records: upload, search, tags, automatic analysis.")
 def documents_group():
     """Documents (Dokumente) of records: upload, search, tags, automatic analysis."""
     pass

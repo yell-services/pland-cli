@@ -7,7 +7,7 @@ from pland_cli._codegen.params import Sort, Timestamp  # noqa: F401
 from pland_cli.aliases import ResourceGroup
 
 
-@click.group("quality-control", cls=ResourceGroup)
+@click.group("quality-control", cls=ResourceGroup, short_help="Quality control (Qualitätskontrolle): assessments of objects, with images.")
 def quality_control_group():
     """Quality control (Qualitätskontrolle): assessments of objects, with images."""
     pass

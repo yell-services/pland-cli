@@ -7,7 +7,7 @@ from pland_cli._codegen.params import Sort, Timestamp  # noqa: F401
 from pland_cli.aliases import ResourceGroup
 
 
-@click.group("webinars", cls=ResourceGroup)
+@click.group("webinars", cls=ResourceGroup, short_help="pland's webinars.")
 def webinars_group():
     """pland's webinars."""
     pass

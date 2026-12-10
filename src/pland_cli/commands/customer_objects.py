@@ -7,7 +7,7 @@ from pland_cli._codegen.params import Sort, Timestamp  # noqa: F401
 from pland_cli.aliases import ResourceGroup
 
 
-@click.group("customer-objects", cls=ResourceGroup)
+@click.group("customer-objects", cls=ResourceGroup, short_help="Customer objects (Objekte; API path objects): the sites served, with material, managers, tags.")
 def customer_objects_group():
     """Customer objects (Objekte; API path objects): the sites served, with material, managers, tags."""
     pass

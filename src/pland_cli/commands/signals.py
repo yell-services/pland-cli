@@ -7,7 +7,7 @@ from pland_cli._codegen.params import Sort, Timestamp  # noqa: F401
 from pland_cli.aliases import ResourceGroup
 
 
-@click.group("signals", cls=ResourceGroup)
+@click.group("signals", cls=ResourceGroup, short_help="Signals: things Paula noticed in the company's data that need attention.")
 def signals_group():
     """Signals: things Paula noticed in the company's data that need attention."""
     pass

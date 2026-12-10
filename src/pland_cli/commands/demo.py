@@ -7,7 +7,7 @@ from pland_cli._codegen.params import Sort, Timestamp  # noqa: F401
 from pland_cli.aliases import ResourceGroup
 
 
-@click.group("demo", cls=ResourceGroup)
+@click.group("demo", cls=ResourceGroup, short_help="pland demo companies and sample data; writes sample records into the company.")
 def demo_group():
     """pland demo companies and sample data; writes sample records into the company."""
     pass

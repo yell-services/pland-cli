@@ -7,7 +7,7 @@ from pland_cli._codegen.params import Sort, Timestamp  # noqa: F401
 from pland_cli.aliases import ResourceGroup
 
 
-@click.group("subscription", cls=ResourceGroup)
+@click.group("subscription", cls=ResourceGroup, short_help="pland staff only: schedule a soft or full block of a company's account.")
 def subscription_group():
     """pland staff only: schedule a soft or full block of a company's account."""
     pass

@@ -7,7 +7,7 @@ from pland_cli._codegen.params import Sort, Timestamp  # noqa: F401
 from pland_cli.aliases import ResourceGroup
 
 
-@click.group("entity-memory", cls=ResourceGroup)
+@click.group("entity-memory", cls=ResourceGroup, short_help="Rules Paula remembers per entity type.")
 def entity_memory_group():
     """Rules Paula remembers per entity type."""
     pass

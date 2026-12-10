@@ -7,7 +7,7 @@ from pland_cli._codegen.params import Sort, Timestamp  # noqa: F401
 from pland_cli.aliases import ResourceGroup
 
 
-@click.group("signing", cls=ResourceGroup)
+@click.group("signing", cls=ResourceGroup, short_help="Digital signatures (Unterschriften) on jobs and assignments.")
 def signing_group():
     """Digital signatures (Unterschriften) on jobs and assignments."""
     pass

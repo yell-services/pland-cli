@@ -7,7 +7,7 @@ from pland_cli._codegen.params import Sort, Timestamp  # noqa: F401
 from pland_cli.aliases import ResourceGroup
 
 
-@click.group("chat-legacy", cls=ResourceGroup)
+@click.group("chat-legacy", cls=ResourceGroup, short_help="Old Stream chat channels: token, create, members, invite SMS; messages are in logbuch.")
 def chat_legacy_group():
     """Old Stream chat channels: token, create, members, invite SMS; messages are in logbuch."""
     pass

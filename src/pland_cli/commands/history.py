@@ -7,7 +7,7 @@ from pland_cli._codegen.params import Sort, Timestamp  # noqa: F401
 from pland_cli.aliases import ResourceGroup
 
 
-@click.group("history", cls=ResourceGroup)
+@click.group("history", cls=ResourceGroup, short_help="Change history of an invoicing document (invoice, credit note, offer).")
 def history_group():
     """Change history of an invoicing document (invoice, credit note, offer)."""
     pass

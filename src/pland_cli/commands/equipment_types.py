@@ -7,7 +7,7 @@ from pland_cli._codegen.params import Sort, Timestamp  # noqa: F401
 from pland_cli.aliases import ResourceGroup
 
 
-@click.group("equipment-types", cls=ResourceGroup)
+@click.group("equipment-types", cls=ResourceGroup, short_help="Equipment types (Gerätetypen).")
 def equipment_types_group():
     """Equipment types (Gerätetypen)."""
     pass

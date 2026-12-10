@@ -7,7 +7,7 @@ from pland_cli._codegen.params import Sort, Timestamp  # noqa: F401
 from pland_cli.aliases import ResourceGroup
 
 
-@click.group("support", cls=ResourceGroup)
+@click.group("support", cls=ResourceGroup, short_help="pland staff only: companies, Paula billing and token prices, registries, review tools.")
 def support_group():
     """pland staff only: companies, Paula billing and token prices, registries, review tools."""
     pass

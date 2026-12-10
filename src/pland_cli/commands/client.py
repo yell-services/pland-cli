@@ -7,7 +7,7 @@ from pland_cli._codegen.params import Sort, Timestamp  # noqa: F401
 from pland_cli.aliases import ResourceGroup
 
 
-@click.group("client", cls=ResourceGroup)
+@click.group("client", cls=ResourceGroup, short_help="Public customer portal routes (Kundenportal): accept offers, complaints, shared forms, signatures.")
 def client_group():
     """Public customer portal routes (Kundenportal): accept offers, complaints, shared forms, signatures."""
     pass

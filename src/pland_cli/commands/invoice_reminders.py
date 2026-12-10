@@ -7,7 +7,7 @@ from pland_cli._codegen.params import Sort, Timestamp  # noqa: F401
 from pland_cli.aliases import ResourceGroup
 
 
-@click.group("invoice-reminders", cls=ResourceGroup)
+@click.group("invoice-reminders", cls=ResourceGroup, short_help="Payment reminders (Mahnungen): create from invoices, PDF, send.")
 def invoice_reminders_group():
     """Payment reminders (Mahnungen): create from invoices, PDF, send."""
     pass

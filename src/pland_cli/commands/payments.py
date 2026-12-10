@@ -7,7 +7,7 @@ from pland_cli._codegen.params import Sort, Timestamp  # noqa: F401
 from pland_cli.aliases import ResourceGroup
 
 
-@click.group("payments", cls=ResourceGroup)
+@click.group("payments", cls=ResourceGroup, short_help="Payments (Zahlungseingänge) booked against invoices.")
 def payments_group():
     """Payments (Zahlungseingänge) booked against invoices."""
     pass

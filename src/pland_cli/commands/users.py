@@ -7,7 +7,7 @@ from pland_cli._codegen.params import Sort, Timestamp  # noqa: F401
 from pland_cli.aliases import ResourceGroup
 
 
-@click.group("users", cls=ResourceGroup)
+@click.group("users", cls=ResourceGroup, short_help="Employees (Mitarbeiter): master data, contract and payroll data versions (Vertrags- und Lohndaten), vacation account (Urlaubskonto), tags.")
 def users_group():
     """Employees (Mitarbeiter): master data, contract and payroll data versions (Vertrags- und Lohndaten), vacation account (Urlaubskonto), tags."""
     pass

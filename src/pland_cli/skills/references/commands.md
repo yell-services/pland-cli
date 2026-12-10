@@ -865,7 +865,7 @@ Route maps: best order of stops, resolve points, render a map.
 
 ## material-orders
 
-Material orders (Materialbestellungen; API path orders): items, budget, PDF, finish.
+Material orders (Materialbestellungen; API path orders): items, budget, PDF, mark as finished.
 
 | Command | Methode | Source | Beschreibung |
 |---|---|---|---|

@@ -7,7 +7,7 @@ from pland_cli._codegen.params import Sort, Timestamp  # noqa: F401
 from pland_cli.aliases import ResourceGroup
 
 
-@click.group("absences", cls=ResourceGroup)
+@click.group("absences", cls=ResourceGroup, short_help="Absences (Abwesenheiten): vacation and sick leave, approval, replacements, vacation entitlements, statistics.")
 def absences_group():
     """Absences (Abwesenheiten): vacation and sick leave, approval, replacements, vacation entitlements, statistics."""
     pass

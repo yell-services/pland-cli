@@ -7,7 +7,7 @@ from pland_cli._codegen.params import Sort, Timestamp  # noqa: F401
 from pland_cli.aliases import ResourceGroup
 
 
-@click.group("banking", cls=ResourceGroup)
+@click.group("banking", cls=ResourceGroup, short_help="Bank connections via finAPI (Bankanbindung): link accounts, refresh, import transactions.")
 def banking_group():
     """Bank connections via finAPI (Bankanbindung): link accounts, refresh, import transactions."""
     pass

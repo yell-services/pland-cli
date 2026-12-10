@@ -7,7 +7,7 @@ from pland_cli._codegen.params import Sort, Timestamp  # noqa: F401
 from pland_cli.aliases import ResourceGroup
 
 
-@click.group("tax-rates", cls=ResourceGroup)
+@click.group("tax-rates", cls=ResourceGroup, short_help="Tax rates (Steuersätze) and the default rate.")
 def tax_rates_group():
     """Tax rates (Steuersätze) and the default rate."""
     pass

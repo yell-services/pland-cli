@@ -45,6 +45,15 @@ def test_every_group_has_real_help():
     for group, text in GROUP_HELP.items():
         assert text and "\n" not in text and not text.endswith("-Operationen."), group
         assert main.commands[group].help == text, f"regenerate: {group}"
+        assert main.commands[group].short_help == text, f"regenerate: {group}"
+
+
+def test_root_help_shows_whole_group_lines():
+    result = CliRunner().invoke(main, ["--help"], terminal_width=200)
+    assert result.exit_code == 0, result.output
+    commands = result.output.split("Commands:")[1]
+    assert "..." not in commands  # Click's mark for a cut line
+    assert GROUP_HELP["export-configs"] in commands
 
 
 @pytest.mark.parametrize("alias, group", [

@@ -7,7 +7,7 @@ from pland_cli._codegen.params import Sort, Timestamp  # noqa: F401
 from pland_cli.aliases import ResourceGroup
 
 
-@click.group("banking-transactions", cls=ResourceGroup)
+@click.group("banking-transactions", cls=ResourceGroup, short_help="Bank transactions (Kontoumsätze): list, match to invoices, ignore, senders.")
 def banking_transactions_group():
     """Bank transactions (Kontoumsätze): list, match to invoices, ignore, senders."""
     pass

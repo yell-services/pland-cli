@@ -7,7 +7,7 @@ from pland_cli._codegen.params import Sort, Timestamp  # noqa: F401
 from pland_cli.aliases import ResourceGroup
 
 
-@click.group("holiday", cls=ResourceGroup)
+@click.group("holiday", cls=ResourceGroup, short_help="Public holidays (Feiertage): list, import, edit.")
 def holiday_group():
     """Public holidays (Feiertage): list, import, edit."""
     pass

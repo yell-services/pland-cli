@@ -7,7 +7,7 @@ from pland_cli._codegen.params import Sort, Timestamp  # noqa: F401
 from pland_cli.aliases import ResourceGroup
 
 
-@click.group("wrappers", cls=ResourceGroup)
+@click.group("wrappers", cls=ResourceGroup, short_help="Tours (Touren; called wrappers in the API): jobs one team does on one date.")
 def wrappers_group():
     """Tours (Touren; called wrappers in the API): jobs one team does on one date."""
     pass

@@ -7,7 +7,7 @@ from pland_cli._codegen.params import Sort, Timestamp  # noqa: F401
 from pland_cli.aliases import ResourceGroup
 
 
-@click.group("notifications", cls=ResourceGroup)
+@click.group("notifications", cls=ResourceGroup, short_help="In-app notifications (Benachrichtigungen) of the current user: list, count, read state.")
 def notifications_group():
     """In-app notifications (Benachrichtigungen) of the current user: list, count, read state."""
     pass

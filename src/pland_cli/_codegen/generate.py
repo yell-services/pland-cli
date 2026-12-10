@@ -39,7 +39,10 @@ def generate_modules(spec: dict, out_dir: Path) -> list[Path]:
     written: list[Path] = []
     for group, group_ops in sorted(by_group.items()):
         gvar = _group_var(group)
-        parts = [_HEADER, "", f'@click.group("{group}", cls=ResourceGroup)', f"def {gvar}():",
+        # short_help: the root help shows the whole line instead of cutting it at ~45 chars
+        parts = [_HEADER, "",
+                 f'@click.group("{group}", cls=ResourceGroup, short_help="{GROUP_HELP[group]}")',
+                 f"def {gvar}():",
                  f'    """{GROUP_HELP[group]}"""', "    pass", ""]
         for op in group_ops:
             parts.append(render_command(op))

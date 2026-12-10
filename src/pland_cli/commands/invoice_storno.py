@@ -7,7 +7,7 @@ from pland_cli._codegen.params import Sort, Timestamp  # noqa: F401
 from pland_cli.aliases import ResourceGroup
 
 
-@click.group("invoice-storno", cls=ResourceGroup)
+@click.group("invoice-storno", cls=ResourceGroup, short_help="Cancellation invoices (Stornorechnungen; API path stornos): PDF, XRechnung and ZUGFeRD, send.")
 def invoice_storno_group():
     """Cancellation invoices (Stornorechnungen; API path stornos): PDF, XRechnung and ZUGFeRD, send."""
     pass

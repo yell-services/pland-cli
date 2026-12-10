@@ -7,7 +7,7 @@ from pland_cli._codegen.params import Sort, Timestamp  # noqa: F401
 from pland_cli.aliases import ResourceGroup
 
 
-@click.group("articles", cls=ResourceGroup)
+@click.group("articles", cls=ResourceGroup, short_help="Articles (Artikel, Material): stock, default articles per budget, material for objects.")
 def articles_group():
     """Articles (Artikel, Material): stock, default articles per budget, material for objects."""
     pass

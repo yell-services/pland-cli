@@ -7,7 +7,7 @@ from pland_cli._codegen.params import Sort, Timestamp  # noqa: F401
 from pland_cli.aliases import ResourceGroup
 
 
-@click.group("api-keys", cls=ResourceGroup)
+@click.group("api-keys", cls=ResourceGroup, short_help="API keys of the company: list, create, rotate, expire.")
 def api_keys_group():
     """API keys of the company: list, create, rotate, expire."""
     pass

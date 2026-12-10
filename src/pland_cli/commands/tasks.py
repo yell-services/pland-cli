@@ -7,7 +7,7 @@ from pland_cli._codegen.params import Sort, Timestamp  # noqa: F401
 from pland_cli.aliases import ResourceGroup
 
 
-@click.group("tasks", cls=ResourceGroup)
+@click.group("tasks", cls=ResourceGroup, short_help="Tasks (Aufgaben): status, completion, kanban board, task templates.")
 def tasks_group():
     """Tasks (Aufgaben): status, completion, kanban board, task templates."""
     pass

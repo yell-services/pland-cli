@@ -7,7 +7,7 @@ from pland_cli._codegen.params import Sort, Timestamp  # noqa: F401
 from pland_cli.aliases import ResourceGroup
 
 
-@click.group("webhooks", cls=ResourceGroup)
+@click.group("webhooks", cls=ResourceGroup, short_help="Webhooks: list, create, update, delete.")
 def webhooks_group():
     """Webhooks: list, create, update, delete."""
     pass

@@ -7,7 +7,7 @@ from pland_cli._codegen.params import Sort, Timestamp  # noqa: F401
 from pland_cli.aliases import ResourceGroup
 
 
-@click.group("jobs", cls=ResourceGroup)
+@click.group("jobs", cls=ResourceGroup, short_help="Jobs (Einsätze): scheduled work per employee and object, calendar, open jobs, target times.")
 def jobs_group():
     """Jobs (Einsätze): scheduled work per employee and object, calendar, open jobs, target times."""
     pass

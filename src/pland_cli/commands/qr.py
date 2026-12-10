@@ -7,7 +7,7 @@ from pland_cli._codegen.params import Sort, Timestamp  # noqa: F401
 from pland_cli.aliases import ResourceGroup
 
 
-@click.group("qr", cls=ResourceGroup)
+@click.group("qr", cls=ResourceGroup, short_help="Render text as a QR code.")
 def qr_group():
     """Render text as a QR code."""
     pass

@@ -7,7 +7,7 @@ from pland_cli._codegen.params import Sort, Timestamp  # noqa: F401
 from pland_cli.aliases import ResourceGroup
 
 
-@click.group("building-keys", cls=ResourceGroup)
+@click.group("building-keys", cls=ResourceGroup, short_help="Building keys (Schlüsselverwaltung) held for customer objects, and who holds each key.")
 def building_keys_group():
     """Building keys (Schlüsselverwaltung) held for customer objects, and who holds each key."""
     pass

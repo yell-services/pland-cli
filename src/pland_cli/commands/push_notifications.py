@@ -7,7 +7,7 @@ from pland_cli._codegen.params import Sort, Timestamp  # noqa: F401
 from pland_cli.aliases import ResourceGroup
 
 
-@click.group("push-notifications", cls=ResourceGroup)
+@click.group("push-notifications", cls=ResourceGroup, short_help="Push notifications of the current user: list, mark read, delete.")
 def push_notifications_group():
     """Push notifications of the current user: list, mark read, delete."""
     pass

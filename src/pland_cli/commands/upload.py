@@ -7,7 +7,7 @@ from pland_cli._codegen.params import Sort, Timestamp  # noqa: F401
 from pland_cli.aliases import ResourceGroup
 
 
-@click.group("upload", cls=ResourceGroup)
+@click.group("upload", cls=ResourceGroup, short_help="Uploads: images, CSV imports, camt bank statements.")
 def upload_group():
     """Uploads: images, CSV imports, camt bank statements."""
     pass

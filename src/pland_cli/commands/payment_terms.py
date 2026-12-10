@@ -7,7 +7,7 @@ from pland_cli._codegen.params import Sort, Timestamp  # noqa: F401
 from pland_cli.aliases import ResourceGroup
 
 
-@click.group("payment-terms", cls=ResourceGroup)
+@click.group("payment-terms", cls=ResourceGroup, short_help="Payment terms (Zahlungsbedingungen).")
 def payment_terms_group():
     """Payment terms (Zahlungsbedingungen)."""
     pass

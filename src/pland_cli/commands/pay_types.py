@@ -7,7 +7,7 @@ from pland_cli._codegen.params import Sort, Timestamp  # noqa: F401
 from pland_cli.aliases import ResourceGroup
 
 
-@click.group("pay-types", cls=ResourceGroup)
+@click.group("pay-types", cls=ResourceGroup, short_help="Pay types (Lohnarten) for salaries and absences.")
 def pay_types_group():
     """Pay types (Lohnarten) for salaries and absences."""
     pass

@@ -7,7 +7,7 @@ from pland_cli._codegen.params import Sort, Timestamp  # noqa: F401
 from pland_cli.aliases import ResourceGroup
 
 
-@click.group("credit", cls=ResourceGroup)
+@click.group("credit", cls=ResourceGroup, short_help="Credit notes (Gutschriften): create, PDF, XRechnung and ZUGFeRD, send.")
 def credit_group():
     """Credit notes (Gutschriften): create, PDF, XRechnung and ZUGFeRD, send."""
     pass

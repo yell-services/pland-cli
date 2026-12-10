@@ -7,7 +7,7 @@ from pland_cli._codegen.params import Sort, Timestamp  # noqa: F401
 from pland_cli.aliases import ResourceGroup
 
 
-@click.group("sms", cls=ResourceGroup)
+@click.group("sms", cls=ResourceGroup, short_help="Callbacks for the SMS provider (status, clicked link); not for sending.")
 def sms_group():
     """Callbacks for the SMS provider (status, clicked link); not for sending."""
     pass

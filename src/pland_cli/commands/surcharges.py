@@ -7,7 +7,7 @@ from pland_cli._codegen.params import Sort, Timestamp  # noqa: F401
 from pland_cli.aliases import ResourceGroup
 
 
-@click.group("surcharges", cls=ResourceGroup)
+@click.group("surcharges", cls=ResourceGroup, short_help="Surcharges (Zuschläge): extra pay rules by time, activity type or holiday.")
 def surcharges_group():
     """Surcharges (Zuschläge): extra pay rules by time, activity type or holiday."""
     pass

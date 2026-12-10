@@ -7,7 +7,7 @@ from pland_cli._codegen.params import Sort, Timestamp  # noqa: F401
 from pland_cli.aliases import ResourceGroup
 
 
-@click.group("nps", cls=ResourceGroup)
+@click.group("nps", cls=ResourceGroup, short_help="pland's own NPS survey: answer or skip.")
 def nps_group():
     """pland's own NPS survey: answer or skip."""
     pass

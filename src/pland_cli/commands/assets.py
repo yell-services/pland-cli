@@ -7,7 +7,7 @@ from pland_cli._codegen.params import Sort, Timestamp  # noqa: F401
 from pland_cli.aliases import ResourceGroup
 
 
-@click.group("assets", cls=ResourceGroup)
+@click.group("assets", cls=ResourceGroup, short_help="Secure, time-limited URL for a stored file (asset).")
 def assets_group():
     """Secure, time-limited URL for a stored file (asset)."""
     pass

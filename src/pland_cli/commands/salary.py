@@ -7,7 +7,7 @@ from pland_cli._codegen.params import Sort, Timestamp  # noqa: F401
 from pland_cli.aliases import ResourceGroup
 
 
-@click.group("salary", cls=ResourceGroup)
+@click.group("salary", cls=ResourceGroup, short_help="Payroll rows (Lohn) per employee and job: hours, wages, release, lock, export.")
 def salary_group():
     """Payroll rows (Lohn) per employee and job: hours, wages, release, lock, export."""
     pass

@@ -7,7 +7,7 @@ from pland_cli._codegen.params import Sort, Timestamp  # noqa: F401
 from pland_cli.aliases import ResourceGroup
 
 
-@click.group("payment-methods", cls=ResourceGroup)
+@click.group("payment-methods", cls=ResourceGroup, short_help="Payment methods (Zahlungsarten).")
 def payment_methods_group():
     """Payment methods (Zahlungsarten)."""
     pass

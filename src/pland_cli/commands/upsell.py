@@ -7,7 +7,7 @@ from pland_cli._codegen.params import Sort, Timestamp  # noqa: F401
 from pland_cli.aliases import ResourceGroup
 
 
-@click.group("upsell", cls=ResourceGroup)
+@click.group("upsell", cls=ResourceGroup, short_help="Interest in pland products, for pland's sales; books nothing.")
 def upsell_group():
     """Interest in pland products, for pland's sales; books nothing."""
     pass

@@ -7,7 +7,7 @@ from pland_cli._codegen.params import Sort, Timestamp  # noqa: F401
 from pland_cli.aliases import ResourceGroup
 
 
-@click.group("custom-fields", cls=ResourceGroup)
+@click.group("custom-fields", cls=ResourceGroup, short_help="Custom field definitions (Zusatzfelder) for records.")
 def custom_fields_group():
     """Custom field definitions (Zusatzfelder) for records."""
     pass
