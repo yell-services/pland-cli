@@ -1,0 +1,25 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": "As in the other projects: every update waits three days, a vulnerability fix does not. Renovate opens pull requests and never merges: the protect-main ruleset lets only organisation admins update main, so an admin or their agent lands them.",
+  "extends": ["config:recommended", ":semanticCommits", "helpers:pinGitHubActionDigestsToSemver"],
+  "minimumReleaseAge": "3 days",
+  "minimumReleaseAgeBehaviour": "timestamp-optional",
+  "internalChecksFilter": "strict",
+  "osvVulnerabilityAlerts": true,
+  "lockFileMaintenance": {
+    "enabled": true
+  },
+  "packageRules": [
+    {
+      "description": "Minor and patch updates of stable packages in one pull request, so landing them is one review and one CI run",
+      "matchUpdateTypes": ["minor", "patch"],
+      "matchCurrentVersion": ">=1.0.0",
+      "groupName": "non-major updates"
+    },
+    {
+      "description": "pland-cli is installed by others: the ranges in pyproject.toml are what their resolver gets, so a new release widens a range and never raises its lower bound; uv.lock moves through lock file maintenance",
+      "matchManagers": ["pep621"],
+      "rangeStrategy": "widen"
+    }
+  ]
+}
