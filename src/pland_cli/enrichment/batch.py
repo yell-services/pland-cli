@@ -207,7 +207,7 @@ def batch_run(ctx: click.Context, file_: str, dry_run: bool, assume_yes: bool,
                      **dry_run_payload(base_url, e.method, e.path, body=e.data)}
                     for e in entries
                 ],
-            })
+            }, project_fields=False)
         else:
             token = _gate_token(entries, risk)
             if token:

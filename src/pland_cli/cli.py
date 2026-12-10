@@ -91,13 +91,18 @@ class _RootGroup(click.Group):
 @click.option("--json", "as_json", is_flag=True,
               help="Machine-readable JSON output (default when stdout is not a terminal).")
 @click.option("--profile", default=None, help="API-Profil: prod | beta | local.")
+@click.option("--fields", default=None,
+              help="Keep only these comma-separated fields of the response, dotted for nested "
+                   "(_id,general.name); a list keeps them per item.")
 @click.version_option(__version__, "--version")
 @click.pass_context
-def main(ctx: click.Context, as_json: bool, profile: str | None) -> None:
+def main(ctx: click.Context, as_json: bool, profile: str | None, fields: str | None) -> None:
     """pland — CLI for the pland.app API."""
     ctx.ensure_object(dict)
     ctx.obj["as_json"] = as_json or not _stdout_is_tty()
     ctx.obj["profile"] = profile
+    # runs on every REPL line, so a late --fields from the line before is reset
+    out_mod.set_fields(fields)
     # The REPL re-runs main per line on the same obj, and a late --profile can
     # change the target per line: a cached client must not outlive its line.
     ctx.obj.pop("client", None)
@@ -133,12 +138,20 @@ def _store_on_root(key: str) -> Callable[[click.Context, click.Parameter, Any], 
     return callback
 
 
+def _set_late_fields(_ctx: click.Context, _param: click.Parameter, value: str | None) -> None:
+    # an absent late --fields must not undo the root's
+    if value:
+        out_mod.set_fields(value)
+
+
 def _add_global_options(root: click.Group, extra: list[click.Option] | None = None) -> None:
     """Accept the root's options after the subcommand too, where agents tend to put them.
 
     The same hidden Option objects go onto every leaf, so patching ~1,000
     commands stays a list append each. A leaf that already has an option with
-    the same flag (auth set-key's own --profile) keeps its own.
+    the same flag (auth set-key's own --profile) keeps its own. Every option
+    must have expose_value=False and act through its callback: an exposed value
+    would reach each leaf's function as a keyword it does not accept.
     """
     options = [
         click.Option(["--json"], is_flag=True, hidden=True, expose_value=False,
@@ -147,6 +160,8 @@ def _add_global_options(root: click.Group, extra: list[click.Option] | None = No
                      callback=_store_on_root("profile")),
         *(extra or []),
     ]
+    exposed = [o.name for o in options if o.expose_value]
+    assert not exposed, f"global leaf options need expose_value=False: {exposed}"
     pending = list(root.commands.values())
     while pending:
         cmd = pending.pop()
@@ -182,7 +197,9 @@ register_skill(main)
 
 main.add_command(repl_cmd)
 # Last: every leaf must already be registered.
-_add_global_options(main)
+_add_global_options(main, extra=[
+    click.Option(["--fields"], hidden=True, expose_value=False, callback=_set_late_fields),
+])
 
 
 if __name__ == "__main__":

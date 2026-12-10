@@ -61,7 +61,7 @@ def show_dry_run(ctx: click.Context, method: str, path: str,
     out_mod.out({
         "dry_run": True,
         **dry_run_payload(resolve_base_url(ctx), method, path, params, body, file_),
-    })
+    }, project_fields=False)
 
 
 def run_operation(ctx: click.Context, *, method: str, path: str, query: dict,

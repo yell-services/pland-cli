@@ -7,6 +7,7 @@ from typing import Any, NoReturn
 from rich.console import Console
 
 USE_JSON = False
+FIELDS: list[str] | None = None
 _console = Console()
 _err_console = Console(stderr=True)
 
@@ -20,8 +21,55 @@ def _dumps(data: Any) -> str:
     return json.dumps(data, indent=2, default=str, ensure_ascii=False)
 
 
-def out(data: Any) -> None:
-    """Success output. With --json raw JSON, otherwise rich-highlighted JSON."""
+def set_fields(spec: str | None) -> None:
+    """--fields "a,b.c": the dotted paths out() keeps; empty or None keeps everything."""
+    global FIELDS
+    FIELDS = [p.strip() for p in (spec or "").split(",") if p.strip()] or None
+
+
+def project(data: Any, paths: list[str]) -> Any:
+    """Keep only the dotted paths; a list projects each of its items.
+
+    A path that does not resolve is skipped: a dict that matched nothing comes
+    out as {} and is left out when nested, list items keep their place.
+    """
+    if isinstance(data, list):
+        return [project(item, paths) for item in data]
+    if not isinstance(data, dict):
+        return data
+    wanted: dict[str, list[str]] = {}
+    for path in paths:
+        head, _, rest = path.partition(".")
+        wanted.setdefault(head, []).append(rest)
+    picked: dict[str, Any] = {}
+    for head, rests in wanted.items():
+        if head not in data:
+            continue
+        value = data[head]
+        if "" in rests:
+            picked[head] = value
+        elif isinstance(value, (dict, list)) and (sub := project(value, rests)) != {}:
+            picked[head] = sub
+    return picked
+
+
+def _top_level_keys(data: Any) -> list[str]:
+    items = data if isinstance(data, list) else [data]
+    return list(dict.fromkeys(k for item in items if isinstance(item, dict) for k in item))
+
+
+def out(data: Any, *, project_fields: bool = True) -> None:
+    """Success output. With --json raw JSON, otherwise rich-highlighted JSON.
+
+    --fields projects the data first, in both modes. Dry-run previews pass
+    project_fields=False: they show the request, not a response.
+    """
+    if FIELDS and project_fields:
+        projected = project(data, FIELDS)
+        items = projected if isinstance(projected, list) else [projected]
+        if items and all(i == {} for i in items) and (keys := _top_level_keys(data)):
+            print(f"--fields matched nothing. Top-level keys: {', '.join(keys)}", file=sys.stderr)
+        data = projected
     if USE_JSON:
         print(_dumps(data))
     else:
