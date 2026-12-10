@@ -13,6 +13,7 @@ def salary_group():
 @click.option("--limit", "limit", default=None, type=int, help="Maximum number of items to return")
 @click.option("--offset", "offset", default=None, type=int, help="Number of items to skip for pagination")
 @click.option("--sort", "sort", default=None, help="Sort as JSON: {\"by\":\"<field>\",\"direction\":1} (1 asc, -1 desc). The spec's \"field:1\" form returns 400.")
+@click.option("--objectName", "objectName", default=None, help="")
 @click.option("--status", "status", default=None, help="")
 @click.option("--ids", "ids", default=None, help="")
 @click.option("--user", "user", default=None, help="")
@@ -29,12 +30,12 @@ def salary_group():
 @click.option("--all", "fetch_all", is_flag=True, help="Paginate through all pages.")
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
-def _cmd_salary_list_salaries(ctx, limit, offset, sort, status, ids, user, from_, to, object, objectIds, objectsByName, fromWithIncludedTrackingDate, activityTypeId, jobIds, trackingJobDate, generalField, fetch_all, extra_params):
-    """List salaries"""
+def _cmd_salary_list_salaries(ctx, limit, offset, sort, objectName, status, ids, user, from_, to, object, objectIds, objectsByName, fromWithIncludedTrackingDate, activityTypeId, jobIds, trackingJobDate, generalField, fetch_all, extra_params):
+    """List Salary"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/salaries/",
-        query={"limit": limit, "offset": offset, "sort": sort, "status": status, "ids": ids, "user": user, "from": from_, "to": to, "object": object, "objectIds": objectIds, "objectsByName": objectsByName, "fromWithIncludedTrackingDate": fromWithIncludedTrackingDate, "activityTypeId": activityTypeId, "jobIds": jobIds, "trackingJobDate": trackingJobDate, "generalField": generalField}, extra_params=extra_params, fetch_all=fetch_all,
+        query={"limit": limit, "offset": offset, "sort": sort, "objectName": objectName, "status": status, "ids": ids, "user": user, "from": from_, "to": to, "object": object, "objectIds": objectIds, "objectsByName": objectsByName, "fromWithIncludedTrackingDate": fromWithIncludedTrackingDate, "activityTypeId": activityTypeId, "jobIds": jobIds, "trackingJobDate": trackingJobDate, "generalField": generalField}, extra_params=extra_params, fetch_all=fetch_all,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
         confirm_token=None,

@@ -3,7 +3,7 @@ from pathlib import Path
 import yaml
 
 from pland_cli._codegen.generate import generate_modules
-from pland_cli._codegen.spec import load_spec
+from pland_cli._codegen.spec import load_layers, load_spec
 
 SPEC = {
     "paths": {
@@ -68,15 +68,14 @@ def test_collision_raises(tmp_path, monkeypatch):
 def test_load_spec_dev_tree_resolves_real_spec():
     """load_spec() with no args must work in the editable dev tree.
 
-    The package resources ``pland_cli/openapi.yaml`` and
-    ``pland_cli/openapi.overlay.yaml`` are absent from the src tree
-    (force-included only on wheel build), so load_spec falls back to the repo
-    root. Upstream ships 421 paths; the overlay drops the ones the API does not
-    serve and adds the ones it serves without documenting.
+    The package resources ``pland_cli/openapi*.yaml`` are absent from the src
+    tree (force-included only on wheel build), so load_spec falls back to the
+    repo root. Legacy and upstream merge to 423 paths; the overlay drops the
+    ones the API does not serve and adds the ones it serves without documenting.
     """
     root = Path(__file__).resolve().parents[1]
-    raw = load_spec(root / "openapi.yaml")
-    assert len(raw["paths"]) == 421
+    raw = load_layers()
+    assert len(raw["paths"]) == 423
 
     overlay = yaml.safe_load((root / "openapi.overlay.yaml").read_text(encoding="utf-8"))
     methods = {"get", "post", "put", "patch", "delete"}
@@ -110,17 +109,17 @@ def test_overlay_removes_renames_and_adds():
 
 
 def test_overlay_is_a_pure_correction_layer():
-    """Every overlay entry must still match the real spec.
+    """Every overlay entry must still match the merged spec layers.
 
     Once pland.app fixes a point upstream this fails instead of quietly doing
     nothing — which is exactly when the entry should be deleted.
     """
     root = Path(__file__).resolve().parents[1]
-    raw = load_spec(root / "openapi.yaml")
+    raw = load_layers()
     overlay = yaml.safe_load((root / "openapi.overlay.yaml").read_text(encoding="utf-8"))
 
     for path, methods in overlay["remove"].items():
-        assert path in raw["paths"], f"remove: {path} no longer exists upstream"
+        assert path in raw["paths"], f"remove: {path} no longer exists in the spec layers"
         for method in methods:
             assert method in raw["paths"][path], f"remove: {method} {path} is gone"
 
@@ -132,7 +131,9 @@ def test_overlay_is_a_pure_correction_layer():
         if path not in raw["paths"]:
             continue
         for method, op in ops.items():
-            assert raw["paths"][path].get(method) != op, (
+            merged = {k: v for k, v in (raw["paths"][path].get(method) or {}).items()
+                      if k != "x-pland-source"}
+            assert merged != op, (
                 f"paths: {method} {path} now matches upstream — drop the entry")
 
     # Same contract for schema corrections.
@@ -153,7 +154,7 @@ def test_overlay_params_still_apply():
     count shifts and the entry wants reassessing.
     """
     root = Path(__file__).resolve().parents[1]
-    raw = load_spec(root / "openapi.yaml")
+    raw = load_layers()
     overlay = yaml.safe_load((root / "openapi.overlay.yaml").read_text(encoding="utf-8"))
 
     counts: dict[str, int] = {}

@@ -1,7 +1,8 @@
 # Corrections to openapi.yaml that pland.app has not published (yet).
 #
 # openapi.yaml is a verbatim copy of docs.pland.app — this file is layered on
-# top at load time (see _codegen/spec.py). Entries are verified against the live
+# top of it, the frozen openapi.legacy.yaml and openapi.discovered.yaml at load
+# time (see _codegen/spec.py). Entries are verified against the live
 # API (cloud-api.pland.app/v2); `verified` below dates the original sweep, and
 # anything added since carries its own date in the comment above it. Do not read
 # the file as uniformly verified: where a point could not be checked without a
@@ -64,13 +65,13 @@ remove:
 
 # --- Query parameters the spec gets wrong -----------------------------------
 # Corrections by parameter name, across all paths. `expect` is the number of
-# matches in the raw spec — if it differs, something moved upstream and the
-# entry wants revisiting (test_overlay_params_still_apply).
+# matches in the merged spec layers — if it differs, something moved upstream
+# and the entry wants revisiting (test_overlay_params_still_apply).
 params:
   # The API expects `fieldKey` throughout. The spec writes `field` on 16 of 18
   # distinctValues endpoints and gets back
   # "Missing parameters. Required parameters are: fieldKey".
-  # In the raw spec, `field` appears on distinctValues endpoints only.
+  # In the merged layers, `field` appears on distinctValues endpoints only.
   field:
     expect: 16
     set:
@@ -81,7 +82,7 @@ params:
   # endpoints carrying a sort parameter, the colon form on none of them
   # (three ignore the parameter silently).
   sort:
-    expect: 39   # in the raw spec; 2 of them sit on paths that `remove` deletes
+    expect: 39   # in the merged layers; 3 of them sit on operations `remove` deletes
     set:
       # Stays under 120 characters — beyond that the renderer truncates help text.
       description: >-

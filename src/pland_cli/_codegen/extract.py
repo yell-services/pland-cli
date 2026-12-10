@@ -24,6 +24,8 @@ class Operation:
     has_json_body: bool = False
     is_multipart: bool = False
     returns_binary: bool = False
+    source: str = "legacy"
+    verified: str | None = None
 
 
 def extract_operations(spec: dict) -> list[Operation]:
@@ -44,6 +46,8 @@ def extract_operations(spec: dict) -> list[Operation]:
                 for r in (op.get("responses") or {}).values()
                 for ct in (r.get("content") or {})
             }
+            # YAML reads an unquoted 2026-12-10 as a date; keep the text form.
+            verified = op.get("x-pland-verified")
             ops.append(
                 Operation(
                     operation_id=opid,
@@ -58,6 +62,8 @@ def extract_operations(spec: dict) -> list[Operation]:
                     has_json_body="application/json" in content,
                     is_multipart="multipart/form-data" in content,
                     returns_binary=any(ct in _NON_JSON for ct in resp_cts),
+                    source=op.get("x-pland-source", "legacy"),
+                    verified=None if verified is None else str(verified),
                 )
             )
     _disambiguate(ops)

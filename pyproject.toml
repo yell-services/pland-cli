@@ -56,7 +56,9 @@ build-backend = "hatchling.build"
 packages = ["src/pland_cli"]
 
 [tool.hatch.build.targets.wheel.force-include]
+"openapi.legacy.yaml" = "pland_cli/openapi.legacy.yaml"
 "openapi.yaml" = "pland_cli/openapi.yaml"
+"openapi.discovered.yaml" = "pland_cli/openapi.discovered.yaml"
 "openapi.overlay.yaml" = "pland_cli/openapi.overlay.yaml"
 
 [tool.ruff]

@@ -80,14 +80,15 @@ def _cmd_documents_exists(ctx, id, extra_params):
 @click.argument("ENTITY")
 @click.argument("ID")
 @click.option("--includeObjectDocuments", "includeObjectDocuments", default=None, type=bool, help="Only relevant for jobs: If true, also include documents from job's objects")
+@click.option("--includeAssignmentDocuments", "includeAssignmentDocuments", default=None, type=bool, help="Only relevant for jobs: If true, also include documents from job's assignment")
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
-def _cmd_documents_get_for_entity(ctx, entity, id, includeObjectDocuments, extra_params):
+def _cmd_documents_get_for_entity(ctx, entity, id, includeObjectDocuments, includeAssignmentDocuments, extra_params):
     """Get documents for an entity"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/" + entity + "/" + id + "/documents",
-        query={"includeObjectDocuments": includeObjectDocuments}, extra_params=extra_params, fetch_all=False,
+        query={"includeObjectDocuments": includeObjectDocuments, "includeAssignmentDocuments": includeAssignmentDocuments}, extra_params=extra_params, fetch_all=False,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
         confirm_token=None,
@@ -137,6 +138,21 @@ def _cmd_documents_create_with_url(ctx, data, dry_run, extra_params):
         ctx, method='post', path="/documents/withUrl",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
+        risk="free", draftable=None, assume_yes=False,
+        confirm_token=None,
+    )
+
+@documents_group.command("get-tags")
+@click.option("--all", "fetch_all", is_flag=True, help="Paginate through all pages.")
+@click.option("--extra-params", default=None, help="Additional query params as JSON.")
+@click.pass_context
+def _cmd_documents_get_tags(ctx, fetch_all, extra_params):
+    """Get document tags"""
+    from pland_cli._codegen.runtime import run_operation
+    run_operation(
+        ctx, method='get', path="/documents/tags",
+        query={}, extra_params=extra_params, fetch_all=fetch_all,
+        data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
         confirm_token=None,
     )

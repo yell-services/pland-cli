@@ -11,7 +11,7 @@ _METHODS = ("get", "post", "put", "patch", "delete")
 def _read(name: str) -> str | None:
     """Paket-Ressource lesen; im editable dev-tree Fallback auf das Repo-Root.
 
-    Both YAMLs are copied into the package only on a wheel build
+    The spec YAMLs are copied into the package only on a wheel build
     (``[tool.hatch.build.targets.wheel.force-include]``).
     """
     res = resources.files("pland_cli").joinpath(name)
@@ -49,8 +49,18 @@ def apply_overlay(spec: dict, overlay: dict) -> dict:
             if fix:
                 param.update(fix["set"])
 
+    # A correction keeps the source of the operation it replaces; an operation
+    # the overlay adds is a hand-verified undocumented route.
     for path, ops in (overlay.get("paths") or {}).items():
-        paths.setdefault(path, {}).update(ops)
+        target = paths.setdefault(path, {})
+        for method, op in ops.items():
+            old = target.get(method)
+            if old is None:
+                op = {"x-pland-verified": overlay.get("verified"), **op,
+                      "x-pland-source": "discovered"}
+            elif "x-pland-source" in old:
+                op = {**op, "x-pland-source": old["x-pland-source"]}
+            target[method] = op
 
     schemas = spec.setdefault("components", {}).setdefault("schemas", {})
     for name, fields in (overlay.get("schemas") or {}).items():
@@ -59,19 +69,72 @@ def apply_overlay(spec: dict, overlay: dict) -> dict:
     return spec
 
 
+def merge_layers(legacy: dict, upstream: dict, discovered: dict) -> dict:
+    """Merge the three spec inputs into ``legacy`` (mutated and returned).
+
+    Upstream replaces a legacy operation, but query parameters only legacy knows
+    are kept: pland dropped them from the docs, the server still applies them.
+    Components: upstream wins per name. Discovered only adds operations; one the
+    other two layers already have is an error. Every operation is tagged with
+    ``x-pland-source``: ``legacy``, ``documented`` or ``discovered``.
+    """
+    paths = legacy.setdefault("paths", {})
+    for ops in paths.values():
+        for method, op in ops.items():
+            if method in _METHODS:
+                op["x-pland-source"] = "legacy"
+
+    for path, ops in (upstream.get("paths") or {}).items():
+        target = paths.setdefault(path, {})
+        for method, op in ops.items():
+            if method not in _METHODS:
+                continue
+            op = {**op, "x-pland-source": "documented"}
+            known = {p.get("name") for p in op.get("parameters") or []}
+            kept = [p for p in (target.get(method) or {}).get("parameters") or []
+                    if p.get("in") == "query" and p.get("name") not in known]
+            if kept:
+                op["parameters"] = [*(op.get("parameters") or []), *kept]
+            target[method] = op
+
+    for path, ops in (discovered.get("paths") or {}).items():
+        target = paths.setdefault(path, {})
+        for method, op in ops.items():
+            if method not in _METHODS:
+                continue
+            if method in target:
+                raise ValueError(f"openapi.discovered.yaml: {method.upper()} {path} "
+                                 "is already in the legacy or upstream spec")
+            target[method] = {**op, "x-pland-source": "discovered"}
+
+    components = legacy.setdefault("components", {})
+    for kind, items in (upstream.get("components") or {}).items():
+        components.setdefault(kind, {}).update(items)
+
+    return legacy
+
+
+def load_layers() -> dict:
+    """legacy + upstream + discovered, merged: the spec before the overlay."""
+    layers = []
+    for name in ("openapi.legacy.yaml", "openapi.yaml", "openapi.discovered.yaml"):
+        raw = _read(name)
+        if raw is None:
+            raise FileNotFoundError(
+                f"{name} not found — neither as a package resource nor at the repo root."
+            )
+        layers.append(yaml.safe_load(raw))
+    return merge_layers(*layers)
+
+
 def load_spec(path: Path | None = None) -> dict:
-    """The spec used for generation, overlay included.
+    """The spec used for generation: the merged layers, overlay included.
 
     An explicitly passed ``path`` is loaded raw — for test fixtures and for
-    comparing against the untouched upstream spec.
+    comparing against a single untouched file.
     """
     if path is not None:
         return yaml.safe_load(Path(path).read_text(encoding="utf-8"))
-    raw = _read("openapi.yaml")
-    if raw is None:
-        raise FileNotFoundError(
-            "openapi.yaml not found — neither as a package resource nor at the repo root."
-        )
-    spec = yaml.safe_load(raw)
+    spec = load_layers()
     overlay = _read("openapi.overlay.yaml")
     return apply_overlay(spec, yaml.safe_load(overlay)) if overlay else spec

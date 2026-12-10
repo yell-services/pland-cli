@@ -10,9 +10,10 @@ def absences_group():
     pass
 
 @absences_group.command("list")
-@click.option("--limit", "limit", default=None, type=int, help="Maximum number of absences to return")
-@click.option("--offset", "offset", default=None, type=int, help="Number of absences to skip for pagination")
+@click.option("--limit", "limit", default=None, type=int, help="Maximum number of items to return")
+@click.option("--offset", "offset", default=None, type=int, help="Number of items to skip for pagination")
 @click.option("--sort", "sort", default=None, help="Sort as JSON: {\"by\":\"<field>\",\"direction\":1} (1 asc, -1 desc). The spec's \"field:1\" form returns 400.")
+@click.option("--userIdsByName", "userIdsByName", default=None, help="")
 @click.option("--status", "status", default=None, help="")
 @click.option("--ids", "ids", default=None, help="")
 @click.option("--user", "user", default=None, help="")
@@ -26,7 +27,6 @@ def absences_group():
 @click.option("--dtEndTo", "dtEndTo", default=None, help="")
 @click.option("--dtStartTo", "dtStartTo", default=None, help="")
 @click.option("--absencePayType", "absencePayType", default=None, help="")
-@click.option("--userIdsByName", "userIdsByName", default=None, help="")
 @click.option("--absenceType", "absenceType", default=None, help="")
 @click.option("--affectedObjectIds", "affectedObjectIds", default=None, help="")
 @click.option("--employmentUserIds", "employmentUserIds", default=None, help="")
@@ -35,12 +35,12 @@ def absences_group():
 @click.option("--all", "fetch_all", is_flag=True, help="Paginate through all pages.")
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
-def _cmd_absences_list(ctx, limit, offset, sort, status, ids, user, userIds, objectManagers, notFinished, assigned, object, end, dtEndFrom, dtEndTo, dtStartTo, absencePayType, userIdsByName, absenceType, affectedObjectIds, employmentUserIds, userIdsByTag, generalField, fetch_all, extra_params):
-    """List absences"""
+def _cmd_absences_list(ctx, limit, offset, sort, userIdsByName, status, ids, user, userIds, objectManagers, notFinished, assigned, object, end, dtEndFrom, dtEndTo, dtStartTo, absencePayType, absenceType, affectedObjectIds, employmentUserIds, userIdsByTag, generalField, fetch_all, extra_params):
+    """List Absence"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/absences/",
-        query={"limit": limit, "offset": offset, "sort": sort, "status": status, "ids": ids, "user": user, "userIds": userIds, "objectManagers": objectManagers, "notFinished": notFinished, "assigned": assigned, "object": object, "end": end, "dtEndFrom": dtEndFrom, "dtEndTo": dtEndTo, "dtStartTo": dtStartTo, "absencePayType": absencePayType, "userIdsByName": userIdsByName, "absenceType": absenceType, "affectedObjectIds": affectedObjectIds, "employmentUserIds": employmentUserIds, "userIdsByTag": userIdsByTag, "generalField": generalField}, extra_params=extra_params, fetch_all=fetch_all,
+        query={"limit": limit, "offset": offset, "sort": sort, "userIdsByName": userIdsByName, "status": status, "ids": ids, "user": user, "userIds": userIds, "objectManagers": objectManagers, "notFinished": notFinished, "assigned": assigned, "object": object, "end": end, "dtEndFrom": dtEndFrom, "dtEndTo": dtEndTo, "dtStartTo": dtStartTo, "absencePayType": absencePayType, "absenceType": absenceType, "affectedObjectIds": affectedObjectIds, "employmentUserIds": employmentUserIds, "userIdsByTag": userIdsByTag, "generalField": generalField}, extra_params=extra_params, fetch_all=fetch_all,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
         confirm_token=None,
@@ -67,7 +67,7 @@ def _cmd_absences_create(ctx, data, dry_run, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_absences_get(ctx, id, extra_params):
-    """Get absence by ID"""
+    """Get Absence"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/absences/" + id + "",

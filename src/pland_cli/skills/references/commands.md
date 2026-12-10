@@ -13,10 +13,10 @@
 | `pland absences create` | POST | Create new absence |
 | `pland absences decline` | POST | Decline absence |
 | `pland absences delete` | DELETE | Delete absence |
-| `pland absences get` | GET | Get absence by ID |
+| `pland absences get` | GET | Get Absence |
 | `pland absences get-user-days-absent` | GET | Get user days absent |
 | `pland absences get-user-vacation-days` | GET | Get user vacation days |
-| `pland absences list` | GET | List absences |
+| `pland absences list` | GET | List Absence |
 | `pland absences list-personal` | GET | List personal absences |
 | `pland absences update` | PATCH | Update absence |
 | `pland absences update-full` | PUT | Update absence (full) |
@@ -289,6 +289,7 @@
 | `pland documents exists` | GET | Check document existence |
 | `pland documents get` | GET | Get document by ID |
 | `pland documents get-for-entity` | GET | Get documents for an entity |
+| `pland documents get-tags` | GET | Get document tags |
 | `pland documents list-by-ids` | GET | List documents by IDs |
 | `pland documents update` | PATCH | Update document |
 
@@ -610,7 +611,7 @@
 | `pland salary get-overview-for-users` | POST | Get salary overview for users |
 | `pland salary get-user-absence-salaries` | GET | Get user absence salaries |
 | `pland salary get-user-salaries` | GET | Get user salaries |
-| `pland salary list-salaries` | GET | List salaries |
+| `pland salary list-salaries` | GET | List Salary |
 | `pland salary release-all-times-in-time-frame` | POST | Release all times in time frame |
 | `pland salary release-job-occurrences` | POST | Release job occurrences |
 | `pland salary release-using-job` | POST | Release salary using job |
@@ -721,6 +722,7 @@
 | `pland tasks create` | POST | Create task |
 | `pland tasks delete-multiple` | POST | Delete multiple tasks |
 | `pland tasks get` | GET | Get task |
+| `pland tasks get-forms` | GET | Task forms |
 | `pland tasks list` | GET | List tasks |
 | `pland tasks resolve` | POST | Resolve task |
 | `pland tasks update` | PATCH | Update task |

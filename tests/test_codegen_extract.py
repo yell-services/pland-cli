@@ -4,7 +4,7 @@ from pathlib import Path
 from pland_cli._codegen.extract import extract_operations
 from pland_cli._codegen.spec import load_spec
 
-_REAL_SPEC = Path(__file__).resolve().parents[1] / "openapi.yaml"
+_REAL_SPEC = Path(__file__).resolve().parents[1] / "openapi.legacy.yaml"
 
 SPEC = {
     "paths": {

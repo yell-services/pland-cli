@@ -150,6 +150,21 @@ def _cmd_tasks_complete(ctx, id, data, dry_run, assume_yes, confirm_token, extra
         confirm_token=confirm_token,
     )
 
+@tasks_group.command("get-forms")
+@click.argument("ID")
+@click.option("--extra-params", default=None, help="Additional query params as JSON.")
+@click.pass_context
+def _cmd_tasks_get_forms(ctx, id, extra_params):
+    """Task forms"""
+    from pland_cli._codegen.runtime import run_operation
+    run_operation(
+        ctx, method='get', path="/tasks/" + id + "/forms",
+        query={}, extra_params=extra_params, fetch_all=False,
+        data=None, file_=None, output=None, dry_run=False,
+        risk="free", draftable=None, assume_yes=False,
+        confirm_token=None,
+    )
+
 @tasks_group.command("count-new")
 @click.option("--all", "fetch_all", is_flag=True, help="Paginate through all pages.")
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")

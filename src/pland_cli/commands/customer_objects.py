@@ -46,13 +46,13 @@ def _cmd_customer_objects_list_by_location(ctx, lat, long, extra_params):
 @click.option("--limit", "limit", default=None, type=int, help="Maximum number of items to return")
 @click.option("--offset", "offset", default=None, type=int, help="Number of items to skip for pagination")
 @click.option("--sort", "sort", default=None, help="Sort as JSON: {\"by\":\"<field>\",\"direction\":1} (1 asc, -1 desc). The spec's \"field:1\" form returns 400.")
+@click.option("--active", "active", default=None, type=bool, help="Filter by active status")
 @click.option("--customerId", "customerId", default=None, help="")
 @click.option("--objectManagers", "objectManagers", default=None, help="")
 @click.option("--contactIds", "contactIds", default=None, help="")
 @click.option("--nameAndAddress", "nameAndAddress", default=None, help="")
 @click.option("--name", "name", default=None, help="")
 @click.option("--tags", "tags", default=None, help="")
-@click.option("--active", "active", default=None, type=bool, help="Filter by active status")
 @click.option("--status", "status", default=None, help="")
 @click.option("--ids", "ids", default=None, help="")
 @click.option("--customerIds", "customerIds", default=None, help="")
@@ -60,12 +60,12 @@ def _cmd_customer_objects_list_by_location(ctx, lat, long, extra_params):
 @click.option("--all", "fetch_all", is_flag=True, help="Paginate through all pages.")
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
-def _cmd_customer_objects_list(ctx, limit, offset, sort, customerId, objectManagers, contactIds, nameAndAddress, name, tags, active, status, ids, customerIds, generalField, fetch_all, extra_params):
+def _cmd_customer_objects_list(ctx, limit, offset, sort, active, customerId, objectManagers, contactIds, nameAndAddress, name, tags, status, ids, customerIds, generalField, fetch_all, extra_params):
     """List customer objects"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/objects/",
-        query={"limit": limit, "offset": offset, "sort": sort, "customerId": customerId, "objectManagers": objectManagers, "contactIds": contactIds, "nameAndAddress": nameAndAddress, "name": name, "tags": tags, "active": active, "status": status, "ids": ids, "customerIds": customerIds, "generalField": generalField}, extra_params=extra_params, fetch_all=fetch_all,
+        query={"limit": limit, "offset": offset, "sort": sort, "active": active, "customerId": customerId, "objectManagers": objectManagers, "contactIds": contactIds, "nameAndAddress": nameAndAddress, "name": name, "tags": tags, "status": status, "ids": ids, "customerIds": customerIds, "generalField": generalField}, extra_params=extra_params, fetch_all=fetch_all,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
         confirm_token=None,

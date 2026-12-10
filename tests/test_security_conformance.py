@@ -25,4 +25,5 @@ def test_distribution_matches_spec():
     assert c["free"] == 167, c
     # 123 -> 122: the overlay drops PATCH /company, a 🟡 the API cannot serve.
     assert c["confirm"] == 122, c
+    # 0.8.0: four spec layers — unchanged, upstream's two new operations are GETs.
     assert sum(c.values()) == 319, c

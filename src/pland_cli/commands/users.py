@@ -13,27 +13,27 @@ def users_group():
 @click.option("--limit", "limit", default=None, type=int, help="Maximum number of users to return")
 @click.option("--offset", "offset", default=None, type=int, help="Number of users to skip for pagination")
 @click.option("--sort", "sort", default=None, help="Sort as JSON: {\"by\":\"<field>\",\"direction\":1} (1 asc, -1 desc). The spec's \"field:1\" form returns 400.")
+@click.option("--excludeIds", "excludeIds", default=None, help="")
+@click.option("--worksOnObject", "worksOnObject", default=None, help="")
+@click.option("--basedOnObjectManager", "basedOnObjectManager", default=None, help="")
 @click.option("--name", "name", default=None, help="")
 @click.option("--username", "username", default=None, help="")
 @click.option("--status", "status", default=None, help="")
 @click.option("--employment", "employment", default=None, help="")
 @click.option("--ids", "ids", default=None, help="")
-@click.option("--excludeIds", "excludeIds", default=None, help="")
 @click.option("--tags", "tags", default=None, help="")
 @click.option("--activityTypeId", "activityTypeId", default=None, help="")
 @click.option("--workedOnObjects", "workedOnObjects", default=None, help="")
-@click.option("--worksOnObject", "worksOnObject", default=None, help="")
 @click.option("--currentlyWorking", "currentlyWorking", default=None, help="")
-@click.option("--basedOnObjectManager", "basedOnObjectManager", default=None, help="")
 @click.option("--all", "fetch_all", is_flag=True, help="Paginate through all pages.")
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
-def _cmd_users_list(ctx, limit, offset, sort, name, username, status, employment, ids, excludeIds, tags, activityTypeId, workedOnObjects, worksOnObject, currentlyWorking, basedOnObjectManager, fetch_all, extra_params):
+def _cmd_users_list(ctx, limit, offset, sort, excludeIds, worksOnObject, basedOnObjectManager, name, username, status, employment, ids, tags, activityTypeId, workedOnObjects, currentlyWorking, fetch_all, extra_params):
     """List users"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/users/",
-        query={"limit": limit, "offset": offset, "sort": sort, "name": name, "username": username, "status": status, "employment": employment, "ids": ids, "excludeIds": excludeIds, "tags": tags, "activityTypeId": activityTypeId, "workedOnObjects": workedOnObjects, "worksOnObject": worksOnObject, "currentlyWorking": currentlyWorking, "basedOnObjectManager": basedOnObjectManager}, extra_params=extra_params, fetch_all=fetch_all,
+        query={"limit": limit, "offset": offset, "sort": sort, "excludeIds": excludeIds, "worksOnObject": worksOnObject, "basedOnObjectManager": basedOnObjectManager, "name": name, "username": username, "status": status, "employment": employment, "ids": ids, "tags": tags, "activityTypeId": activityTypeId, "workedOnObjects": workedOnObjects, "currentlyWorking": currentlyWorking}, extra_params=extra_params, fetch_all=fetch_all,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
         confirm_token=None,
@@ -201,18 +201,19 @@ def _cmd_users_get_chat(ctx, id, dry_run, extra_params):
 
 @users_group.command("generate-password", short_help="🔴 Generate new password for user")
 @click.argument("ID")
+@click.option("--data", default=None, help="Request body as a JSON string.")
 @click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
 @click.option("--yes", "assume_yes", is_flag=True, help="Skip the confirmation (🟡 only; 🔴 needs a terminal or --confirm).")
 @click.option("--confirm", "confirm_token", metavar="TOKEN", help="Pass the confirmation token instead of typing it at a terminal. For a caller without a TTY that has the user's explicit go; the token still has to match.")
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
-def _cmd_users_generate_password(ctx, id, dry_run, assume_yes, confirm_token, extra_params):
+def _cmd_users_generate_password(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
     """Generate new password for user"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/users/" + id + "/generatePassword",
         query={}, extra_params=extra_params, fetch_all=False,
-        data=None, file_=None, output=None, dry_run=dry_run,
+        data=data, file_=None, output=None, dry_run=dry_run,
         risk="critical", draftable=None, assume_yes=assume_yes,
         confirm_token=confirm_token,
     )
