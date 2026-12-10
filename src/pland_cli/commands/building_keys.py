@@ -10,7 +10,7 @@ def building_keys_group():
     pass
 
 @building_keys_group.command("list")
-@click.option("--generalFields", "generalFields", default=None, help="Filter on any field (GeneralFieldFilter, as used by the list routes)")
+@click.option("--general-fields", "--generalFields", "generalFields", default=None, help="Filter on any field (GeneralFieldFilter, as used by the list routes)")
 @click.option("--all", "fetch_all", is_flag=True, help="Paginate through all pages.")
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context

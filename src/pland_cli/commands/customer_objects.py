@@ -47,16 +47,16 @@ def _cmd_customer_objects_list_by_location(ctx, lat, long, extra_params):
 @click.option("--offset", "offset", default=None, type=int, help="Number of items to skip for pagination")
 @click.option("--sort", "sort", default=None, help="Sort as JSON: {\"by\":\"<field>\",\"direction\":1} (1 asc, -1 desc). The spec's \"field:1\" form returns 400.")
 @click.option("--active", "active", default=None, type=bool, help="Filter by active status")
-@click.option("--customerId", "customerId", default=None, help="")
-@click.option("--objectManagers", "objectManagers", default=None, help="")
-@click.option("--contactIds", "contactIds", default=None, help="")
-@click.option("--nameAndAddress", "nameAndAddress", default=None, help="")
+@click.option("--customer-id", "--customerId", "customerId", default=None, help="")
+@click.option("--object-managers", "--objectManagers", "objectManagers", default=None, help="")
+@click.option("--contact-ids", "--contactIds", "contactIds", default=None, help="")
+@click.option("--name-and-address", "--nameAndAddress", "nameAndAddress", default=None, help="")
 @click.option("--name", "name", default=None, help="")
 @click.option("--tags", "tags", default=None, help="")
 @click.option("--status", "status", default=None, help="")
 @click.option("--ids", "ids", default=None, help="")
-@click.option("--customerIds", "customerIds", default=None, help="")
-@click.option("--generalField", "generalField", default=None, help="")
+@click.option("--customer-ids", "--customerIds", "customerIds", default=None, help="")
+@click.option("--general-field", "--generalField", "generalField", default=None, help="")
 @click.option("--all", "fetch_all", is_flag=True, help="Paginate through all pages.")
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
@@ -89,7 +89,7 @@ def _cmd_customer_objects_create(ctx, data, dry_run, extra_params):
 
 @customer_objects_group.command("list-material")
 @click.argument("OBJECTID")
-@click.option("--allWhenEmpty", "allWhenEmpty", default=None, type=bool, help="Return all materials when closet is empty")
+@click.option("--all-when-empty", "--allWhenEmpty", "allWhenEmpty", default=None, type=bool, help="Return all materials when closet is empty")
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_customer_objects_list_material(ctx, objectid, allWhenEmpty, extra_params):
@@ -122,7 +122,7 @@ def _cmd_customer_objects_add_material(ctx, objectid, data, dry_run, extra_param
 
 @customer_objects_group.command("list-active-users-on")
 @click.argument("OBJECTID")
-@click.option("--showAll", "showAll", default=None, type=bool, help="Show all users when no active users found")
+@click.option("--show-all", "--showAll", "showAll", default=None, type=bool, help="Show all users when no active users found")
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_customer_objects_list_active_users_on(ctx, objectid, showAll, extra_params):
@@ -329,16 +329,16 @@ def _cmd_customer_objects_update(ctx, id, data, dry_run, assume_yes, confirm_tok
     )
 
 @customer_objects_group.command("count")
-@click.option("--customerId", "customerId", default=None, help="")
-@click.option("--objectManagers", "objectManagers", default=None, help="")
-@click.option("--contactIds", "contactIds", default=None, help="")
-@click.option("--nameAndAddress", "nameAndAddress", default=None, help="")
+@click.option("--customer-id", "--customerId", "customerId", default=None, help="")
+@click.option("--object-managers", "--objectManagers", "objectManagers", default=None, help="")
+@click.option("--contact-ids", "--contactIds", "contactIds", default=None, help="")
+@click.option("--name-and-address", "--nameAndAddress", "nameAndAddress", default=None, help="")
 @click.option("--name", "name", default=None, help="")
 @click.option("--tags", "tags", default=None, help="")
 @click.option("--status", "status", default=None, help="")
 @click.option("--ids", "ids", default=None, help="")
-@click.option("--customerIds", "customerIds", default=None, help="")
-@click.option("--generalField", "generalField", default=None, help="")
+@click.option("--customer-ids", "--customerIds", "customerIds", default=None, help="")
+@click.option("--general-field", "--generalField", "generalField", default=None, help="")
 @click.option("--all", "fetch_all", is_flag=True, help="Paginate through all pages.")
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
@@ -407,7 +407,7 @@ def _cmd_customer_objects_ensure_location(ctx, id, data, dry_run, assume_yes, co
     )
 
 @customer_objects_group.command("get-distinct-values")
-@click.option("--fieldKey", "fieldKey", default=None, help="Field name to get distinct values for")
+@click.option("--field-key", "--fieldKey", "fieldKey", default=None, help="Field name to get distinct values for")
 @click.option("--all", "fetch_all", is_flag=True, help="Paginate through all pages.")
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context

@@ -10,7 +10,7 @@ def paula_group():
     pass
 
 @paula_group.command("list-agents")
-@click.option("--generalFields", "generalFields", default=None, help="Generic field filter: JSON-encoded list of {key, value, operator, fieldType}")
+@click.option("--general-fields", "--generalFields", "generalFields", default=None, help="Generic field filter: JSON-encoded list of {key, value, operator, fieldType}")
 @click.option("--all", "fetch_all", is_flag=True, help="Paginate through all pages.")
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
@@ -203,7 +203,7 @@ def _cmd_paula_refresh_connector(ctx, id, data, dry_run, assume_yes, confirm_tok
     )
 
 @paula_group.command("list-opening-hours")
-@click.option("--generalFields", "generalFields", default=None, help="Generic field filter: JSON-encoded list of {key, value, operator, fieldType}")
+@click.option("--general-fields", "--generalFields", "generalFields", default=None, help="Generic field filter: JSON-encoded list of {key, value, operator, fieldType}")
 @click.option("--all", "fetch_all", is_flag=True, help="Paginate through all pages.")
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
@@ -269,7 +269,7 @@ def _cmd_paula_update_opening_hours(ctx, id, data, dry_run, assume_yes, confirm_
     )
 
 @paula_group.command("list-workflows")
-@click.option("--generalFields", "generalFields", default=None, help="Generic field filter: JSON-encoded list of {key, value, operator, fieldType}")
+@click.option("--general-fields", "--generalFields", "generalFields", default=None, help="Generic field filter: JSON-encoded list of {key, value, operator, fieldType}")
 @click.option("--all", "fetch_all", is_flag=True, help="Paginate through all pages.")
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context

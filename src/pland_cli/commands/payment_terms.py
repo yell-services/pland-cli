@@ -12,8 +12,8 @@ def payment_terms_group():
 @payment_terms_group.command("list")
 @click.option("--skip", "skip", default=None, type=int, help="Number of items to skip for pagination")
 @click.option("--limit", "limit", default=None, type=int, help="Maximum number of items to return")
-@click.option("--sortKey", "sortKey", default=None, type=click.Choice(["paymentGoal", "description", "created", "updated"]), help="Field to sort by")
-@click.option("--sortDirection", "sortDirection", default=None, type=click.Choice(["asc", "desc"]), help="Sort direction")
+@click.option("--sort-key", "--sortKey", "sortKey", default=None, type=click.Choice(["paymentGoal", "description", "created", "updated"]), help="Field to sort by")
+@click.option("--sort-direction", "--sortDirection", "sortDirection", default=None, type=click.Choice(["asc", "desc"]), help="Sort direction")
 @click.option("--all", "fetch_all", is_flag=True, help="Paginate through all pages.")
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context

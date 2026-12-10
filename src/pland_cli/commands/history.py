@@ -11,7 +11,7 @@ def history_group():
 
 @history_group.command("get-faktura-document")
 @click.argument("ID")
-@click.option("--generalFields", "generalFields", default=None, help="Filter on any field (GeneralFieldFilter, as used by the list routes)")
+@click.option("--general-fields", "--generalFields", "generalFields", default=None, help="Filter on any field (GeneralFieldFilter, as used by the list routes)")
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_history_get_faktura_document(ctx, id, generalFields, extra_params):

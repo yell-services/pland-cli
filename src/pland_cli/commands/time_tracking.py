@@ -77,13 +77,13 @@ def _cmd_time_tracking_get_active(ctx, fetch_all, extra_params):
 @click.option("--limit", "limit", default=None, type=int, help="Maximum number of entries to return")
 @click.option("--offset", "offset", default=None, type=int, help="Number of entries to skip for pagination")
 @click.option("--sort", "sort", default=None, help="Sort as JSON: {\"by\":\"<field>\",\"direction\":1} (1 asc, -1 desc). The spec's \"field:1\" form returns 400.")
-@click.option("--userId", "userId", default=None, help="")
+@click.option("--user-id", "--userId", "userId", default=None, help="")
 @click.option("--from", "from_", default=None, help="")
 @click.option("--to", "to", default=None, help="")
-@click.option("--objectId", "objectId", default=None, help="")
-@click.option("--activityTypeId", "activityTypeId", default=None, help="")
+@click.option("--object-id", "--objectId", "objectId", default=None, help="")
+@click.option("--activity-type-id", "--activityTypeId", "activityTypeId", default=None, help="")
 @click.option("--status", "status", default=None, help="")
-@click.option("--timeTrackingNotApproved", "timeTrackingNotApproved", default=None, help="")
+@click.option("--time-tracking-not-approved", "--timeTrackingNotApproved", "timeTrackingNotApproved", default=None, help="")
 @click.option("--all", "fetch_all", is_flag=True, help="Paginate through all pages.")
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
@@ -102,7 +102,7 @@ def _cmd_time_tracking_filter(ctx, limit, offset, sort, userId, from_, to, objec
 @click.argument("USERID")
 @click.option("--from", "from_", default=None, type=int, help="Start timestamp (UTC) for the time range to query")
 @click.option("--to", "to", default=None, type=int, help="End timestamp (UTC) for the time range to query")
-@click.option("--includeForTrackingDate", "includeForTrackingDate", default=None, type=bool, help="Whether to include entries filtered by tracking date instead of time start")
+@click.option("--include-for-tracking-date", "--includeForTrackingDate", "includeForTrackingDate", default=None, type=bool, help="Whether to include entries filtered by tracking date instead of time start")
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_time_tracking_list_from_user(ctx, userid, from_, to, includeForTrackingDate, extra_params):
@@ -190,10 +190,10 @@ def _cmd_time_tracking_add_manually(ctx, jobid, data, dry_run, extra_params):
 @time_tracking_group.command("get-not-approved-stamps")
 @click.option("--limit", "limit", default=None, type=int, help="Maximum number of entries to return")
 @click.option("--offset", "offset", default=None, type=int, help="Number of entries to skip for pagination")
-@click.option("--FilterUser", "FilterUser", default=None, help="Filter by user ID")
-@click.option("--FilterFrom", "FilterFrom", default=None, type=int, help="Filter entries from this date (UTC timestamp)")
-@click.option("--FilterTo", "FilterTo", default=None, type=int, help="Filter entries until this date (UTC timestamp)")
-@click.option("--FilterObject", "FilterObject", default=None, help="Filter by object ID")
+@click.option("--filter-user", "--FilterUser", "FilterUser", default=None, help="Filter by user ID")
+@click.option("--filter-from", "--FilterFrom", "FilterFrom", default=None, type=int, help="Filter entries from this date (UTC timestamp)")
+@click.option("--filter-to", "--FilterTo", "FilterTo", default=None, type=int, help="Filter entries until this date (UTC timestamp)")
+@click.option("--filter-object", "--FilterObject", "FilterObject", default=None, help="Filter by object ID")
 @click.option("--all", "fetch_all", is_flag=True, help="Paginate through all pages.")
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
@@ -210,7 +210,7 @@ def _cmd_time_tracking_get_not_approved_stamps(ctx, limit, offset, FilterUser, F
 
 @time_tracking_group.command("can-be-approved-by-target")
 @click.argument("ID")
-@click.option("--timeToAdd", "timeToAdd", default=None, type=int, help="Additional time to add for approval check (in minutes)")
+@click.option("--time-to-add", "--timeToAdd", "timeToAdd", default=None, type=int, help="Additional time to add for approval check (in minutes)")
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_time_tracking_can_be_approved_by_target(ctx, id, timeToAdd, extra_params):

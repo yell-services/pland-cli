@@ -10,7 +10,7 @@ def pland_products_group():
     pass
 
 @pland_products_group.command("list")
-@click.option("--companyId", "companyId", default=None, help="Company to show")
+@click.option("--company-id", "--companyId", "companyId", default=None, help="Company to show")
 @click.option("--all", "fetch_all", is_flag=True, help="Paginate through all pages.")
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
@@ -62,7 +62,7 @@ def _cmd_pland_products_deactivate(ctx, data, dry_run, assume_yes, confirm_token
     )
 
 @pland_products_group.command("get-demo-invitation")
-@click.option("--companyId", "companyId", default=None, help="Company to show")
+@click.option("--company-id", "--companyId", "companyId", default=None, help="Company to show")
 @click.option("--all", "fetch_all", is_flag=True, help="Paginate through all pages.")
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context

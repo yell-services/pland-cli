@@ -26,8 +26,8 @@ def _cmd_support_list_call_ratings(ctx, mode, fetch_all, extra_params):
     )
 
 @support_group.command("list-companies")
-@click.option("--generalFields", "generalFields", default=None, help="Generic field filter: JSON-encoded list of {key, value, operator, fieldType}")
-@click.option("--includeDeleted", "includeDeleted", default=None, type=bool, help="Also list deleted companies")
+@click.option("--general-fields", "--generalFields", "generalFields", default=None, help="Generic field filter: JSON-encoded list of {key, value, operator, fieldType}")
+@click.option("--include-deleted", "--includeDeleted", "includeDeleted", default=None, type=bool, help="Also list deleted companies")
 @click.option("--all", "fetch_all", is_flag=True, help="Paginate through all pages.")
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
@@ -118,7 +118,7 @@ def _cmd_support_set_company_user(ctx, id, data, dry_run, assume_yes, confirm_to
 
 @support_group.command("list-company-users")
 @click.argument("ID")
-@click.option("--generalFields", "generalFields", default=None, help="Generic field filter: JSON-encoded list of {key, value, operator, fieldType}")
+@click.option("--general-fields", "--generalFields", "generalFields", default=None, help="Generic field filter: JSON-encoded list of {key, value, operator, fieldType}")
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_support_list_company_users(ctx, id, generalFields, extra_params):

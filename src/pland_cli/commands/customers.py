@@ -14,10 +14,10 @@ def customers_group():
 @click.option("--offset", "offset", default=None, type=int, help="Number of items to skip for pagination")
 @click.option("--sort", "sort", default=None, help="Sort as JSON: {\"by\":\"<field>\",\"direction\":1} (1 asc, -1 desc). The spec's \"field:1\" form returns 400.")
 @click.option("--number", "number", default=None, type=int, help="")
-@click.option("--customerHasAssignedObjectManager", "customerHasAssignedObjectManager", default=None, help="")
-@click.option("--objectIds", "objectIds", default=None, help="")
-@click.option("--nameAndAddress", "nameAndAddress", default=None, help="")
-@click.option("--generalField", "generalField", default=None, help="")
+@click.option("--customer-has-assigned-object-manager", "--customerHasAssignedObjectManager", "customerHasAssignedObjectManager", default=None, help="")
+@click.option("--object-ids", "--objectIds", "objectIds", default=None, help="")
+@click.option("--name-and-address", "--nameAndAddress", "nameAndAddress", default=None, help="")
+@click.option("--general-field", "--generalField", "generalField", default=None, help="")
 @click.option("--status", "status", default=None, help="")
 @click.option("--name", "name", default=None, help="")
 @click.option("--ids", "ids", default=None, help="")
@@ -53,10 +53,10 @@ def _cmd_customers_create(ctx, data, dry_run, extra_params):
 
 @customers_group.command("count")
 @click.option("--number", "number", default=None, type=int, help="")
-@click.option("--customerHasAssignedObjectManager", "customerHasAssignedObjectManager", default=None, help="")
-@click.option("--objectIds", "objectIds", default=None, help="")
-@click.option("--nameAndAddress", "nameAndAddress", default=None, help="")
-@click.option("--generalField", "generalField", default=None, help="")
+@click.option("--customer-has-assigned-object-manager", "--customerHasAssignedObjectManager", "customerHasAssignedObjectManager", default=None, help="")
+@click.option("--object-ids", "--objectIds", "objectIds", default=None, help="")
+@click.option("--name-and-address", "--nameAndAddress", "nameAndAddress", default=None, help="")
+@click.option("--general-field", "--generalField", "generalField", default=None, help="")
 @click.option("--all", "fetch_all", is_flag=True, help="Paginate through all pages.")
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
@@ -87,7 +87,7 @@ def _cmd_customers_get_last_number(ctx, fetch_all, extra_params):
     )
 
 @customers_group.command("get-distinct-values")
-@click.option("--fieldKey", "fieldKey", default=None, help="Field name to get distinct values for (e.g. contactPerson, vatNumber, address.city)")
+@click.option("--field-key", "--fieldKey", "fieldKey", default=None, help="Field name to get distinct values for (e.g. contactPerson, vatNumber, address.city)")
 @click.option("--all", "fetch_all", is_flag=True, help="Paginate through all pages.")
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
@@ -192,8 +192,8 @@ def _cmd_customers_get_or_create_chat(ctx, id, data, dry_run, extra_params):
 
 @customers_group.command("get-documentation")
 @click.argument("ID")
-@click.option("--timeStart", "timeStart", default=None, type=int, help="Start timestamp for documentation period")
-@click.option("--timeEnd", "timeEnd", default=None, type=int, help="End timestamp for documentation period")
+@click.option("--time-start", "--timeStart", "timeStart", default=None, type=int, help="Start timestamp for documentation period")
+@click.option("--time-end", "--timeEnd", "timeEnd", default=None, type=int, help="End timestamp for documentation period")
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_customers_get_documentation(ctx, id, timeStart, timeEnd, extra_params):

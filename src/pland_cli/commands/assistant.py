@@ -28,8 +28,8 @@ def _cmd_assistant_confirm_compliance(ctx, data, dry_run, assume_yes, confirm_to
     )
 
 @assistant_group.command("list-conversations")
-@click.option("--conversationStatus", "conversationStatus", default=None, help="Only conversations with this status")
-@click.option("--lastMessageAfter", "lastMessageAfter", default=None, help="Only conversations whose last message is newer than this")
+@click.option("--conversation-status", "--conversationStatus", "conversationStatus", default=None, help="Only conversations with this status")
+@click.option("--last-message-after", "--lastMessageAfter", "lastMessageAfter", default=None, help="Only conversations whose last message is newer than this")
 @click.option("--limit", "limit", default=None, type=int, help="Maximum number of conversations to return")
 @click.option("--all", "fetch_all", is_flag=True, help="Paginate through all pages.")
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
@@ -292,8 +292,8 @@ def _cmd_assistant_add_seats(ctx, data, dry_run, assume_yes, confirm_token, extr
     )
 
 @assistant_group.command("get-seat-usage-history")
-@click.option("--startDate", "startDate", default=None, help="Start of the period; the API requires it")
-@click.option("--endDate", "endDate", default=None, help="End of the period; the API requires it")
+@click.option("--start-date", "--startDate", "startDate", default=None, help="Start of the period; the API requires it")
+@click.option("--end-date", "--endDate", "endDate", default=None, help="End of the period; the API requires it")
 @click.option("--all", "fetch_all", is_flag=True, help="Paginate through all pages.")
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
@@ -309,8 +309,8 @@ def _cmd_assistant_get_seat_usage_history(ctx, startDate, endDate, fetch_all, ex
     )
 
 @assistant_group.command("list-seat-usage-conversations")
-@click.option("--startDate", "startDate", default=None, help="Start of the period; the API requires it")
-@click.option("--endDate", "endDate", default=None, help="End of the period; the API requires it")
+@click.option("--start-date", "--startDate", "startDate", default=None, help="Start of the period; the API requires it")
+@click.option("--end-date", "--endDate", "endDate", default=None, help="End of the period; the API requires it")
 @click.option("--all", "fetch_all", is_flag=True, help="Paginate through all pages.")
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context

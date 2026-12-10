@@ -10,7 +10,7 @@ def emails_group():
     pass
 
 @emails_group.command("list")
-@click.option("--generalFields", "generalFields", default=None, help="Filter as JSON: a list of general field filters ({key, value, operator, fieldType}).")
+@click.option("--general-fields", "--generalFields", "generalFields", default=None, help="Filter as JSON: a list of general field filters ({key, value, operator, fieldType}).")
 @click.option("--all", "fetch_all", is_flag=True, help="Paginate through all pages.")
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
@@ -146,7 +146,7 @@ def _cmd_emails_trigger_sync(ctx, data, dry_run, assume_yes, confirm_token, extr
     )
 
 @emails_group.command("get-threads")
-@click.option("--generalFields", "generalFields", default=None, help="Filter as JSON: a list of general field filters ({key, value, operator, fieldType}).")
+@click.option("--general-fields", "--generalFields", "generalFields", default=None, help="Filter as JSON: a list of general field filters ({key, value, operator, fieldType}).")
 @click.option("--all", "fetch_all", is_flag=True, help="Paginate through all pages.")
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context

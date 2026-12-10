@@ -1,3 +1,8 @@
+import httpx
+import pytest
+import respx
+from click.testing import CliRunner
+
 from pland_cli._codegen.extract import Operation
 from pland_cli._codegen.render import _group_var, render_command
 
@@ -255,3 +260,57 @@ def test_a_write_without_a_documented_body_still_offers_data():
              command="update", path_params=[{"name": "id"}])
     code = render_command(op)
     assert '@click.option("--data"' in code and "data=data" in code
+
+
+# --- 0.8.0 Task 8: both spellings for options --------------------------------
+
+PROD = "https://cloud-api.pland.app/v2"
+
+
+def _cli_env(monkeypatch, tmp_path):
+    from pland_cli.utils import output
+
+    monkeypatch.setenv("PLAND_API_KEY", "k")
+    monkeypatch.delenv("PLAND_PROFILE", raising=False)
+    monkeypatch.delenv("PLAND_BASE_URL", raising=False)
+    monkeypatch.setattr("pland_cli.core.config.CONFIG_PATH", tmp_path / "none.toml")
+    monkeypatch.setattr(output, "USE_JSON", False)
+
+
+def test_option_flags_kebab_first():
+    from pland_cli._codegen.render import option_flags
+
+    assert option_flags("documentNumber") == ["--document-number", "--documentNumber"]
+    assert option_flags("limit") == ["--limit"]
+
+
+@pytest.mark.parametrize("flag", ["--document-number", "--documentNumber"])
+def test_generated_command_accepts_both_spellings(flag, monkeypatch, tmp_path):
+    from pland_cli.cli import main
+
+    _cli_env(monkeypatch, tmp_path)
+    with respx.mock:
+        route = respx.get(f"{PROD}/invoices/").mock(return_value=httpx.Response(200, json=[]))
+        result = CliRunner().invoke(main, ["invoice", "list", flag, "X"])
+    assert result.exit_code == 0, result.output
+    assert route.calls.last.request.url.params["documentNumber"] == "X"
+
+
+def test_help_shows_the_kebab_form_first():
+    from pland_cli.cli import main
+
+    result = CliRunner().invoke(main, ["invoice", "list", "--help"])
+    assert "--document-number, --documentNumber" in result.output
+
+
+def test_flag_collision_raises():
+    op = _op(query_params=[{"name": "customerId"}, {"name": "customer_id"}])
+    with pytest.raises(ValueError, match="flag collision in absences list: --customer-id"):
+        render_command(op)
+
+
+def test_reserved_flag_raises():
+    op = _op(query_params=[{"name": "fields"}])
+    with pytest.raises(ValueError, match="flag collision in absences list: --fields"):
+        render_command(op)
+

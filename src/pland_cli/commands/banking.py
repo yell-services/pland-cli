@@ -10,7 +10,7 @@ def banking_group():
     pass
 
 @banking_group.command("list-bank-connections")
-@click.option("--socketId", "socketId", default=None, help="Socket ID of the dashboard session, for live progress updates")
+@click.option("--socket-id", "--socketId", "socketId", default=None, help="Socket ID of the dashboard session, for live progress updates")
 @click.option("--all", "fetch_all", is_flag=True, help="Paginate through all pages.")
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context

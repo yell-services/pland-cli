@@ -10,7 +10,7 @@ def entity_memory_group():
     pass
 
 @entity_memory_group.command("list-rules")
-@click.option("--entityType", "entityType", default=None, help="Entity type the rules belong to, e.g. invoice")
+@click.option("--entity-type", "--entityType", "entityType", default=None, help="Entity type the rules belong to, e.g. invoice")
 @click.option("--all", "fetch_all", is_flag=True, help="Paginate through all pages.")
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context

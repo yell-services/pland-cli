@@ -74,7 +74,7 @@ def _cmd_team_chats_list_people_ids(ctx, fetch_all, extra_params):
     )
 
 @team_chats_group.command("list-suggestions")
-@click.option("--channelIds", "channelIds", default=None, help="Chat channel IDs to load suggestions for")
+@click.option("--channel-ids", "--channelIds", "channelIds", default=None, help="Chat channel IDs to load suggestions for")
 @click.option("--all", "fetch_all", is_flag=True, help="Paginate through all pages.")
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
@@ -90,7 +90,7 @@ def _cmd_team_chats_list_suggestions(ctx, channelIds, fetch_all, extra_params):
     )
 
 @team_chats_group.command("get-suggestion-counts")
-@click.option("--channelIds", "channelIds", default=None, help="Chat channel IDs to count suggestions for")
+@click.option("--channel-ids", "--channelIds", "channelIds", default=None, help="Chat channel IDs to count suggestions for")
 @click.option("--all", "fetch_all", is_flag=True, help="Paginate through all pages.")
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context

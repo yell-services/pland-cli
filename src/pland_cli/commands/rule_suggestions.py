@@ -10,9 +10,9 @@ def rule_suggestions_group():
     pass
 
 @rule_suggestions_group.command("list-pending")
-@click.option("--chatId", "chatId", default=None, help="Only suggestions from this chat")
-@click.option("--socketId", "socketId", default=None, help="Socket ID of the dashboard session, for live updates")
-@click.option("--taskAutomationId", "taskAutomationId", default=None, help="Only suggestions for this automation")
+@click.option("--chat-id", "--chatId", "chatId", default=None, help="Only suggestions from this chat")
+@click.option("--socket-id", "--socketId", "socketId", default=None, help="Socket ID of the dashboard session, for live updates")
+@click.option("--task-automation-id", "--taskAutomationId", "taskAutomationId", default=None, help="Only suggestions for this automation")
 @click.option("--all", "fetch_all", is_flag=True, help="Paginate through all pages.")
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context

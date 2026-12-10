@@ -16,9 +16,9 @@ def quality_control_group():
 @click.option("--status", "status", default=None, help="")
 @click.option("--ids", "ids", default=None, help="")
 @click.option("--name", "name", default=None, help="")
-@click.option("--objectId", "objectId", default=None, help="")
-@click.option("--userId", "userId", default=None, help="")
-@click.option("--objectManagers", "objectManagers", default=None, help="")
+@click.option("--object-id", "--objectId", "objectId", default=None, help="")
+@click.option("--user-id", "--userId", "userId", default=None, help="")
+@click.option("--object-managers", "--objectManagers", "objectManagers", default=None, help="")
 @click.option("--all", "fetch_all", is_flag=True, help="Paginate through all pages.")
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context

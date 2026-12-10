@@ -12,12 +12,12 @@ def service_report_group():
 @service_report_group.command("list")
 @click.option("--limit", "limit", default=None, type=int, help="Maximum number of items to return")
 @click.option("--offset", "offset", default=None, type=int, help="Number of items to skip for pagination")
-@click.option("--serviceReportTypeOf", "serviceReportTypeOf", default=None, help="")
-@click.option("--assignmentIds", "assignmentIds", default=None, help="")
-@click.option("--activityTypeId", "activityTypeId", default=None, help="")
-@click.option("--customerId", "customerId", default=None, help="")
-@click.option("--objectIds", "objectIds", default=None, help="")
-@click.option("--generalField", "generalField", default=None, help="")
+@click.option("--service-report-type-of", "--serviceReportTypeOf", "serviceReportTypeOf", default=None, help="")
+@click.option("--assignment-ids", "--assignmentIds", "assignmentIds", default=None, help="")
+@click.option("--activity-type-id", "--activityTypeId", "activityTypeId", default=None, help="")
+@click.option("--customer-id", "--customerId", "customerId", default=None, help="")
+@click.option("--object-ids", "--objectIds", "objectIds", default=None, help="")
+@click.option("--general-field", "--generalField", "generalField", default=None, help="")
 @click.option("--all", "fetch_all", is_flag=True, help="Paginate through all pages.")
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
@@ -117,12 +117,12 @@ def _cmd_service_report_get_last_number(ctx, fetch_all, extra_params):
     )
 
 @service_report_group.command("get-count")
-@click.option("--serviceReportTypeOf", "serviceReportTypeOf", default=None, help="")
-@click.option("--assignmentIds", "assignmentIds", default=None, help="")
-@click.option("--activityTypeId", "activityTypeId", default=None, help="")
-@click.option("--customerId", "customerId", default=None, help="")
-@click.option("--objectIds", "objectIds", default=None, help="")
-@click.option("--generalField", "generalField", default=None, help="")
+@click.option("--service-report-type-of", "--serviceReportTypeOf", "serviceReportTypeOf", default=None, help="")
+@click.option("--assignment-ids", "--assignmentIds", "assignmentIds", default=None, help="")
+@click.option("--activity-type-id", "--activityTypeId", "activityTypeId", default=None, help="")
+@click.option("--customer-id", "--customerId", "customerId", default=None, help="")
+@click.option("--object-ids", "--objectIds", "objectIds", default=None, help="")
+@click.option("--general-field", "--generalField", "generalField", default=None, help="")
 @click.option("--all", "fetch_all", is_flag=True, help="Paginate through all pages.")
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
@@ -206,8 +206,8 @@ def _cmd_service_report_set_fixed(ctx, data, dry_run, assume_yes, confirm_token,
 
 @service_report_group.command("get-user")
 @click.argument("USERID")
-@click.option("--assignmentId", "assignmentId", default=None, help="Filter by specific assignment ID (optional)")
-@click.option("--includeFaktured", "includeFaktured", default=None, type=bool, help="Include service reports that have been invoiced (default: false)")
+@click.option("--assignment-id", "--assignmentId", "assignmentId", default=None, help="Filter by specific assignment ID (optional)")
+@click.option("--include-faktured", "--includeFaktured", "includeFaktured", default=None, type=bool, help="Include service reports that have been invoiced (default: false)")
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_service_report_get_user(ctx, userid, assignmentId, includeFaktured, extra_params):
@@ -438,7 +438,7 @@ def _cmd_service_report_set_many_to_faktured(ctx, data, dry_run, assume_yes, con
     )
 
 @service_report_group.command("list-templates")
-@click.option("--generalFields", "generalFields", default=None, help="Filter on any field (GeneralFieldFilter, as used by the list routes)")
+@click.option("--general-fields", "--generalFields", "generalFields", default=None, help="Filter on any field (GeneralFieldFilter, as used by the list routes)")
 @click.option("--all", "fetch_all", is_flag=True, help="Paginate through all pages.")
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
@@ -503,7 +503,7 @@ def _cmd_service_report_get_pdf_url(ctx, id, data, dry_run, extra_params):
     )
 
 @service_report_group.command("get-distinct-values")
-@click.option("--fieldKey", "fieldKey", default=None, help="Field name to get distinct values for")
+@click.option("--field-key", "--fieldKey", "fieldKey", default=None, help="Field name to get distinct values for")
 @click.option("--all", "fetch_all", is_flag=True, help="Paginate through all pages.")
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context

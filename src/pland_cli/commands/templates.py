@@ -10,7 +10,7 @@ def templates_group():
     pass
 
 @templates_group.command("list")
-@click.option("--generalFields", "generalFields", default=None, help="Filter as JSON: a list of general field filters ({key, value, operator, fieldType}).")
+@click.option("--general-fields", "--generalFields", "generalFields", default=None, help="Filter as JSON: a list of general field filters ({key, value, operator, fieldType}).")
 @click.option("--all", "fetch_all", is_flag=True, help="Paginate through all pages.")
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
@@ -42,7 +42,7 @@ def _cmd_templates_create(ctx, data, dry_run, extra_params):
     )
 
 @templates_group.command("count")
-@click.option("--generalFields", "generalFields", default=None, help="Filter as JSON: a list of general field filters ({key, value, operator, fieldType}).")
+@click.option("--general-fields", "--generalFields", "generalFields", default=None, help="Filter as JSON: a list of general field filters ({key, value, operator, fieldType}).")
 @click.option("--all", "fetch_all", is_flag=True, help="Paginate through all pages.")
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
@@ -93,8 +93,8 @@ def _cmd_templates_update(ctx, id, data, dry_run, assume_yes, confirm_token, ext
 
 @templates_group.command("download")
 @click.argument("ID")
-@click.option("--entityIds", "entityIds", default=None, help="IDs of the records to fill the template with")
-@click.option("--sendCopyToEmail", "sendCopyToEmail", default=None, help="Also send a copy of the result by email")
+@click.option("--entity-ids", "--entityIds", "entityIds", default=None, help="IDs of the records to fill the template with")
+@click.option("--send-copy-to-email", "--sendCopyToEmail", "sendCopyToEmail", default=None, help="Also send a copy of the result by email")
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_templates_download(ctx, id, entityIds, sendCopyToEmail, extra_params):

@@ -10,7 +10,7 @@ def search_group():
     pass
 
 @search_group.command("perform-global")
-@click.option("--searchTerm", "searchTerm", default=None, help="The term to search for")
+@click.option("--search-term", "--searchTerm", "searchTerm", default=None, help="The term to search for")
 @click.option("--all", "fetch_all", is_flag=True, help="Paginate through all pages.")
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context

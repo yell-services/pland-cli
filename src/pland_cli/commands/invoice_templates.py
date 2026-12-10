@@ -45,7 +45,7 @@ def _cmd_invoice_templates_create(ctx, data, dry_run, extra_params):
     )
 
 @invoice_templates_group.command("get-distinct-values")
-@click.option("--fieldKey", "fieldKey", default=None, help="Field name to get distinct values for")
+@click.option("--field-key", "--fieldKey", "fieldKey", default=None, help="Field name to get distinct values for")
 @click.option("--all", "fetch_all", is_flag=True, help="Paginate through all pages.")
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context

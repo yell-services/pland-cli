@@ -10,7 +10,7 @@ def forms_group():
     pass
 
 @forms_group.command("list")
-@click.option("--generalFields", "generalFields", default=None, help="Filter as JSON: a list of general field filters ({key, value, operator, fieldType}).")
+@click.option("--general-fields", "--generalFields", "generalFields", default=None, help="Filter as JSON: a list of general field filters ({key, value, operator, fieldType}).")
 @click.option("--all", "fetch_all", is_flag=True, help="Paginate through all pages.")
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
@@ -60,7 +60,7 @@ def _cmd_forms_delete_many(ctx, data, dry_run, assume_yes, confirm_token, extra_
     )
 
 @forms_group.command("list-templates")
-@click.option("--generalFields", "generalFields", default=None, help="Filter as JSON: a list of general field filters ({key, value, operator, fieldType}).")
+@click.option("--general-fields", "--generalFields", "generalFields", default=None, help="Filter as JSON: a list of general field filters ({key, value, operator, fieldType}).")
 @click.option("--all", "fetch_all", is_flag=True, help="Paginate through all pages.")
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
@@ -236,7 +236,7 @@ def _cmd_forms_generate_from_template(ctx, id, data, dry_run, assume_yes, confir
 
 @forms_group.command("get-template-legacy-pdf-blocks")
 @click.argument("ID")
-@click.option("--forceLossy", "forceLossy", default=None, type=bool, help="Convert even if parts of the old layout get lost")
+@click.option("--force-lossy", "--forceLossy", "forceLossy", default=None, type=bool, help="Convert even if parts of the old layout get lost")
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_forms_get_template_legacy_pdf_blocks(ctx, id, forceLossy, extra_params):
@@ -451,7 +451,7 @@ def _cmd_forms_change_signature_address(ctx, id, data, dry_run, assume_yes, conf
 
 @forms_group.command("get-signature-link")
 @click.argument("ID")
-@click.option("--signerId", "signerId", default=None, help="Signer ID")
+@click.option("--signer-id", "--signerId", "signerId", default=None, help="Signer ID")
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_forms_get_signature_link(ctx, id, signerId, extra_params):

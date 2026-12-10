@@ -109,7 +109,7 @@ def _cmd_logbuch_send_note_message(ctx, id, data, dry_run, extra_params):
 
 @logbuch_group.command("send-thread-message")
 @click.argument("ID")
-@click.option("--parentMessageId", "parentMessageId", default=None, help="Parent message ID")
+@click.option("--parent-message-id", "--parentMessageId", "parentMessageId", default=None, help="Parent message ID")
 @click.option("--data", default=None, help="Request body as a JSON string.")
 @click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")

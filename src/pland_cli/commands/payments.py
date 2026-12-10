@@ -66,9 +66,9 @@ def _cmd_payments_update(ctx, id, data, dry_run, assume_yes, confirm_token, extr
 @click.option("--limit", "limit", default=None, type=int, help="Maximum number of items to return")
 @click.option("--offset", "offset", default=None, type=int, help="Number of items to skip for pagination")
 @click.option("--sort", "sort", default=None, help="Sort as JSON: {\"by\":\"<field>\",\"direction\":1} (1 asc, -1 desc). The spec's \"field:1\" form returns 400.")
-@click.option("--invoiceIds", "invoiceIds", default=None, help="Filter by invoice IDs (comma-separated)")
-@click.option("--paymentDateFrom", "paymentDateFrom", default=None, help="Filter payments from this date (YYYY-MM-DD)")
-@click.option("--paymentDateTo", "paymentDateTo", default=None, help="Filter payments to this date (YYYY-MM-DD)")
+@click.option("--invoice-ids", "--invoiceIds", "invoiceIds", default=None, help="Filter by invoice IDs (comma-separated)")
+@click.option("--payment-date-from", "--paymentDateFrom", "paymentDateFrom", default=None, help="Filter payments from this date (YYYY-MM-DD)")
+@click.option("--payment-date-to", "--paymentDateTo", "paymentDateTo", default=None, help="Filter payments to this date (YYYY-MM-DD)")
 @click.option("--all", "fetch_all", is_flag=True, help="Paginate through all pages.")
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context

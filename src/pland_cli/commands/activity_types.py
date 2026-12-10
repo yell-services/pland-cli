@@ -15,7 +15,7 @@ def activity_types_group():
 @click.option("--sort", "sort", default=None, help="Sort as JSON: {\"by\":\"<field>\",\"direction\":1} (1 asc, -1 desc). The spec's \"field:1\" form returns 400.")
 @click.option("--name", "name", default=None, help="")
 @click.option("--status", "status", default=None, help="")
-@click.option("--generalField", "generalField", default=None, help="")
+@click.option("--general-field", "--generalField", "generalField", default=None, help="")
 @click.option("--all", "fetch_all", is_flag=True, help="Paginate through all pages.")
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context

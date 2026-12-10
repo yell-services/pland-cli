@@ -74,7 +74,7 @@ def _cmd_service_products_count(ctx, fetch_all, extra_params):
     )
 
 @service_products_group.command("get-distinct-values")
-@click.option("--fieldKey", "fieldKey", default=None, help="Field name to get distinct values for")
+@click.option("--field-key", "--fieldKey", "fieldKey", default=None, help="Field name to get distinct values for")
 @click.option("--all", "fetch_all", is_flag=True, help="Paginate through all pages.")
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context

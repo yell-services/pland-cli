@@ -10,7 +10,7 @@ def invoice_reminder_templates_group():
     pass
 
 @invoice_reminder_templates_group.command("get-distinct-values")
-@click.option("--fieldKey", "fieldKey", default=None, help="Field name to get distinct values for")
+@click.option("--field-key", "--fieldKey", "fieldKey", default=None, help="Field name to get distinct values for")
 @click.option("--status", "status", default=None, help="")
 @click.option("--all", "fetch_all", is_flag=True, help="Paginate through all pages.")
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")

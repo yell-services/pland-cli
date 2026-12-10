@@ -93,7 +93,7 @@ def _cmd_client_get_company_info_unauthorized(ctx, objectid, extra_params):
 
 @client_group.command("get-offer")
 @click.argument("ID")
-@click.option("--zipCode", "zipCode", default=None, help="ZIP code of the customer for verification")
+@click.option("--zip-code", "--zipCode", "zipCode", default=None, help="ZIP code of the customer for verification")
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_client_get_offer(ctx, id, zipCode, extra_params):
@@ -109,7 +109,7 @@ def _cmd_client_get_offer(ctx, id, zipCode, extra_params):
 
 @client_group.command("get-invoice")
 @click.argument("ID")
-@click.option("--zipCode", "zipCode", default=None, help="ZIP code of the customer for verification")
+@click.option("--zip-code", "--zipCode", "zipCode", default=None, help="ZIP code of the customer for verification")
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_client_get_invoice(ctx, id, zipCode, extra_params):
@@ -125,7 +125,7 @@ def _cmd_client_get_invoice(ctx, id, zipCode, extra_params):
 
 @client_group.command("get-credit")
 @click.argument("ID")
-@click.option("--zipCode", "zipCode", default=None, help="ZIP code of the customer for verification")
+@click.option("--zip-code", "--zipCode", "zipCode", default=None, help="ZIP code of the customer for verification")
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_client_get_credit(ctx, id, zipCode, extra_params):
@@ -141,7 +141,7 @@ def _cmd_client_get_credit(ctx, id, zipCode, extra_params):
 
 @client_group.command("accept-offer")
 @click.argument("ID")
-@click.option("--zipCode", "zipCode", default=None, help="ZIP code of the customer for verification")
+@click.option("--zip-code", "--zipCode", "zipCode", default=None, help="ZIP code of the customer for verification")
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_client_accept_offer(ctx, id, zipCode, extra_params):
@@ -157,7 +157,7 @@ def _cmd_client_accept_offer(ctx, id, zipCode, extra_params):
 
 @client_group.command("decline-offer")
 @click.argument("ID")
-@click.option("--zipCode", "zipCode", default=None, help="ZIP code of the customer for verification")
+@click.option("--zip-code", "--zipCode", "zipCode", default=None, help="ZIP code of the customer for verification")
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_client_decline_offer(ctx, id, zipCode, extra_params):

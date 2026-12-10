@@ -13,11 +13,11 @@ def contacts_group():
 @click.option("--limit", "limit", default=None, type=int, help="Maximum number of items to return")
 @click.option("--offset", "offset", default=None, type=int, help="Number of items to offset for pagination")
 @click.option("--sort", "sort", default=None, help="Sort as JSON: {\"by\":\"<field>\",\"direction\":1} (1 asc, -1 desc). The spec's \"field:1\" form returns 400.")
-@click.option("--objectIds", "objectIds", default=None, help="")
-@click.option("--customerId", "customerId", default=None, help="")
+@click.option("--object-ids", "--objectIds", "objectIds", default=None, help="")
+@click.option("--customer-id", "--customerId", "customerId", default=None, help="")
 @click.option("--name", "name", default=None, help="")
-@click.option("--showInApp", "showInApp", default=None, help="")
-@click.option("--generalField", "generalField", default=None, help="")
+@click.option("--show-in-app", "--showInApp", "showInApp", default=None, help="")
+@click.option("--general-field", "--generalField", "generalField", default=None, help="")
 @click.option("--all", "fetch_all", is_flag=True, help="Paginate through all pages.")
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
@@ -102,7 +102,7 @@ def _cmd_contacts_update(ctx, id, data, dry_run, assume_yes, confirm_token, extr
     )
 
 @contacts_group.command("get-distinct-values")
-@click.option("--fieldKey", "fieldKey", default=None, help="Field name to get distinct values for (e.g. position, salutation, email)")
+@click.option("--field-key", "--fieldKey", "fieldKey", default=None, help="Field name to get distinct values for (e.g. position, salutation, email)")
 @click.option("--all", "fetch_all", is_flag=True, help="Paginate through all pages.")
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context

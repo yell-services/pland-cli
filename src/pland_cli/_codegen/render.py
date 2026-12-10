@@ -5,9 +5,21 @@ import keyword
 import re
 
 from pland_cli._codegen.extract import Operation
+from pland_cli._codegen.naming import kebab
 from pland_cli._codegen.security import draftable_for, risk_of
 
 _PYTYPE = {"integer": "int", "number": "float", "boolean": "bool"}
+
+# Flags a generated leaf has itself or gets at runtime from cli.py (--json,
+# --profile, --fields); a query parameter spelled like one would shadow it.
+RESERVED_FLAGS = {"--json", "--profile", "--fields", "--data", "--file", "--output", "--dry-run",
+                  "--yes", "--confirm", "--all", "--extra-params", "--help"}
+
+
+def option_flags(name: str) -> list[str]:
+    """Kebab-case flag first (what agents guess), then the 0.7.2 flag if it differs."""
+    new, old = "--" + kebab(name), "--" + name.replace("_", "-")
+    return [new] if new == old else [new, old]
 
 
 def _ident(name: str) -> str:
@@ -57,13 +69,19 @@ def render_command(op: Operation) -> str:
 
     path_idents = set(sig_params)
     query_idents: dict[str, str] = {}
+    taken: set[str] = set()
     for p in op.query_params:
         opt = p["name"]
         # A query parameter may share its name with a path parameter
         # (DELETE /emailAccounts/{id}/signature): the CLI keeps ID and --id,
         # the Python names have to differ.
         query_idents[opt] = _ident(opt) + ("_query" if _ident(opt) in path_idents else "")
-        flag = "--" + opt.replace("_", "-")
+        flags = option_flags(opt)
+        for flag in flags:
+            if flag in taken or flag in RESERVED_FLAGS:
+                raise ValueError(f"flag collision in {op.group} {op.command}: {flag}")
+            taken.add(flag)
+        decls = ", ".join(f'"{f}"' for f in flags)
         schema = p.get("schema", {})
         # json.dumps emits the literal including quotes and escapes " properly —
         # a blind " -> ' swap would make JSON examples in help text unusable.
@@ -75,7 +93,7 @@ def render_command(op: Operation) -> str:
         elif schema.get("type") in _PYTYPE:
             extra = f", type={_PYTYPE[schema['type']]}"
         lines.append(
-            f'@click.option("{flag}", "{query_idents[opt]}", default=None{extra}, help={help_txt})'
+            f'@click.option({decls}, "{query_idents[opt]}", default=None{extra}, help={help_txt})'
         )
         sig_params.append(query_idents[opt])
 

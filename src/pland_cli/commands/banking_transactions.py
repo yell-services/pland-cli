@@ -13,12 +13,12 @@ def banking_transactions_group():
 @click.option("--limit", "limit", default=None, type=int, help="Maximum number of items to return")
 @click.option("--offset", "offset", default=None, type=int, help="Number of items to skip for pagination")
 @click.option("--sort", "sort", default=None, help="Sort as JSON: {\"by\":\"<field>\",\"direction\":1} (1 asc, -1 desc). The spec's \"field:1\" form returns 400.")
-@click.option("--bookingDateFrom", "bookingDateFrom", default=None, help="")
-@click.option("--bookingDateTo", "bookingDateTo", default=None, help="")
-@click.option("--transactionTypeOf", "transactionTypeOf", default=None, help="")
+@click.option("--booking-date-from", "--bookingDateFrom", "bookingDateFrom", default=None, help="")
+@click.option("--booking-date-to", "--bookingDateTo", "bookingDateTo", default=None, help="")
+@click.option("--transaction-type-of", "--transactionTypeOf", "transactionTypeOf", default=None, help="")
 @click.option("--transactions", "transactions", default=None, help="")
-@click.option("--senderId", "senderId", default=None, help="")
-@click.option("--generalField", "generalField", default=None, help="")
+@click.option("--sender-id", "--senderId", "senderId", default=None, help="")
+@click.option("--general-field", "--generalField", "generalField", default=None, help="")
 @click.option("--all", "fetch_all", is_flag=True, help="Paginate through all pages.")
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
@@ -50,7 +50,7 @@ def _cmd_banking_transactions_create(ctx, data, dry_run, extra_params):
     )
 
 @banking_transactions_group.command("get-distinct-values")
-@click.option("--fieldKey", "fieldKey", default=None, help="Field name to get distinct values for")
+@click.option("--field-key", "--fieldKey", "fieldKey", default=None, help="Field name to get distinct values for")
 @click.option("--all", "fetch_all", is_flag=True, help="Paginate through all pages.")
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context

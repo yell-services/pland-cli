@@ -16,7 +16,7 @@ def surcharges_group():
 @click.option("--name", "name", default=None, help="")
 @click.option("--ids", "ids", default=None, help="")
 @click.option("--status", "status", default=None, help="")
-@click.option("--generalField", "generalField", default=None, help="")
+@click.option("--general-field", "--generalField", "generalField", default=None, help="")
 @click.option("--all", "fetch_all", is_flag=True, help="Paginate through all pages.")
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context

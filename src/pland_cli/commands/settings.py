@@ -82,7 +82,7 @@ def _cmd_settings_create_access_group(ctx, data, dry_run, assume_yes, confirm_to
     )
 
 @settings_group.command("list-access-groups-with-default-groups")
-@click.option("--generalFields", "generalFields", default=None, help="Filter on general (custom) fields, see GeneralFieldFilter")
+@click.option("--general-fields", "--generalFields", "generalFields", default=None, help="Filter on general (custom) fields, see GeneralFieldFilter")
 @click.option("--all", "fetch_all", is_flag=True, help="Paginate through all pages.")
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context

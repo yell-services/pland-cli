@@ -80,8 +80,8 @@ def _cmd_documents_exists(ctx, id, extra_params):
 @documents_group.command("get-for-entity")
 @click.argument("ENTITY")
 @click.argument("ID")
-@click.option("--includeObjectDocuments", "includeObjectDocuments", default=None, type=bool, help="Only relevant for jobs: If true, also include documents from job's objects")
-@click.option("--includeAssignmentDocuments", "includeAssignmentDocuments", default=None, type=bool, help="Only relevant for jobs: If true, also include documents from job's assignment")
+@click.option("--include-object-documents", "--includeObjectDocuments", "includeObjectDocuments", default=None, type=bool, help="Only relevant for jobs: If true, also include documents from job's objects")
+@click.option("--include-assignment-documents", "--includeAssignmentDocuments", "includeAssignmentDocuments", default=None, type=bool, help="Only relevant for jobs: If true, also include documents from job's assignment")
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_documents_get_for_entity(ctx, entity, id, includeObjectDocuments, includeAssignmentDocuments, extra_params):
