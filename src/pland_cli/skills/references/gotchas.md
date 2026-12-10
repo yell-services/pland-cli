@@ -4,6 +4,14 @@
 Alle Zeitstempel (`from`, `to`, `dtStart`, `dtEnd`, `trackingJobDate`) sind ms seit Epoch.
 Umrechnung: `datetime.timestamp() * 1000`.
 
+Date options convert for you: `--from 2026-04-01 --to 2026-04-30` sends ms, and a bare
+date on an upper bound (`to`, `end`, `until` and names ending in them) becomes
+23:59:59.999 of that day, Europe/Berlin, on DST days too. Values inside `--data` are sent as
+written, so a body still needs ms.
+
+One exception: `jobs get-time-tracking-for --date` is a plain integer (what it means is
+unverified), unlike `jobs get-overview --date`, which takes natural dates.
+
 ## Unzuverlässige Serverfilter
 `from`/`to` an `/salaries/`, `/absences/`, `/timetracking/list` unterschlagen frisch
 synchronisierte Einträge. **Lösung:** alle Einträge ziehen (paginiert) und clientseitig
@@ -66,10 +74,11 @@ cancel, on *any* invoice, recomputes the same number and gets `E11000`. Seen
 2026-08-26: the blocking number was invisible to `invoice-storno list` (with
 and without a `documentNumber` filter), to `get-distinct-values` on `_id` and
 on `documentNumber`, and to `search perform-global`. No id means no
-`invoice-storno delete`, and no API call moves the counter past it either (see
-below). What does work: raise `nextNumber` past the blocked number in the web
-UI. Verified 2026-08-26 — that is the way back, short of asking pland support to
-delete the record.
+`invoice-storno delete`. What worked on 2026-08-26 was raising the storno range's
+`nextNumber` past the blocked number in the web UI. `nextNumber` has since gone
+(see "Number ranges" below): moving the range start now means the web UI's number
+range settings or the new number range routes, and neither has been tried on a
+jammed range. Short of that, ask pland support to delete the record.
 
 Quick succession is what breeds these orphans: three `setToCanceled` inside 11
 seconds left two behind. `fakturaDocumentIds` is an array — hand every id to one
@@ -143,25 +152,41 @@ Beware the inherited `statusTags`: a fresh storno already carries the `sent` and
 `delivered` entries of the invoice it cancels, timestamped when *the invoice*
 went out. They say nothing about the storno.
 
-## Company settings are read-only over the API, and `nextNumber` is not the counter
-`settings.<documentType>.nextNumber` reads like the running number and is not.
-It is where the range starts when the prefix rolls over, and it is never
-advanced afterwards. Verified 2026-08-26 on invoices and stornos alike: each
-`nextNumber` sat hundreds below the highest number actually in use and matched
-the *first* number of the current prefix exactly. What gets handed out is
-`max(existing) + 1`.
+## Number ranges: `nextNumber` is gone, the ranges have their own routes
+`settings.<documentType>.nextNumber` no longer exists. The per-document settings
+now carry `prefix`, `startNumber`, `minDigits` and `resetYearly`, and number
+ranges (Nummernkreise) have routes of their own under `/company/numberRanges`:
 
-Changing any of it over the API is impossible. `PATCH /company` is the only
-write route — `PUT` answers "Method not allowed. Must be one of: GET, PATCH" —
-and its handler does not resolve
-(`PlanD\Components\Company\CompanyController:update is not resolvable`), with
-an unchanged body just the same. `/company/`, `/company/settings`,
-`/companies/{id}` and `/v1`, `/v3` all answer "Not found.". The overlay drops
-the operation, so `pland company update` does not exist; `company get-info`
-still reads.
+```
+pland company list-number-ranges        # read: active format, scheduled change, next numbers
+pland company preview-number-range      # free: example numbers for a format
+pland company save-active-number-range <KEY>      # 🔴
+pland company save-scheduled-number-range <KEY>   # 🔴
+pland company discard-scheduled-number-range <KEY> # 🔴
+pland company accept-number-range-suggestion <KEY> # 🔴
+pland company decline-number-range-suggestion <KEY> # 🔴
+```
 
-This is the API surface only — the web UI writes these settings without
-trouble, which is what makes it the repair path for a jammed number range.
+Every write but the preview is 🔴, and none has ever been executed live: the routes are
+inferred from the pland dashboard (source `discovered`), and `describe` lists no
+body fields for them. Dry-run first and do not guess a body against the live
+company.
+
+Before the change (verified 2026-08-26 on invoices and stornos): `nextNumber` was
+where the range started when the prefix rolled over, never advanced afterwards,
+and the number handed out was `max(existing) + 1`.
+
+## Company settings: no `company update`, but dedicated routes
+`PATCH /company` is still unserved — `PUT` answers "Method not allowed. Must be
+one of: GET, PATCH" and the PATCH handler does not resolve
+(`PlanD\Components\Company\CompanyController:update is not resolvable`), with an
+unchanged body just the same. The overlay drops it, so `pland company update`
+does not exist; `company get-info` still reads, `company set-info` (🟡) writes
+the company info.
+
+Company-wide settings (salary, time tracking, vacation, leave policy, e-invoice
+upgrade, access groups) now have routes of their own in the `settings` group.
+Their writes are 🔴 and inferred from the dashboard, like the number ranges.
 
 ## Reaching a document that has no collection route
 `/assignmentConfirmations/` does not exist — there is no collection to list,
@@ -195,6 +220,78 @@ is *not* the same thing and does not hold the related document.
 Do not conclude from a missing collection route that a type is unreachable —
 check the documents it is generated from first. Verified 2026-08-15: all 11
 assignment confirmations in the company were found this way, from 221 offers.
+
+## Discovered commands: inferred, and their writes never ran
+About half the commands (source `discovered`) come from the routes the pland
+dashboard calls. Each route was confirmed live with a GET or the non-existent
+method `PROBE`, which never runs a handler, on the date `describe` shows as
+`verified`. Names, descriptions and body fields are read from the dashboard code,
+and **no discovered write has ever been executed**. Dry-run first, compare the
+body with `describe`, and let a 400 tell you a field name rather than guessing on
+live data.
+
+## Jobs v2: the `job` wrapper
+`jobs patch` (`PATCH /jobs/{id}/v2`) wants the job fields inside `job`, with the
+edit options next to it:
+
+```
+pland jobs patch <JOB_ID> --data '{"job": {"targetTime": 2}, "userIds": ["<USER_ID>"]}' --dry-run
+```
+
+`userIds` replaces the assigned users; leaving it out unassigns all of them.
+`type` FUTURE can split a recurring series, THIS detaches one occurrence.
+`--update-team true` applies the update to all jobs of the team. Whether
+`jobs create` (`POST /jobs/v2`) wants the wrapper too is unverified; its spec
+and `describe` still show flat fields.
+
+## Leave ledger off: 409
+The vacation account routes (`/users/{id}/leave*`: `users get-leave-account`,
+`users get-leave-events`, `users create-leave-correction`, …) and the leave
+notices (`/leaveNotices*`) answer 409 while the company's leave ledger is off.
+That is the feature switch, not a bad request.
+
+## Paula off: 403
+Paula assistant routes answer 403 "Assistant not enabled" when the company has
+no Paula assistant. They stay in the CLI because the dashboard calls them.
+
+## Gone in 0.8.0
+The complaints routes (`/complaints/*`, `/users/{id}/complaints`) are no longer
+served, and the `complaints` group is gone with them. So are the four
+`time-tracking release-by-*` commands (`customTime`, `customTimeByAdmin`,
+`targetTime`, `workingTime`); a time entry goes into payroll with
+`salary release-using-time-tracking` (🔴). `PATCH /timetracking/{id}` does not
+exist either — the route serves GET only (`time-tracking get-timesheet`). The
+CHANGELOG lists all 34 removed commands.
+
+## Invoice reminder templates need the trailing slash
+`/invoiceReminders/templates/` lists and creates; without the slash the API
+falls into `/invoiceReminders/{id}`. `invoice-reminder-templates list|create`
+use the slash path, and `create` is free (no confirmation), like the other
+template writes.
+
+## Document templates vs. form templates
+`templates *` (`/templates/*`) are document templates filled from records
+(objects, jobs). Form templates live under `/forms/templates/*`:
+`forms list-templates`, `forms create-template`, `forms list-system-templates`, …
+
+## Free GETs with side effects
+Reads ask for no confirmation, but some GETs do more than read:
+
+- `banking sync-fin-api-transactions` imports new bank transactions from finAPI;
+  `banking start-background-update` refreshes every bank connection.
+- `settings announce-*-einvoice-recheck` make pland recheck the e-invoice
+  readiness of a record.
+- `templates download` with `--send-copy-to-email` also mails a copy of the
+  filled document (what value the option takes is unverified).
+
+`banking delete-all-integrations` is a GET too, and it deletes every bank
+connection: it is gated as 🔴.
+
+## Error messages: the title says nothing
+pland's error `message` is always "There was an error :/". The cause is in
+`errors[].message`, which the CLI puts into `error.detail` (pland's full body is
+under `error.raw`). Errors the CLI raises itself (no API key, unknown option,
+missing argument, refused confirmation) have `"status": null`.
 
 ## Schutzlayer für Schreibvorgänge
 DELETE/PATCH auf kritische Daten sind 🟡/🔴 markiert und verlangen Bestätigung.

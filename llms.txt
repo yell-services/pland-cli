@@ -1,14 +1,15 @@
 # pland-cli
 
-> Inofficial, agent-native CLI for the pland.app API — HR, time tracking, payroll/salaries, absences, invoices, offers, customer objects, quality control, documents. 500+ commands across 56 resource groups, generated from pland.app's OpenAPI spec, with `--json` output built for AI agents. Python 3.11+ CLI, Apache-2.0-licensed. Not affiliated with pland.app.
+> Inofficial, agent-native CLI for the pland.app API — HR, time tracking, payroll/salaries and payroll data versions, absences, vacation account, jobs and tours, invoices, offers, number ranges, e-invoice, forms and signatures, customer objects, quality control, documents, banking, team chat, e-mail, Paula assistant. 1,030 commands in 89 groups, generated from pland.app's OpenAPI spec and the routes the pland dashboard calls, with JSON output built for AI agents. Python 3.11+ CLI, Apache-2.0-licensed. Not affiliated with pland.app.
 
-pland-cli lets developers and AI agents drive the pland.app API from the terminal. Every command speaks `--json` for machine-readable output; a hand-maintained enrichment overlay works around unreliable server-side filters (date ranges, object filters) and returns correct results. Agents can introspect rather than guess via `pland describe <group> <command>` and `pland schema <Name>`, and install a curated skill with `pland skill install --agent claude|codex`.
+pland-cli lets developers and AI agents drive the pland.app API from the terminal. Output is JSON whenever stdout is not a terminal (errors included; `--json` forces it on a terminal), and `--fields` keeps only the fields you need. A hand-maintained enrichment overlay works around unreliable server-side filters (date ranges, object filters) and returns correct results. Agents find commands with `pland find <words>` and `pland describe <group> <command>` rather than guessing, and install a curated skill with `pland skill install --agent claude|codex`.
 
 ## Key docs
 
 - [README.md](https://github.com/yell-services/pland-cli/blob/main/README.md): Install, quickstart, command discovery, enriched commands, gotchas, profiles, maintenance.
 - [SECURITY.md](https://github.com/yell-services/pland-cli/blob/main/SECURITY.md): API-key handling, data-redaction rules, private reporting channel.
-- [CONTRIBUTING.md](https://github.com/yell-services/pland-cli/blob/main/CONTRIBUTING.md): Dev setup, regenerating commands from the OpenAPI spec, the enrichment overlay.
+- [CONTRIBUTING.md](https://github.com/yell-services/pland-cli/blob/main/CONTRIBUTING.md): Dev setup, the four spec layers, refreshing dashboard routes, the enrichment overlay.
+- [SKILL.md](https://github.com/yell-services/pland-cli/blob/main/src/pland_cli/skills/SKILL.md): The agent skill: discovery, source tiers, safety rules, gotchas.
 - [CHANGELOG.md](https://github.com/yell-services/pland-cli/blob/main/CHANGELOG.md): Release notes.
 
 ## Install
@@ -25,15 +26,20 @@ Not on PyPI yet — install from GitHub. Requires Python ≥ 3.11.
 
 ```
 export PLAND_API_KEY="<id>:<secret>"     # or: pland auth set-key
-pland --json users active
+pland users active
 ```
 
-## Command discovery (500+ commands — don't guess)
+## Command discovery (1,030 commands — don't guess)
 
-- `pland --help` (56 groups) · `pland <group> --help`
-- `pland describe <group> <command>` — method, path, parameters
-- `pland schema <Name>` — e.g. `pland schema Absence`
-- Always pass `--json` for machine-readable output.
+- `pland find <words>` — ranked matches with method, path, risk and source; German domain words work (`pland find urlaubskonto`)
+- `pland describe <group> <command>` — parameters with accepted formats, body fields, risk, source and a runnable `example`
+- `pland --help` (89 groups) · `pland <group> --help` · `pland schema <Name>`
+- Global options (`--json`, `--profile`, `--fields`) go anywhere on the line; `--fields _id,general.name` projects the response.
+- Options take both spellings (`--user-id` / `--userId`); date options take epoch ms, `YYYY-MM-DD` or ISO (Europe/Berlin); `--sort -issuedOn`.
+
+## Source tiers
+
+Each API command has a source: `documented` (74 operations, pland's current docs), `legacy` (404, documented by pland until 2026-11, still served), `discovered` (534, inferred from the pland dashboard and verified live on a date — their writes were never executed live, dry-run first), `enriched` (10 hand-written commands, prefer them).
 
 ## Enriched commands (prefer over the generic ones)
 
@@ -53,3 +59,5 @@ pland --json pay-types wage <id>
 - Timestamps are Unix milliseconds.
 - Server-side `from`/`to` and `objectId` filters are unreliable — use the enriched commands (client-side filtered) instead.
 - For writes (POST/PATCH/PUT/DELETE), preview with `--dry-run` first, then run without the flag. It sends nothing and prints `{"dry_run": true, "method", "url", "path", "params", "body"}`; check `url` against the profile you meant. Reads have no `--dry-run`.
+- Writes are tiered free / 🟡 confirm / 🔴 critical (typed token; `--yes` does not clear it). 🔴 includes payroll, payroll data versions, vacation accounts, number ranges, signatures, company-wide settings and pland's own billing.
+- Errors are `{"ok": false, "error": {"status", "title", "detail"}}` on stderr; pland's title is always "There was an error :/", the cause is in `detail`. CLI-side errors have `"status": null`.

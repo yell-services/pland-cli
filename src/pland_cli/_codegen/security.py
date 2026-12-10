@@ -83,7 +83,8 @@ def classify(method: str, path: str, tag: str) -> str:
         if bare.startswith("/leavenotices/") and last == "send":
             return "confirm"
         return "critical"
-    # Time entry edits replace the critical customTime/targetTime.
+    # /timetracking/{id} serves GET only today; an edit or delete pland adds later
+    # is as critical as the removed customTime/targetTime releases.
     if m in ("patch", "delete") and re.fullmatch(r"/timetracking/\{[^/]+\}", bare):
         return "critical"
     if bare.startswith("/integrations/banking") and (m == "delete" or "delete" in last):
@@ -150,11 +151,11 @@ def classify(method: str, path: str, tag: str) -> str:
     # A cancel cannot be taken back — there is no un-cancel route — and it raises
     # an InvoiceStorno that outlives a failed attempt. An orphaned one pins the
     # storno number range, after which every cancel in the company dies with
-    # E11000; seen 2026-08-26, and only clearing it was raising nextNumber in the
-    # web UI. It was briefly free (2026-08-15, "bookkeeping, not destruction"):
-    # true of the invoice, not of the collateral. Critical again so an agent
-    # cannot fire one unattended. Sits before rule 15, which would otherwise
-    # catch it on "setto".
+    # E11000; seen 2026-08-26, cleared only by raising the range start in the web
+    # UI (then settings nextNumber, since replaced by number ranges). It was
+    # briefly free (2026-08-15, "bookkeeping, not destruction"): true of the
+    # invoice, not of the collateral. Critical again so an agent cannot fire one
+    # unattended. Sits before rule 15, which would otherwise catch it on "setto".
     if p == "/invoices/settocanceled":
         return "critical"
 

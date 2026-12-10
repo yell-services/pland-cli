@@ -1,6 +1,6 @@
 ---
 name: pland
-description: "Use when interacting with the pland.app API — HR, time tracking, payroll/salaries, absences, invoices, offers, customer objects, quality control, documents. Provides the `pland` CLI (500+ commands across 56 resource groups) with JSON output for agents."
+description: "Use when interacting with the pland.app API — employees/HR, time tracking (Zeiterfassung), payroll/salaries (Lohn) and payroll data versions, absences, vacation account and leave ledger (Urlaub), jobs and tours, customer objects, invoices (Rechnungen), offers, credits, number ranges, e-invoice (XRechnung/ZUGFeRD), forms and signatures, quality control, documents, banking, team chat, e-mail, Paula assistant and automations. Provides the `pland` CLI (1,030 commands in 89 groups, searchable with `pland find`) with JSON output for agents."
 ---
 
 # pland-cli
@@ -22,12 +22,24 @@ pland auth set-key                          # oder persistent (~/.config/pland)
 
 ## Grundregeln für Agenten
 
-- **Immer `--json`** für maschinenlesbare Ausgabe: `pland --json <gruppe> <command>`.
-- **Discovery statt Raten** — die CLI hat über 500 Commands; finde sie so:
-  - `pland --help` → alle 56 Gruppen
-  - `pland <gruppe> --help` → Commands der Gruppe
-  - `pland describe <gruppe> <command>` → Methode, Pfad, Parameter
-  - `pland schema <Name>` → Request-/Response-Schema (z. B. `pland schema Absence`)
+- **Find → describe → call. Never guess a name** — 1,030 commands, named after API paths:
+  1. `pland find <words>` → ranked matches with method, path, risk and source. German
+     domain words work: `pland find urlaubskonto`, `pland find nummernkreis`.
+  2. `pland describe <group> <command>` → parameters with accepted formats, body fields,
+     risk, source and a runnable `example`.
+  3. Call it. `pland <group> --help` lists a group; `pland schema <Name>` prints a schema
+     (e.g. `pland schema Absence`).
+- **Output is JSON whenever stdout is not a terminal** (pipes, agent shells), errors
+  included. `--json` still works and forces JSON on a terminal.
+- **Global options go anywhere:** `--json`, `--profile`, `--fields` before or after the command.
+- **`--fields _id,general.name`** keeps only those fields (dotted = nested; on a list, per
+  item). Use it to keep big responses small. Dry-run previews and errors are never cut.
+- **Options:** both spellings work (`--user-id` = `--userId`). Date options take epoch ms,
+  `YYYY-MM-DD` or ISO (naive = Europe/Berlin); a bare date on an upper bound (`--to`,
+  `--end`, `--dt-end-to`, …) means the end of that day. Sort: `--sort -issuedOn` or
+  `--sort issuedOn:asc`. Missing required options and arguments fail before any request.
+- **Group aliases:** API path names and obvious words resolve (`objects`, `salaries`,
+  `timetracking`, `invoices`, `tours`, `employees`); `--help` lists only the real names.
 - **Listen:** Default eine Seite; `--all` paginiert vollständig (mit Dedup).
 - **Writes (POST/PATCH/PUT/DELETE):** preview with `--dry-run`, then run without the
   flag. Nothing is sent and no key is needed; you get back
@@ -35,6 +47,34 @@ pland auth set-key                          # oder persistent (~/.config/pland)
   an upload). Check `url` against the profile you meant. Read commands have no
   `--dry-run` — there is nothing to simulate.
 - **Profile:** `--profile prod|beta|local` (Default `prod`).
+
+## Source tiers — how far to trust a command
+
+`find` and `describe` show `source`; a generated command's `--help` has a `Source:` line.
+
+- `documented` — in pland's current API docs.
+- `legacy` — documented by pland until 2026-11, still served.
+- `discovered` — inferred from the pland dashboard; the route was confirmed live on the
+  `verified` date, but names, descriptions and bodies are inferred. **Discovered writes were
+  never executed live:** always `--dry-run` first and check the body against `describe`.
+- `enriched` — hand-written (`(enriched)` in `--help`), works around unreliable server
+  behaviour. Prefer it over the generic command.
+
+## Areas added in 0.8.0 (a read to start from)
+
+| Area | Example |
+|---|---|
+| Payroll data versions | `pland users get-past-contract-versions <USER_ID>` |
+| Vacation account / leave ledger | `pland users get-leave-account <USER_ID> --as-of 2026-12-31` |
+| Number ranges | `pland company list-number-ranges` |
+| E-invoice | `pland invoice get-missing-einvoice-values <INVOICE_ID>` |
+| Forms and signatures | `pland forms list-templates` |
+| Tours (`wrappers` in the API) | `pland tours list` |
+| Paula assistant and automations | `pland task-automations list` |
+| Banking, team chat, e-mail | `pland banking list-bank-connections`, `pland team-chats list-people`, `pland emails list` |
+
+Many writes here are 🔴 (see below); `find`, `describe` and `--help` show each one's risk.
+Anything not listed: `pland find <words>`.
 
 ## Schreibende Operationen — Schutzlayer
 
@@ -52,11 +92,18 @@ Commands sind nach Risiko markiert: 🟡 (confirm) und 🔴 (critical) im `--hel
   vorher ausdrücklich einholen. Im Zweifel den User selbst bestätigen lassen.
   Solche Läufe stehen als `*_confirmed_flag` im Audit-Log, getrennt von den
   wirklich getippten.
+- **Also 🔴 since 0.8.0:** payroll data versions, vacation account, entitlements and leave
+  notices (sending one is 🟡), number ranges, signatures, company-wide settings (new writes
+  under `/settings` and `/company`), e-invoice configurations, pland's own billing, seats
+  and support area, payroll export configs and Paula agents. A bulk variant sits one tier
+  above its single-item command (`absences approve` 🟡, `absences approve-many` 🔴). A GET
+  can be gated too: `banking delete-all-integrations` deletes every bank connection and is 🔴.
+- A free write accepts `--yes` and ignores it; that is no reason to pass it.
 - Vor jedem Schreiben erst `--dry-run` zeigen, dann fragen.
 - **Viele Schreibvorgänge:** `pland batch run --file ops.json` bündelt sie hinter
   **einer** Rückfrage (Stufe = höchstes Risiko in der Datei). Erst `--dry-run`
-  zeigen, dann den User die Datei freigeben lassen. With `--json` the dry run
-  returns `{dry_run, count, risk, confirmToken, operations}` — read `operations`
+  zeigen, dann den User die Datei freigeben lassen. As JSON (piped or `--json`) the dry
+  run returns `{dry_run, count, risk, confirmToken, operations}` — read `operations`
   to check every request the file would send. 🔴 verlangt auch im Batch das getippte
   Token (Terminal oder `--confirm`, siehe oben) — der Dry-Run nennt es unter
   `confirmToken`. Query-Parameter lassen sich
@@ -66,6 +113,7 @@ Commands sind nach Risiko markiert: 🟡 (confirm) und 🔴 (critical) im `--hel
 ## Fallstricke (sonst falsche Ergebnisse) — Details: references/gotchas.md
 
 - **Timestamps sind Unix-Millisekunden** (`from`, `to`, `dtStart`, `dtEnd`, `trackingJobDate`).
+  Date options convert `YYYY-MM-DD` for you; values inside `--data` must be ms.
 - **`from`/`to`-Serverfilter sind unzuverlässig** bei Salaries/Absences/Time Tracking → nutze
   die enriched Commands, die clientseitig filtern, statt der generischen:
   - `pland salary for-object --object-id <id> --from YYYY-MM-DD --to YYYY-MM-DD`
@@ -73,6 +121,12 @@ Commands sind nach Risiko markiert: 🟡 (confirm) und 🔴 (critical) im `--hel
   - `pland absences in-range --from <d> --to <d> [--approved-only]`
 - **`objectId` wird bei Invoices ignoriert** → `pland invoice drafts --object-id <id>` filtert clientseitig.
 - **Dokumente:** `pland documents upload <pdf> --kind faktura|regular` — `faktura` mergt an die Rechnung.
+- **`jobs patch`** wraps the job fields in `"job"`: `{"job": {…}, "userIds": […]}`, and
+  `userIds` replaces the assigned users: leaving it out unassigns all of them.
+- **Leave routes** (`/users/{id}/leave*`, `/leaveNotices*`) answer 409 while the company's
+  leave ledger is off; Paula routes answer 403 while the assistant is off. Neither is a bug.
+- **Removed in 0.8.0:** the `complaints` group and 21 other commands whose routes pland no
+  longer serves (list in the CHANGELOG). `PATCH /timetracking/{id}` does not exist.
 
 ## Häufige Workflows — references/workflows.md
 
@@ -84,9 +138,17 @@ Commands sind nach Risiko markiert: 🟡 (confirm) und 🔴 (critical) im `--hel
 
 ## Vollständige Command-Liste
 
-Siehe `references/commands.md` (generiert, alle Gruppen und Commands). Bei Bedarf laden — nicht
-vorab komplett lesen.
+`references/commands.md` (generated: every API command with method, source and summary,
+1,000+ rows) is for searching, not reading: `grep -i leave references/commands.md`. Never
+load it whole; `pland find` is usually the faster way.
 
 ## Fehlerformat
 
-Fehler kommen als `{"ok": false, "error": {"status", "title", "detail"}}` (Exit ≠ 0).
+Errors go to stderr as `{"ok": false, "error": {"status", "title", "detail"}}`, exit ≠ 0,
+in JSON whenever stdout is not a terminal.
+
+- **API errors** (exit 1) carry the HTTP status and pland's body under `raw`. pland's
+  `title` is always "There was an error :/" — the cause is in `detail` (pland's
+  `errors[].message`).
+- **Config, usage and guard errors** (no API key, unknown option, missing argument, a
+  refused confirmation) have `"status": null`; exit 3 for a missing API key, else 2.

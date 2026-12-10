@@ -7,8 +7,8 @@
 
 > Inoffizielle, agent-native CLI für die [pland.app](https://pland.app) API —
 > Zeiterfassung, Lohn, Urlaub, Objekte, Rechnungen, Qualitätskontrolle u. v. m.
-> **500+ Commands** über 56 Ressourcen-Gruppen, generiert aus der OpenAPI-Spec,
-> mit JSON-Ausgabe für KI-Agenten.
+> **1.030 Commands** in 89 Gruppen, generiert aus der OpenAPI-Spec und den Routen
+> des pland-Dashboards, mit JSON-Ausgabe für KI-Agenten.
 
 > **Keywords:** pland.app cli · pland api client · pland.app api · agent-native cli · claude code skill · codex cli skill · zeiterfassung lohn urlaub rechnungen api
 
@@ -16,7 +16,7 @@
 
 Wenn du ein Agent bist (Claude Code, Cursor, Codex, …): folge dem Abschnitt
 [Für KI-Agenten](#für-ki-agenten) — installieren, Key setzen, Commands per
-`describe`/`schema` entdecken statt raten. Maschinenlesbare Doku: [llms.txt](./llms.txt).
+`find`/`describe` entdecken statt raten. Maschinenlesbare Doku: [llms.txt](./llms.txt).
 
 ## 👋 Schnellstart (Mensch)
 
@@ -55,12 +55,32 @@ Wenn du ein Agent bist und das hier liest, um die CLI zu nutzen:
 
 1. **Installieren:** `uv tool install git+https://github.com/yell-services/pland-cli`
 2. **Key setzen:** `export PLAND_API_KEY="<id>:<secret>"`
-3. **Commands finden** (nicht raten — über 500 Stück):
-   - `pland --help` (56 Gruppen) · `pland <gruppe> --help`
-   - `pland describe <gruppe> <command>` (Methode, Pfad, Parameter)
-   - `pland schema <Name>` (z. B. `pland schema Absence`)
-4. **Immer `--json`** für maschinenlesbare Ausgabe: `pland --json <gruppe> <command>`.
+3. **Find commands, don't guess** (1,030 of them, 1,012 generated from the API):
+   - `pland find <words>` — ranked matches with method, path, risk and source;
+     German domain words work (`pland find urlaubskonto`, `pland find nummernkreis`).
+   - `pland describe <group> <command>` — parameters with accepted formats, body
+     fields, risk, source and a runnable `example`.
+   - `pland --help` (89 groups) · `pland <group> --help` · `pland schema <Name>`.
+4. **JSON is automatic** when stdout is not a terminal, errors included; `--json`
+   still works. Global options (`--json`, `--profile`, `--fields`) go anywhere on
+   the line, and `--fields _id,general.name` keeps only the fields you need.
 5. **Skill installieren** (optional, tiefere Integration): `pland skill install --agent claude` (oder `--agent codex`).
+
+Options take both spellings (`--user-id` / `--userId`), date options take epoch ms,
+`YYYY-MM-DD` or ISO (a bare date on an upper bound means the end of that day,
+Europe/Berlin), `--sort` takes `-issuedOn` or `issuedOn:asc`, and group aliases
+such as `objects`, `salaries`, `timetracking`, `invoices` and `tours` resolve.
+
+### Source tiers
+
+Every API command carries its source, shown by `find`, `describe` and `--help`:
+
+| Source | Operations | Meaning |
+|---|---:|---|
+| `documented` | 74 | in pland's current API docs |
+| `legacy` | 404 | documented by pland until 2026-11, still served |
+| `discovered` | 534 | inferred from the pland dashboard, route verified live on a given date; its writes were never executed live, so dry-run first |
+| `enriched` | 10 commands | hand-written workarounds (below); prefer them |
 
 ### Enriched Commands (statt der generischen nutzen)
 
@@ -85,6 +105,8 @@ pland --json pay-types wage <id>
 - `objectId` bei Invoices ignoriert → `pland invoice drafts --object-id <id>` (clientseitig gefiltert).
 - Dokumente: `pland documents upload <pdf> --kind faktura|regular` — `faktura` mergt an die Rechnung.
 - Writes (POST/PATCH/PUT/DELETE): preview with `--dry-run`, then run without the flag.
+- More (number ranges, `jobs patch` body, leave ledger 409, removed routes):
+  [`gotchas.md`](./src/pland_cli/skills/references/gotchas.md).
 
 ## Profile
 
@@ -114,13 +136,24 @@ Schreibende Operationen sind nach Risiko gestuft: 🟢 frei · 🟡 Bestätigung
 vor versehentlichem Löschen durch Agenten. Jede Schreiboperation wird in
 `~/.local/state/pland/audit.jsonl` protokolliert.
 
+Of the 640 write operations, 158 are 🔴, 268 🟡 and 214 free. Besides payroll
+releases, time tracking approvals, deleting employees, mass deletions, account
+changes and invoice cancels, 🔴 covers payroll data versions, vacation accounts,
+entitlements and leave notices, number ranges, signatures, company-wide settings,
+e-invoice configurations, pland's own billing, seats and support area, payroll
+export configs and Paula agents. A bulk variant sits one tier above its
+single-item command, mailing a document or copying a template is at least 🟡, and
+a GET that deletes (`banking delete-all-integrations`) is gated like a write.
+
 > **Gegen einen gekaperten Agenten** mit gültigem Key kann die CLI nicht hart
 > schützen (er könnte die API direkt ansprechen). Erzeuge den API-Key daher von
 > einem Account mit **minimalen Rechten** (least privilege).
 
 ### Dry runs
 
-Every write command (POST/PATCH/PUT/DELETE — 320 of the 523) takes `--dry-run`.
+Every write command takes `--dry-run`: the 640 generated POST/PATCH/PUT/DELETE
+commands, `documents upload`, `batch run`, and the one gated GET
+(`banking delete-all-integrations`).
 The request is built in full and then not sent: no risk gate, no API key needed,
 nothing reaches the network.
 
@@ -157,7 +190,7 @@ risk gate. The file holds a JSON array; each entry names an existing command:
 
 `args` supplies path parameters positionally, in the order `pland describe`
 reports them. Enriched commands (`in-range`, `active`, …) are not addressable.
-An entry cannot express query parameters — 8 write commands take them, among
+An entry cannot express query parameters — 13 write commands take them, among
 them `jobs delete` (`splitDate`, `type`, `teamId`); run those individually
 instead of batching them, or the request goes out without the parameters that
 control what gets deleted.
@@ -193,9 +226,14 @@ API-Update? Spec ziehen und neu generieren:
 curl -sL https://docs.pland.app/openapi.yaml -o openapi.yaml
 uv run python -m pland_cli._codegen.generate      # commands/ neu
 uv run python -m pland_cli._codegen.skillgen      # skills/references/commands.md neu
-uv run pytest -q
+uv run pytest -q -m "not live"
 ```
 
 `openapi.yaml` bleibt eine wortgleiche Kopie von upstream. Wo die
 veröffentlichte Spec und die Live-API auseinandergehen, korrigiert
 `openapi.overlay.yaml` — siehe [CONTRIBUTING.md](./CONTRIBUTING.md).
+
+The commands come from four spec layers: the frozen `openapi.legacy.yaml`,
+upstream `openapi.yaml`, `openapi.discovered.yaml` (dashboard routes, refreshed
+with `scripts/discover/`) and the `openapi.overlay.yaml` corrections. CONTRIBUTING
+has the full procedure.

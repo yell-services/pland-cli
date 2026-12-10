@@ -1,5 +1,47 @@
 # pland — Workflow-Rezepte
 
+Output is JSON whenever stdout is not a terminal; the `--json` below is optional there.
+
+## Find a command you do not know
+```bash
+pland find urlaubskonto                   # ranked: group, command, method, path, risk, source
+pland describe users get-leave-account    # parameters, formats, body, risk, source, example
+```
+
+## Keep a big response small
+```bash
+pland users list --all --fields _id,number            # per item on a list
+pland invoice list --sort -issuedOn --limit 20 --fields _id,documentNumber,issuedOn
+```
+
+## Preview a write before asking the user
+```bash
+pland describe absences approve-many                  # risk critical, body {"ids": [...]}
+pland absences approve-many --data '{"ids": ["<ABSENCE_ID>"]}' --dry-run
+```
+
+## Vacation account of an employee
+```bash
+pland users get-leave-account <USER_ID> --as-of 2026-12-31   # balance on that day
+pland users get-leave-events <USER_ID>                       # bookings on the account
+# 409 = the company's leave ledger is off, not a bad request
+```
+
+## Payroll data versions of an employee
+```bash
+pland users get-past-contract-versions <USER_ID> --at 2026-06-30
+```
+
+## Number ranges (read; every write is 🔴 and unverified)
+```bash
+pland company list-number-ranges
+```
+
+## What an invoice lacks for an e-invoice
+```bash
+pland invoice get-missing-einvoice-values <INVOICE_ID>
+```
+
 ## Monatsstunden eines Objekts
 ```bash
 pland --json salary monthly-report --object-id <id> --year 2024 --month 4

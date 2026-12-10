@@ -18,23 +18,63 @@ A PR that fails any of them will not merge.
 
 ## Generated vs. hand-written code
 
-`src/pland_cli/commands/` is **auto-generated** from `openapi.yaml` — do not edit
-it by hand. To pick up an API change, regenerate:
+`src/pland_cli/commands/` is **auto-generated** — do not edit it by hand.
+`load_spec()` (`src/pland_cli/_codegen/spec.py`) builds the spec from four
+layers, in this order, and tags every operation with `x-pland-source`:
+
+1. **`openapi.legacy.yaml`** — the `openapi.yaml` pland published until 2026-11,
+   frozen. Never edited (source `legacy`).
+2. **`openapi.yaml`** — a verbatim copy of `https://docs.pland.app/openapi.yaml`
+   (source `documented`). Per operation it replaces the legacy one, but query
+   parameters only legacy knows are kept: the server still applies them.
+3. **`openapi.discovered.yaml`** — routes the pland dashboard calls that neither
+   spec documents, each confirmed live on its `x-pland-verified` date (source
+   `discovered`). It only adds operations; one the first two layers already
+   have is an error.
+4. **`openapi.overlay.yaml`** — corrections, applied last: `remove` drops
+   operations the API no longer serves, `params` fixes misnamed or
+   misdocumented query parameters, `paths` adds or corrects operations,
+   `required_params` records which query parameters the server requires, and
+   `schemas` corrects `components/schemas`.
+
+All four files ship in the wheel. To pick up an upstream change, regenerate:
 
 ```sh
 curl -sL https://docs.pland.app/openapi.yaml -o openapi.yaml
 uv run python -m pland_cli._codegen.generate   # rebuilds commands/
 uv run python -m pland_cli._codegen.skillgen   # rebuilds skills/references/commands.md
-uv run pytest -q
+uv run pytest -q -m "not live"
 ```
 
-`openapi.yaml` stays a verbatim copy of upstream. Where the published spec and
-the live API disagree, the fix goes into **`openapi.overlay.yaml`**, which
-`load_spec()` merges on top: `remove` drops operations the API doesn't serve,
-`rename_params` fixes wrong parameter names, `paths` adds endpoints the API
-serves but doesn't document. Every entry must be verified against
-cloud-api.pland.app before it lands, and `test_overlay_is_a_pure_correction_layer`
-fails once upstream fixes a point — that's the signal to delete the entry.
+Every overlay entry must be verified against cloud-api.pland.app before it
+lands, and `test_overlay_is_a_pure_correction_layer` fails once upstream fixes
+a point — that's the signal to delete the entry. A command that existed in
+0.7.2 may only disappear when the overlay's `remove` drops its operation
+(`tests/test_command_names_stable.py`).
+
+### Refreshing the dashboard routes and dead operations
+
+`scripts/discover/` talks to the live API with GET and the non-existent method
+`PROBE` only (which never runs a handler) and never prints or stores a response
+body. Its [README](./scripts/discover/README.md) has the details.
+
+- `uv run python -I scripts/discover/probe.py dead` lists every operation of
+  `load_spec()` the router no longer serves — candidates for the overlay's
+  `remove`.
+- `uv run python -I scripts/discover/probe.py required > required_params.yaml`
+  asks every pure read which query parameters it requires; its output replaces
+  the overlay's `required_params` section.
+- `node scripts/discover/extract.mjs "$TOOLS"` (with acorn installed into a temp
+  dir, see the README) parses the dashboard bundles without executing them,
+  then `uv run python -I scripts/discover/build_candidates.py` drops the routes
+  the spec already has and probes the rest. Review `scripts/discover/out/candidates.yaml`
+  by hand before anything moves into `openapi.discovered.yaml`; `out/` is
+  gitignored and never committed.
+
+New writes touching payroll, vacation balances, number ranges, signatures,
+company-wide settings or pland's own billing must classify as 🔴
+(`src/pland_cli/_codegen/security.py`); `tests/test_security_conformance.py`
+pins the risk distribution, so change its numbers deliberately.
 
 Behaviour that can't be expressed in the spec (broken server-side filters,
 client-side pagination, convenience flows) lives in `src/pland_cli/enrichment/`
