@@ -20,7 +20,9 @@ def payment_methods_group():
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_payment_methods_list(ctx, limit, offset, sort, fetch_all, extra_params):
-    """List payment methods"""
+    """List payment methods
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/paymentMethods/",
@@ -40,9 +42,11 @@ def _cmd_payment_methods_list(ctx, limit, offset, sort, fetch_all, extra_params)
 def _cmd_payment_methods_create(ctx, data, dry_run, extra_params):
     """Create payment method
 
-    Body fields (--data JSON): _id (string), number (integer), companyId (string), status (StatusStruct), name (string), bookingAccountNumber (string), isDefaultOption (boolean)
+    Body fields (--data JSON): name (string), bookingAccountNumber (string), isDefaultOption (boolean)
 
-    Full schema: pland schema PaymentMethod"""
+    Full schema: pland schema PaymentMethod
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/paymentMethods/",
@@ -61,7 +65,9 @@ def _cmd_payment_methods_create(ctx, data, dry_run, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_payment_methods_delete(ctx, id, data, dry_run, extra_params):
-    """Delete payment method"""
+    """Delete payment method
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='delete', path="/paymentMethods/" + id + "",
@@ -82,9 +88,11 @@ def _cmd_payment_methods_delete(ctx, id, data, dry_run, extra_params):
 def _cmd_payment_methods_update(ctx, id, data, dry_run, extra_params):
     """Update payment method
 
-    Body fields (--data JSON): _id (string), number (integer), companyId (string), status (StatusStruct), name (string), bookingAccountNumber (string), isDefaultOption (boolean)
+    Body fields (--data JSON): name (string), bookingAccountNumber (string), isDefaultOption (boolean)
 
-    Full schema: pland schema PaymentMethod"""
+    Full schema: pland schema PaymentMethod
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='patch', path="/paymentMethods/" + id + "",

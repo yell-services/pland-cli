@@ -17,7 +17,9 @@ def pay_types_group():
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_pay_types_get(ctx, id, extra_params):
-    """Get pay type"""
+    """Get pay type
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/payTypes/" + id + "",
@@ -36,7 +38,9 @@ def _cmd_pay_types_get(ctx, id, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_pay_types_delete(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Delete pay type"""
+    """Delete pay type
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='delete', path="/payTypes/" + id + "",
@@ -55,7 +59,13 @@ def _cmd_pay_types_delete(ctx, id, data, dry_run, assume_yes, confirm_token, ext
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_pay_types_update(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Update pay type"""
+    """Update pay type
+
+    Body fields (--data JSON): name (string, required), number (integer, required), type (string, required), description (string), wage (number), wageCost (number), surcharges (array), reduceVacationDays (boolean), paidAbsence (boolean), requestable (boolean), editable (boolean), hexCode (string)
+
+    Full schema: pland describe pay-types update
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='patch', path="/payTypes/" + id + "",
@@ -77,7 +87,9 @@ def _cmd_pay_types_update(ctx, id, data, dry_run, assume_yes, confirm_token, ext
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_pay_types_get_salaries(ctx, limit, offset, sort, status, ids, name, requestable, fetch_all, extra_params):
-    """List salary pay types"""
+    """List salary pay types
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/payTypes/salary",
@@ -99,7 +111,9 @@ def _cmd_pay_types_create_salary(ctx, data, dry_run, extra_params):
 
     Body fields (--data JSON): name (string, required), number (integer, required), wage (number, required), surcharges (array, required), wageCost (number), description (string)
 
-    Full schema: pland describe pay-types create-salary"""
+    Full schema: pland describe pay-types create-salary
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/payTypes/salary",
@@ -121,7 +135,9 @@ def _cmd_pay_types_create_salary(ctx, data, dry_run, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_pay_types_get_absences(ctx, limit, offset, sort, status, ids, name, requestable, fetch_all, extra_params):
-    """List absence pay types"""
+    """List absence pay types
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/payTypes/absence",
@@ -143,7 +159,9 @@ def _cmd_pay_types_create_absence(ctx, data, dry_run, extra_params):
 
     Body fields (--data JSON): name (string, required), number (integer, required), reduceVacationDays (boolean), paidAbsence (boolean), requestable (boolean), editable (boolean), hexCode (string)
 
-    Full schema: pland describe pay-types create-absence"""
+    Full schema: pland describe pay-types create-absence
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/payTypes/absence",

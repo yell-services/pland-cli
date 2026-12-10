@@ -24,7 +24,9 @@ def _cmd_billing_checkout_erp_upgrade(ctx, data, dry_run, assume_yes, confirm_to
 
     Body fields (--data JSON): source (string)
 
-    Full schema: pland describe billing checkout-erp-upgrade"""
+    Full schema: pland describe billing checkout-erp-upgrade
+
+    Source: inferred from the pland dashboard, verified 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/billing/erp/checkout",
@@ -46,7 +48,9 @@ def _cmd_billing_set_paula_overage_limit(ctx, data, dry_run, assume_yes, confirm
 
     Body fields (--data JSON): allowedOverageCents (integer)
 
-    Full schema: pland describe billing set-paula-overage-limit"""
+    Full schema: pland describe billing set-paula-overage-limit
+
+    Source: inferred from the pland dashboard, verified 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='patch', path="/billing/overage-limit",
@@ -68,7 +72,9 @@ def _cmd_billing_checkout_paula_plan(ctx, data, dry_run, assume_yes, confirm_tok
 
     Body fields (--data JSON): plan (string), source (string)
 
-    Full schema: pland describe billing checkout-paula-plan"""
+    Full schema: pland describe billing checkout-paula-plan
+
+    Source: inferred from the pland dashboard, verified 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/billing/paula/checkout",
@@ -83,7 +89,9 @@ def _cmd_billing_checkout_paula_plan(ctx, data, dry_run, assume_yes, confirm_tok
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_billing_list_payment_methods(ctx, fetch_all, extra_params):
-    """List the payment methods of the pland subscription"""
+    """List the payment methods of the pland subscription
+
+    Source: inferred from the pland dashboard, verified 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/billing/payment-methods",
@@ -105,7 +113,9 @@ def _cmd_billing_track_plan_interest(ctx, data, dry_run, assume_yes, confirm_tok
 
     Body fields (--data JSON): action (string), plan (string), product (string), source (string)
 
-    Full schema: pland describe billing track-plan-interest"""
+    Full schema: pland describe billing track-plan-interest
+
+    Source: inferred from the pland dashboard, verified 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/billing/plan-interest",
@@ -120,7 +130,9 @@ def _cmd_billing_track_plan_interest(ctx, data, dry_run, assume_yes, confirm_tok
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_billing_list_plans(ctx, fetch_all, extra_params):
-    """List the bookable pland plans and the active ones"""
+    """List the bookable pland plans and the active ones
+
+    Source: inferred from the pland dashboard, verified 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/billing/plans",
@@ -138,7 +150,9 @@ def _cmd_billing_list_plans(ctx, fetch_all, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_billing_create_portal_session(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Open a session in the pland subscription's billing portal"""
+    """Open a session in the pland subscription's billing portal
+
+    Source: inferred from the pland dashboard, verified 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/billing/portal-session",
@@ -156,7 +170,9 @@ def _cmd_billing_create_portal_session(ctx, data, dry_run, assume_yes, confirm_t
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_billing_refresh_plans(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Reload the company's pland plans from the billing system"""
+    """Reload the company's pland plans from the billing system
+
+    Source: inferred from the pland dashboard, verified 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/billing/refresh",
@@ -171,7 +187,9 @@ def _cmd_billing_refresh_plans(ctx, data, dry_run, assume_yes, confirm_token, ex
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_billing_get_usage(ctx, fetch_all, extra_params):
-    """Show the company's Paula usage in the billing cycle"""
+    """Show the company's Paula usage in the billing cycle
+
+    Source: inferred from the pland dashboard, verified 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/billing/usage",

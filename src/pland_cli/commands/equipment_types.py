@@ -20,7 +20,9 @@ def equipment_types_group():
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_equipment_types_list(ctx, limit, offset, sort, fetch_all, extra_params):
-    """List equipment types"""
+    """List equipment types
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/equipmentType/",
@@ -40,9 +42,11 @@ def _cmd_equipment_types_list(ctx, limit, offset, sort, fetch_all, extra_params)
 def _cmd_equipment_types_create(ctx, data, dry_run, extra_params):
     """Create equipment type
 
-    Body fields (--data JSON): name (string, required), _id (string), number (integer), companyId (string), status (StatusStruct), description (string), category (string), maintenanceInterval (integer), supplier (string), supplierNumber (string), documentIds (array), imageUrl (string), equipmentCount (integer)
+    Body fields (--data JSON): name (string, required), description (string), category (string), maintenanceInterval (integer), supplier (string), supplierNumber (string), documentIds (array), imageUrl (string), equipmentCount (integer)
 
-    Full schema: pland schema EquipmentType"""
+    Full schema: pland schema EquipmentType
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/equipmentType/",
@@ -57,7 +61,9 @@ def _cmd_equipment_types_create(ctx, data, dry_run, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_equipment_types_get(ctx, id, extra_params):
-    """Get equipment type"""
+    """Get equipment type
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/equipmentType/" + id + "",
@@ -76,7 +82,9 @@ def _cmd_equipment_types_get(ctx, id, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_equipment_types_delete(ctx, id, data, dry_run, extra_params):
-    """Delete equipment type"""
+    """Delete equipment type
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='delete', path="/equipmentType/" + id + "",
@@ -97,9 +105,11 @@ def _cmd_equipment_types_delete(ctx, id, data, dry_run, extra_params):
 def _cmd_equipment_types_update(ctx, id, data, dry_run, extra_params):
     """Update equipment type
 
-    Body fields (--data JSON): name (string, required), _id (string), number (integer), companyId (string), status (StatusStruct), description (string), category (string), maintenanceInterval (integer), supplier (string), supplierNumber (string), documentIds (array), imageUrl (string), equipmentCount (integer)
+    Body fields (--data JSON): name (string, required), description (string), category (string), maintenanceInterval (integer), supplier (string), supplierNumber (string), documentIds (array), imageUrl (string), equipmentCount (integer)
 
-    Full schema: pland schema EquipmentType"""
+    Full schema: pland schema EquipmentType
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='patch', path="/equipmentType/" + id + "",
@@ -115,7 +125,9 @@ def _cmd_equipment_types_update(ctx, id, data, dry_run, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_equipment_types_get_distinct_values(ctx, fieldKey, fetch_all, extra_params):
-    """Get distinct values"""
+    """Get distinct values
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/equipmentType/distinctValues",

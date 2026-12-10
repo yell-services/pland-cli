@@ -17,7 +17,9 @@ def upload_group():
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_upload_list(ctx, fetch_all, extra_params):
-    """List all uploads"""
+    """List all uploads
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/upload/",
@@ -36,7 +38,9 @@ def _cmd_upload_list(ctx, fetch_all, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_upload_csv(ctx, type, file_, dry_run, assume_yes, confirm_token, extra_params):
-    """CSV import for various entities"""
+    """CSV import for various entities
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/upload/" + type + "",
@@ -55,7 +59,9 @@ def _cmd_upload_csv(ctx, type, file_, dry_run, assume_yes, confirm_token, extra_
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_upload_image(ctx, uploadpath, file_, dry_run, assume_yes, confirm_token, extra_params):
-    """Image upload"""
+    """Image upload
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/upload/images/" + uploadpath + "",
@@ -73,7 +79,9 @@ def _cmd_upload_image(ctx, uploadpath, file_, dry_run, assume_yes, confirm_token
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_upload_camt_transactions(ctx, file_, dry_run, assume_yes, confirm_token, extra_params):
-    """camt v8 xml upload"""
+    """camt v8 xml upload
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/upload/camtTransactions",
@@ -89,7 +97,9 @@ def _cmd_upload_camt_transactions(ctx, file_, dry_run, assume_yes, confirm_token
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_upload_get_image_safe(ctx, uploadid, output, extra_params):
-    """Get image by upload ID"""
+    """Get image by upload ID
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/upload/images/" + uploadid + "",
@@ -107,7 +117,9 @@ def _cmd_upload_get_image_safe(ctx, uploadid, output, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_upload_building_keys_csv(ctx, file_, dry_run, assume_yes, confirm_token, extra_params):
-    """Import building keys from a CSV file"""
+    """Import building keys from a CSV file
+
+    Source: inferred from the pland dashboard, verified 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/upload/buildingKeys",

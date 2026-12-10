@@ -30,7 +30,9 @@ def invoice_reminders_group():
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_invoice_reminders_list(ctx, limit, offset, sort, status, customerId, objectIds, issuedOnFrom, issuedOnTo, referenceIds, documentNumber, name, statusTags, generalFields, fetch_all, extra_params):
-    """List invoice reminders"""
+    """List invoice reminders
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/invoiceReminders/",
@@ -50,9 +52,11 @@ def _cmd_invoice_reminders_list(ctx, limit, offset, sort, status, customerId, ob
 def _cmd_invoice_reminders_create(ctx, data, dry_run, extra_params):
     """Create invoice reminder
 
-    Body fields (--data JSON): documentType (string, required), positions (array, required), customerId (string, required), referenceId (string, required), issuedOn (string, required), currency (string, required), address (AddressStruct, required), invoiceId (string, required), invoiceReminderTitle (string, required), paymentGoal (integer, required), _id (string), number (integer), companyId (string), status (StatusStruct), chatId (string), documentUrl (string), documentNumber (integer), useRappenrundung (boolean), objectId (string), statusTags (array), recipientId (string), ccRecipientIds (array), letterIds (array), numberPrefix (string), headerText (string), … and 14 more
+    Body fields (--data JSON): documentType (string, required), positions (array, required), customerId (string, required), referenceId (string, required), issuedOn (string, required), currency (string, required), address (AddressStruct, required), invoiceId (string, required), invoiceReminderTitle (string, required), paymentGoal (integer, required), chatId (string), documentNumber (integer), useRappenrundung (boolean), objectId (string), statusTags (array), recipientId (string), ccRecipientIds (array), letterIds (array), numberPrefix (string), headerText (string), footerText (string), backgroundImageUrl (string), emailSubject (string), emailBody (string), attachedFakturaDocumentIds (array), … and 8 more
 
-    Full schema: pland schema InvoiceReminder"""
+    Full schema: pland schema InvoiceReminder
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/invoiceReminders/",
@@ -69,7 +73,9 @@ def _cmd_invoice_reminders_create(ctx, data, dry_run, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_invoice_reminders_get_distinct_values(ctx, fieldKey, status, fetch_all, extra_params):
-    """Get distinct field values for invoice reminders"""
+    """Get distinct field values for invoice reminders
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/invoiceReminders/distinctValues",
@@ -84,7 +90,9 @@ def _cmd_invoice_reminders_get_distinct_values(ctx, fieldKey, status, fetch_all,
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_invoice_reminders_get(ctx, id, extra_params):
-    """Get invoice reminder"""
+    """Get invoice reminder
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/invoiceReminders/" + id + "",
@@ -103,7 +111,9 @@ def _cmd_invoice_reminders_get(ctx, id, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_invoice_reminders_delete(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Delete invoice reminder"""
+    """Delete invoice reminder
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='delete', path="/invoiceReminders/" + id + "",
@@ -124,9 +134,11 @@ def _cmd_invoice_reminders_delete(ctx, id, data, dry_run, assume_yes, confirm_to
 def _cmd_invoice_reminders_update(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
     """Update invoice reminder
 
-    Body fields (--data JSON): documentType (string, required), positions (array, required), customerId (string, required), referenceId (string, required), issuedOn (string, required), currency (string, required), address (AddressStruct, required), invoiceId (string, required), invoiceReminderTitle (string, required), paymentGoal (integer, required), _id (string), number (integer), companyId (string), status (StatusStruct), chatId (string), documentUrl (string), documentNumber (integer), useRappenrundung (boolean), objectId (string), statusTags (array), recipientId (string), ccRecipientIds (array), letterIds (array), numberPrefix (string), headerText (string), … and 14 more
+    Body fields (--data JSON): documentType (string, required), positions (array, required), customerId (string, required), referenceId (string, required), issuedOn (string, required), currency (string, required), address (AddressStruct, required), invoiceId (string, required), invoiceReminderTitle (string, required), paymentGoal (integer, required), chatId (string), documentNumber (integer), useRappenrundung (boolean), objectId (string), statusTags (array), recipientId (string), ccRecipientIds (array), letterIds (array), numberPrefix (string), headerText (string), footerText (string), backgroundImageUrl (string), emailSubject (string), emailBody (string), attachedFakturaDocumentIds (array), … and 8 more
 
-    Full schema: pland schema InvoiceReminder"""
+    Full schema: pland schema InvoiceReminder
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='patch', path="/invoiceReminders/" + id + "",
@@ -145,7 +157,9 @@ def _cmd_invoice_reminders_update(ctx, id, data, dry_run, assume_yes, confirm_to
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_invoice_reminders_generate_combined_pdf(ctx, data, output, dry_run, extra_params):
-    """Generate combined PDF for reminders"""
+    """Generate combined PDF for reminders
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/invoiceReminders/pdf",
@@ -163,7 +177,9 @@ def _cmd_invoice_reminders_generate_combined_pdf(ctx, data, output, dry_run, ext
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_invoice_reminders_create_preview(ctx, data, dry_run, extra_params):
-    """Create reminder preview"""
+    """Create reminder preview
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/invoiceReminders/preview",
@@ -181,7 +197,9 @@ def _cmd_invoice_reminders_create_preview(ctx, data, dry_run, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_invoice_reminders_send(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Send reminders via email"""
+    """Send reminders via email
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/invoiceReminders/send",
@@ -201,7 +219,9 @@ def _cmd_invoice_reminders_send(ctx, data, dry_run, assume_yes, confirm_token, e
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_invoice_reminders_generate_pdf(ctx, id, data, output, dry_run, extra_params):
-    """Generate reminder PDF"""
+    """Generate reminder PDF
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/invoiceReminders/" + id + "/pdf",
@@ -216,7 +236,9 @@ def _cmd_invoice_reminders_generate_pdf(ctx, id, data, output, dry_run, extra_pa
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_invoice_reminders_list_referenced_faktura_documents_for(ctx, id, extra_params):
-    """List referenced documents"""
+    """List referenced documents
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/invoiceReminders/" + id + "/referencedFakturaDocuments",
@@ -235,7 +257,9 @@ def _cmd_invoice_reminders_list_referenced_faktura_documents_for(ctx, id, extra_
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_invoice_reminders_attach_documents_to(ctx, id, data, dry_run, extra_params):
-    """Attach documents to reminder"""
+    """Attach documents to reminder
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/invoiceReminders/" + id + "/attachDocuments",
@@ -254,7 +278,9 @@ def _cmd_invoice_reminders_attach_documents_to(ctx, id, data, dry_run, extra_par
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_invoice_reminders_add_documents_to(ctx, id, data, dry_run, extra_params):
-    """Add documents to reminder"""
+    """Add documents to reminder
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/invoiceReminders/" + id + "/addDocuments",
@@ -273,7 +299,9 @@ def _cmd_invoice_reminders_add_documents_to(ctx, id, data, dry_run, extra_params
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_invoice_reminders_get_or_create_chat(ctx, id, data, dry_run, extra_params):
-    """Get or create reminder chat"""
+    """Get or create reminder chat
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/invoiceReminders/" + id + "/chat",
@@ -295,7 +323,9 @@ def _cmd_invoice_reminders_create_from(ctx, data, dry_run, assume_yes, confirm_t
 
     Body fields (--data JSON): ids (array, required), date (integer, required), templateId (string, required)
 
-    Full schema: pland describe invoice-reminders create-from"""
+    Full schema: pland describe invoice-reminders create-from
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/invoiceReminders/createInvoiceReminders",
@@ -317,7 +347,9 @@ def _cmd_invoice_reminders_calculate_letter_price(ctx, data, dry_run, extra_para
 
     Body fields (--data JSON): fakturaDocumentIds (array)
 
-    Full schema: pland describe invoice-reminders calculate-letter-price"""
+    Full schema: pland describe invoice-reminders calculate-letter-price
+
+    Source: inferred from the pland dashboard, verified 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/invoiceReminders/letterPrice",
@@ -339,7 +371,9 @@ def _cmd_invoice_reminders_send_letters(ctx, data, dry_run, assume_yes, confirm_
 
     Body fields (--data JSON): fakturaDocumentIds (array)
 
-    Full schema: pland describe invoice-reminders send-letters"""
+    Full schema: pland describe invoice-reminders send-letters
+
+    Source: inferred from the pland dashboard, verified 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/invoiceReminders/sendLetter",
@@ -358,7 +392,9 @@ def _cmd_invoice_reminders_send_letters(ctx, data, dry_run, assume_yes, confirm_
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_invoice_reminders_get_pdf_url(ctx, id, data, dry_run, extra_params):
-    """Get a download URL for the PDF of an invoice reminder"""
+    """Get a download URL for the PDF of an invoice reminder
+
+    Source: inferred from the pland dashboard, verified 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/invoiceReminders/" + id + "/pdfUrl",

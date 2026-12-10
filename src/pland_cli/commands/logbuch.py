@@ -17,7 +17,9 @@ def logbuch_group():
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_logbuch_view_chat(ctx, id, extra_params):
-    """View chat details"""
+    """View chat details
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/chat/v2/" + id + "",
@@ -40,7 +42,9 @@ def _cmd_logbuch_subscribe_users_to_chat(ctx, id, data, dry_run, extra_params):
 
     Body fields (--data JSON): userIds (array)
 
-    Full schema: pland describe logbuch subscribe-users-to-chat"""
+    Full schema: pland describe logbuch subscribe-users-to-chat
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/chat/v2/" + id + "/subscribe",
@@ -63,7 +67,9 @@ def _cmd_logbuch_unsubscribe_users_from_chat(ctx, id, data, dry_run, extra_param
 
     Body fields (--data JSON): userIds (array)
 
-    Full schema: pland describe logbuch unsubscribe-users-from-chat"""
+    Full schema: pland describe logbuch unsubscribe-users-from-chat
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/chat/v2/" + id + "/unsubscribe",
@@ -78,7 +84,9 @@ def _cmd_logbuch_unsubscribe_users_from_chat(ctx, id, data, dry_run, extra_param
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_logbuch_get_users_with_access_to_chat(ctx, id, extra_params):
-    """Get users with access to a chat"""
+    """Get users with access to a chat
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/chat/v2/" + id + "/users",
@@ -99,9 +107,11 @@ def _cmd_logbuch_get_users_with_access_to_chat(ctx, id, extra_params):
 def _cmd_logbuch_send_chat_message(ctx, id, data, dry_run, extra_params):
     """Send a chat message
 
-    Body fields (--data JSON): _id (string), number (integer), companyId (string), status (StatusStruct), type (string), chatId (string), blocks (array), childMessageIds (array), readByUserIds (array), metadata (MessageMetadata), accessLevel (AccessLevelStruct), parentMessageId (string)
+    Body fields (--data JSON): type (string), chatId (string), blocks (array), childMessageIds (array), readByUserIds (array), metadata (MessageMetadata), accessLevel (AccessLevelStruct), parentMessageId (string)
 
-    Full schema: pland schema ChatMessage"""
+    Full schema: pland schema ChatMessage
+
+    Source: documented by pland"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/chat/v2/" + id + "/send",
@@ -122,9 +132,11 @@ def _cmd_logbuch_send_chat_message(ctx, id, data, dry_run, extra_params):
 def _cmd_logbuch_send_note_message(ctx, id, data, dry_run, extra_params):
     """Send a note message
 
-    Body fields (--data JSON): _id (string), number (integer), companyId (string), status (StatusStruct), type (string), chatId (string), blocks (array), childMessageIds (array), readByUserIds (array), metadata (MessageMetadata), accessLevel (AccessLevelStruct)
+    Body fields (--data JSON): type (string), chatId (string), blocks (array), childMessageIds (array), readByUserIds (array), metadata (MessageMetadata), accessLevel (AccessLevelStruct)
 
-    Full schema: pland schema NoteMessage"""
+    Full schema: pland schema NoteMessage
+
+    Source: documented by pland"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/chat/v2/" + id + "/sendNote",
@@ -146,9 +158,11 @@ def _cmd_logbuch_send_note_message(ctx, id, data, dry_run, extra_params):
 def _cmd_logbuch_send_thread_message(ctx, id, parentMessageId, data, dry_run, extra_params):
     """Send a thread message
 
-    Body fields (--data JSON): _id (string), number (integer), companyId (string), status (StatusStruct), type (string), chatId (string), blocks (array), childMessageIds (array), readByUserIds (array), metadata (MessageMetadata), accessLevel (AccessLevelStruct), parentMessageId (string)
+    Body fields (--data JSON): type (string), chatId (string), blocks (array), childMessageIds (array), readByUserIds (array), metadata (MessageMetadata), accessLevel (AccessLevelStruct), parentMessageId (string)
 
-    Full schema: pland schema ChatMessage"""
+    Full schema: pland schema ChatMessage
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/chat/v2/" + id + "/sendThread",
@@ -163,7 +177,9 @@ def _cmd_logbuch_send_thread_message(ctx, id, parentMessageId, data, dry_run, ex
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_logbuch_list_for_chat(ctx, id, extra_params):
-    """List messages for chat"""
+    """List messages for chat
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/chat/v2/" + id + "/messages",
@@ -182,7 +198,9 @@ def _cmd_logbuch_list_for_chat(ctx, id, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_logbuch_mark_messages_as_read(ctx, id, data, dry_run, extra_params):
-    """Mark messages as read"""
+    """Mark messages as read
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/chat/v2/" + id + "/markMessagesAsRead",
@@ -202,7 +220,9 @@ def _cmd_logbuch_mark_messages_as_read(ctx, id, data, dry_run, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_logbuch_delete_message(ctx, id, messageid, data, dry_run, extra_params):
-    """Delete a message"""
+    """Delete a message
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='delete', path="/chat/v2/" + id + "/messages/" + messageid + "",
@@ -224,9 +244,11 @@ def _cmd_logbuch_delete_message(ctx, id, messageid, data, dry_run, extra_params)
 def _cmd_logbuch_patch_message(ctx, id, messageid, data, dry_run, extra_params):
     """Update a message
 
-    Body fields (--data JSON): _id (string), number (integer), companyId (string), status (StatusStruct), type (string), chatId (string), blocks (array), childMessageIds (array), readByUserIds (array), metadata (MessageMetadata), accessLevel (AccessLevelStruct)
+    Body fields (--data JSON): type (string), chatId (string), blocks (array), childMessageIds (array), readByUserIds (array), metadata (MessageMetadata), accessLevel (AccessLevelStruct)
 
-    Full schema: pland schema AbstractMessage"""
+    Full schema: pland schema AbstractMessage
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='patch', path="/chat/v2/" + id + "/messages/" + messageid + "",
@@ -250,7 +272,9 @@ def _cmd_logbuch_pin_message(ctx, id, messageid, data, dry_run, extra_params):
 
     Body fields (--data JSON): pinned (boolean)
 
-    Full schema: pland describe logbuch pin-message"""
+    Full schema: pland describe logbuch pin-message
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/chat/v2/" + id + "/messages/" + messageid + "/pin",
@@ -265,7 +289,9 @@ def _cmd_logbuch_pin_message(ctx, id, messageid, data, dry_run, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_logbuch_list_removable_chat_channel_members(ctx, id, extra_params):
-    """List members that can be removed from a chat channel"""
+    """List members that can be removed from a chat channel
+
+    Source: inferred from the pland dashboard, verified 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/chat/" + id + "/removableMembers",
@@ -284,7 +310,9 @@ def _cmd_logbuch_list_removable_chat_channel_members(ctx, id, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_logbuch_sync_chat_channel(ctx, id, data, dry_run, extra_params):
-    """Sync a chat channel"""
+    """Sync a chat channel
+
+    Source: inferred from the pland dashboard, verified 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/chat/" + id + "/sync",

@@ -17,7 +17,9 @@ def assignment_confirmations_group():
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_assignment_confirmations_get(ctx, id, extra_params):
-    """Get assignment confirmation by ID"""
+    """Get assignment confirmation by ID
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/assignmentConfirmations/" + id + "",
@@ -36,7 +38,9 @@ def _cmd_assignment_confirmations_get(ctx, id, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_assignment_confirmations_delete(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Delete assignment confirmation"""
+    """Delete assignment confirmation
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='delete', path="/assignmentConfirmations/" + id + "",
@@ -59,7 +63,9 @@ def _cmd_assignment_confirmations_generate_combined_pdf(ctx, data, output, dry_r
 
     Body fields (--data JSON): fakturaDocumentIds (array)
 
-    Full schema: pland describe assignment-confirmations generate-combined-pdf"""
+    Full schema: pland describe assignment-confirmations generate-combined-pdf
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/assignmentConfirmations/pdf",
@@ -79,9 +85,11 @@ def _cmd_assignment_confirmations_generate_combined_pdf(ctx, data, output, dry_r
 def _cmd_assignment_confirmations_create_preview(ctx, data, dry_run, extra_params):
     """Create assignment confirmation preview
 
-    Body fields (--data JSON): documentType (string, required), positions (array, required), customerId (string, required), referenceId (string, required), issuedOn (string, required), currency (string, required), address (AddressStruct, required), _id (string), number (integer), companyId (string), status (StatusStruct), chatId (string), documentUrl (string), documentNumber (integer), useRappenrundung (boolean), objectId (string), statusTags (array), recipientId (string), ccRecipientIds (array), letterIds (array), numberPrefix (string), headerText (string), footerText (string), backgroundImageUrl (string), emailSubject (string), … and 7 more
+    Body fields (--data JSON): documentType (string, required), positions (array, required), customerId (string, required), referenceId (string, required), issuedOn (string, required), currency (string, required), address (AddressStruct, required), chatId (string), documentNumber (integer), useRappenrundung (boolean), objectId (string), statusTags (array), recipientId (string), ccRecipientIds (array), letterIds (array), numberPrefix (string), headerText (string), footerText (string), backgroundImageUrl (string), emailSubject (string), emailBody (string), attachedFakturaDocumentIds (array), attachedDocumentIds (array), languageCode (string), customer (Customer), … and 1 more
 
-    Full schema: pland schema AssignmentConfirmation"""
+    Full schema: pland schema AssignmentConfirmation
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/assignmentConfirmations/preview",
@@ -103,7 +111,9 @@ def _cmd_assignment_confirmations_send(ctx, data, dry_run, assume_yes, confirm_t
 
     Body fields (--data JSON): fakturaDocumentIds (array, required), sendToEmail (string)
 
-    Full schema: pland describe assignment-confirmations send"""
+    Full schema: pland describe assignment-confirmations send
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/assignmentConfirmations/send",
@@ -127,7 +137,9 @@ def _cmd_assignment_confirmations_generate_single_pdf(ctx, id, data, output, dry
 
     Body fields (--data JSON): logToHistory (boolean), forceToCreate (boolean)
 
-    Full schema: pland describe assignment-confirmations generate-single-pdf"""
+    Full schema: pland describe assignment-confirmations generate-single-pdf
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/assignmentConfirmations/" + id + "/pdf",
@@ -142,7 +154,9 @@ def _cmd_assignment_confirmations_generate_single_pdf(ctx, id, data, output, dry
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_assignment_confirmations_list_referenced_documents(ctx, id, extra_params):
-    """List referenced documents"""
+    """List referenced documents
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/assignmentConfirmations/" + id + "/referencedFakturaDocuments",
@@ -165,7 +179,9 @@ def _cmd_assignment_confirmations_attach_documents_to(ctx, id, data, dry_run, ex
 
     Body fields (--data JSON): documentIds (array)
 
-    Full schema: pland describe assignment-confirmations attach-documents-to"""
+    Full schema: pland describe assignment-confirmations attach-documents-to
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/assignmentConfirmations/" + id + "/attachDocuments",
@@ -184,7 +200,9 @@ def _cmd_assignment_confirmations_attach_documents_to(ctx, id, data, dry_run, ex
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_assignment_confirmations_add_documents_to(ctx, id, file_, dry_run, extra_params):
-    """Add new documents"""
+    """Add new documents
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/assignmentConfirmations/" + id + "/addDocuments",
@@ -206,7 +224,9 @@ def _cmd_assignment_confirmations_calculate_letter_price(ctx, data, dry_run, ext
 
     Body fields (--data JSON): fakturaDocumentIds (array)
 
-    Full schema: pland describe assignment-confirmations calculate-letter-price"""
+    Full schema: pland describe assignment-confirmations calculate-letter-price
+
+    Source: inferred from the pland dashboard, verified 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/assignmentConfirmations/letterPrice",
@@ -228,7 +248,9 @@ def _cmd_assignment_confirmations_send_letters(ctx, data, dry_run, assume_yes, c
 
     Body fields (--data JSON): fakturaDocumentIds (array)
 
-    Full schema: pland describe assignment-confirmations send-letters"""
+    Full schema: pland describe assignment-confirmations send-letters
+
+    Source: inferred from the pland dashboard, verified 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/assignmentConfirmations/sendLetter",
@@ -247,7 +269,9 @@ def _cmd_assignment_confirmations_send_letters(ctx, data, dry_run, assume_yes, c
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_assignment_confirmations_get_pdf_url(ctx, id, data, dry_run, extra_params):
-    """Get a download URL for the PDF of an assignment confirmation"""
+    """Get a download URL for the PDF of an assignment confirmation
+
+    Source: inferred from the pland dashboard, verified 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/assignmentConfirmations/" + id + "/pdfUrl",

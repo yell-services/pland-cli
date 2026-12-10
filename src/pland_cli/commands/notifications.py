@@ -23,7 +23,9 @@ def notifications_group():
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_notifications_get_all(ctx, limit, offset, sort, from_, to, wasRead, fetch_all, extra_params):
-    """Get all notifications"""
+    """Get all notifications
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/notifications/",
@@ -38,7 +40,9 @@ def _cmd_notifications_get_all(ctx, limit, offset, sort, from_, to, wasRead, fet
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_notifications_count_user(ctx, fetch_all, extra_params):
-    """Count new notifications"""
+    """Count new notifications
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/notifications/countNewEntities",
@@ -53,7 +57,9 @@ def _cmd_notifications_count_user(ctx, fetch_all, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_notifications_all_entities_count(ctx, fetch_all, extra_params):
-    """Count all entity types"""
+    """Count all entity types
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/notifications/allEntitiesCount",
@@ -72,7 +78,9 @@ def _cmd_notifications_all_entities_count(ctx, fetch_all, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_notifications_mark_as_checked(ctx, id, data, dry_run, extra_params):
-    """Mark notification as checked"""
+    """Mark notification as checked
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/notifications/" + id + "",
@@ -91,7 +99,9 @@ def _cmd_notifications_mark_as_checked(ctx, id, data, dry_run, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_notifications_mark_as_read(ctx, id, data, dry_run, extra_params):
-    """Mark notification as read"""
+    """Mark notification as read
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/notifications/" + id + "/read",
@@ -110,7 +120,9 @@ def _cmd_notifications_mark_as_read(ctx, id, data, dry_run, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_notifications_mark_as_un_read(ctx, id, data, dry_run, extra_params):
-    """Mark notification as unread"""
+    """Mark notification as unread
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/notifications/" + id + "/unRead",

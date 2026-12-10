@@ -18,7 +18,9 @@ def search_group():
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_search_perform_global(ctx, searchTerm, fetch_all, extra_params):
-    """Perform Global Search"""
+    """Perform Global Search
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/search/",

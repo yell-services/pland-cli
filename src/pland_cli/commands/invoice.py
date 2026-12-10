@@ -39,7 +39,9 @@ def invoice_group():
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_invoice_list(ctx, limit, offset, sort, invoiceTypeOf, assignmentIds, activityTypeId, invoiceByReminderTemplate, status, name, ids, customer, objectIds, objectIdsByTag, statusTags, referenceIds, fakturaDocuments, issuedOnFrom, issuedOnTo, documentNumber, fakturaDocumentNames, documentPrefix, generalField, fetch_all, extra_params):
-    """List invoices"""
+    """List invoices
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/invoices/",
@@ -59,9 +61,11 @@ def _cmd_invoice_list(ctx, limit, offset, sort, invoiceTypeOf, assignmentIds, ac
 def _cmd_invoice_create(ctx, data, dry_run, extra_params):
     """Create invoice
 
-    Body fields (--data JSON): documentType (string, required), positions (array, required), customerId (string, required), referenceId (string, required), issuedOn (string, required), currency (string, required), address (AddressStruct, required), invoiceType (string, required), documentName (string, required), _id (string), number (integer), companyId (string), status (StatusStruct), chatId (string), documentUrl (string), documentNumber (integer), useRappenrundung (boolean), objectId (string), statusTags (array), recipientId (string), ccRecipientIds (array), letterIds (array), numberPrefix (string), headerText (string), footerText (string), … and 25 more
+    Body fields (--data JSON): documentType (string, required), positions (array, required), customerId (string, required), referenceId (string, required), issuedOn (string, required), currency (string, required), address (AddressStruct, required), invoiceType (string, required), documentName (string, required), chatId (string), documentNumber (integer), useRappenrundung (boolean), objectId (string), statusTags (array), recipientId (string), ccRecipientIds (array), letterIds (array), numberPrefix (string), headerText (string), footerText (string), backgroundImageUrl (string), emailSubject (string), emailBody (string), attachedFakturaDocumentIds (array), attachedDocumentIds (array), … and 18 more
 
-    Full schema: pland schema Invoice"""
+    Full schema: pland schema Invoice
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/invoices/",
@@ -76,7 +80,9 @@ def _cmd_invoice_create(ctx, data, dry_run, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_invoice_get_last_number(ctx, fetch_all, extra_params):
-    """Get last invoice number"""
+    """Get last invoice number
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/invoices/lastNumber",
@@ -110,7 +116,9 @@ def _cmd_invoice_get_last_number(ctx, fetch_all, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_invoice_count(ctx, invoiceTypeOf, assignmentIds, activityTypeId, invoiceByReminderTemplate, status, name, ids, customer, objectIds, objectIdsByTag, statusTags, referenceIds, fakturaDocuments, issuedOnFrom, issuedOnTo, documentNumber, fakturaDocumentNames, documentPrefix, generalField, fetch_all, extra_params):
-    """Count invoices"""
+    """Count invoices
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/invoices/count",
@@ -126,7 +134,9 @@ def _cmd_invoice_count(ctx, invoiceTypeOf, assignmentIds, activityTypeId, invoic
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_invoice_get_distinct_values(ctx, fieldKey, fetch_all, extra_params):
-    """Get distinct field values"""
+    """Get distinct field values
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/invoices/distinctValues",
@@ -141,7 +151,9 @@ def _cmd_invoice_get_distinct_values(ctx, fieldKey, fetch_all, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_invoice_get(ctx, id, extra_params):
-    """Get invoice by ID"""
+    """Get invoice by ID
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/invoices/" + id + "",
@@ -160,7 +172,9 @@ def _cmd_invoice_get(ctx, id, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_invoice_delete(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Delete invoice"""
+    """Delete invoice
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='delete', path="/invoices/" + id + "",
@@ -181,9 +195,11 @@ def _cmd_invoice_delete(ctx, id, data, dry_run, assume_yes, confirm_token, extra
 def _cmd_invoice_update(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
     """Update invoice
 
-    Body fields (--data JSON): documentType (string, required), positions (array, required), customerId (string, required), referenceId (string, required), issuedOn (string, required), currency (string, required), address (AddressStruct, required), invoiceType (string, required), documentName (string, required), _id (string), number (integer), companyId (string), status (StatusStruct), chatId (string), documentUrl (string), documentNumber (integer), useRappenrundung (boolean), objectId (string), statusTags (array), recipientId (string), ccRecipientIds (array), letterIds (array), numberPrefix (string), headerText (string), footerText (string), … and 25 more
+    Body fields (--data JSON): documentType (string, required), positions (array, required), customerId (string, required), referenceId (string, required), issuedOn (string, required), currency (string, required), address (AddressStruct, required), invoiceType (string, required), documentName (string, required), chatId (string), documentNumber (integer), useRappenrundung (boolean), objectId (string), statusTags (array), recipientId (string), ccRecipientIds (array), letterIds (array), numberPrefix (string), headerText (string), footerText (string), backgroundImageUrl (string), emailSubject (string), emailBody (string), attachedFakturaDocumentIds (array), attachedDocumentIds (array), … and 18 more
 
-    Full schema: pland schema Invoice"""
+    Full schema: pland schema Invoice
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='patch', path="/invoices/" + id + "",
@@ -205,7 +221,9 @@ def _cmd_invoice_set_fixed(ctx, data, dry_run, assume_yes, confirm_token, extra_
 
     Body fields (--data JSON): fakturaDocumentIds (array, required), fixedAtDate (integer)
 
-    Full schema: pland schema SetInvoicesFixedRequest"""
+    Full schema: pland schema SetInvoicesFixedRequest
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/invoices/setFixed",
@@ -227,7 +245,9 @@ def _cmd_invoice_set_canceled(ctx, data, dry_run, assume_yes, confirm_token, ext
 
     Body fields (--data JSON): fakturaDocumentIds (array, required), canceledAtDate (integer, required)
 
-    Full schema: pland schema SetInvoicesCanceledRequest"""
+    Full schema: pland schema SetInvoicesCanceledRequest
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/invoices/setToCanceled",
@@ -250,7 +270,9 @@ def _cmd_invoice_link_to_credit(ctx, id, data, dry_run, assume_yes, confirm_toke
 
     Body fields (--data JSON): creditId (string, required)
 
-    Full schema: pland describe invoice link-to-credit"""
+    Full schema: pland describe invoice link-to-credit
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/invoices/" + id + "/createCredit",
@@ -273,7 +295,9 @@ def _cmd_invoice_link_to_reminder(ctx, id, data, dry_run, assume_yes, confirm_to
 
     Body fields (--data JSON): invoiceReminderId (string, required)
 
-    Full schema: pland describe invoice link-to-reminder"""
+    Full schema: pland describe invoice link-to-reminder
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/invoices/" + id + "/createInvoiceReminder",
@@ -288,7 +312,9 @@ def _cmd_invoice_link_to_reminder(ctx, id, data, dry_run, assume_yes, confirm_to
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_invoice_get_transactions(ctx, id, extra_params):
-    """Get matching transactions for invoice"""
+    """Get matching transactions for invoice
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/invoices/" + id + "/transactions",
@@ -311,7 +337,9 @@ def _cmd_invoice_generate_multiple_zugferd_pdfs(ctx, data, output, dry_run, assu
 
     Body fields (--data JSON): ids (array, required)
 
-    Full schema: pland describe invoice generate-multiple-zugferd-pdfs"""
+    Full schema: pland describe invoice generate-multiple-zugferd-pdfs
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/invoices/generateZugferdPdfs",
@@ -334,7 +362,9 @@ def _cmd_invoice_generate_single_zugferd_pdf(ctx, data, output, dry_run, assume_
 
     Body fields (--data JSON): ids (array, required), setToDelivered (boolean, required)
 
-    Full schema: pland describe invoice generate-single-zugferd-pdf"""
+    Full schema: pland describe invoice generate-single-zugferd-pdf
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/invoices/generateZugferdPdf",
@@ -359,7 +389,9 @@ def _cmd_invoice_export(ctx, from_, to, data, output, dry_run, extra_params):
 
     Body fields (--data JSON): rowExportSettings (object, required), exportEmail (string)
 
-    Full schema: pland describe invoice export"""
+    Full schema: pland describe invoice export
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/invoices/export",
@@ -381,7 +413,9 @@ def _cmd_invoice_send_with_zugferd(ctx, data, dry_run, assume_yes, confirm_token
 
     Body fields (--data JSON): invoiceIds (array, required), sendToEmail (string)
 
-    Full schema: pland describe invoice send-with-zugferd"""
+    Full schema: pland describe invoice send-with-zugferd
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/invoices/sendZugferd",
@@ -403,7 +437,9 @@ def _cmd_invoice_send_with_xrechnung(ctx, data, dry_run, assume_yes, confirm_tok
 
     Body fields (--data JSON): invoiceIds (array, required), xInvoiceInfo (object, required), sendToEmail (string)
 
-    Full schema: pland describe invoice send-with-xrechnung"""
+    Full schema: pland describe invoice send-with-xrechnung
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/invoices/sendXRechnung",
@@ -426,7 +462,9 @@ def _cmd_invoice_generate_xinvoice_xml(ctx, data, output, dry_run, assume_yes, c
 
     Body fields (--data JSON): ids (array, required), xInvoiceInfo (object, required)
 
-    Full schema: pland describe invoice generate-xinvoice-xml"""
+    Full schema: pland describe invoice generate-xinvoice-xml
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/invoices/generateXInvoice",
@@ -448,7 +486,9 @@ def _cmd_invoice_generate_remaining_payments(ctx, data, dry_run, assume_yes, con
 
     Body fields (--data JSON): ids (array, required), paymentDate (integer), paymentMethodId (string)
 
-    Full schema: pland describe invoice generate-remaining-payments"""
+    Full schema: pland describe invoice generate-remaining-payments
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/invoices/generateRemainingPayments",
@@ -470,7 +510,9 @@ def _cmd_invoice_get_dashboard_data(ctx, data, dry_run, extra_params):
 
     Body fields (--data JSON): timeFrame (object, required)
 
-    Full schema: pland describe invoice get-dashboard-data"""
+    Full schema: pland describe invoice get-dashboard-data
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/invoices/dashboard",
@@ -492,7 +534,9 @@ def _cmd_invoice_delete_many(ctx, data, dry_run, assume_yes, confirm_token, extr
 
     Body fields (--data JSON): ids (array)
 
-    Full schema: pland describe invoice delete-many"""
+    Full schema: pland describe invoice delete-many
+
+    Source: inferred from the pland dashboard, verified 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/invoices/delete",
@@ -514,7 +558,9 @@ def _cmd_invoice_duplicate(ctx, data, dry_run, extra_params):
 
     Body fields (--data JSON): fakturaDocumentIds (array)
 
-    Full schema: pland describe invoice duplicate"""
+    Full schema: pland describe invoice duplicate
+
+    Source: inferred from the pland dashboard, verified 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/invoices/duplicate",
@@ -530,7 +576,9 @@ def _cmd_invoice_duplicate(ctx, data, dry_run, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_invoice_list_einvoice_configs(ctx, generalFields, fetch_all, extra_params):
-    """List e-invoice configurations"""
+    """List e-invoice configurations
+
+    Source: inferred from the pland dashboard, verified 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/invoices/eInvoiceConfigs/",
@@ -552,7 +600,9 @@ def _cmd_invoice_create_einvoice_config(ctx, data, dry_run, assume_yes, confirm_
 
     Body fields (--data JSON): fields (any), name (string), paymentMeans (any)
 
-    Full schema: pland describe invoice create-einvoice-config"""
+    Full schema: pland describe invoice create-einvoice-config
+
+    Source: inferred from the pland dashboard, verified 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/invoices/eInvoiceConfigs/",
@@ -567,7 +617,9 @@ def _cmd_invoice_create_einvoice_config(ctx, data, dry_run, assume_yes, confirm_
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_invoice_get_einvoice_field_catalog(ctx, fetch_all, extra_params):
-    """List the fields an e-invoice configuration can set"""
+    """List the fields an e-invoice configuration can set
+
+    Source: inferred from the pland dashboard, verified 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/invoices/eInvoiceConfigs/fieldCatalog",
@@ -584,7 +636,9 @@ def _cmd_invoice_get_einvoice_field_catalog(ctx, fetch_all, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_invoice_get_einvoice_mandatory_fields(ctx, format, documentType, fetch_all, extra_params):
-    """List the mandatory e-invoice fields for a format"""
+    """List the mandatory e-invoice fields for a format
+
+    Source: inferred from the pland dashboard, verified 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/invoices/eInvoiceConfigs/mandatoryFields",
@@ -600,7 +654,9 @@ def _cmd_invoice_get_einvoice_mandatory_fields(ctx, format, documentType, fetch_
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_invoice_list_einvoice_field_sources(ctx, bt, fetch_all, extra_params):
-    """List where the value of an e-invoice field can come from"""
+    """List where the value of an e-invoice field can come from
+
+    Source: inferred from the pland dashboard, verified 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/invoices/eInvoiceConfigs/sources",
@@ -615,7 +671,9 @@ def _cmd_invoice_list_einvoice_field_sources(ctx, bt, fetch_all, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_invoice_get_einvoice_config(ctx, id, extra_params):
-    """Get an e-invoice configuration"""
+    """Get an e-invoice configuration
+
+    Source: inferred from the pland dashboard, verified 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/invoices/eInvoiceConfigs/" + id + "",
@@ -638,7 +696,9 @@ def _cmd_invoice_update_einvoice_config(ctx, id, data, dry_run, assume_yes, conf
 
     Body fields (--data JSON): fields (any), name (string)
 
-    Full schema: pland describe invoice update-einvoice-config"""
+    Full schema: pland describe invoice update-einvoice-config
+
+    Source: inferred from the pland dashboard, verified 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='patch', path="/invoices/eInvoiceConfigs/" + id + "",
@@ -657,7 +717,9 @@ def _cmd_invoice_update_einvoice_config(ctx, id, data, dry_run, assume_yes, conf
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_invoice_delete_einvoice_config(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Delete an unused e-invoice configuration"""
+    """Delete an unused e-invoice configuration
+
+    Source: inferred from the pland dashboard, verified 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='delete', path="/invoices/eInvoiceConfigs/" + id + "",
@@ -680,7 +742,9 @@ def _cmd_invoice_copy_einvoice_config(ctx, id, data, dry_run, assume_yes, confir
 
     Body fields (--data JSON): fields (any), name (string)
 
-    Full schema: pland describe invoice copy-einvoice-config"""
+    Full schema: pland describe invoice copy-einvoice-config
+
+    Source: inferred from the pland dashboard, verified 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/invoices/eInvoiceConfigs/" + id + "/copy",
@@ -702,7 +766,9 @@ def _cmd_invoice_calculate_letter_price(ctx, data, dry_run, extra_params):
 
     Body fields (--data JSON): fakturaDocumentIds (array)
 
-    Full schema: pland describe invoice calculate-letter-price"""
+    Full schema: pland describe invoice calculate-letter-price
+
+    Source: inferred from the pland dashboard, verified 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/invoices/letterPrice",
@@ -725,7 +791,9 @@ def _cmd_invoice_generate_combined_pdf(ctx, data, output, dry_run, extra_params)
 
     Body fields (--data JSON): fakturaDocumentIds (array), logToHistory (boolean)
 
-    Full schema: pland describe invoice generate-combined-pdf"""
+    Full schema: pland describe invoice generate-combined-pdf
+
+    Source: inferred from the pland dashboard, verified 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/invoices/pdf",
@@ -744,7 +812,9 @@ def _cmd_invoice_generate_combined_pdf(ctx, data, output, dry_run, extra_params)
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_invoice_generate_preview(ctx, data, output, dry_run, extra_params):
-    """Render a draft invoice as a PDF preview"""
+    """Render a draft invoice as a PDF preview
+
+    Source: inferred from the pland dashboard, verified 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/invoices/preview",
@@ -766,7 +836,9 @@ def _cmd_invoice_send(ctx, data, dry_run, assume_yes, confirm_token, extra_param
 
     Body fields (--data JSON): fakturaDocumentIds (array)
 
-    Full schema: pland describe invoice send"""
+    Full schema: pland describe invoice send
+
+    Source: inferred from the pland dashboard, verified 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/invoices/send",
@@ -788,7 +860,9 @@ def _cmd_invoice_send_async(ctx, data, dry_run, assume_yes, confirm_token, extra
 
     Body fields (--data JSON): fakturaDocumentIds (array)
 
-    Full schema: pland describe invoice send-async"""
+    Full schema: pland describe invoice send-async
+
+    Source: inferred from the pland dashboard, verified 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/invoices/sendAsync",
@@ -810,7 +884,9 @@ def _cmd_invoice_send_letters(ctx, data, dry_run, assume_yes, confirm_token, ext
 
     Body fields (--data JSON): fakturaDocumentIds (array)
 
-    Full schema: pland describe invoice send-letters"""
+    Full schema: pland describe invoice send-letters
+
+    Source: inferred from the pland dashboard, verified 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/invoices/sendLetter",
@@ -832,7 +908,9 @@ def _cmd_invoice_set_fixed_async(ctx, data, dry_run, assume_yes, confirm_token, 
 
     Body fields (--data JSON): fakturaDocumentIds (array)
 
-    Full schema: pland describe invoice set-fixed-async"""
+    Full schema: pland describe invoice set-fixed-async
+
+    Source: inferred from the pland dashboard, verified 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/invoices/setFixedAsync",
@@ -855,7 +933,9 @@ def _cmd_invoice_archive_template(ctx, id, data, dry_run, assume_yes, confirm_to
 
     Body fields (--data JSON): moveAssignmentsTo (string)
 
-    Full schema: pland describe invoice archive-template"""
+    Full schema: pland describe invoice archive-template
+
+    Source: inferred from the pland dashboard, verified 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/invoices/templates/" + id + "/archive",
@@ -878,7 +958,9 @@ def _cmd_invoice_copy_template(ctx, id, data, dry_run, assume_yes, confirm_token
 
     Body fields (--data JSON): paymentMeans (any)
 
-    Full schema: pland describe invoice copy-template"""
+    Full schema: pland describe invoice copy-template
+
+    Source: inferred from the pland dashboard, verified 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/invoices/templates/" + id + "/copy",
@@ -901,7 +983,9 @@ def _cmd_invoice_check_template_einvoice(ctx, id, data, dry_run, assume_yes, con
 
     Body fields (--data JSON): limit (integer), offset (integer)
 
-    Full schema: pland describe invoice check-template-einvoice"""
+    Full schema: pland describe invoice check-template-einvoice
+
+    Source: inferred from the pland dashboard, verified 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/invoices/templates/" + id + "/eInvoiceCheck",
@@ -924,7 +1008,9 @@ def _cmd_invoice_save_template_einvoice_check_value(ctx, id, data, dry_run, assu
 
     Body fields (--data JSON): entity (string), id (string), key (string), value (any)
 
-    Full schema: pland describe invoice save-template-einvoice-check-value"""
+    Full schema: pland describe invoice save-template-einvoice-check-value
+
+    Source: inferred from the pland dashboard, verified 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/invoices/templates/" + id + "/eInvoiceCheck/value",
@@ -939,7 +1025,9 @@ def _cmd_invoice_save_template_einvoice_check_value(ctx, id, data, dry_run, assu
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_invoice_get_template_usage(ctx, id, extra_params):
-    """Show where an invoice template is used"""
+    """Show where an invoice template is used
+
+    Source: inferred from the pland dashboard, verified 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/invoices/templates/" + id + "/usage",
@@ -965,7 +1053,9 @@ def _cmd_invoice_generate_zip_async(ctx, from_, generalFields, mode, to, data, d
 
     Body fields (--data JSON): fakturaDocumentIds (array)
 
-    Full schema: pland describe invoice generate-zip-async"""
+    Full schema: pland describe invoice generate-zip-async
+
+    Source: inferred from the pland dashboard, verified 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/invoices/zipAsync",
@@ -988,7 +1078,9 @@ def _cmd_invoice_add_documents_to(ctx, id, data, dry_run, extra_params):
 
     Body fields (--data JSON): documentIdsToAdd (array)
 
-    Full schema: pland describe invoice add-documents-to"""
+    Full schema: pland describe invoice add-documents-to
+
+    Source: inferred from the pland dashboard, verified 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/invoices/" + id + "/addDocuments",
@@ -1011,7 +1103,9 @@ def _cmd_invoice_attach_documents_to(ctx, id, data, dry_run, extra_params):
 
     Body fields (--data JSON): documentIdsToAttach (array)
 
-    Full schema: pland describe invoice attach-documents-to"""
+    Full schema: pland describe invoice attach-documents-to
+
+    Source: inferred from the pland dashboard, verified 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/invoices/" + id + "/attachDocuments",
@@ -1027,7 +1121,9 @@ def _cmd_invoice_attach_documents_to(ctx, id, data, dry_run, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_invoice_get_correction_draft(ctx, id, full, extra_params):
-    """Get a draft correction for an invoice"""
+    """Get a draft correction for an invoice
+
+    Source: inferred from the pland dashboard, verified 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/invoices/" + id + "/correctionDraft",
@@ -1046,7 +1142,9 @@ def _cmd_invoice_get_correction_draft(ctx, id, full, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_invoice_create_correction(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Create a correction for an invoice"""
+    """Create a correction for an invoice
+
+    Source: inferred from the pland dashboard, verified 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/invoices/" + id + "/corrections",
@@ -1061,7 +1159,9 @@ def _cmd_invoice_create_correction(ctx, id, data, dry_run, assume_yes, confirm_t
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_invoice_get_missing_einvoice_values(ctx, id, extra_params):
-    """List the values an invoice lacks for a valid e-invoice"""
+    """List the values an invoice lacks for a valid e-invoice
+
+    Source: inferred from the pland dashboard, verified 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/invoices/" + id + "/eInvoiceMissingValues",
@@ -1080,7 +1180,9 @@ def _cmd_invoice_get_missing_einvoice_values(ctx, id, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_invoice_recheck_einvoice(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Re-run the e-invoice check of an invoice"""
+    """Re-run the e-invoice check of an invoice
+
+    Source: inferred from the pland dashboard, verified 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/invoices/" + id + "/eInvoiceRecheck",
@@ -1095,7 +1197,9 @@ def _cmd_invoice_recheck_einvoice(ctx, id, data, dry_run, assume_yes, confirm_to
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_invoice_download_einvoice_report(ctx, id, extra_params):
-    """Download the e-invoice validation report of an invoice"""
+    """Download the e-invoice validation report of an invoice
+
+    Source: inferred from the pland dashboard, verified 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/invoices/" + id + "/eInvoiceValidation/report",
@@ -1114,7 +1218,9 @@ def _cmd_invoice_download_einvoice_report(ctx, id, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_invoice_get_pdf_url(ctx, id, data, dry_run, extra_params):
-    """Get a download URL for the PDF of an invoice"""
+    """Get a download URL for the PDF of an invoice
+
+    Source: inferred from the pland dashboard, verified 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/invoices/" + id + "/pdfUrl",
@@ -1129,7 +1235,9 @@ def _cmd_invoice_get_pdf_url(ctx, id, data, dry_run, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_invoice_get_referenced_faktura_documents(ctx, id, extra_params):
-    """Get referenced documents for invoice"""
+    """Get referenced documents for invoice
+
+    Source: inferred from the pland dashboard, verified 2026-08-15"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/invoices/" + id + "/referencedFakturaDocuments",

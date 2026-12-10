@@ -24,7 +24,9 @@ def surcharges_group():
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_surcharges_list(ctx, limit, offset, sort, name, ids, status, generalField, fetch_all, extra_params):
-    """List surcharges"""
+    """List surcharges
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/surcharges/",
@@ -44,9 +46,11 @@ def _cmd_surcharges_list(ctx, limit, offset, sort, name, ids, status, generalFie
 def _cmd_surcharges_create(ctx, data, dry_run, extra_params):
     """Create surcharge
 
-    Body fields (--data JSON): number (integer, required), name (string, required), surcharge (number, required), activeOn (string, required), _id (string), companyId (string), status (StatusStruct), wage (number), activeWeekdays (array), activeFrom (integer), activeTo (integer), activityTypeIds (array), holidayNames (array), payTypeIds (array)
+    Body fields (--data JSON): name (string, required), surcharge (number, required), number (integer, required), activeOn (string, required), wage (number), activeWeekdays (array), activeFrom (integer), activeTo (integer), activityTypeIds (array), holidayNames (array), payTypeIds (array)
 
-    Full schema: pland schema PayTypeSurcharge"""
+    Full schema: pland schema PayTypeSurcharge
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/surcharges/",
@@ -61,7 +65,9 @@ def _cmd_surcharges_create(ctx, data, dry_run, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_surcharges_get(ctx, id, extra_params):
-    """Get surcharge by ID"""
+    """Get surcharge by ID
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/surcharges/" + id + "",
@@ -80,7 +86,9 @@ def _cmd_surcharges_get(ctx, id, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_surcharges_delete(ctx, id, data, dry_run, extra_params):
-    """Delete surcharge"""
+    """Delete surcharge
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='delete', path="/surcharges/" + id + "",
@@ -101,9 +109,11 @@ def _cmd_surcharges_delete(ctx, id, data, dry_run, extra_params):
 def _cmd_surcharges_update(ctx, id, data, dry_run, extra_params):
     """Update surcharge
 
-    Body fields (--data JSON): number (integer, required), name (string, required), surcharge (number, required), activeOn (string, required), _id (string), companyId (string), status (StatusStruct), wage (number), activeWeekdays (array), activeFrom (integer), activeTo (integer), activityTypeIds (array), holidayNames (array), payTypeIds (array)
+    Body fields (--data JSON): name (string, required), surcharge (number, required), number (integer, required), activeOn (string, required), wage (number), activeWeekdays (array), activeFrom (integer), activeTo (integer), activityTypeIds (array), holidayNames (array), payTypeIds (array)
 
-    Full schema: pland schema PayTypeSurcharge"""
+    Full schema: pland schema PayTypeSurcharge
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='patch', path="/surcharges/" + id + "",
@@ -125,7 +135,9 @@ def _cmd_surcharges_update_many(ctx, data, dry_run, assume_yes, confirm_token, e
 
     Body fields (--data JSON): ids (array, required), data (PayTypeSurcharge, required)
 
-    Full schema: pland describe surcharges update-many"""
+    Full schema: pland describe surcharges update-many
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='patch', path="/surcharges/many",
@@ -147,7 +159,9 @@ def _cmd_surcharges_update_pay_type_relation(ctx, data, dry_run, assume_yes, con
 
     Body fields (--data JSON): operator (string), payTypeIds (array), surchargeIds (array)
 
-    Full schema: pland describe surcharges update-pay-type-relation"""
+    Full schema: pland describe surcharges update-pay-type-relation
+
+    Source: inferred from the pland dashboard, verified 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/surcharges/updatePayTypes",

@@ -17,7 +17,9 @@ def webinars_group():
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_webinars_list(ctx, fetch_all, extra_params):
-    """List pland's webinars"""
+    """List pland's webinars
+
+    Source: inferred from the pland dashboard, verified 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/webinars",
@@ -32,7 +34,9 @@ def _cmd_webinars_list(ctx, fetch_all, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_webinars_has_new(ctx, fetch_all, extra_params):
-    """Check whether there is a new pland webinar"""
+    """Check whether there is a new pland webinar
+
+    Source: inferred from the pland dashboard, verified 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/webinars/new",

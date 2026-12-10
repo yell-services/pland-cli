@@ -17,7 +17,9 @@ def push_notifications_group():
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_push_notifications_list(ctx, fetch_all, extra_params):
-    """List notifications"""
+    """List notifications
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/notification/v2/",
@@ -39,7 +41,9 @@ def _cmd_push_notifications_mark_as_read(ctx, data, dry_run, extra_params):
 
     Body fields (--data JSON): notificationIds (array), entityId (string)
 
-    Full schema: pland describe push-notifications mark-as-read"""
+    Full schema: pland describe push-notifications mark-as-read
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/notification/v2/read",
@@ -61,7 +65,9 @@ def _cmd_push_notifications_mark_as_unread(ctx, data, dry_run, extra_params):
 
     Body fields (--data JSON): notificationIds (array)
 
-    Full schema: pland describe push-notifications mark-as-unread"""
+    Full schema: pland describe push-notifications mark-as-unread
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/notification/v2/unread",
@@ -83,7 +89,9 @@ def _cmd_push_notifications_delete(ctx, data, dry_run, assume_yes, confirm_token
 
     Body fields (--data JSON): notificationIds (array), entityId (string)
 
-    Full schema: pland describe push-notifications delete"""
+    Full schema: pland describe push-notifications delete
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/notification/v2/delete",
@@ -101,7 +109,9 @@ def _cmd_push_notifications_delete(ctx, data, dry_run, assume_yes, confirm_token
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_push_notifications_mark_all_as_read(ctx, data, dry_run, extra_params):
-    """Mark all notifications as read"""
+    """Mark all notifications as read
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/notification/v2/readAll",
@@ -119,7 +129,9 @@ def _cmd_push_notifications_mark_all_as_read(ctx, data, dry_run, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_push_notifications_delete_all_read(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Delete all read notifications"""
+    """Delete all read notifications
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='delete', path="/notification/v2/deleteAllRead",
@@ -137,7 +149,9 @@ def _cmd_push_notifications_delete_all_read(ctx, data, dry_run, assume_yes, conf
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_push_notifications_delete_all(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Delete all notifications"""
+    """Delete all notifications
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='delete', path="/notification/v2/deleteAll",

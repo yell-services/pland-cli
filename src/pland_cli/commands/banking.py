@@ -18,7 +18,9 @@ def banking_group():
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_banking_list_bank_connections(ctx, socketId, fetch_all, extra_params):
-    """List bank connections"""
+    """List bank connections
+
+    Source: inferred from the pland dashboard, verified 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/integrations/banking/connections",
@@ -40,7 +42,9 @@ def _cmd_banking_connect_bank(ctx, data, dry_run, assume_yes, confirm_token, ext
 
     Body fields (--data JSON): syncStartDate (any)
 
-    Full schema: pland describe banking connect-bank"""
+    Full schema: pland describe banking connect-bank
+
+    Source: inferred from the pland dashboard, verified 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/integrations/banking/connections",
@@ -59,7 +63,9 @@ def _cmd_banking_connect_bank(ctx, data, dry_run, assume_yes, confirm_token, ext
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_banking_disconnect_bank_connection(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Remove a bank connection"""
+    """Remove a bank connection
+
+    Source: inferred from the pland dashboard, verified 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='delete', path="/integrations/banking/connections/" + id + "",
@@ -82,7 +88,9 @@ def _cmd_banking_sync_bank_connection_accounts(ctx, id, data, dry_run, assume_ye
 
     Body fields (--data JSON): importNewAccounts (boolean)
 
-    Full schema: pland describe banking sync-bank-connection-accounts"""
+    Full schema: pland describe banking sync-bank-connection-accounts
+
+    Source: inferred from the pland dashboard, verified 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/integrations/banking/connections/" + id + "/accounts",
@@ -105,7 +113,9 @@ def _cmd_banking_update_bank_connection_accounts(ctx, id, data, dry_run, assume_
 
     Body fields (--data JSON): accounts (any)
 
-    Full schema: pland describe banking update-bank-connection-accounts"""
+    Full schema: pland describe banking update-bank-connection-accounts
+
+    Source: inferred from the pland dashboard, verified 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='patch', path="/integrations/banking/connections/" + id + "/accounts",
@@ -122,7 +132,9 @@ def _cmd_banking_update_bank_connection_accounts(ctx, id, data, dry_run, assume_
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_banking_delete_all_integrations(ctx, dry_run, assume_yes, confirm_token, extra_params):
-    """Remove all bank connections of the company"""
+    """Remove all bank connections of the company
+
+    Source: inferred from the pland dashboard, verified 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/integrations/banking/deleteAllBankingIntegrations",
@@ -137,7 +149,9 @@ def _cmd_banking_delete_all_integrations(ctx, dry_run, assume_yes, confirm_token
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_banking_start_background_update(ctx, fetch_all, extra_params):
-    """Start a background refresh of all bank connections"""
+    """Start a background refresh of all bank connections
+
+    Source: inferred from the pland dashboard, verified 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/integrations/banking/startBackgroundUpdate",
@@ -152,7 +166,9 @@ def _cmd_banking_start_background_update(ctx, fetch_all, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_banking_sync_fin_api_transactions(ctx, fetch_all, extra_params):
-    """Import new bank transactions from finAPI"""
+    """Import new bank transactions from finAPI
+
+    Source: inferred from the pland dashboard, verified 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/integrations/banking/syncFinAPITransactions",

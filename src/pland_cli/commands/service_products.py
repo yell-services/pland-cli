@@ -20,7 +20,9 @@ def service_products_group():
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_service_products_list(ctx, limit, offset, sort, fetch_all, extra_params):
-    """List all service products"""
+    """List all service products
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/serviceProducts/",
@@ -40,9 +42,11 @@ def _cmd_service_products_list(ctx, limit, offset, sort, fetch_all, extra_params
 def _cmd_service_products_create(ctx, data, dry_run, extra_params):
     """Create a new service product
 
-    Body fields (--data JSON): _id (string), number (integer), companyId (string), status (StatusStruct), chatId (string), type (string), name (string), price (number), unit (string), description (string), numberExtern (string), prices (array), bookingAccountNumber (string), skontoBookingAccountNumber (string), comment (string), attachmentIds (array), wageCostFactor (number)
+    Body fields (--data JSON): chatId (string), type (string), name (string), price (number), unit (string), description (string), numberExtern (string), prices (array), bookingAccountNumber (string), skontoBookingAccountNumber (string), comment (string), attachmentIds (array), wageCostFactor (number)
 
-    Full schema: pland schema ServiceProduct"""
+    Full schema: pland schema ServiceProduct
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/serviceProducts/",
@@ -57,7 +61,9 @@ def _cmd_service_products_create(ctx, data, dry_run, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_service_products_get_last_number(ctx, fetch_all, extra_params):
-    """Get last service product number"""
+    """Get last service product number
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/serviceProducts/lastNumber",
@@ -72,7 +78,9 @@ def _cmd_service_products_get_last_number(ctx, fetch_all, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_service_products_count(ctx, fetch_all, extra_params):
-    """Count service products"""
+    """Count service products
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/serviceProducts/count",
@@ -88,7 +96,9 @@ def _cmd_service_products_count(ctx, fetch_all, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_service_products_get_distinct_values(ctx, fieldKey, fetch_all, extra_params):
-    """Get distinct values for service products"""
+    """Get distinct values for service products
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/serviceProducts/distinctValues",
@@ -103,7 +113,9 @@ def _cmd_service_products_get_distinct_values(ctx, fieldKey, fetch_all, extra_pa
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_service_products_get(ctx, id, extra_params):
-    """Get service product by ID"""
+    """Get service product by ID
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/serviceProducts/" + id + "",
@@ -122,7 +134,9 @@ def _cmd_service_products_get(ctx, id, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_service_products_delete(ctx, id, data, dry_run, extra_params):
-    """Delete service product"""
+    """Delete service product
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='delete', path="/serviceProducts/" + id + "",
@@ -143,9 +157,11 @@ def _cmd_service_products_delete(ctx, id, data, dry_run, extra_params):
 def _cmd_service_products_update(ctx, id, data, dry_run, extra_params):
     """Update service product
 
-    Body fields (--data JSON): _id (string), number (integer), companyId (string), status (StatusStruct), chatId (string), type (string), name (string), price (number), unit (string), description (string), numberExtern (string), prices (array), bookingAccountNumber (string), skontoBookingAccountNumber (string), comment (string), attachmentIds (array), wageCostFactor (number)
+    Body fields (--data JSON): chatId (string), type (string), name (string), price (number), unit (string), description (string), numberExtern (string), prices (array), bookingAccountNumber (string), skontoBookingAccountNumber (string), comment (string), attachmentIds (array), wageCostFactor (number)
 
-    Full schema: pland schema ServiceProduct"""
+    Full schema: pland schema ServiceProduct
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='patch', path="/serviceProducts/" + id + "",

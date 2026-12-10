@@ -28,7 +28,9 @@ def customers_group():
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_customers_list(ctx, limit, offset, sort, number, customerHasAssignedObjectManager, objectIds, nameAndAddress, generalField, status, name, ids, fetch_all, extra_params):
-    """List customers"""
+    """List customers
+
+    Source: documented by pland"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/customers/",
@@ -48,9 +50,11 @@ def _cmd_customers_list(ctx, limit, offset, sort, number, customerHasAssignedObj
 def _cmd_customers_create(ctx, data, dry_run, extra_params):
     """Create customer
 
-    Body fields (--data JSON): number (integer, required), name (string, required), _id (string), companyId (string), status (StatusStruct), chatId (string), contactPerson (string), address (AddressStruct), contact (ContactStruct), contract (ContractPeriodStruct), invoiceRecipientId (string), invoiceCCRecipientIds (array), hideRecipientOnDocuments (boolean), buyerReference (string), orderReferenceId (string), vatNumber (string), debitorNumber (string), paymentTermId (string)
+    Body fields (--data JSON): number (integer, required), name (string, required), chatId (string), contactPerson (string), address (AddressStruct), contact (ContactStruct), contract (ContractPeriodStruct), invoiceRecipientId (string), invoiceCCRecipientIds (array), hideRecipientOnDocuments (boolean), buyerReference (string), orderReferenceId (string), vatNumber (string), debitorNumber (string), paymentTermId (string)
 
-    Full schema: pland schema Customer"""
+    Full schema: pland schema Customer
+
+    Source: documented by pland"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/customers/",
@@ -70,7 +74,9 @@ def _cmd_customers_create(ctx, data, dry_run, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_customers_count(ctx, number, customerHasAssignedObjectManager, objectIds, nameAndAddress, generalField, fetch_all, extra_params):
-    """Count customers"""
+    """Count customers
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/customers/count",
@@ -85,7 +91,9 @@ def _cmd_customers_count(ctx, number, customerHasAssignedObjectManager, objectId
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_customers_get_last_number(ctx, fetch_all, extra_params):
-    """Get last customer number"""
+    """Get last customer number
+
+    Source: documented by pland"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/customers/lastNumber",
@@ -101,7 +109,9 @@ def _cmd_customers_get_last_number(ctx, fetch_all, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_customers_get_distinct_values(ctx, fieldKey, fetch_all, extra_params):
-    """Get distinct values"""
+    """Get distinct values
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/customers/distinctValues",
@@ -116,7 +126,9 @@ def _cmd_customers_get_distinct_values(ctx, fieldKey, fetch_all, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_customers_get(ctx, id, extra_params):
-    """Get customer"""
+    """Get customer
+
+    Source: documented by pland"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/customers/" + id + "",
@@ -135,7 +147,9 @@ def _cmd_customers_get(ctx, id, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_customers_delete(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Delete customer"""
+    """Delete customer
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='delete', path="/customers/" + id + "",
@@ -156,9 +170,11 @@ def _cmd_customers_delete(ctx, id, data, dry_run, assume_yes, confirm_token, ext
 def _cmd_customers_update(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
     """Update customer
 
-    Body fields (--data JSON): number (integer, required), name (string, required), _id (string), companyId (string), status (StatusStruct), chatId (string), contactPerson (string), address (AddressStruct), contact (ContactStruct), contract (ContractPeriodStruct), invoiceRecipientId (string), invoiceCCRecipientIds (array), hideRecipientOnDocuments (boolean), buyerReference (string), orderReferenceId (string), vatNumber (string), debitorNumber (string), paymentTermId (string)
+    Body fields (--data JSON): number (integer, required), name (string, required), chatId (string), contactPerson (string), address (AddressStruct), contact (ContactStruct), contract (ContractPeriodStruct), invoiceRecipientId (string), invoiceCCRecipientIds (array), hideRecipientOnDocuments (boolean), buyerReference (string), orderReferenceId (string), vatNumber (string), debitorNumber (string), paymentTermId (string)
 
-    Full schema: pland schema Customer"""
+    Full schema: pland schema Customer
+
+    Source: documented by pland"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='patch', path="/customers/" + id + "",
@@ -180,7 +196,9 @@ def _cmd_customers_update_many(ctx, data, dry_run, assume_yes, confirm_token, ex
 
     Body fields (--data JSON): ids (array, required), data (Customer, required)
 
-    Full schema: pland describe customers update-many"""
+    Full schema: pland describe customers update-many
+
+    Source: documented by pland"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='patch', path="/customers/many",
@@ -199,7 +217,9 @@ def _cmd_customers_update_many(ctx, data, dry_run, assume_yes, confirm_token, ex
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_customers_get_or_create_chat(ctx, id, data, dry_run, extra_params):
-    """Get/create customer chat"""
+    """Get/create customer chat
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/customers/" + id + "/chat",
@@ -216,7 +236,9 @@ def _cmd_customers_get_or_create_chat(ctx, id, data, dry_run, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_customers_get_documentation(ctx, id, timeStart, timeEnd, extra_params):
-    """Get customer documentation"""
+    """Get customer documentation
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/customers/" + id + "/documentation",
@@ -239,7 +261,9 @@ def _cmd_customers_set_end_date(ctx, id, data, dry_run, assume_yes, confirm_toke
 
     Body fields (--data JSON): endDate (integer, required)
 
-    Full schema: pland describe customers set-end-date"""
+    Full schema: pland describe customers set-end-date
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/customers/" + id + "/setEndDateForCustomerAndAllObjectsOnCustomer",

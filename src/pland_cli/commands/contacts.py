@@ -25,7 +25,9 @@ def contacts_group():
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_contacts_list(ctx, limit, offset, sort, objectIds, customerId, name, showInApp, generalField, fetch_all, extra_params):
-    """List contacts"""
+    """List contacts
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/contacts/",
@@ -45,9 +47,11 @@ def _cmd_contacts_list(ctx, limit, offset, sort, objectIds, customerId, name, sh
 def _cmd_contacts_create(ctx, data, dry_run, extra_params):
     """Create contact
 
-    Body fields (--data JSON): _id (string), number (integer), companyId (string), status (StatusStruct), firstName (string), lastName (string), customerId (string), objectId (string), salutation (string), email (string), phone (string), mobile (string), fax (string), position (string), comment (string), responsibilities (object)
+    Body fields (--data JSON): firstName (string), lastName (string), customerId (string), objectId (string), salutation (string), email (string), phone (string), mobile (string), fax (string), position (string), comment (string), responsibilities (object)
 
-    Full schema: pland schema Contact"""
+    Full schema: pland schema Contact
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/contacts/",
@@ -62,7 +66,9 @@ def _cmd_contacts_create(ctx, data, dry_run, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_contacts_get(ctx, id, extra_params):
-    """Get contact"""
+    """Get contact
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/contacts/" + id + "",
@@ -81,7 +87,9 @@ def _cmd_contacts_get(ctx, id, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_contacts_delete(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Delete contact"""
+    """Delete contact
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='delete', path="/contacts/" + id + "",
@@ -102,9 +110,11 @@ def _cmd_contacts_delete(ctx, id, data, dry_run, assume_yes, confirm_token, extr
 def _cmd_contacts_update(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
     """Update contact
 
-    Body fields (--data JSON): _id (string), number (integer), companyId (string), status (StatusStruct), firstName (string), lastName (string), customerId (string), objectId (string), salutation (string), email (string), phone (string), mobile (string), fax (string), position (string), comment (string), responsibilities (object)
+    Body fields (--data JSON): firstName (string), lastName (string), customerId (string), objectId (string), salutation (string), email (string), phone (string), mobile (string), fax (string), position (string), comment (string), responsibilities (object)
 
-    Full schema: pland schema Contact"""
+    Full schema: pland schema Contact
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='patch', path="/contacts/" + id + "",
@@ -120,7 +130,9 @@ def _cmd_contacts_update(ctx, id, data, dry_run, assume_yes, confirm_token, extr
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_contacts_get_distinct_values(ctx, fieldKey, fetch_all, extra_params):
-    """Get distinct values"""
+    """Get distinct values
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/contacts/distinctValues",
@@ -142,7 +154,9 @@ def _cmd_contacts_update_many(ctx, data, dry_run, assume_yes, confirm_token, ext
 
     Body fields (--data JSON): ids (array, required), data (Contact, required)
 
-    Full schema: pland describe contacts update-many"""
+    Full schema: pland describe contacts update-many
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='patch', path="/contacts/many",
@@ -157,7 +171,9 @@ def _cmd_contacts_update_many(ctx, data, dry_run, assume_yes, confirm_token, ext
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_contacts_list_for_object(ctx, objectid, extra_params):
-    """List contacts for object"""
+    """List contacts for object
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/objects/" + objectid + "/contacts",
@@ -172,7 +188,9 @@ def _cmd_contacts_list_for_object(ctx, objectid, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_contacts_list_job(ctx, id, extra_params):
-    """List job contacts"""
+    """List job contacts
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/jobs/" + id + "/contacts",
@@ -190,7 +208,9 @@ def _cmd_contacts_list_job(ctx, id, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_contacts_create_group(ctx, data, dry_run, extra_params):
-    """Create a contact group"""
+    """Create a contact group
+
+    Source: inferred from the pland dashboard, verified 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/contacts/groups/",
@@ -205,7 +225,9 @@ def _cmd_contacts_create_group(ctx, data, dry_run, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_contacts_get_group(ctx, id, extra_params):
-    """Get a contact group"""
+    """Get a contact group
+
+    Source: inferred from the pland dashboard, verified 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/contacts/groups/" + id + "",

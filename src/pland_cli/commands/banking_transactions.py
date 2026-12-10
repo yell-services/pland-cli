@@ -26,7 +26,9 @@ def banking_transactions_group():
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_banking_transactions_list(ctx, limit, offset, sort, bookingDateFrom, bookingDateTo, transactionTypeOf, transactions, senderId, generalField, fetch_all, extra_params):
-    """List banking transactions"""
+    """List banking transactions
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/transactions/",
@@ -46,9 +48,11 @@ def _cmd_banking_transactions_list(ctx, limit, offset, sort, bookingDateFrom, bo
 def _cmd_banking_transactions_create(ctx, data, dry_run, extra_params):
     """Create banking transaction
 
-    Body fields (--data JSON): _id (string), number (integer), companyId (string), status (StatusStruct), accountId (integer), externalId (integer), bankBookingDate (string), importDate (string), amount (number), currency (string), purpose (string), senderId (string), sender (BankingTransactionSender), type (string), counterpartName (string), counterpartIban (string), counterpartBic (string), invoiceId (string), invoiceIds (array), ignored (boolean)
+    Body fields (--data JSON): accountId (integer), externalId (integer), bankBookingDate (string), importDate (string), amount (number), currency (string), purpose (string), senderId (string), sender (BankingTransactionSender), type (string), counterpartName (string), counterpartIban (string), counterpartBic (string), invoiceId (string), invoiceIds (array), ignored (boolean)
 
-    Full schema: pland schema BankingTransaction"""
+    Full schema: pland schema BankingTransaction
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/transactions/",
@@ -64,7 +68,9 @@ def _cmd_banking_transactions_create(ctx, data, dry_run, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_banking_transactions_get_distinct_values(ctx, fieldKey, fetch_all, extra_params):
-    """Get distinct values"""
+    """Get distinct values
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/transactions/distinctValues",
@@ -83,7 +89,9 @@ def _cmd_banking_transactions_get_distinct_values(ctx, fieldKey, fetch_all, extr
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_banking_transactions_delete(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Delete banking transaction"""
+    """Delete banking transaction
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='delete', path="/transactions/" + id + "",
@@ -101,7 +109,9 @@ def _cmd_banking_transactions_delete(ctx, id, data, dry_run, assume_yes, confirm
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_banking_transactions_list_senders(ctx, limit, offset, sort, fetch_all, extra_params):
-    """List transaction senders"""
+    """List transaction senders
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/senders/",
@@ -124,7 +134,9 @@ def _cmd_banking_transactions_match_to_invoices(ctx, id, data, dry_run, assume_y
 
     Body fields (--data JSON): invoiceIds (array, required)
 
-    Full schema: pland describe banking-transactions match-to-invoices"""
+    Full schema: pland describe banking-transactions match-to-invoices
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/transactions/" + id + "/match",
@@ -143,7 +155,9 @@ def _cmd_banking_transactions_match_to_invoices(ctx, id, data, dry_run, assume_y
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_banking_transactions_unmatch(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Unmatch transaction from invoices"""
+    """Unmatch transaction from invoices
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/transactions/" + id + "/unmatch",
@@ -165,7 +179,9 @@ def _cmd_banking_transactions_delete_many(ctx, data, dry_run, assume_yes, confir
 
     Body fields (--data JSON): ids (array, required)
 
-    Full schema: pland describe banking-transactions delete-many"""
+    Full schema: pland describe banking-transactions delete-many
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/transactions/delete",
@@ -180,7 +196,9 @@ def _cmd_banking_transactions_delete_many(ctx, data, dry_run, assume_yes, confir
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_banking_transactions_get_matching_invoices(ctx, id, extra_params):
-    """Get matching invoices for transaction"""
+    """Get matching invoices for transaction
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/transactions/" + id + "/matchingInvoices",
@@ -202,7 +220,9 @@ def _cmd_banking_transactions_ignore(ctx, data, dry_run, assume_yes, confirm_tok
 
     Body fields (--data JSON): transactionIds (array, required), ignore (boolean, required)
 
-    Full schema: pland describe banking-transactions ignore"""
+    Full schema: pland describe banking-transactions ignore
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/transactions/ignore",

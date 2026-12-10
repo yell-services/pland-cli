@@ -156,16 +156,14 @@ def build_entries(root: click.Group) -> list[Entry]:
     """Every operation of the spec, then the enriched commands of the Click tree."""
     from pland_cli.enrichment.registry import OVERRIDES
 
-    spec = load_spec()
     group_kw = _group_keywords()
     entries = []
-    for op in extract_operations(spec):
-        description = spec["paths"][op.path][op.method].get("description") or ""
+    for op in extract_operations(load_spec()):
         params = " ".join(p["name"] for p in op.path_params + op.query_params)
         entries.append(Entry(
             op.group, op.command, op.summary, op.method, op.path,
             risk_of(op.method, op.path, op.tag), op.source,
-            f"{description} {params} {group_kw.get(op.group, '')}",
+            f"{op.description} {params} {group_kw.get(op.group, '')}",
         ))
     for group, command, _new in OVERRIDES:
         grp = root.commands.get(group)
@@ -174,12 +172,14 @@ def build_entries(root: click.Group) -> list[Entry]:
             continue
         summary, _, rest = (cmd.help or "").strip().partition("\n")
         options = " ".join(p.name or "" for p in cmd.params if not getattr(p, "hidden", False))
-        # Enriched commands gate nothing themselves, except batch run, which gates
-        # by the operations in its file.
-        risk = "varies" if any("--confirm" in p.opts for p in cmd.params) else "free"
-        entries.append(Entry(group, command, summary, "", "", risk, "enriched",
+        entries.append(Entry(group, command, summary, "", "", enriched_risk(cmd), "enriched",
                              f"{rest} {options} {group_kw.get(group, '')}"))
     return entries
+
+
+def enriched_risk(cmd: click.Command) -> str:
+    """Enriched commands gate nothing themselves, except batch run, which gates by its file."""
+    return "varies" if any("--confirm" in p.opts for p in cmd.params) else "free"
 
 
 def format_line(e: Entry) -> str:

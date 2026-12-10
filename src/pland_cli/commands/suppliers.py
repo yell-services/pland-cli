@@ -24,7 +24,9 @@ def suppliers_group():
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_suppliers_list(ctx, limit, offset, sort, name, status, ids, generalField, fetch_all, extra_params):
-    """List suppliers"""
+    """List suppliers
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/suppliers/",
@@ -44,9 +46,11 @@ def _cmd_suppliers_list(ctx, limit, offset, sort, name, status, ids, generalFiel
 def _cmd_suppliers_create(ctx, data, dry_run, extra_params):
     """Create supplier
 
-    Body fields (--data JSON): name (string, required), _id (string), number (integer), companyId (string), status (StatusStruct), contact (object), address (AddressStruct)
+    Body fields (--data JSON): name (string, required), number (integer), contact (object), address (AddressStruct), status (StatusStruct)
 
-    Full schema: pland schema Supplier"""
+    Full schema: pland schema Supplier
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/suppliers/",
@@ -61,7 +65,9 @@ def _cmd_suppliers_create(ctx, data, dry_run, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_suppliers_get(ctx, id, extra_params):
-    """Get supplier"""
+    """Get supplier
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/suppliers/" + id + "",
@@ -80,7 +86,9 @@ def _cmd_suppliers_get(ctx, id, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_suppliers_delete(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Delete supplier"""
+    """Delete supplier
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='delete', path="/suppliers/" + id + "",
@@ -101,9 +109,11 @@ def _cmd_suppliers_delete(ctx, id, data, dry_run, assume_yes, confirm_token, ext
 def _cmd_suppliers_update(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
     """Update supplier
 
-    Body fields (--data JSON): name (string, required), _id (string), number (integer), companyId (string), status (StatusStruct), contact (object), address (AddressStruct)
+    Body fields (--data JSON): name (string, required), number (integer), contact (object), address (AddressStruct), status (StatusStruct)
 
-    Full schema: pland schema Supplier"""
+    Full schema: pland schema Supplier
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='patch', path="/suppliers/" + id + "",
@@ -118,7 +128,9 @@ def _cmd_suppliers_update(ctx, id, data, dry_run, assume_yes, confirm_token, ext
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_suppliers_get_last_number(ctx, fetch_all, extra_params):
-    """Get last supplier number"""
+    """Get last supplier number
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/suppliers/lastNumber",

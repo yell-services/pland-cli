@@ -19,7 +19,9 @@ def api_keys_group():
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_api_keys_get_api_key(ctx, limit, offset, fetch_all, extra_params):
-    """List API Keys"""
+    """List API Keys
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/api_key/",
@@ -41,7 +43,9 @@ def _cmd_api_keys_create_api_key(ctx, data, dry_run, extra_params):
 
     Body fields (--data JSON): name (string)
 
-    Full schema: pland describe api-keys create-api-key"""
+    Full schema: pland describe api-keys create-api-key
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/api_key/",
@@ -60,7 +64,9 @@ def _cmd_api_keys_create_api_key(ctx, data, dry_run, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_api_keys_delete_api_key(ctx, keyid, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Expire API Key"""
+    """Expire API Key
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='delete', path="/api_key/" + keyid + "",
@@ -79,7 +85,9 @@ def _cmd_api_keys_delete_api_key(ctx, keyid, data, dry_run, assume_yes, confirm_
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_api_keys_update_api_key(ctx, keyid, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Rotate API Key"""
+    """Rotate API Key
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='patch', path="/api_key/" + keyid + "",

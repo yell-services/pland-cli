@@ -25,7 +25,9 @@ def service_report_group():
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_service_report_list(ctx, limit, offset, serviceReportTypeOf, assignmentIds, activityTypeId, customerId, objectIds, generalField, fetch_all, extra_params):
-    """List service reports"""
+    """List service reports
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/serviceReports/",
@@ -45,9 +47,11 @@ def _cmd_service_report_list(ctx, limit, offset, serviceReportTypeOf, assignment
 def _cmd_service_report_create(ctx, data, dry_run, extra_params):
     """Create service report
 
-    Body fields (--data JSON): documentType (string, required), positions (array, required), customerId (string, required), referenceId (string, required), issuedOn (string, required), currency (string, required), address (AddressStruct, required), _id (string), number (integer), companyId (string), status (StatusStruct), chatId (string), documentUrl (string), documentNumber (integer), useRappenrundung (boolean), objectId (string), statusTags (array), recipientId (string), ccRecipientIds (array), letterIds (array), numberPrefix (string), headerText (string), footerText (string), backgroundImageUrl (string), emailSubject (string), … and 14 more
+    Body fields (--data JSON): documentType (string, required), positions (array, required), customerId (string, required), referenceId (string, required), issuedOn (string, required), currency (string, required), address (AddressStruct, required), chatId (string), documentNumber (integer), useRappenrundung (boolean), objectId (string), statusTags (array), recipientId (string), ccRecipientIds (array), letterIds (array), numberPrefix (string), headerText (string), footerText (string), backgroundImageUrl (string), emailSubject (string), emailBody (string), attachedFakturaDocumentIds (array), attachedDocumentIds (array), languageCode (string), customer (Customer), … and 8 more
 
-    Full schema: pland schema ServiceReport"""
+    Full schema: pland schema ServiceReport
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/serviceReports/",
@@ -62,7 +66,9 @@ def _cmd_service_report_create(ctx, data, dry_run, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_service_report_get(ctx, id, extra_params):
-    """Get service report"""
+    """Get service report
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/serviceReports/" + id + "",
@@ -81,7 +87,9 @@ def _cmd_service_report_get(ctx, id, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_service_report_delete(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Delete service report"""
+    """Delete service report
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='delete', path="/serviceReports/" + id + "",
@@ -102,9 +110,11 @@ def _cmd_service_report_delete(ctx, id, data, dry_run, assume_yes, confirm_token
 def _cmd_service_report_update(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
     """Update service report
 
-    Body fields (--data JSON): documentType (string, required), positions (array, required), customerId (string, required), referenceId (string, required), issuedOn (string, required), currency (string, required), address (AddressStruct, required), _id (string), number (integer), companyId (string), status (StatusStruct), chatId (string), documentUrl (string), documentNumber (integer), useRappenrundung (boolean), objectId (string), statusTags (array), recipientId (string), ccRecipientIds (array), letterIds (array), numberPrefix (string), headerText (string), footerText (string), backgroundImageUrl (string), emailSubject (string), … and 14 more
+    Body fields (--data JSON): documentType (string, required), positions (array, required), customerId (string, required), referenceId (string, required), issuedOn (string, required), currency (string, required), address (AddressStruct, required), chatId (string), documentNumber (integer), useRappenrundung (boolean), objectId (string), statusTags (array), recipientId (string), ccRecipientIds (array), letterIds (array), numberPrefix (string), headerText (string), footerText (string), backgroundImageUrl (string), emailSubject (string), emailBody (string), attachedFakturaDocumentIds (array), attachedDocumentIds (array), languageCode (string), customer (Customer), … and 8 more
 
-    Full schema: pland schema ServiceReport"""
+    Full schema: pland schema ServiceReport
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='patch', path="/serviceReports/" + id + "",
@@ -119,7 +129,9 @@ def _cmd_service_report_update(ctx, id, data, dry_run, assume_yes, confirm_token
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_service_report_get_last_number(ctx, fetch_all, extra_params):
-    """Get last service report number"""
+    """Get last service report number
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/serviceReports/lastNumber",
@@ -140,7 +152,9 @@ def _cmd_service_report_get_last_number(ctx, fetch_all, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_service_report_get_count(ctx, serviceReportTypeOf, assignmentIds, activityTypeId, customerId, objectIds, generalField, fetch_all, extra_params):
-    """Get service report count"""
+    """Get service report count
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/serviceReports/count",
@@ -155,7 +169,9 @@ def _cmd_service_report_get_count(ctx, serviceReportTypeOf, assignmentIds, activ
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_service_report_list_referenced_faktura_documents(ctx, id, extra_params):
-    """List referenced faktura documents"""
+    """List referenced faktura documents
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/serviceReports/" + id + "/referencedFakturaDocuments",
@@ -178,7 +194,9 @@ def _cmd_service_report_attach_documents_to(ctx, id, data, dry_run, extra_params
 
     Body fields (--data JSON): documentIds (array, required)
 
-    Full schema: pland describe service-report attach-documents-to"""
+    Full schema: pland describe service-report attach-documents-to
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/serviceReports/" + id + "/attachDocuments",
@@ -197,7 +215,9 @@ def _cmd_service_report_attach_documents_to(ctx, id, data, dry_run, extra_params
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_service_report_add_documents_to(ctx, id, file_, dry_run, extra_params):
-    """Add documents to service report"""
+    """Add documents to service report
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/serviceReports/" + id + "/addDocuments",
@@ -219,7 +239,9 @@ def _cmd_service_report_set_fixed(ctx, data, dry_run, assume_yes, confirm_token,
 
     Body fields (--data JSON): ids (array, required), fixedAtDate (string)
 
-    Full schema: pland describe service-report set-fixed"""
+    Full schema: pland describe service-report set-fixed
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/serviceReports/setFixed",
@@ -236,7 +258,9 @@ def _cmd_service_report_set_fixed(ctx, data, dry_run, assume_yes, confirm_token,
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_service_report_get_user(ctx, userid, assignmentId, includeFaktured, extra_params):
-    """Get user service reports"""
+    """Get user service reports
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/users/" + userid + "/serviceReports",
@@ -259,7 +283,9 @@ def _cmd_service_report_create_from_app(ctx, userid, data, dry_run, assume_yes, 
 
     Body fields (--data JSON): assignmentId (string, required), serviceReportTimeFrame (object, required), comment (string)
 
-    Full schema: pland describe service-report create-from-app"""
+    Full schema: pland describe service-report create-from-app
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/users/" + userid + "/serviceReports",
@@ -283,7 +309,9 @@ def _cmd_service_report_sign(ctx, userid, servicereportid, data, dry_run, assume
 
     Body fields (--data JSON): signingId (string, required), comment (string), attachedDocumentIds (array)
 
-    Full schema: pland describe service-report sign"""
+    Full schema: pland describe service-report sign
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/users/" + userid + "/serviceReports/" + servicereportid + "/sign",
@@ -305,7 +333,9 @@ def _cmd_service_report_set_to_finished(ctx, data, dry_run, assume_yes, confirm_
 
     Body fields (--data JSON): ids (array, required), finishedAt (string)
 
-    Full schema: pland describe service-report set-to-finished"""
+    Full schema: pland describe service-report set-to-finished
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/serviceReports/setToFinished",
@@ -328,7 +358,9 @@ def _cmd_service_report_set_to_faktured(ctx, id, data, dry_run, assume_yes, conf
 
     Body fields (--data JSON): invoiceId (string)
 
-    Full schema: pland describe service-report set-to-faktured"""
+    Full schema: pland describe service-report set-to-faktured
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/serviceReports/" + id + "/setToFaktured",
@@ -350,7 +382,9 @@ def _cmd_service_report_attach_to_invoice(ctx, data, dry_run, assume_yes, confir
 
     Body fields (--data JSON): invoiceId (string), serviceReportIds (array)
 
-    Full schema: pland describe service-report attach-to-invoice"""
+    Full schema: pland describe service-report attach-to-invoice
+
+    Source: inferred from the pland dashboard, verified 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/serviceReports/attachToInvoice",
@@ -372,7 +406,9 @@ def _cmd_service_report_create_invoices_from(ctx, data, dry_run, assume_yes, con
 
     Body fields (--data JSON): appendServiceReport (boolean), fakturaDocumentIds (array), invoiceDate (any), sendMail (boolean)
 
-    Full schema: pland describe service-report create-invoices-from"""
+    Full schema: pland describe service-report create-invoices-from
+
+    Source: inferred from the pland dashboard, verified 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/serviceReports/createInvoices",
@@ -394,7 +430,9 @@ def _cmd_service_report_duplicate_many(ctx, data, dry_run, extra_params):
 
     Body fields (--data JSON): fakturaDocumentIds (array)
 
-    Full schema: pland describe service-report duplicate-many"""
+    Full schema: pland describe service-report duplicate-many
+
+    Source: inferred from the pland dashboard, verified 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/serviceReports/duplicate",
@@ -417,7 +455,9 @@ def _cmd_service_report_generate_pdf(ctx, data, output, dry_run, extra_params):
 
     Body fields (--data JSON): fakturaDocumentIds (array), logToHistory (boolean)
 
-    Full schema: pland describe service-report generate-pdf"""
+    Full schema: pland describe service-report generate-pdf
+
+    Source: inferred from the pland dashboard, verified 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/serviceReports/pdf",
@@ -436,7 +476,9 @@ def _cmd_service_report_generate_pdf(ctx, data, output, dry_run, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_service_report_generate_preview(ctx, data, output, dry_run, extra_params):
-    """Render a draft service report as a PDF preview"""
+    """Render a draft service report as a PDF preview
+
+    Source: inferred from the pland dashboard, verified 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/serviceReports/preview",
@@ -458,7 +500,9 @@ def _cmd_service_report_realize_positions(ctx, data, dry_run, assume_yes, confir
 
     Body fields (--data JSON): ids (array), mergePositions (boolean)
 
-    Full schema: pland describe service-report realize-positions"""
+    Full schema: pland describe service-report realize-positions
+
+    Source: inferred from the pland dashboard, verified 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/serviceReports/realizePositions",
@@ -480,7 +524,9 @@ def _cmd_service_report_send(ctx, data, dry_run, assume_yes, confirm_token, extr
 
     Body fields (--data JSON): fakturaDocumentIds (array)
 
-    Full schema: pland describe service-report send"""
+    Full schema: pland describe service-report send
+
+    Source: inferred from the pland dashboard, verified 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/serviceReports/send",
@@ -502,7 +548,9 @@ def _cmd_service_report_set_many_to_faktured(ctx, data, dry_run, assume_yes, con
 
     Body fields (--data JSON): ids (array)
 
-    Full schema: pland describe service-report set-many-to-faktured"""
+    Full schema: pland describe service-report set-many-to-faktured
+
+    Source: inferred from the pland dashboard, verified 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/serviceReports/setToFaktured",
@@ -518,7 +566,9 @@ def _cmd_service_report_set_many_to_faktured(ctx, data, dry_run, assume_yes, con
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_service_report_list_templates(ctx, generalFields, fetch_all, extra_params):
-    """List service report templates"""
+    """List service report templates
+
+    Source: inferred from the pland dashboard, verified 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/serviceReports/templates/",
@@ -533,7 +583,9 @@ def _cmd_service_report_list_templates(ctx, generalFields, fetch_all, extra_para
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_service_report_get_template(ctx, servicereporttemplateid, extra_params):
-    """Get a service report template"""
+    """Get a service report template
+
+    Source: inferred from the pland dashboard, verified 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/serviceReports/templates/" + servicereporttemplateid + "",
@@ -556,7 +608,9 @@ def _cmd_service_report_zip(ctx, data, output, dry_run, extra_params):
 
     Body fields (--data JSON): fakturaDocumentIds (array)
 
-    Full schema: pland describe service-report zip"""
+    Full schema: pland describe service-report zip
+
+    Source: inferred from the pland dashboard, verified 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/serviceReports/zip",
@@ -575,7 +629,9 @@ def _cmd_service_report_zip(ctx, data, output, dry_run, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_service_report_get_pdf_url(ctx, id, data, dry_run, extra_params):
-    """Get a download URL for the PDF of a service report"""
+    """Get a download URL for the PDF of a service report
+
+    Source: inferred from the pland dashboard, verified 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/serviceReports/" + id + "/pdfUrl",
@@ -591,7 +647,9 @@ def _cmd_service_report_get_pdf_url(ctx, id, data, dry_run, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_service_report_get_distinct_values(ctx, fieldKey, fetch_all, extra_params):
-    """Distinct values for a service report field"""
+    """Distinct values for a service report field
+
+    Source: inferred from the pland dashboard, verified 2026-08-09"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/serviceReports/distinctValues",

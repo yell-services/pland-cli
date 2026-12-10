@@ -20,7 +20,9 @@ def demo_group():
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_demo_create_company(ctx, data, dry_run, extra_params):
-    """Create a pland demo company"""
+    """Create a pland demo company
+
+    Source: inferred from the pland dashboard, verified 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/demo/",
@@ -38,7 +40,9 @@ def _cmd_demo_create_company(ctx, data, dry_run, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_demo_activate_data(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Fill the current company with pland's demo data"""
+    """Fill the current company with pland's demo data
+
+    Source: inferred from the pland dashboard, verified 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/demo/data",

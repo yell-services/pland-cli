@@ -17,7 +17,9 @@ def documents_group():
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_documents_get(ctx, id, extra_params):
-    """Get document by ID"""
+    """Get document by ID
+
+    Source: documented by pland"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/documents/" + id + "",
@@ -36,7 +38,9 @@ def _cmd_documents_get(ctx, id, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_documents_delete(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Delete document"""
+    """Delete document
+
+    Source: documented by pland"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='delete', path="/documents/" + id + "",
@@ -57,9 +61,11 @@ def _cmd_documents_delete(ctx, id, data, dry_run, assume_yes, confirm_token, ext
 def _cmd_documents_update(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
     """Update document
 
-    Body fields (--data JSON): fileName (string, required), accessGroup (string, required), _id (string), number (integer), companyId (string), status (StatusStruct), url (string), name (string), objectId (string), userId (string), jobId (string), customerId (string), absenceId (string), equipmentId (string), taskId (string), taskTemplateId (string), formId (string), uploadId (string), aiAnalysis (AiAnalysisStruct), analyzeDocument (boolean), emailMessageId (string), emailAttachmentId (string), tags (array), expiresAt (string)
+    Body fields (--data JSON): fileName (string, required), accessGroup (string, required), url (string), name (string), objectId (string), userId (string), jobId (string), customerId (string), absenceId (string), equipmentId (string), taskId (string), taskTemplateId (string), formId (string), uploadId (string), aiAnalysis (AiAnalysisStruct), analyzeDocument (boolean), emailMessageId (string), emailAttachmentId (string), tags (array), expiresAt (string)
 
-    Full schema: pland schema Document"""
+    Full schema: pland schema Document
+
+    Source: documented by pland"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='patch', path="/documents/" + id + "",
@@ -74,7 +80,9 @@ def _cmd_documents_update(ctx, id, data, dry_run, assume_yes, confirm_token, ext
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_documents_exists(ctx, id, extra_params):
-    """Check document existence"""
+    """Check document existence
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/documents/" + id + "/exists",
@@ -92,7 +100,9 @@ def _cmd_documents_exists(ctx, id, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_documents_get_for_entity(ctx, entity, id, includeObjectDocuments, includeAssignmentDocuments, extra_params):
-    """Get documents for an entity"""
+    """Get documents for an entity
+
+    Source: documented by pland"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/" + entity + "/" + id + "/documents",
@@ -108,7 +118,9 @@ def _cmd_documents_get_for_entity(ctx, entity, id, includeObjectDocuments, inclu
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_documents_list_by_ids(ctx, ids, fetch_all, extra_params):
-    """List documents by IDs"""
+    """List documents by IDs
+
+    Source: documented by pland"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/documents/",
@@ -126,7 +138,9 @@ def _cmd_documents_list_by_ids(ctx, ids, fetch_all, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_documents_create(ctx, file_, dry_run, extra_params):
-    """Upload document(s)"""
+    """Upload document(s)
+
+    Source: documented by pland"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/documents/",
@@ -148,7 +162,9 @@ def _cmd_documents_create_with_url(ctx, data, dry_run, extra_params):
 
     Body fields (--data JSON): url (string, required), fileName (string, required), accessGroup (string, required)
 
-    Full schema: pland describe documents create-with-url"""
+    Full schema: pland describe documents create-with-url
+
+    Source: documented by pland"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/documents/withUrl",
@@ -163,7 +179,9 @@ def _cmd_documents_create_with_url(ctx, data, dry_run, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_documents_get_tags(ctx, fetch_all, extra_params):
-    """Get document tags"""
+    """Get document tags
+
+    Source: documented by pland"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/documents/tags",
@@ -185,7 +203,9 @@ def _cmd_documents_copy_chat_attachment_to(ctx, data, dry_run, assume_yes, confi
 
     Body fields (--data JSON): chatAttachmentIndex (integer), chatMessageId (string), r (any)
 
-    Full schema: pland describe documents copy-chat-attachment-to"""
+    Full schema: pland describe documents copy-chat-attachment-to
+
+    Source: inferred from the pland dashboard, verified 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/documents/copy",
@@ -202,7 +222,9 @@ def _cmd_documents_copy_chat_attachment_to(ctx, data, dry_run, assume_yes, confi
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_documents_search(ctx, limit, term, fetch_all, extra_params):
-    """Search documents by text"""
+    """Search documents by text
+
+    Source: inferred from the pland dashboard, verified 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/documents/search",
@@ -221,7 +243,9 @@ def _cmd_documents_search(ctx, limit, term, fetch_all, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_documents_analyze(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Analyze a document automatically"""
+    """Analyze a document automatically
+
+    Source: inferred from the pland dashboard, verified 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/documents/" + id + "/analyze",

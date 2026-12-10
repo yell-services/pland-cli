@@ -28,7 +28,9 @@ def equipment_group():
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_equipment_list(ctx, limit, offset, sort, equipmentBySerialNumberOrName, objectIds, equipmentByCategory, tags, generalField, status, name, ids, fetch_all, extra_params):
-    """List equipment"""
+    """List equipment
+
+    Source: documented by pland"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/equipment/",
@@ -48,9 +50,11 @@ def _cmd_equipment_list(ctx, limit, offset, sort, equipmentBySerialNumberOrName,
 def _cmd_equipment_create(ctx, data, dry_run, extra_params):
     """Create equipment
 
-    Body fields (--data JSON): equipmentTypeId (string, required), objectId (string, required), _id (string), number (integer), companyId (string), status (StatusStruct), chatId (string), serialNumber (string), inventoryNumber (integer), lastMaintenanceDate (string), purchaseDate (string), tags (array), description (string), documentIds (array), chatName (string), qrCode (string)
+    Body fields (--data JSON): equipmentTypeId (string, required), objectId (string, required), chatId (string), serialNumber (string), inventoryNumber (integer), lastMaintenanceDate (string), purchaseDate (string), tags (array), description (string), documentIds (array), chatName (string), qrCode (string)
 
-    Full schema: pland schema Equipment"""
+    Full schema: pland schema Equipment
+
+    Source: documented by pland"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/equipment/",
@@ -65,7 +69,9 @@ def _cmd_equipment_create(ctx, data, dry_run, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_equipment_get(ctx, id, extra_params):
-    """Get equipment"""
+    """Get equipment
+
+    Source: documented by pland"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/equipment/" + id + "",
@@ -84,7 +90,9 @@ def _cmd_equipment_get(ctx, id, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_equipment_delete(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Delete equipment"""
+    """Delete equipment
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='delete', path="/equipment/" + id + "",
@@ -105,9 +113,11 @@ def _cmd_equipment_delete(ctx, id, data, dry_run, assume_yes, confirm_token, ext
 def _cmd_equipment_update(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
     """Update equipment
 
-    Body fields (--data JSON): equipmentTypeId (string, required), objectId (string, required), _id (string), number (integer), companyId (string), status (StatusStruct), chatId (string), serialNumber (string), inventoryNumber (integer), lastMaintenanceDate (string), purchaseDate (string), tags (array), description (string), documentIds (array), chatName (string), qrCode (string)
+    Body fields (--data JSON): equipmentTypeId (string, required), objectId (string, required), chatId (string), serialNumber (string), inventoryNumber (integer), lastMaintenanceDate (string), purchaseDate (string), tags (array), description (string), documentIds (array), chatName (string), qrCode (string)
 
-    Full schema: pland schema Equipment"""
+    Full schema: pland schema Equipment
+
+    Source: documented by pland"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='patch', path="/equipment/" + id + "",
@@ -123,7 +133,9 @@ def _cmd_equipment_update(ctx, id, data, dry_run, assume_yes, confirm_token, ext
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_equipment_get_distinct_values(ctx, fieldKey, fetch_all, extra_params):
-    """Get distinct values"""
+    """Get distinct values
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/equipment/distinctValues",
@@ -145,7 +157,9 @@ def _cmd_equipment_update_many(ctx, data, dry_run, assume_yes, confirm_token, ex
 
     Body fields (--data JSON): ids (array, required), data (Equipment, required)
 
-    Full schema: pland describe equipment update-many"""
+    Full schema: pland describe equipment update-many
+
+    Source: documented by pland"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='patch', path="/equipment/many",
@@ -164,7 +178,9 @@ def _cmd_equipment_update_many(ctx, data, dry_run, assume_yes, confirm_token, ex
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_equipment_get_or_create_chat(ctx, id, data, dry_run, extra_params):
-    """Get/create equipment chat"""
+    """Get/create equipment chat
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/equipment/" + id + "/chat",

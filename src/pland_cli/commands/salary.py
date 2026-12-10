@@ -34,7 +34,9 @@ def salary_group():
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_salary_list_salaries(ctx, limit, offset, sort, objectName, status, ids, user, from_, to, object, objectIds, objectsByName, fromWithIncludedTrackingDate, activityTypeId, jobIds, trackingJobDate, generalField, fetch_all, extra_params):
-    """List Salary"""
+    """List Salary
+
+    Source: documented by pland"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/salaries/",
@@ -49,7 +51,9 @@ def _cmd_salary_list_salaries(ctx, limit, offset, sort, objectName, status, ids,
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_salary_get(ctx, id, extra_params):
-    """Get salary by ID"""
+    """Get salary by ID
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/salaries/" + id + "",
@@ -68,7 +72,9 @@ def _cmd_salary_get(ctx, id, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_salary_delete(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Delete salary"""
+    """Delete salary
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='delete', path="/salaries/" + id + "",
@@ -89,9 +95,11 @@ def _cmd_salary_delete(ctx, id, data, dry_run, assume_yes, confirm_token, extra_
 def _cmd_salary_update(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
     """Update salary
 
-    Body fields (--data JSON): _id (string), number (integer), companyId (string), status (StatusStruct), chatId (string), userId (string), timeTrackingId (string), type (string), objectId (string), workingTime (integer), targetTime (integer), reason (string), approvedByUserId (string), updatedByUserId (string), from (string), to (string), break (integer), minBreakTime (integer), absenceId (string), jobId (string), trackingJobDate (string), ignoreDoubleSalaries (boolean), roundedUp (boolean), roundUpSeconds (integer), payType (string), … and 13 more
+    Body fields (--data JSON): chatId (string), userId (string), timeTrackingId (string), type (string), objectId (string), workingTime (integer), targetTime (integer), reason (string), approvedByUserId (string), updatedByUserId (string), from (string), to (string), break (integer), minBreakTime (integer), absenceId (string), jobId (string), trackingJobDate (string), ignoreDoubleSalaries (boolean), roundedUp (boolean), roundUpSeconds (integer), payType (string), nightWorkingTime (integer), sundayWorkingTime (integer), publicHolidayWorkingTime (integer), surcharges (array), … and 9 more
 
-    Full schema: pland schema Salary"""
+    Full schema: pland schema Salary
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='patch', path="/salaries/" + id + "",
@@ -110,7 +118,9 @@ def _cmd_salary_update(ctx, id, data, dry_run, assume_yes, confirm_token, extra_
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_salary_get_chat(ctx, id, data, dry_run, extra_params):
-    """Get or create salary chat"""
+    """Get or create salary chat
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/salaries/" + id + "/chat",
@@ -132,7 +142,9 @@ def _cmd_salary_release_using_time_tracking(ctx, data, dry_run, assume_yes, conf
 
     Body fields (--data JSON): timeStart (integer, required), timeEnd (integer, required), break (integer, required), timeTrackingId (string, required), drivingTime (integer, required), forceBreakTimeRemove (boolean), releaseReason (string)
 
-    Full schema: pland describe salary release-using-time-tracking"""
+    Full schema: pland describe salary release-using-time-tracking
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/salaries/releaseWithTimeTracking",
@@ -154,7 +166,9 @@ def _cmd_salary_release_using_job(ctx, data, dry_run, assume_yes, confirm_token,
 
     Body fields (--data JSON): timeStart (integer, required), timeEnd (integer, required), break (integer, required), jobId (string, required), trackingJobDate (integer, required), drivingTime (integer), releaseReason (string)
 
-    Full schema: pland describe salary release-using-job"""
+    Full schema: pland describe salary release-using-job
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/salaries/releaseWithJob",
@@ -176,7 +190,9 @@ def _cmd_salary_get_groups(ctx, data, dry_run, extra_params):
 
     Body fields (--data JSON): settings (object, required)
 
-    Full schema: pland describe salary get-groups"""
+    Full schema: pland describe salary get-groups
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/salaries/getSalaryGroups",
@@ -200,7 +216,9 @@ def _cmd_salary_get_overview_for_users(ctx, from_, to, data, dry_run, extra_para
 
     Body fields (--data JSON): limit (integer), offset (integer), filters (object)
 
-    Full schema: pland describe salary get-overview-for-users"""
+    Full schema: pland describe salary get-overview-for-users
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/salaries/overview/users",
@@ -224,7 +242,9 @@ def _cmd_salary_get_overview_for_objects(ctx, from_, to, data, dry_run, extra_pa
 
     Body fields (--data JSON): limit (integer), offset (integer), filters (object)
 
-    Full schema: pland describe salary get-overview-for-objects"""
+    Full schema: pland describe salary get-overview-for-objects
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/salaries/overview/objects",
@@ -241,7 +261,9 @@ def _cmd_salary_get_overview_for_objects(ctx, from_, to, data, dry_run, extra_pa
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_salary_get_user_absence_salaries(ctx, userid, from_, to, extra_params):
-    """Get user absence salaries"""
+    """Get user absence salaries
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/users/" + userid + "/absenceSalaries",
@@ -259,7 +281,9 @@ def _cmd_salary_get_user_absence_salaries(ctx, userid, from_, to, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_salary_get_user_salaries(ctx, userid, from_, to, includeForTrackingDate, extra_params):
-    """Get user salaries"""
+    """Get user salaries
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/users/" + userid + "/salaries",
@@ -283,7 +307,9 @@ def _cmd_salary_export_rows_in_background(ctx, from_, to, data, dry_run, extra_p
 
     Body fields (--data JSON): rowSettings (object, required), rowExportSettings (object, required), exportEmail (string, required)
 
-    Full schema: pland describe salary export-rows-in-background"""
+    Full schema: pland describe salary export-rows-in-background
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/salaries/exportSalaryRowsInBackground",
@@ -308,7 +334,9 @@ def _cmd_salary_export_rows(ctx, from_, to, data, output, dry_run, extra_params)
 
     Body fields (--data JSON): rowSettings (object, required), rowExportSettings (object, required)
 
-    Full schema: pland describe salary export-rows"""
+    Full schema: pland describe salary export-rows
+
+    Source: documented by pland"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/salaries/exportSalaryRows",
@@ -334,7 +362,9 @@ def _cmd_salary_export_for_objects(ctx, exportType, from_, to, data, output, dry
 
     Body fields (--data JSON): objectFilters (object), salariesFilters (object)
 
-    Full schema: pland describe salary export-for-objects"""
+    Full schema: pland describe salary export-for-objects
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/salaries/objectExport",
@@ -356,7 +386,9 @@ def _cmd_salary_release_all_times_in_time_frame(ctx, data, dry_run, assume_yes, 
 
     Body fields (--data JSON): from (integer, required), to (integer, required), limit (integer), offset (integer), filters (object), advancedFilters (object)
 
-    Full schema: pland describe salary release-all-times-in-time-frame"""
+    Full schema: pland describe salary release-all-times-in-time-frame
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/salaries/releaseInTimeFrame",
@@ -378,7 +410,9 @@ def _cmd_salary_release_job_occurrences(ctx, data, dry_run, assume_yes, confirm_
 
     Body fields (--data JSON): jobDates (array, required)
 
-    Full schema: pland describe salary release-job-occurrences"""
+    Full schema: pland describe salary release-job-occurrences
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/salaries/releaseJobOccurrences",
@@ -400,7 +434,9 @@ def _cmd_salary_assign_time_tracking_to(ctx, data, dry_run, assume_yes, confirm_
 
     Body fields (--data JSON): timeTrackingId (string)
 
-    Full schema: pland describe salary assign-time-tracking-to"""
+    Full schema: pland describe salary assign-time-tracking-to
+
+    Source: inferred from the pland dashboard, verified 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/salaries/assignTimeTracking",
@@ -421,7 +457,9 @@ def _cmd_salary_assign_time_tracking_to(ctx, data, dry_run, assume_yes, confirm_
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_salary_export_salaries_for_users(ctx, exportType, from_, to, data, dry_run, extra_params):
-    """Export the salary list of all employees"""
+    """Export the salary list of all employees
+
+    Source: inferred from the pland dashboard, verified 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/salaries/export",
@@ -443,7 +481,9 @@ def _cmd_salary_lock_many_salaries(ctx, data, dry_run, assume_yes, confirm_token
 
     Body fields (--data JSON): ids (array)
 
-    Full schema: pland describe salary lock-many-salaries"""
+    Full schema: pland describe salary lock-many-salaries
+
+    Source: inferred from the pland dashboard, verified 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/salaries/lockMany",

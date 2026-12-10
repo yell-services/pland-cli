@@ -18,7 +18,9 @@ def forms_group():
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_forms_list(ctx, generalFields, fetch_all, extra_params):
-    """List forms"""
+    """List forms
+
+    Source: inferred from the pland dashboard, verified 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/forms/",
@@ -36,7 +38,9 @@ def _cmd_forms_list(ctx, generalFields, fetch_all, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_forms_create_from_template(ctx, data, dry_run, extra_params):
-    """Create a form from a form template"""
+    """Create a form from a form template
+
+    Source: inferred from the pland dashboard, verified 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/forms/",
@@ -58,7 +62,9 @@ def _cmd_forms_delete_many(ctx, data, dry_run, assume_yes, confirm_token, extra_
 
     Body fields (--data JSON): ids (array)
 
-    Full schema: pland describe forms delete-many"""
+    Full schema: pland describe forms delete-many
+
+    Source: inferred from the pland dashboard, verified 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/forms/delete",
@@ -74,7 +80,9 @@ def _cmd_forms_delete_many(ctx, data, dry_run, assume_yes, confirm_token, extra_
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_forms_list_templates(ctx, generalFields, fetch_all, extra_params):
-    """List form templates"""
+    """List form templates
+
+    Source: inferred from the pland dashboard, verified 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/forms/templates/",
@@ -92,7 +100,9 @@ def _cmd_forms_list_templates(ctx, generalFields, fetch_all, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_forms_create_template(ctx, data, dry_run, extra_params):
-    """Create a form template"""
+    """Create a form template
+
+    Source: inferred from the pland dashboard, verified 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/forms/templates/",
@@ -114,7 +124,9 @@ def _cmd_forms_delete_many_templates(ctx, data, dry_run, assume_yes, confirm_tok
 
     Body fields (--data JSON): ids (array)
 
-    Full schema: pland describe forms delete-many-templates"""
+    Full schema: pland describe forms delete-many-templates
+
+    Source: inferred from the pland dashboard, verified 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/forms/templates/delete",
@@ -129,7 +141,9 @@ def _cmd_forms_delete_many_templates(ctx, data, dry_run, assume_yes, confirm_tok
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_forms_list_system_templates(ctx, fetch_all, extra_params):
-    """List pland's ready-made form templates"""
+    """List pland's ready-made form templates
+
+    Source: inferred from the pland dashboard, verified 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/forms/templates/system",
@@ -148,7 +162,9 @@ def _cmd_forms_list_system_templates(ctx, fetch_all, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_forms_copy_system_template(ctx, key, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Copy a ready-made form template"""
+    """Copy a ready-made form template
+
+    Source: inferred from the pland dashboard, verified 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/forms/templates/system/" + key + "/copy",
@@ -163,7 +179,9 @@ def _cmd_forms_copy_system_template(ctx, key, data, dry_run, assume_yes, confirm
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_forms_get_template(ctx, id, extra_params):
-    """Get a form template"""
+    """Get a form template
+
+    Source: inferred from the pland dashboard, verified 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/forms/templates/" + id + "",
@@ -182,7 +200,9 @@ def _cmd_forms_get_template(ctx, id, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_forms_update_template(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Update a form template"""
+    """Update a form template
+
+    Source: inferred from the pland dashboard, verified 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='patch', path="/forms/templates/" + id + "",
@@ -201,7 +221,9 @@ def _cmd_forms_update_template(ctx, id, data, dry_run, assume_yes, confirm_token
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_forms_delete_template(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Delete a form template"""
+    """Delete a form template
+
+    Source: inferred from the pland dashboard, verified 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='delete', path="/forms/templates/" + id + "",
@@ -220,7 +242,9 @@ def _cmd_forms_delete_template(ctx, id, data, dry_run, assume_yes, confirm_token
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_forms_duplicate_template(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Duplicate a form template"""
+    """Duplicate a form template
+
+    Source: inferred from the pland dashboard, verified 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/forms/templates/" + id + "/duplicate",
@@ -239,7 +263,9 @@ def _cmd_forms_duplicate_template(ctx, id, data, dry_run, assume_yes, confirm_to
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_forms_generate_from_template(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Generate forms from a form template"""
+    """Generate forms from a form template
+
+    Source: inferred from the pland dashboard, verified 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/forms/templates/" + id + "/generate",
@@ -255,7 +281,9 @@ def _cmd_forms_generate_from_template(ctx, id, data, dry_run, assume_yes, confir
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_forms_get_template_legacy_pdf_blocks(ctx, id, forceLossy, extra_params):
-    """Convert a legacy PDF layout of a form template"""
+    """Convert a legacy PDF layout of a form template
+
+    Source: inferred from the pland dashboard, verified 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/forms/templates/" + id + "/pdfBlocks/legacy",
@@ -270,7 +298,9 @@ def _cmd_forms_get_template_legacy_pdf_blocks(ctx, id, forceLossy, extra_params)
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_forms_get(ctx, id, extra_params):
-    """Get a form"""
+    """Get a form
+
+    Source: inferred from the pland dashboard, verified 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/forms/" + id + "",
@@ -289,7 +319,9 @@ def _cmd_forms_get(ctx, id, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_forms_update(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Update a form"""
+    """Update a form
+
+    Source: inferred from the pland dashboard, verified 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='patch', path="/forms/" + id + "",
@@ -308,7 +340,9 @@ def _cmd_forms_update(ctx, id, data, dry_run, assume_yes, confirm_token, extra_p
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_forms_delete(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Delete a form"""
+    """Delete a form
+
+    Source: inferred from the pland dashboard, verified 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='delete', path="/forms/" + id + "",
@@ -331,7 +365,9 @@ def _cmd_forms_save_answers(ctx, id, data, dry_run, assume_yes, confirm_token, e
 
     Body fields (--data JSON): addresses (any), answers (any), autoComplete (boolean), draft (boolean), fillerSignatures (any), signerDirectives (any)
 
-    Full schema: pland describe forms save-answers"""
+    Full schema: pland describe forms save-answers
+
+    Source: inferred from the pland dashboard, verified 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/forms/" + id + "/answers",
@@ -346,7 +382,9 @@ def _cmd_forms_save_answers(ctx, id, data, dry_run, assume_yes, confirm_token, e
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_forms_get_fill_link(ctx, id, extra_params):
-    """Get the link for filling a form"""
+    """Get the link for filling a form
+
+    Source: inferred from the pland dashboard, verified 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/forms/" + id + "/fillLink",
@@ -365,7 +403,9 @@ def _cmd_forms_get_fill_link(ctx, id, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_forms_generate_pdf(ctx, id, data, dry_run, extra_params):
-    """Generate the PDF of a form"""
+    """Generate the PDF of a form
+
+    Source: inferred from the pland dashboard, verified 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/forms/" + id + "/pdf",
@@ -388,7 +428,9 @@ def _cmd_forms_send_pdf_by_email(ctx, id, data, dry_run, assume_yes, confirm_tok
 
     Body fields (--data JSON): email (string)
 
-    Full schema: pland describe forms send-pdf-by-email"""
+    Full schema: pland describe forms send-pdf-by-email
+
+    Source: inferred from the pland dashboard, verified 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/forms/" + id + "/pdf/email",
@@ -411,7 +453,9 @@ def _cmd_forms_apply_prefill_deviation(ctx, id, data, dry_run, assume_yes, confi
 
     Body fields (--data JSON): fieldKey (string)
 
-    Full schema: pland describe forms apply-prefill-deviation"""
+    Full schema: pland describe forms apply-prefill-deviation
+
+    Source: inferred from the pland dashboard, verified 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/forms/" + id + "/prefillDeviations/apply",
@@ -430,7 +474,9 @@ def _cmd_forms_apply_prefill_deviation(ctx, id, data, dry_run, assume_yes, confi
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_forms_revoke_share_link(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Revoke the share link of a form"""
+    """Revoke the share link of a form
+
+    Source: inferred from the pland dashboard, verified 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='delete', path="/forms/" + id + "/share",
@@ -453,7 +499,9 @@ def _cmd_forms_send_share_link_by_email(ctx, id, data, dry_run, assume_yes, conf
 
     Body fields (--data JSON): email (string)
 
-    Full schema: pland describe forms send-share-link-by-email"""
+    Full schema: pland describe forms send-share-link-by-email
+
+    Source: inferred from the pland dashboard, verified 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/forms/" + id + "/share/email",
@@ -476,7 +524,9 @@ def _cmd_forms_change_signature_address(ctx, id, data, dry_run, assume_yes, conf
 
     Body fields (--data JSON): email (string), signerId (string)
 
-    Full schema: pland describe forms change-signature-address"""
+    Full schema: pland describe forms change-signature-address
+
+    Source: inferred from the pland dashboard, verified 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/forms/" + id + "/signature/address",
@@ -492,7 +542,9 @@ def _cmd_forms_change_signature_address(ctx, id, data, dry_run, assume_yes, conf
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_forms_get_signature_link(ctx, id, signerId, extra_params):
-    """Get the signature link of a form signer"""
+    """Get the signature link of a form signer
+
+    Source: inferred from the pland dashboard, verified 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/forms/" + id + "/signature/link",
@@ -515,7 +567,9 @@ def _cmd_forms_resend_signature(ctx, id, data, dry_run, assume_yes, confirm_toke
 
     Body fields (--data JSON): channel (string), phone (string), signerId (string)
 
-    Full schema: pland describe forms resend-signature"""
+    Full schema: pland describe forms resend-signature
+
+    Source: inferred from the pland dashboard, verified 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/forms/" + id + "/signature/resend",
@@ -534,7 +588,9 @@ def _cmd_forms_resend_signature(ctx, id, data, dry_run, assume_yes, confirm_toke
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_forms_revoke_signature(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Revoke a signature request"""
+    """Revoke a signature request
+
+    Source: inferred from the pland dashboard, verified 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/forms/" + id + "/signature/revoke",
@@ -557,7 +613,9 @@ def _cmd_forms_sign_in_person(ctx, id, data, dry_run, assume_yes, confirm_token,
 
     Body fields (--data JSON): ack (boolean), documentId (string), name (string), signerId (string)
 
-    Full schema: pland describe forms sign-in-person"""
+    Full schema: pland describe forms sign-in-person
+
+    Source: inferred from the pland dashboard, verified 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/forms/" + id + "/signature/sign-in-person",
@@ -577,7 +635,9 @@ def _cmd_forms_sign_in_person(ctx, id, data, dry_run, assume_yes, confirm_token,
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_forms_update_signer(ctx, id, signerid, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Update a form signer"""
+    """Update a form signer
+
+    Source: inferred from the pland dashboard, verified 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='patch', path="/forms/" + id + "/signers/" + signerid + "",
@@ -600,7 +660,9 @@ def _cmd_forms_update_status(ctx, id, data, dry_run, assume_yes, confirm_token, 
 
     Body fields (--data JSON): force (boolean), status (string)
 
-    Full schema: pland describe forms update-status"""
+    Full schema: pland describe forms update-status
+
+    Source: inferred from the pland dashboard, verified 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/forms/" + id + "/status",
@@ -619,7 +681,9 @@ def _cmd_forms_update_status(ctx, id, data, dry_run, assume_yes, confirm_token, 
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_forms_unprocess(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Reopen a processed form"""
+    """Reopen a processed form
+
+    Source: inferred from the pland dashboard, verified 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/forms/" + id + "/unprocess",

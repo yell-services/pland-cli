@@ -19,7 +19,9 @@ def customer_objects_group():
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_customer_objects_list_by(ctx, customerid, limit, offset, extra_params):
-    """List objects by customer"""
+    """List objects by customer
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/customers/" + customerid + "/objects",
@@ -35,7 +37,9 @@ def _cmd_customer_objects_list_by(ctx, customerid, limit, offset, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_customer_objects_list_by_location(ctx, lat, long, extra_params):
-    """List customer objects by location"""
+    """List customer objects by location
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/objects/location/" + lat + "/" + long + "",
@@ -64,7 +68,9 @@ def _cmd_customer_objects_list_by_location(ctx, lat, long, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_customer_objects_list(ctx, limit, offset, sort, active, customerId, objectManagers, contactIds, nameAndAddress, name, tags, status, ids, customerIds, generalField, fetch_all, extra_params):
-    """List customer objects"""
+    """List customer objects
+
+    Source: documented by pland"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/objects/",
@@ -86,7 +92,9 @@ def _cmd_customer_objects_create(ctx, data, dry_run, extra_params):
 
     Body fields (--data JSON): address (object, required), customerId (string), number (integer), name (string), objectManagerId (string), contact (object), description (string), securityCode (string), key (string), tags (array)
 
-    Full schema: pland describe customer-objects create"""
+    Full schema: pland describe customer-objects create
+
+    Source: documented by pland"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/objects/",
@@ -102,7 +110,9 @@ def _cmd_customer_objects_create(ctx, data, dry_run, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_customer_objects_list_material(ctx, objectid, allWhenEmpty, extra_params):
-    """List object material"""
+    """List object material
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/objects/" + objectid + "/material",
@@ -125,7 +135,9 @@ def _cmd_customer_objects_add_material(ctx, objectid, data, dry_run, extra_param
 
     Body fields (--data JSON): material (array, required)
 
-    Full schema: pland describe customer-objects add-material"""
+    Full schema: pland describe customer-objects add-material
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/objects/" + objectid + "/material",
@@ -141,7 +153,9 @@ def _cmd_customer_objects_add_material(ctx, objectid, data, dry_run, extra_param
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_customer_objects_list_active_users_on(ctx, objectid, showAll, extra_params):
-    """List active users on object"""
+    """List active users on object
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/objects/" + objectid + "/activeUsers",
@@ -162,7 +176,9 @@ def _cmd_customer_objects_list_active_users_on(ctx, objectid, showAll, extra_par
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_customer_objects_remove_material(ctx, objectid, type, closetid, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Remove material from object"""
+    """Remove material from object
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='delete', path="/objects/" + objectid + "/material/" + type + "/" + closetid + "",
@@ -183,7 +199,9 @@ def _cmd_customer_objects_remove_material(ctx, objectid, type, closetid, data, d
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_customer_objects_change_material_budget(ctx, objectid, articleid, budget, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Change material budget"""
+    """Change material budget
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='patch', path="/objects/" + objectid + "/material/" + articleid + "/" + budget + "",
@@ -206,7 +224,9 @@ def _cmd_customer_objects_set_location(ctx, objectid, data, dry_run, extra_param
 
     Body fields (--data JSON): latitude (number, required), longitude (number, required)
 
-    Full schema: pland describe customer-objects set-location"""
+    Full schema: pland describe customer-objects set-location
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/objects/" + objectid + "/location",
@@ -221,7 +241,9 @@ def _cmd_customer_objects_set_location(ctx, objectid, data, dry_run, extra_param
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_customer_objects_get_assigned_managers(ctx, fetch_all, extra_params):
-    """Get assigned object managers"""
+    """Get assigned object managers
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/objects/assignedObjectManagers",
@@ -236,7 +258,9 @@ def _cmd_customer_objects_get_assigned_managers(ctx, fetch_all, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_customer_objects_get_by_number(ctx, objectnumber, extra_params):
-    """Get customer object by number"""
+    """Get customer object by number
+
+    Source: documented by pland"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/objects/" + objectnumber + "/byNumber",
@@ -259,7 +283,9 @@ def _cmd_customer_objects_set_end_date_for_and_assignments(ctx, objectid, data, 
 
     Body fields (--data JSON): endDate (string, required)
 
-    Full schema: pland describe customer-objects set-end-date-for-and-assignments"""
+    Full schema: pland describe customer-objects set-end-date-for-and-assignments
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/objects/" + objectid + "/setEndDateForObjectAndAllAssignmentsOnObject",
@@ -275,7 +301,9 @@ def _cmd_customer_objects_set_end_date_for_and_assignments(ctx, objectid, data, 
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_customer_objects_get_available_tags(ctx, name, fetch_all, extra_params):
-    """Get available object tags"""
+    """Get available object tags
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/objects/tags",
@@ -290,7 +318,9 @@ def _cmd_customer_objects_get_available_tags(ctx, name, fetch_all, extra_params)
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_customer_objects_get_basic_assignments_of(ctx, id, extra_params):
-    """Get object assignments for time tracking"""
+    """Get object assignments for time tracking
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/objects/" + id + "/assignmentInfo",
@@ -305,7 +335,9 @@ def _cmd_customer_objects_get_basic_assignments_of(ctx, id, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_customer_objects_get(ctx, id, extra_params):
-    """Get customer object by ID"""
+    """Get customer object by ID
+
+    Source: documented by pland"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/objects/" + id + "",
@@ -324,7 +356,9 @@ def _cmd_customer_objects_get(ctx, id, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_customer_objects_delete(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Delete customer object"""
+    """Delete customer object
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='delete', path="/objects/" + id + "",
@@ -345,9 +379,11 @@ def _cmd_customer_objects_delete(ctx, id, data, dry_run, assume_yes, confirm_tok
 def _cmd_customer_objects_update(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
     """Update customer object
 
-    Body fields (--data JSON): number (integer, required), customerId (string, required), address (object, required), _id (string), companyId (string), status (StatusStruct), chatId (string), name (string), contact (object), contract (ContractPeriodStruct), objectManagerId (string), material (array), location (object), rating (number), description (string), securityCode (any), key (any), orderDescription (string), contactName (string), serviceRecipient (string), tags (array)
+    Body fields (--data JSON): customerId (string, required), address (object, required), number (any, required), chatId (string), name (string), contact (object), contract (ContractPeriodStruct), objectManagerId (string), material (array), location (object), rating (number), description (string), securityCode (any), key (any), orderDescription (string), contactName (string), serviceRecipient (string), tags (array)
 
-    Full schema: pland schema CustomerObject"""
+    Full schema: pland schema CustomerObject
+
+    Source: documented by pland"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='patch', path="/objects/" + id + "",
@@ -372,7 +408,9 @@ def _cmd_customer_objects_update(ctx, id, data, dry_run, assume_yes, confirm_tok
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_customer_objects_count(ctx, customerId, objectManagers, contactIds, nameAndAddress, name, tags, status, ids, customerIds, generalField, fetch_all, extra_params):
-    """Count customer objects"""
+    """Count customer objects
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/objects/count",
@@ -387,7 +425,9 @@ def _cmd_customer_objects_count(ctx, customerId, objectManagers, contactIds, nam
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_customer_objects_get_last_number(ctx, fetch_all, extra_params):
-    """Get last object number"""
+    """Get last object number
+
+    Source: documented by pland"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/objects/lastNumber",
@@ -410,7 +450,9 @@ def _cmd_customer_objects_remove_article_from_all(ctx, id, data, dry_run, assume
 
     Body fields (--data JSON): objectIds (array)
 
-    Full schema: pland describe customer-objects remove-article-from-all"""
+    Full schema: pland describe customer-objects remove-article-from-all
+
+    Source: inferred from the pland dashboard, verified 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/objects/removeArticleFromAll/" + id + "",
@@ -429,7 +471,9 @@ def _cmd_customer_objects_remove_article_from_all(ctx, id, data, dry_run, assume
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_customer_objects_ensure_location(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Geocode a customer object if needed"""
+    """Geocode a customer object if needed
+
+    Source: inferred from the pland dashboard, verified 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/objects/" + id + "/ensure-location",
@@ -445,7 +489,9 @@ def _cmd_customer_objects_ensure_location(ctx, id, data, dry_run, assume_yes, co
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_customer_objects_get_distinct_values(ctx, fieldKey, fetch_all, extra_params):
-    """Distinct values for a customer object field"""
+    """Distinct values for a customer object field
+
+    Source: inferred from the pland dashboard, verified 2026-08-09"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/objects/distinctValues",

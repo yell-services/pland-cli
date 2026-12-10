@@ -17,7 +17,9 @@ def chat_legacy_group():
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_chat_legacy_get_user_token(ctx, fetch_all, extra_params):
-    """Get chat user token"""
+    """Get chat user token
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/chat/token",
@@ -39,7 +41,9 @@ def _cmd_chat_legacy_create_channel(ctx, data, dry_run, extra_params):
 
     Body fields (--data JSON): members (array, required), data (object, required)
 
-    Full schema: pland describe chat-legacy create-channel"""
+    Full schema: pland describe chat-legacy create-channel
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/chat/createChannel",
@@ -62,7 +66,9 @@ def _cmd_chat_legacy_update_channel(ctx, id, data, dry_run, assume_yes, confirm_
 
     Body fields (--data JSON): updateData (object, required)
 
-    Full schema: pland describe chat-legacy update-channel"""
+    Full schema: pland describe chat-legacy update-channel
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/chat/" + id + "",
@@ -85,7 +91,9 @@ def _cmd_chat_legacy_add_channel_members(ctx, id, data, dry_run, extra_params):
 
     Body fields (--data JSON): members (array, required)
 
-    Full schema: pland describe chat-legacy add-channel-members"""
+    Full schema: pland describe chat-legacy add-channel-members
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/chat/" + id + "/members",
@@ -108,7 +116,9 @@ def _cmd_chat_legacy_remove_channel_members(ctx, id, data, dry_run, extra_params
 
     Body fields (--data JSON): members (array, required)
 
-    Full schema: pland describe chat-legacy remove-channel-members"""
+    Full schema: pland describe chat-legacy remove-channel-members
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/chat/" + id + "/removeMembers",
@@ -130,7 +140,9 @@ def _cmd_chat_legacy_send_invite_sms(ctx, data, dry_run, assume_yes, confirm_tok
 
     Body fields (--data JSON): userId (string, required)
 
-    Full schema: pland describe chat-legacy send-invite-sms"""
+    Full schema: pland describe chat-legacy send-invite-sms
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/chat/sendSMS",

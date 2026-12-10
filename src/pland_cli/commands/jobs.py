@@ -35,7 +35,9 @@ def jobs_group():
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_jobs_list(ctx, limit, offset, sort, status, ids, jobTemplateId, originalId, absenceId, notAccepted, objectId, objectIds, teamId, userIds, activityTypeId, currentlyWorking, liveJobs, assignmentIds, tags, fetch_all, extra_params):
-    """List all jobs"""
+    """List all jobs
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/jobs/",
@@ -50,7 +52,9 @@ def _cmd_jobs_list(ctx, limit, offset, sort, status, ids, jobTemplateId, origina
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_jobs_list_by_assignment(ctx, id, extra_params):
-    """List jobs by assignment"""
+    """List jobs by assignment
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/assignments/" + id + "/jobs",
@@ -65,7 +69,9 @@ def _cmd_jobs_list_by_assignment(ctx, id, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_jobs_list_for_user(ctx, userid, extra_params):
-    """List jobs for user"""
+    """List jobs for user
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/users/" + userid + "/jobs",
@@ -87,7 +93,9 @@ def _cmd_jobs_check_user_capacity(ctx, data, dry_run, extra_params):
 
     Body fields (--data JSON): userIds (array, required), job (Job, required)
 
-    Full schema: pland describe jobs check-user-capacity"""
+    Full schema: pland describe jobs check-user-capacity
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/jobs/checkCapacity",
@@ -102,7 +110,9 @@ def _cmd_jobs_check_user_capacity(ctx, data, dry_run, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_jobs_list_for_object(ctx, objectid, extra_params):
-    """List jobs for object"""
+    """List jobs for object
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/objects/" + objectid + "/jobs",
@@ -122,9 +132,11 @@ def _cmd_jobs_list_for_object(ctx, objectid, extra_params):
 def _cmd_jobs_create(ctx, data, dry_run, extra_params):
     """Create a job
 
-    Body fields (--data JSON): _id (string), number (integer), companyId (string), status (StatusStruct), chatId (string), assignmentId (any), targetTime (number), from (any), to (any), userId (string), wrapperId (string), absenceId (string), iCalendar (ICalendarStruct), assignment (Assignment), masterJobId (any), timeTrackings (array), salaries (array), splitId (any), acceptedStatus (string), jobComment (string), teamId (any), activityType (ActivityType), exceptionJobId (any), title (string), requiredDrivingTime (integer), … and 5 more
+    Body fields (--data JSON): chatId (string), assignmentId (any), targetTime (number), from (any), to (any), userId (string), wrapperId (string), absenceId (string), iCalendar (ICalendarStruct), assignment (Assignment), masterJobId (any), timeTrackings (array), salaries (array), splitId (any), acceptedStatus (string), jobComment (string), teamId (any), activityType (ActivityType), exceptionJobId (any), title (string), requiredDrivingTime (integer), requiredBreakTime (integer), started (array), absences (array), documentIds (array), … and 1 more
 
-    Full schema: pland schema Job"""
+    Full schema: pland schema Job
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/jobs/v2",
@@ -139,7 +151,9 @@ def _cmd_jobs_create(ctx, data, dry_run, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_jobs_view(ctx, id, extra_params):
-    """Get job by ID"""
+    """Get job by ID
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/jobs/" + id + "",
@@ -161,7 +175,9 @@ def _cmd_jobs_view(ctx, id, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_jobs_delete(ctx, id, splitDate, type, teamId, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Delete a job"""
+    """Delete a job
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='delete', path="/jobs/" + id + "",
@@ -182,9 +198,11 @@ def _cmd_jobs_delete(ctx, id, splitDate, type, teamId, data, dry_run, assume_yes
 def _cmd_jobs_patch_old(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
     """Update a job (legacy)
 
-    Body fields (--data JSON): _id (string), number (integer), companyId (string), status (StatusStruct), chatId (string), assignmentId (any), targetTime (number), from (any), to (any), userId (string), wrapperId (string), absenceId (string), iCalendar (ICalendarStruct), assignment (Assignment), masterJobId (any), timeTrackings (array), salaries (array), splitId (any), acceptedStatus (string), jobComment (string), teamId (any), activityType (ActivityType), exceptionJobId (any), title (string), requiredDrivingTime (integer), … and 5 more
+    Body fields (--data JSON): chatId (string), assignmentId (any), targetTime (number), from (any), to (any), userId (string), wrapperId (string), absenceId (string), iCalendar (ICalendarStruct), assignment (Assignment), masterJobId (any), timeTrackings (array), salaries (array), splitId (any), acceptedStatus (string), jobComment (string), teamId (any), activityType (ActivityType), exceptionJobId (any), title (string), requiredDrivingTime (integer), requiredBreakTime (integer), started (array), absences (array), documentIds (array), … and 1 more
 
-    Full schema: pland schema Job"""
+    Full schema: pland schema Job
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='patch', path="/jobs/" + id + "",
@@ -208,7 +226,9 @@ def _cmd_jobs_patch(ctx, id, updateTeam, data, dry_run, assume_yes, confirm_toke
 
     Body fields (--data JSON): job (any, required), userIds (array), type (string), splitDate (integer), exDate (integer), changedFrom (integer), changedTo (integer), unset (array)
 
-    Full schema: pland describe jobs patch"""
+    Full schema: pland describe jobs patch
+
+    Source: documented by pland"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='patch', path="/jobs/" + id + "/v2",
@@ -230,7 +250,9 @@ def _cmd_jobs_load_resources_and_calendar_data(ctx, data, dry_run, extra_params)
 
     Body fields (--data JSON): resourceType (string, required), resourceFilter (object, required), from (string, required), to (string, required), jobFilter (object, required), additionalJobLoadingResourceIds (array), loadUnassignedJobs (boolean)
 
-    Full schema: pland describe jobs load-resources-and-calendar-data"""
+    Full schema: pland describe jobs load-resources-and-calendar-data
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/jobs/loadResourcesAndCalendarData",
@@ -252,7 +274,9 @@ def _cmd_jobs_load_calendar_data(ctx, data, dry_run, extra_params):
 
     Body fields (--data JSON): from (string, required), to (string, required), jobFilters (object), absenceFilters (object), includeUsersInResponse (boolean)
 
-    Full schema: pland describe jobs load-calendar-data"""
+    Full schema: pland describe jobs load-calendar-data
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/jobs/loadCalendarData",
@@ -274,7 +298,9 @@ def _cmd_jobs_in_time_frame(ctx, data, dry_run, extra_params):
 
     Body fields (--data JSON): from (string, required), to (string, required), includeUsersInResponse (boolean), filters (array)
 
-    Full schema: pland describe jobs in-time-frame"""
+    Full schema: pland describe jobs in-time-frame
+
+    Source: documented by pland"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/jobs/jobsInTimeFrame",
@@ -294,7 +320,9 @@ def _cmd_jobs_in_time_frame(ctx, data, dry_run, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_jobs_change_accepted_status(ctx, id, type, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Change job accepted status"""
+    """Change job accepted status
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='patch', path="/jobs/" + id + "/status/" + type + "",
@@ -313,7 +341,9 @@ def _cmd_jobs_change_accepted_status(ctx, id, type, data, dry_run, assume_yes, c
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_jobs_mark_as_started(ctx, id, data, dry_run, extra_params):
-    """Mark job as started"""
+    """Mark job as started
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/jobs/" + id + "/started",
@@ -330,7 +360,9 @@ def _cmd_jobs_mark_as_started(ctx, id, data, dry_run, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_jobs_get_open(ctx, from_, to, fetch_all, extra_params):
-    """Get open jobs"""
+    """Get open jobs
+
+    Source: documented by pland"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/jobs/notAssigned",
@@ -346,7 +378,9 @@ def _cmd_jobs_get_open(ctx, from_, to, fetch_all, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_jobs_get_status_list_for(ctx, id, trackingJobDate, extra_params):
-    """Get job status list"""
+    """Get job status list
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/jobs/" + id + "/statusList",
@@ -363,7 +397,9 @@ def _cmd_jobs_get_status_list_for(ctx, id, trackingJobDate, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_jobs_get_status_list_for_object(ctx, objectid, from_, to, extra_params):
-    """Get job status list for object"""
+    """Get job status list for object
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/objects/" + objectid + "/statusList",
@@ -385,7 +421,9 @@ def _cmd_jobs_calculate_target_times_and_allowed_times_for_user_ids(ctx, data, d
 
     Body fields (--data JSON): userIds (array, required), date (string, required)
 
-    Full schema: pland describe jobs calculate-target-times-and-allowed-times-for-user-ids"""
+    Full schema: pland describe jobs calculate-target-times-and-allowed-times-for-user-ids
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/jobs/userCapacities",
@@ -401,7 +439,9 @@ def _cmd_jobs_calculate_target_times_and_allowed_times_for_user_ids(ctx, data, d
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_jobs_get_time_tracking_for(ctx, id, date, extra_params):
-    """Get time tracking entries for a job"""
+    """Get time tracking entries for a job
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/jobs/" + id + "/timeTrackings",
@@ -423,7 +463,9 @@ def _cmd_jobs_get_contract_time(ctx, data, dry_run, assume_yes, confirm_token, e
 
     Body fields (--data JSON): timeFrame (any), userIds (array)
 
-    Full schema: pland describe jobs get-contract-time"""
+    Full schema: pland describe jobs get-contract-time
+
+    Source: inferred from the pland dashboard, verified 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/jobs/contractTime",
@@ -438,7 +480,9 @@ def _cmd_jobs_get_contract_time(ctx, data, dry_run, assume_yes, confirm_token, e
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_jobs_get_notification_mute(ctx, fetch_all, extra_params):
-    """Check whether job notifications are paused"""
+    """Check whether job notifications are paused
+
+    Source: inferred from the pland dashboard, verified 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/jobs/notification-mute",
@@ -460,7 +504,9 @@ def _cmd_jobs_set_notification_mute(ctx, data, dry_run, extra_params):
 
     Body fields (--data JSON): muted (boolean)
 
-    Full schema: pland describe jobs set-notification-mute"""
+    Full schema: pland describe jobs set-notification-mute
+
+    Source: inferred from the pland dashboard, verified 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='put', path="/jobs/notification-mute",
@@ -477,7 +523,9 @@ def _cmd_jobs_set_notification_mute(ctx, data, dry_run, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_jobs_get_overview(ctx, date, generalFields, fetch_all, extra_params):
-    """Get the job overview of a day"""
+    """Get the job overview of a day
+
+    Source: inferred from the pland dashboard, verified 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/jobs/overview",

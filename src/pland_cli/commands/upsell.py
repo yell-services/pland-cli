@@ -20,7 +20,9 @@ def upsell_group():
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_upsell_request_faktura_from_admins(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Ask the admins to book pland's invoicing module"""
+    """Ask the admins to book pland's invoicing module
+
+    Source: inferred from the pland dashboard, verified 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/upsell/faktura/admin-request",
@@ -42,7 +44,9 @@ def _cmd_upsell_track_interest(ctx, data, dry_run, assume_yes, confirm_token, ex
 
     Body fields (--data JSON): action (string), source (string)
 
-    Full schema: pland describe upsell track-interest"""
+    Full schema: pland describe upsell track-interest
+
+    Source: inferred from the pland dashboard, verified 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/upsell/interest",

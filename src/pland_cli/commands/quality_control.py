@@ -26,7 +26,9 @@ def quality_control_group():
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_quality_control_list(ctx, limit, offset, sort, status, ids, name, objectId, userId, objectManagers, fetch_all, extra_params):
-    """List quality control entries"""
+    """List quality control entries
+
+    Source: documented by pland"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/qualityControl/",
@@ -46,9 +48,11 @@ def _cmd_quality_control_list(ctx, limit, offset, sort, status, ids, name, objec
 def _cmd_quality_control_create(ctx, data, dry_run, extra_params):
     """Create quality control entry
 
-    Body fields (--data JSON): rating (number, required), objectId (string, required), _id (string), number (integer), companyId (string), status (StatusStruct), comment (string), objectManagerId (string), verified (boolean), images (array)
+    Body fields (--data JSON): rating (number, required), objectId (string, required), comment (string), objectManagerId (string), verified (boolean), images (array), status (StatusStruct)
 
-    Full schema: pland schema QualityControl"""
+    Full schema: pland schema QualityControl
+
+    Source: documented by pland"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/qualityControl/",
@@ -63,7 +67,9 @@ def _cmd_quality_control_create(ctx, data, dry_run, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_quality_control_get(ctx, id, extra_params):
-    """Get quality control entry"""
+    """Get quality control entry
+
+    Source: documented by pland"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/qualityControl/" + id + "",
@@ -82,7 +88,9 @@ def _cmd_quality_control_get(ctx, id, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_quality_control_delete(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Delete a quality control"""
+    """Delete a quality control
+
+    Source: inferred from the pland dashboard, verified 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='delete', path="/qualityControl/" + id + "",

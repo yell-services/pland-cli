@@ -38,7 +38,9 @@ def tasks_group():
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_tasks_list(ctx, limit, offset, sort, customer, userIds, taskByTitleIdentifier, taskAssignee, relatedContacts, relatedUsers, relatedObjects, relatedCustomers, relatedAssignments, relatedInvoices, relatedEquipments, taskStatus, priority, callId, taskTabs, taskType, taskFromRecurringTemplate, status, fetch_all, extra_params):
-    """List tasks"""
+    """List tasks
+
+    Source: documented by pland"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/tasks/",
@@ -60,7 +62,9 @@ def _cmd_tasks_create(ctx, data, dry_run, extra_params):
 
     Body fields (--data JSON): title (string), description (string), priority (any), contactPerson (string), email (string), telephone (string), dueDate (string), taskTypeId (string), assigneeId (string), userIds (array), objectIds (array), customerIds (array), contactIds (array), assignmentIds (array), invoiceIds (array), offerIds (array), equipmentIds (array)
 
-    Full schema: pland schema TaskCreateDto"""
+    Full schema: pland schema TaskCreateDto
+
+    Source: documented by pland"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/tasks/",
@@ -75,7 +79,9 @@ def _cmd_tasks_create(ctx, data, dry_run, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_tasks_get(ctx, id, extra_params):
-    """Get task"""
+    """Get task
+
+    Source: documented by pland"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/tasks/" + id + "",
@@ -96,9 +102,11 @@ def _cmd_tasks_get(ctx, id, extra_params):
 def _cmd_tasks_update(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
     """Update task
 
-    Body fields (--data JSON): status (StatusStruct, required), title (string, required), identifierNumber (integer, required), _id (string), number (integer), companyId (string), chatId (string), taskStatus (any), taskType (any), taskTypeId (any), taskTemplate (TaskTemplateDto), description (string), contactPerson (string), email (string), telephone (string), assignee (RelatedEntity), dueDate (any), firstStartedAt (any), firstTerminatedAt (any), lastTerminatedAt (any), complaintCreatedAt (any), tags (array), priority (string), related (object), documentIds (array), … and 5 more
+    Body fields (--data JSON): title (string, required), identifierNumber (integer, required), status (any, required), chatId (string), taskStatus (any), taskType (any), taskTypeId (any), taskTemplate (TaskTemplateDto), description (string), contactPerson (string), email (string), telephone (string), assignee (RelatedEntity), dueDate (any), firstStartedAt (any), firstTerminatedAt (any), lastTerminatedAt (any), complaintCreatedAt (any), tags (array), priority (string), related (object), documentIds (array), formTemplateIds (array), formSummaries (array), callId (string), … and 2 more
 
-    Full schema: pland schema Task"""
+    Full schema: pland schema Task
+
+    Source: documented by pland"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='patch', path="/tasks/" + id + "",
@@ -117,7 +125,9 @@ def _cmd_tasks_update(ctx, id, data, dry_run, assume_yes, confirm_token, extra_p
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_tasks_delete(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Delete a task"""
+    """Delete a task
+
+    Source: inferred from the pland dashboard, verified 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='delete', path="/tasks/" + id + "",
@@ -139,7 +149,9 @@ def _cmd_tasks_delete_multiple(ctx, data, dry_run, assume_yes, confirm_token, ex
 
     Body fields (--data JSON): ids (array)
 
-    Full schema: pland describe tasks delete-multiple"""
+    Full schema: pland describe tasks delete-multiple
+
+    Source: documented by pland"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/tasks/delete",
@@ -158,7 +170,9 @@ def _cmd_tasks_delete_multiple(ctx, data, dry_run, assume_yes, confirm_token, ex
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_tasks_resolve(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Resolve task"""
+    """Resolve task
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/tasks/" + id + "/resolve",
@@ -181,7 +195,9 @@ def _cmd_tasks_complete(ctx, id, data, dry_run, assume_yes, confirm_token, extra
 
     Body fields (--data JSON): sendEmail (boolean), emailText (string), recipientEmail (string), archiveOpenForms (boolean)
 
-    Full schema: pland describe tasks complete"""
+    Full schema: pland describe tasks complete
+
+    Source: documented by pland"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/tasks/" + id + "/complete",
@@ -196,7 +212,9 @@ def _cmd_tasks_complete(ctx, id, data, dry_run, assume_yes, confirm_token, extra
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_tasks_get_forms(ctx, id, extra_params):
-    """Task forms"""
+    """Task forms
+
+    Source: documented by pland"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/tasks/" + id + "/forms",
@@ -218,7 +236,9 @@ def _cmd_tasks_load_kanban_data(ctx, data, dry_run, assume_yes, confirm_token, e
 
     Body fields (--data JSON): columns (any), filters (any), sort (any)
 
-    Full schema: pland describe tasks load-kanban-data"""
+    Full schema: pland describe tasks load-kanban-data
+
+    Source: inferred from the pland dashboard, verified 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/tasks/kanban",
@@ -234,7 +254,9 @@ def _cmd_tasks_load_kanban_data(ctx, data, dry_run, assume_yes, confirm_token, e
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_tasks_list_templates(ctx, generalFields, fetch_all, extra_params):
-    """List task templates"""
+    """List task templates
+
+    Source: inferred from the pland dashboard, verified 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/tasks/templates/",
@@ -252,7 +274,9 @@ def _cmd_tasks_list_templates(ctx, generalFields, fetch_all, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_tasks_create_template(ctx, data, dry_run, extra_params):
-    """Create a task template"""
+    """Create a task template
+
+    Source: inferred from the pland dashboard, verified 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/tasks/templates/",
@@ -267,7 +291,9 @@ def _cmd_tasks_create_template(ctx, data, dry_run, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_tasks_get_template(ctx, id, extra_params):
-    """Get a task template"""
+    """Get a task template
+
+    Source: inferred from the pland dashboard, verified 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/tasks/templates/" + id + "",
@@ -286,7 +312,9 @@ def _cmd_tasks_get_template(ctx, id, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_tasks_update_template(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Update a task template"""
+    """Update a task template
+
+    Source: inferred from the pland dashboard, verified 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='patch', path="/tasks/templates/" + id + "",
@@ -305,7 +333,9 @@ def _cmd_tasks_update_template(ctx, id, data, dry_run, assume_yes, confirm_token
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_tasks_delete_template(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Delete a task template"""
+    """Delete a task template
+
+    Source: inferred from the pland dashboard, verified 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='delete', path="/tasks/templates/" + id + "",
@@ -328,7 +358,9 @@ def _cmd_tasks_generate_from_template(ctx, id, data, dry_run, assume_yes, confir
 
     Body fields (--data JSON): disableNextAutomaticGeneration (boolean)
 
-    Full schema: pland describe tasks generate-from-template"""
+    Full schema: pland describe tasks generate-from-template
+
+    Source: inferred from the pland dashboard, verified 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/tasks/templates/" + id + "/generate",
@@ -351,7 +383,9 @@ def _cmd_tasks_update_status(ctx, id, data, dry_run, assume_yes, confirm_token, 
 
     Body fields (--data JSON): status (string)
 
-    Full schema: pland describe tasks update-status"""
+    Full schema: pland describe tasks update-status
+
+    Source: inferred from the pland dashboard, verified 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/tasks/" + id + "/status",
@@ -366,7 +400,9 @@ def _cmd_tasks_update_status(ctx, id, data, dry_run, assume_yes, confirm_token, 
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_tasks_count_new(ctx, fetch_all, extra_params):
-    """Count new tasks"""
+    """Count new tasks
+
+    Source: inferred from the pland dashboard, verified 2026-08-09"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/tasks/countNewEntities",

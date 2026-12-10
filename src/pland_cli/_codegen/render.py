@@ -14,6 +14,12 @@ _TS_NAME = re.compile(r"(from|to|start|end|until|dt[A-Z]\w*|\w*(From|To|Start|En
 _TS_DESC = re.compile(r"timestamp|epoch|millisecond", re.IGNORECASE)
 _TS_UPPER = re.compile(r"(to|end|until)$", re.IGNORECASE)
 TS_HELP = "Accepts epoch ms, YYYY-MM-DD or ISO datetime (Europe/Berlin)."
+# Where an operation's description comes from (x-pland-source), the last line of its help.
+SOURCE_TEXT = {
+    "documented": "documented by pland",
+    "legacy": "documented by pland until 2026-11, still served",
+    "discovered": "inferred from the pland dashboard, verified {verified}",
+}
 
 # Flags a generated leaf has itself or gets at runtime from cli.py (--json,
 # --profile, --fields); a query parameter spelled like one would shadow it.
@@ -176,6 +182,7 @@ def render_command(op: Operation) -> str:
         target = (f"schema {op.body_schema}" if op.body_schema
                   else f"describe {op.group} {op.command}")
         doc += f"\n\n    Full schema: pland {target}"
+    doc += "\n\n    Source: " + SOURCE_TEXT[op.source].format(verified=op.verified)
     lines.append(f'    """{doc}"""')
     lines.append("    from pland_cli._codegen.runtime import run_operation")
     qp = "{" + ", ".join(f'"{name}": {ident}' for name, ident in query_idents.items()) + "}"

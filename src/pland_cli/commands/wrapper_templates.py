@@ -18,7 +18,9 @@ def wrapper_templates_group():
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_wrapper_templates_list(ctx, generalFields, fetch_all, extra_params):
-    """List tour templates"""
+    """List tour templates
+
+    Source: inferred from the pland dashboard, verified 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/wrapperTemplates/",
@@ -36,7 +38,9 @@ def _cmd_wrapper_templates_list(ctx, generalFields, fetch_all, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_wrapper_templates_create(ctx, data, dry_run, extra_params):
-    """Create a tour template"""
+    """Create a tour template
+
+    Source: inferred from the pland dashboard, verified 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/wrapperTemplates/",
@@ -51,7 +55,9 @@ def _cmd_wrapper_templates_create(ctx, data, dry_run, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_wrapper_templates_get(ctx, id, extra_params):
-    """Get a tour template"""
+    """Get a tour template
+
+    Source: inferred from the pland dashboard, verified 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/wrapperTemplates/" + id + "",
@@ -70,7 +76,9 @@ def _cmd_wrapper_templates_get(ctx, id, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_wrapper_templates_update(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Update a tour template"""
+    """Update a tour template
+
+    Source: inferred from the pland dashboard, verified 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='patch', path="/wrapperTemplates/" + id + "",
@@ -89,7 +97,9 @@ def _cmd_wrapper_templates_update(ctx, id, data, dry_run, assume_yes, confirm_to
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_wrapper_templates_delete(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Delete a tour template"""
+    """Delete a tour template
+
+    Source: inferred from the pland dashboard, verified 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='delete', path="/wrapperTemplates/" + id + "",

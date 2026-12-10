@@ -20,7 +20,9 @@ def articles_group():
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_articles_list(ctx, limit, offset, sort, fetch_all, extra_params):
-    """List all articles"""
+    """List all articles
+
+    Source: documented by pland"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/articles/",
@@ -40,9 +42,11 @@ def _cmd_articles_list(ctx, limit, offset, sort, fetch_all, extra_params):
 def _cmd_articles_create_custom(ctx, data, dry_run, extra_params):
     """Create a new article (custom logic)
 
-    Body fields (--data JSON): _id (string), number (integer), companyId (string), status (StatusStruct), chatId (string), type (string), name (string), price (number), unit (string), description (string), numberExtern (string), prices (array), bookingAccountNumber (string), skontoBookingAccountNumber (string), comment (string), attachmentIds (array), articleDescription (string), imageUrl (string), groupId (string), supplierId (string), priority (integer), inStock (integer), minimumInStock (integer)
+    Body fields (--data JSON): chatId (string), type (string), name (string), price (number), unit (string), description (string), numberExtern (string), prices (array), bookingAccountNumber (string), skontoBookingAccountNumber (string), comment (string), attachmentIds (array), articleDescription (string), imageUrl (string), groupId (string), supplierId (string), priority (integer), inStock (integer), minimumInStock (integer)
 
-    Full schema: pland schema Article"""
+    Full schema: pland schema Article
+
+    Source: documented by pland"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/articles/",
@@ -57,7 +61,9 @@ def _cmd_articles_create_custom(ctx, data, dry_run, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_articles_get_last_number(ctx, fetch_all, extra_params):
-    """Get last article number"""
+    """Get last article number
+
+    Source: documented by pland"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/articles/lastNumber",
@@ -72,7 +78,9 @@ def _cmd_articles_get_last_number(ctx, fetch_all, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_articles_get(ctx, id, extra_params):
-    """Get article by ID"""
+    """Get article by ID
+
+    Source: documented by pland"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/articles/" + id + "",
@@ -91,7 +99,9 @@ def _cmd_articles_get(ctx, id, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_articles_delete(ctx, id, data, dry_run, extra_params):
-    """Delete article"""
+    """Delete article
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='delete', path="/articles/" + id + "",
@@ -112,9 +122,11 @@ def _cmd_articles_delete(ctx, id, data, dry_run, extra_params):
 def _cmd_articles_update(ctx, id, data, dry_run, extra_params):
     """Update article
 
-    Body fields (--data JSON): _id (string), number (integer), companyId (string), status (StatusStruct), chatId (string), type (string), name (string), price (number), unit (string), description (string), numberExtern (string), prices (array), bookingAccountNumber (string), skontoBookingAccountNumber (string), comment (string), attachmentIds (array), articleDescription (string), imageUrl (string), groupId (string), supplierId (string), priority (integer), inStock (integer), minimumInStock (integer)
+    Body fields (--data JSON): chatId (string), type (string), name (string), price (number), unit (string), description (string), numberExtern (string), prices (array), bookingAccountNumber (string), skontoBookingAccountNumber (string), comment (string), attachmentIds (array), articleDescription (string), imageUrl (string), groupId (string), supplierId (string), priority (integer), inStock (integer), minimumInStock (integer)
 
-    Full schema: pland schema Article"""
+    Full schema: pland schema Article
+
+    Source: documented by pland"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='patch', path="/articles/" + id + "",
@@ -137,7 +149,9 @@ def _cmd_articles_order_material(ctx, objectid, data, dry_run, assume_yes, confi
 
     Body fields (--data JSON): items (array), comment (string)
 
-    Full schema: pland describe articles order-material"""
+    Full schema: pland describe articles order-material
+
+    Source: documented by pland"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/objects/" + objectid + "/order",
@@ -157,7 +171,9 @@ def _cmd_articles_order_material(ctx, objectid, data, dry_run, assume_yes, confi
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_articles_become_default(ctx, id, budget, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Set article as default for a budget"""
+    """Set article as default for a budget
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/articles/" + id + "/default/" + budget + "",
@@ -172,7 +188,9 @@ def _cmd_articles_become_default(ctx, id, budget, data, dry_run, assume_yes, con
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_articles_is_default(ctx, id, extra_params):
-    """Check if article is default"""
+    """Check if article is default
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/articles/" + id + "/default",
@@ -191,7 +209,9 @@ def _cmd_articles_is_default(ctx, id, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_articles_remove_default(ctx, id, data, dry_run, extra_params):
-    """Remove article as default"""
+    """Remove article as default
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='delete', path="/articles/" + id + "/default",
@@ -206,7 +226,9 @@ def _cmd_articles_remove_default(ctx, id, data, dry_run, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_articles_list_objects_for(ctx, id, extra_params):
-    """List objects for an article"""
+    """List objects for an article
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/articles/" + id + "/objects",
@@ -222,7 +244,9 @@ def _cmd_articles_list_objects_for(ctx, id, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_articles_get_distinct_values_custom(ctx, fieldKey, fetch_all, extra_params):
-    """Get distinct values for articles (custom)"""
+    """Get distinct values for articles (custom)
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/articles/distinctValues",
@@ -244,7 +268,9 @@ def _cmd_articles_update_amount_in_stock(ctx, data, dry_run, extra_params):
 
     Body fields (--data JSON): articles (array)
 
-    Full schema: pland describe articles update-amount-in-stock"""
+    Full schema: pland describe articles update-amount-in-stock
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='patch', path="/articles/updateAmountInStock",
@@ -266,7 +292,9 @@ def _cmd_articles_set_as_default(ctx, data, dry_run, assume_yes, confirm_token, 
 
     Body fields (--data JSON): articleIds (array), budget (any)
 
-    Full schema: pland describe articles set-as-default"""
+    Full schema: pland describe articles set-as-default
+
+    Source: inferred from the pland dashboard, verified 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/articles/defaultMany",
@@ -288,7 +316,9 @@ def _cmd_articles_remove_as_default(ctx, data, dry_run, assume_yes, confirm_toke
 
     Body fields (--data JSON): articleIds (array)
 
-    Full schema: pland describe articles remove-as-default"""
+    Full schema: pland describe articles remove-as-default
+
+    Source: inferred from the pland dashboard, verified 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/articles/defaultMany/remove",

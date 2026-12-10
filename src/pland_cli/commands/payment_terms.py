@@ -21,7 +21,9 @@ def payment_terms_group():
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_payment_terms_list(ctx, skip, limit, sortKey, sortDirection, fetch_all, extra_params):
-    """List payment terms"""
+    """List payment terms
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/paymentTerms/",
@@ -41,9 +43,11 @@ def _cmd_payment_terms_list(ctx, skip, limit, sortKey, sortDirection, fetch_all,
 def _cmd_payment_terms_create(ctx, data, dry_run, extra_params):
     """Create payment term
 
-    Body fields (--data JSON): paymentGoal (any, required), _id (string), number (integer), companyId (string), status (StatusStruct)
+    Body fields (--data JSON): paymentGoal (any, required)
 
-    Full schema: pland schema PaymentTermInput"""
+    Full schema: pland schema PaymentTermInput
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/paymentTerms/",
@@ -58,7 +62,9 @@ def _cmd_payment_terms_create(ctx, data, dry_run, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_payment_terms_get(ctx, id, extra_params):
-    """Get payment term"""
+    """Get payment term
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/paymentTerms/" + id + "",
@@ -77,7 +83,9 @@ def _cmd_payment_terms_get(ctx, id, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_payment_terms_delete(ctx, id, data, dry_run, extra_params):
-    """Delete payment term"""
+    """Delete payment term
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='delete', path="/paymentTerms/" + id + "",
@@ -98,9 +106,11 @@ def _cmd_payment_terms_delete(ctx, id, data, dry_run, extra_params):
 def _cmd_payment_terms_update(ctx, id, data, dry_run, extra_params):
     """Update payment term
 
-    Body fields (--data JSON): paymentGoal (any, required), _id (string), number (integer), companyId (string), status (StatusStruct)
+    Body fields (--data JSON): paymentGoal (any, required)
 
-    Full schema: pland schema PaymentTermInput"""
+    Full schema: pland schema PaymentTermInput
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='patch', path="/paymentTerms/" + id + "",

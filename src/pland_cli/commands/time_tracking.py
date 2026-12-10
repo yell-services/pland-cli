@@ -25,7 +25,9 @@ def _cmd_time_tracking_start_for_job(ctx, jobid, data, dry_run, extra_params):
 
     Body fields (--data JSON): latitude (number), longitude (number), trackingJobDate (integer)
 
-    Full schema: pland describe time-tracking start-for-job"""
+    Full schema: pland describe time-tracking start-for-job
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/timetracking/start/" + jobid + "",
@@ -47,7 +49,9 @@ def _cmd_time_tracking_start_simple(ctx, data, dry_run, extra_params):
 
     Body fields (--data JSON): objectId (string), latitude (number), longitude (number)
 
-    Full schema: pland describe time-tracking start-simple"""
+    Full schema: pland describe time-tracking start-simple
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/timetracking/start",
@@ -69,7 +73,9 @@ def _cmd_time_tracking_stop(ctx, data, dry_run, extra_params):
 
     Body fields (--data JSON): latitude (number), longitude (number), timeEnd (integer), break (integer), reason (string)
 
-    Full schema: pland describe time-tracking stop"""
+    Full schema: pland describe time-tracking stop
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/timetracking/stop",
@@ -84,7 +90,9 @@ def _cmd_time_tracking_stop(ctx, data, dry_run, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_time_tracking_get_active(ctx, fetch_all, extra_params):
-    """Get active time tracking status"""
+    """Get active time tracking status
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/timetracking/",
@@ -109,7 +117,9 @@ def _cmd_time_tracking_get_active(ctx, fetch_all, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_time_tracking_filter(ctx, limit, offset, sort, userId, from_, to, objectId, activityTypeId, status, timeTrackingNotApproved, fetch_all, extra_params):
-    """Filter time tracking entries"""
+    """Filter time tracking entries
+
+    Source: documented by pland"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/timetracking/list",
@@ -127,7 +137,9 @@ def _cmd_time_tracking_filter(ctx, limit, offset, sort, userId, from_, to, objec
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_time_tracking_list_from_user(ctx, userid, from_, to, includeForTrackingDate, extra_params):
-    """Get time tracking entries for a user"""
+    """Get time tracking entries for a user
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/users/" + userid + "/timeTrackings",
@@ -149,7 +161,9 @@ def _cmd_time_tracking_sync_offline(ctx, data, dry_run, extra_params):
 
     Body fields (--data JSON): timeStart (integer, required), timeEnd (integer, required), break (integer, required), jobId (string), reason (string), drivingTime (object)
 
-    Full schema: pland describe time-tracking sync-offline"""
+    Full schema: pland describe time-tracking sync-offline
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/timetracking/sync",
@@ -168,7 +182,9 @@ def _cmd_time_tracking_sync_offline(ctx, data, dry_run, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_time_tracking_cancel(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Cancel time tracking entry"""
+    """Cancel time tracking entry
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/timetracking/" + id + "/cancel",
@@ -187,7 +203,9 @@ def _cmd_time_tracking_cancel(ctx, id, data, dry_run, assume_yes, confirm_token,
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_time_tracking_un_cancel(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Restore cancelled time tracking entry"""
+    """Restore cancelled time tracking entry
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/timetracking/" + id + "/unCancel",
@@ -210,7 +228,9 @@ def _cmd_time_tracking_add_manually(ctx, jobid, data, dry_run, extra_params):
 
     Body fields (--data JSON): trackingJobDate (integer, required), timeStart (integer, required), timeEnd (integer, required), reason (string), break (integer), drivingTime (object)
 
-    Full schema: pland describe time-tracking add-manually"""
+    Full schema: pland describe time-tracking add-manually
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/timetracking/add/" + jobid + "",
@@ -231,7 +251,9 @@ def _cmd_time_tracking_add_manually(ctx, jobid, data, dry_run, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_time_tracking_get_not_approved_stamps(ctx, limit, offset, FilterUser, FilterFrom, FilterTo, FilterObject, fetch_all, extra_params):
-    """Get not approved time tracking entries"""
+    """Get not approved time tracking entries
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/timetracking/notApproved",
@@ -247,7 +269,9 @@ def _cmd_time_tracking_get_not_approved_stamps(ctx, limit, offset, FilterUser, F
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_time_tracking_can_be_approved_by_target(ctx, id, timeToAdd, extra_params):
-    """Check if time tracking can be approved by target time"""
+    """Check if time tracking can be approved by target time
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/timetracking/" + id + "/canBeApprovedByTargetTime",
@@ -262,7 +286,9 @@ def _cmd_time_tracking_can_be_approved_by_target(ctx, id, timeToAdd, extra_param
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_time_tracking_get_timesheet(ctx, id, extra_params):
-    """Get a time tracking entry"""
+    """Get a time tracking entry
+
+    Source: inferred from the pland dashboard, verified 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/timetracking/" + id + "",
@@ -277,7 +303,9 @@ def _cmd_time_tracking_get_timesheet(ctx, id, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_time_tracking_count_new(ctx, fetch_all, extra_params):
-    """Count new time trackings"""
+    """Count new time trackings
+
+    Source: inferred from the pland dashboard, verified 2026-08-09"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/timetracking/countNewEntities",

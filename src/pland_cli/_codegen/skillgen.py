@@ -18,11 +18,12 @@ def build_commands_reference(spec: dict) -> str:
         lines.append("")
         lines.append(GROUP_HELP[group])
         lines.append("")
-        lines.append("| Command | Methode | Beschreibung |")
-        lines.append("|---|---|---|")
+        lines.append("| Command | Methode | Source | Beschreibung |")
+        lines.append("|---|---|---|---|")
         for op in sorted(by_group[group], key=lambda o: o.command):
             summ = (op.summary or "").replace("|", "\\|")
-            lines.append(f"| `pland {group} {op.command}` | {op.method.upper()} | {summ} |")
+            lines.append(f"| `pland {group} {op.command}` | {op.method.upper()} | {op.source} "
+                         f"| {summ} |")
         lines.append("")
     return "\n".join(lines)
 

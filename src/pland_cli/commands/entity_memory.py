@@ -18,7 +18,9 @@ def entity_memory_group():
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_entity_memory_list_rules(ctx, entityType, fetch_all, extra_params):
-    """List the assistant's remembered rules for an entity type"""
+    """List the assistant's remembered rules for an entity type
+
+    Source: inferred from the pland dashboard, verified 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/entity-memory/",
@@ -40,7 +42,9 @@ def _cmd_entity_memory_create_rule(ctx, data, dry_run, extra_params):
 
     Body fields (--data JSON): entityType (string), prompt (string)
 
-    Full schema: pland describe entity-memory create-rule"""
+    Full schema: pland describe entity-memory create-rule
+
+    Source: inferred from the pland dashboard, verified 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/entity-memory/",
@@ -63,7 +67,9 @@ def _cmd_entity_memory_update_rule(ctx, id, data, dry_run, assume_yes, confirm_t
 
     Body fields (--data JSON): prompt (string)
 
-    Full schema: pland describe entity-memory update-rule"""
+    Full schema: pland describe entity-memory update-rule
+
+    Source: inferred from the pland dashboard, verified 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='patch', path="/entity-memory/" + id + "",
@@ -82,7 +88,9 @@ def _cmd_entity_memory_update_rule(ctx, id, data, dry_run, assume_yes, confirm_t
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_entity_memory_delete_rule(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Delete a remembered assistant rule"""
+    """Delete a remembered assistant rule
+
+    Source: inferred from the pland dashboard, verified 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='delete', path="/entity-memory/" + id + "",

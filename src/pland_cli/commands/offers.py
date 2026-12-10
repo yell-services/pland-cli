@@ -38,7 +38,9 @@ def offers_group():
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_offers_list(ctx, limit, offset, sort, status, name, ids, customer, objectIds, objectIdsByTag, statusTags, referenceIds, fakturaDocuments, issuedOnFrom, issuedOnTo, documentNumber, fakturaDocumentNames, documentPrefix, offerTypeOf, assignmentIds, activityTypeId, generalField, fetch_all, extra_params):
-    """List offers"""
+    """List offers
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/offers/",
@@ -58,9 +60,11 @@ def _cmd_offers_list(ctx, limit, offset, sort, status, name, ids, customer, obje
 def _cmd_offers_create(ctx, data, dry_run, extra_params):
     """Create offer
 
-    Body fields (--data JSON): documentType (string, required), positions (array, required), customerId (string, required), referenceId (string, required), issuedOn (string, required), currency (string, required), address (AddressStruct, required), _id (string), number (integer), companyId (string), status (StatusStruct), chatId (string), documentUrl (string), documentNumber (integer), useRappenrundung (boolean), objectId (string), statusTags (array), recipientId (string), ccRecipientIds (array), letterIds (array), numberPrefix (string), headerText (string), footerText (string), backgroundImageUrl (string), emailSubject (string), … and 16 more
+    Body fields (--data JSON): documentType (string, required), positions (array, required), customerId (string, required), referenceId (string, required), issuedOn (string, required), currency (string, required), address (AddressStruct, required), chatId (string), documentNumber (integer), useRappenrundung (boolean), objectId (string), statusTags (array), recipientId (string), ccRecipientIds (array), letterIds (array), numberPrefix (string), headerText (string), footerText (string), backgroundImageUrl (string), emailSubject (string), emailBody (string), attachedFakturaDocumentIds (array), attachedDocumentIds (array), languageCode (string), customer (Customer), … and 10 more
 
-    Full schema: pland schema Offer"""
+    Full schema: pland schema Offer
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/offers/",
@@ -83,7 +87,9 @@ def _cmd_offers_attach_documents_to(ctx, id, data, dry_run, extra_params):
 
     Body fields (--data JSON): dokumentIds (array)
 
-    Full schema: pland describe offers attach-documents-to"""
+    Full schema: pland describe offers attach-documents-to
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/offers/" + id + "/attachDocuments",
@@ -102,7 +108,9 @@ def _cmd_offers_attach_documents_to(ctx, id, data, dry_run, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_offers_add_documents_to(ctx, id, data, dry_run, extra_params):
-    """Add documents"""
+    """Add documents
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/offers/" + id + "/addDocuments",
@@ -117,7 +125,9 @@ def _cmd_offers_add_documents_to(ctx, id, data, dry_run, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_offers_get_last_number(ctx, fetch_all, extra_params):
-    """Get last offer number"""
+    """Get last offer number
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/offers/lastNumber",
@@ -132,7 +142,9 @@ def _cmd_offers_get_last_number(ctx, fetch_all, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_offers_list_referenced_faktura_documents_for(ctx, id, extra_params):
-    """List related documents"""
+    """List related documents
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/offers/" + id + "/referencedFakturaDocuments",
@@ -150,7 +162,9 @@ def _cmd_offers_list_referenced_faktura_documents_for(ctx, id, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_offers_count(ctx, status, offerTypeOf, customerId, fetch_all, extra_params):
-    """Count offers"""
+    """Count offers
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/offers/count",
@@ -166,7 +180,9 @@ def _cmd_offers_count(ctx, status, offerTypeOf, customerId, fetch_all, extra_par
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_offers_get_distinct_values(ctx, fieldKey, fetch_all, extra_params):
-    """Get distinct field values"""
+    """Get distinct field values
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/offers/distinctValues",
@@ -181,7 +197,9 @@ def _cmd_offers_get_distinct_values(ctx, fieldKey, fetch_all, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_offers_get(ctx, id, extra_params):
-    """Get offer by ID"""
+    """Get offer by ID
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/offers/" + id + "",
@@ -200,7 +218,9 @@ def _cmd_offers_get(ctx, id, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_offers_delete(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Delete offer"""
+    """Delete offer
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='delete', path="/offers/" + id + "",
@@ -221,9 +241,11 @@ def _cmd_offers_delete(ctx, id, data, dry_run, assume_yes, confirm_token, extra_
 def _cmd_offers_update(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
     """Update offer
 
-    Body fields (--data JSON): documentType (string, required), positions (array, required), customerId (string, required), referenceId (string, required), issuedOn (string, required), currency (string, required), address (AddressStruct, required), _id (string), number (integer), companyId (string), status (StatusStruct), chatId (string), documentUrl (string), documentNumber (integer), useRappenrundung (boolean), objectId (string), statusTags (array), recipientId (string), ccRecipientIds (array), letterIds (array), numberPrefix (string), headerText (string), footerText (string), backgroundImageUrl (string), emailSubject (string), … and 16 more
+    Body fields (--data JSON): documentType (string, required), positions (array, required), customerId (string, required), referenceId (string, required), issuedOn (string, required), currency (string, required), address (AddressStruct, required), chatId (string), documentNumber (integer), useRappenrundung (boolean), objectId (string), statusTags (array), recipientId (string), ccRecipientIds (array), letterIds (array), numberPrefix (string), headerText (string), footerText (string), backgroundImageUrl (string), emailSubject (string), emailBody (string), attachedFakturaDocumentIds (array), attachedDocumentIds (array), languageCode (string), customer (Customer), … and 10 more
 
-    Full schema: pland schema Offer"""
+    Full schema: pland schema Offer
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='patch', path="/offers/" + id + "",
@@ -242,7 +264,9 @@ def _cmd_offers_update(ctx, id, data, dry_run, assume_yes, confirm_token, extra_
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_offers_get_or_create_chat(ctx, id, data, dry_run, extra_params):
-    """Get/create offer chat"""
+    """Get/create offer chat
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/offers/" + id + "/chat",
@@ -263,9 +287,11 @@ def _cmd_offers_get_or_create_chat(ctx, id, data, dry_run, extra_params):
 def _cmd_offers_create_preview(ctx, data, output, dry_run, extra_params):
     """Create offer preview
 
-    Body fields (--data JSON): documentType (string, required), positions (array, required), customerId (string, required), referenceId (string, required), issuedOn (string, required), currency (string, required), address (AddressStruct, required), _id (string), number (integer), companyId (string), status (StatusStruct), chatId (string), documentUrl (string), documentNumber (integer), useRappenrundung (boolean), objectId (string), statusTags (array), recipientId (string), ccRecipientIds (array), letterIds (array), numberPrefix (string), headerText (string), footerText (string), backgroundImageUrl (string), emailSubject (string), … and 16 more
+    Body fields (--data JSON): documentType (string, required), positions (array, required), customerId (string, required), referenceId (string, required), issuedOn (string, required), currency (string, required), address (AddressStruct, required), chatId (string), documentNumber (integer), useRappenrundung (boolean), objectId (string), statusTags (array), recipientId (string), ccRecipientIds (array), letterIds (array), numberPrefix (string), headerText (string), footerText (string), backgroundImageUrl (string), emailSubject (string), emailBody (string), attachedFakturaDocumentIds (array), attachedDocumentIds (array), languageCode (string), customer (Customer), … and 10 more
 
-    Full schema: pland schema Offer"""
+    Full schema: pland schema Offer
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/offers/preview",
@@ -287,7 +313,9 @@ def _cmd_offers_duplicate(ctx, data, dry_run, extra_params):
 
     Body fields (--data JSON): fakturaDocumentIds (array)
 
-    Full schema: pland describe offers duplicate"""
+    Full schema: pland describe offers duplicate
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/offers/duplicate",
@@ -310,7 +338,9 @@ def _cmd_offers_generate_combined_pdf(ctx, data, output, dry_run, extra_params):
 
     Body fields (--data JSON): fakturaDocumentIds (array)
 
-    Full schema: pland describe offers generate-combined-pdf"""
+    Full schema: pland describe offers generate-combined-pdf
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/offers/pdf",
@@ -329,7 +359,13 @@ def _cmd_offers_generate_combined_pdf(ctx, data, output, dry_run, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_offers_generate_zip(ctx, data, output, dry_run, extra_params):
-    """Generate offers ZIP"""
+    """Generate offers ZIP
+
+    Body fields (--data JSON): fakturaDocumentIds (array), from (string), to (string)
+
+    Full schema: pland describe offers generate-zip
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/offers/zip",
@@ -351,7 +387,9 @@ def _cmd_offers_send(ctx, data, dry_run, assume_yes, confirm_token, extra_params
 
     Body fields (--data JSON): fakturaDocumentIds (array, required), sendToEmail (string)
 
-    Full schema: pland describe offers send"""
+    Full schema: pland describe offers send
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/offers/send",
@@ -373,7 +411,9 @@ def _cmd_offers_send_letters(ctx, data, dry_run, assume_yes, confirm_token, extr
 
     Body fields (--data JSON): fakturaDocumentIds (array)
 
-    Full schema: pland describe offers send-letters"""
+    Full schema: pland describe offers send-letters
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/offers/sendLetter",
@@ -395,7 +435,9 @@ def _cmd_offers_calculate_letter_price(ctx, data, dry_run, extra_params):
 
     Body fields (--data JSON): fakturaDocumentIds (array), numberOfPages (integer)
 
-    Full schema: pland describe offers calculate-letter-price"""
+    Full schema: pland describe offers calculate-letter-price
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/offers/letterPrice",
@@ -419,7 +461,9 @@ def _cmd_offers_generate_pdf(ctx, id, data, output, dry_run, extra_params):
 
     Body fields (--data JSON): logToHistory (boolean), forceToCreate (boolean)
 
-    Full schema: pland describe offers generate-pdf"""
+    Full schema: pland describe offers generate-pdf
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/offers/" + id + "/pdf",
@@ -441,7 +485,9 @@ def _cmd_offers_set_fixed(ctx, data, dry_run, assume_yes, confirm_token, extra_p
 
     Body fields (--data JSON): fakturaDocumentIds (array), fixedAtDate (string)
 
-    Full schema: pland describe offers set-fixed"""
+    Full schema: pland describe offers set-fixed
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/offers/setFixed",
@@ -463,7 +509,9 @@ def _cmd_offers_set_to_accepted(ctx, data, dry_run, assume_yes, confirm_token, e
 
     Body fields (--data JSON): fakturaDocumentIds (array), acceptedOnDate (string)
 
-    Full schema: pland describe offers set-to-accepted"""
+    Full schema: pland describe offers set-to-accepted
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/offers/setToAccepted",
@@ -485,7 +533,9 @@ def _cmd_offers_set_to_declined(ctx, data, dry_run, assume_yes, confirm_token, e
 
     Body fields (--data JSON): fakturaDocumentIds (array), declinedOnDate (string)
 
-    Full schema: pland describe offers set-to-declined"""
+    Full schema: pland describe offers set-to-declined
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/offers/setToDeclined",
@@ -507,7 +557,9 @@ def _cmd_offers_generate_assignment_confirmations(ctx, data, dry_run, assume_yes
 
     Body fields (--data JSON): fakturaDocumentIds (array)
 
-    Full schema: pland describe offers generate-assignment-confirmations"""
+    Full schema: pland describe offers generate-assignment-confirmations
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/offers/generateAssignmentConfirmations",
@@ -530,7 +582,9 @@ def _cmd_offers_link_to_assignment(ctx, id, data, dry_run, assume_yes, confirm_t
 
     Body fields (--data JSON): assignmentId (string)
 
-    Full schema: pland describe offers link-to-assignment"""
+    Full schema: pland describe offers link-to-assignment
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/offers/" + id + "/createdAssignmentFromOffer",
@@ -553,7 +607,9 @@ def _cmd_offers_link_to_invoice(ctx, id, data, dry_run, assume_yes, confirm_toke
 
     Body fields (--data JSON): invoiceId (string)
 
-    Full schema: pland describe offers link-to-invoice"""
+    Full schema: pland describe offers link-to-invoice
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/offers/" + id + "/createdInvoiceFromOffer",
@@ -568,7 +624,9 @@ def _cmd_offers_link_to_invoice(ctx, id, data, dry_run, assume_yes, confirm_toke
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_offers_get_partial_invoices_for(ctx, id, extra_params):
-    """Get partial invoices"""
+    """Get partial invoices
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/offers/" + id + "/partialInvoices",
@@ -584,7 +642,9 @@ def _cmd_offers_get_partial_invoices_for(ctx, id, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_offers_list_templates(ctx, generalFields, fetch_all, extra_params):
-    """List offer templates"""
+    """List offer templates
+
+    Source: inferred from the pland dashboard, verified 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/offers/templates/",
@@ -599,7 +659,9 @@ def _cmd_offers_list_templates(ctx, generalFields, fetch_all, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_offers_get_template(ctx, templateid, extra_params):
-    """Get an offer template"""
+    """Get an offer template
+
+    Source: inferred from the pland dashboard, verified 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/offers/templates/" + templateid + "",
@@ -618,7 +680,9 @@ def _cmd_offers_get_template(ctx, templateid, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_offers_get_pdf_url(ctx, id, data, dry_run, extra_params):
-    """Get a download URL for the PDF of an offer"""
+    """Get a download URL for the PDF of an offer
+
+    Source: inferred from the pland dashboard, verified 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/offers/" + id + "/pdfUrl",

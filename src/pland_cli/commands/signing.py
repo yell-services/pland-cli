@@ -20,7 +20,9 @@ def signing_group():
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_signing_create(ctx, file_, dry_run, extra_params):
-    """Create a new signing"""
+    """Create a new signing
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/signing/",
@@ -35,7 +37,9 @@ def _cmd_signing_create(ctx, file_, dry_run, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_signing_list_for_assignment(ctx, id, extra_params):
-    """List signings for an assignment"""
+    """List signings for an assignment
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/assignments/" + id + "/signings",
@@ -50,7 +54,9 @@ def _cmd_signing_list_for_assignment(ctx, id, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_signing_list_for_job(ctx, id, extra_params):
-    """List signings for a job"""
+    """List signings for a job
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/jobs/" + id + "/signings",

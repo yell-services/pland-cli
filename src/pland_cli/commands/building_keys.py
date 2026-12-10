@@ -18,7 +18,9 @@ def building_keys_group():
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_building_keys_list(ctx, generalFields, fetch_all, extra_params):
-    """List building keys"""
+    """List building keys
+
+    Source: inferred from the pland dashboard, verified 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/buildingKeys/",
@@ -36,7 +38,9 @@ def _cmd_building_keys_list(ctx, generalFields, fetch_all, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_building_keys_create(ctx, data, dry_run, extra_params):
-    """Create a building key"""
+    """Create a building key
+
+    Source: inferred from the pland dashboard, verified 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/buildingKeys/",
@@ -51,7 +55,9 @@ def _cmd_building_keys_create(ctx, data, dry_run, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_building_keys_get_last_number(ctx, fetch_all, extra_params):
-    """Get the highest building key number"""
+    """Get the highest building key number
+
+    Source: inferred from the pland dashboard, verified 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/buildingKeys/lastNumber",
@@ -66,7 +72,9 @@ def _cmd_building_keys_get_last_number(ctx, fetch_all, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_building_keys_get(ctx, id, extra_params):
-    """Get a building key"""
+    """Get a building key
+
+    Source: inferred from the pland dashboard, verified 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/buildingKeys/" + id + "",
@@ -85,7 +93,9 @@ def _cmd_building_keys_get(ctx, id, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_building_keys_update(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Update a building key"""
+    """Update a building key
+
+    Source: inferred from the pland dashboard, verified 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='patch', path="/buildingKeys/" + id + "",
@@ -104,7 +114,9 @@ def _cmd_building_keys_update(ctx, id, data, dry_run, assume_yes, confirm_token,
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_building_keys_delete(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Delete a building key"""
+    """Delete a building key
+
+    Source: inferred from the pland dashboard, verified 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='delete', path="/buildingKeys/" + id + "",

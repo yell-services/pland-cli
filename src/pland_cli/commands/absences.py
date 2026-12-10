@@ -39,7 +39,9 @@ def absences_group():
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_absences_list(ctx, limit, offset, sort, userIdsByName, status, ids, user, userIds, objectManagers, notFinished, assigned, object, end, dtEndFrom, dtEndTo, dtStartTo, absencePayType, absenceType, affectedObjectIds, employmentUserIds, userIdsByTag, generalField, fetch_all, extra_params):
-    """List Absence"""
+    """List Absence
+
+    Source: documented by pland"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/absences/",
@@ -59,9 +61,11 @@ def _cmd_absences_list(ctx, limit, offset, sort, userIdsByName, status, ids, use
 def _cmd_absences_create(ctx, data, dry_run, extra_params):
     """Create new absence
 
-    Body fields (--data JSON): _id (string), number (integer), companyId (string), status (object), chatId (string), userId (string), type (integer), payTypeAbsenceId (string), calculationType (string), desc (string), dtStart (string), dtEnd (string), daysAbsent (number), startHalf (boolean), endHalf (boolean), days (array), dayCountMismatch (object), fullDay (boolean), approvedBy (string), declinedBy (string), affectedJobs (array), isAssigned (boolean), attachments (array), imageIds (array), objectManagerIds (array), … and 5 more
+    Body fields (--data JSON): chatId (string), userId (string), type (integer), payTypeAbsenceId (string), calculationType (string), desc (string), dtStart (string), dtEnd (string), daysAbsent (number), startHalf (boolean), endHalf (boolean), days (array), dayCountMismatch (object), fullDay (boolean), approvedBy (string), declinedBy (string), affectedJobs (array), isAssigned (boolean), attachments (array), imageIds (array), objectManagerIds (array), declineComment (string), sendEmailToCustomer (boolean), affectedObjectIds (array), absencePaidTimeArray (array), … and 2 more
 
-    Full schema: pland schema Absence"""
+    Full schema: pland schema Absence
+
+    Source: documented by pland"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/absences/",
@@ -76,7 +80,9 @@ def _cmd_absences_create(ctx, data, dry_run, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_absences_get(ctx, id, extra_params):
-    """Get Absence"""
+    """Get Absence
+
+    Source: documented by pland"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/absences/" + id + "",
@@ -95,7 +101,9 @@ def _cmd_absences_get(ctx, id, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_absences_delete(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Delete absence"""
+    """Delete absence
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='delete', path="/absences/" + id + "",
@@ -118,7 +126,9 @@ def _cmd_absences_update(ctx, id, data, dry_run, assume_yes, confirm_token, extr
 
     Body fields (--data JSON): dtStart (integer|string), dtEnd (integer|string), daysAbsent (number), type (integer), desc (string), payTypeAbsenceId (string), calculationType (string), imageIds (array)
 
-    Full schema: pland describe absences update"""
+    Full schema: pland describe absences update
+
+    Source: documented by pland"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='patch', path="/absences/" + id + "",
@@ -144,7 +154,9 @@ def _cmd_absences_update(ctx, id, data, dry_run, assume_yes, confirm_token, extr
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_absences_list_personal(ctx, limit, offset, sort, status, ids, absencePayType, absenceType, dtEndFrom, dtEndTo, dtStartTo, generalField, fetch_all, extra_params):
-    """List personal absences"""
+    """List personal absences
+
+    Source: documented by pland"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/absences/self",
@@ -163,7 +175,9 @@ def _cmd_absences_list_personal(ctx, limit, offset, sort, status, ids, absencePa
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_absences_approve(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Approve absence"""
+    """Approve absence
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/absences/" + id + "/approve",
@@ -186,7 +200,9 @@ def _cmd_absences_decline(ctx, id, data, dry_run, assume_yes, confirm_token, ext
 
     Body fields (--data JSON): declineComment (string)
 
-    Full schema: pland describe absences decline"""
+    Full schema: pland describe absences decline
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/absences/" + id + "/decline",
@@ -209,7 +225,9 @@ def _cmd_absences_cancel(ctx, id, data, dry_run, assume_yes, confirm_token, extr
 
     Body fields (--data JSON): declineComment (string)
 
-    Full schema: pland describe absences cancel"""
+    Full schema: pland describe absences cancel
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/absences/" + id + "/cancel",
@@ -232,7 +250,9 @@ def _cmd_absences_assign_replacements(ctx, id, data, dry_run, assume_yes, confir
 
     Body fields (--data JSON): replacements (array, required)
 
-    Full schema: pland describe absences assign-replacements"""
+    Full schema: pland describe absences assign-replacements
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/absences/" + id + "/assign",
@@ -249,7 +269,9 @@ def _cmd_absences_assign_replacements(ctx, id, data, dry_run, assume_yes, confir
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_absences_get_user_vacation_days(ctx, userid, from_, to, extra_params):
-    """Get user vacation days"""
+    """Get user vacation days
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/users/" + userid + "/vacationDays",
@@ -266,7 +288,9 @@ def _cmd_absences_get_user_vacation_days(ctx, userid, from_, to, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_absences_get_user_days_absent(ctx, userid, from_, to, extra_params):
-    """Get user days absent"""
+    """Get user days absent
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/users/" + userid + "/daysAbsent",
@@ -288,7 +312,9 @@ def _cmd_absences_approve_many(ctx, data, dry_run, assume_yes, confirm_token, ex
 
     Body fields (--data JSON): ids (array)
 
-    Full schema: pland describe absences approve-many"""
+    Full schema: pland describe absences approve-many
+
+    Source: inferred from the pland dashboard, verified 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/absences/approve",
@@ -305,7 +331,9 @@ def _cmd_absences_approve_many(ctx, data, dry_run, assume_yes, confirm_token, ex
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_absences_get_capacities(ctx, from_, to, fetch_all, extra_params):
-    """Get staff capacity per day in a period"""
+    """Get staff capacity per day in a period
+
+    Source: inferred from the pland dashboard, verified 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/absences/capacities",
@@ -327,7 +355,9 @@ def _cmd_absences_create_for_multiple_users(ctx, data, dry_run, assume_yes, conf
 
     Body fields (--data JSON): absence (object), approve (boolean), userIds (array)
 
-    Full schema: pland describe absences create-for-multiple-users"""
+    Full schema: pland describe absences create-for-multiple-users
+
+    Source: inferred from the pland dashboard, verified 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/absences/createForMultipleUsers",
@@ -349,7 +379,9 @@ def _cmd_absences_preview_days(ctx, data, dry_run, assume_yes, confirm_token, ex
 
     Body fields (--data JSON): dayOverrides (any), dtEnd (integer), dtStart (integer), endHalf (boolean), payTypeAbsenceId (string), startHalf (boolean), userId (string)
 
-    Full schema: pland describe absences preview-days"""
+    Full schema: pland describe absences preview-days
+
+    Source: inferred from the pland dashboard, verified 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/absences/dayPreview",
@@ -371,7 +403,9 @@ def _cmd_absences_preview_days_for_multiple_users(ctx, data, dry_run, assume_yes
 
     Body fields (--data JSON): dtEnd (integer), dtStart (integer), endHalf (boolean), payTypeAbsenceId (string), startHalf (boolean), userIds (array)
 
-    Full schema: pland describe absences preview-days-for-multiple-users"""
+    Full schema: pland describe absences preview-days-for-multiple-users
+
+    Source: inferred from the pland dashboard, verified 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/absences/dayPreview/multiple",
@@ -393,7 +427,9 @@ def _cmd_absences_delete_many(ctx, data, dry_run, assume_yes, confirm_token, ext
 
     Body fields (--data JSON): ids (array)
 
-    Full schema: pland describe absences delete-many"""
+    Full schema: pland describe absences delete-many
+
+    Source: inferred from the pland dashboard, verified 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/absences/delete",
@@ -409,7 +445,9 @@ def _cmd_absences_delete_many(ctx, data, dry_run, assume_yes, confirm_token, ext
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_absences_list_holiday_claims(ctx, generalFields, fetch_all, extra_params):
-    """List vacation entitlements of employees"""
+    """List vacation entitlements of employees
+
+    Source: inferred from the pland dashboard, verified 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/absences/holidayClaim/",
@@ -431,7 +469,9 @@ def _cmd_absences_create_holiday_claim(ctx, data, dry_run, assume_yes, confirm_t
 
     Body fields (--data JSON): comment (string), days (number), userId (string), year (integer)
 
-    Full schema: pland describe absences create-holiday-claim"""
+    Full schema: pland describe absences create-holiday-claim
+
+    Source: inferred from the pland dashboard, verified 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/absences/holidayClaim/",
@@ -454,7 +494,9 @@ def _cmd_absences_update_holiday_claim(ctx, id, data, dry_run, assume_yes, confi
 
     Body fields (--data JSON): comment (string), days (number), userId (string), year (integer)
 
-    Full schema: pland describe absences update-holiday-claim"""
+    Full schema: pland describe absences update-holiday-claim
+
+    Source: inferred from the pland dashboard, verified 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='patch', path="/absences/holidayClaim/" + id + "",
@@ -473,7 +515,9 @@ def _cmd_absences_update_holiday_claim(ctx, id, data, dry_run, assume_yes, confi
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_absences_delete_holiday_claim(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Delete a vacation entitlement"""
+    """Delete a vacation entitlement
+
+    Source: inferred from the pland dashboard, verified 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='delete', path="/absences/holidayClaim/" + id + "",
@@ -490,7 +534,9 @@ def _cmd_absences_delete_holiday_claim(ctx, id, data, dry_run, assume_yes, confi
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_absences_get_statistics(ctx, socketId, year, fetch_all, extra_params):
-    """Get absence statistics for a year"""
+    """Get absence statistics for a year
+
+    Source: inferred from the pland dashboard, verified 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/absences/statistics",
@@ -506,7 +552,9 @@ def _cmd_absences_get_statistics(ctx, socketId, year, fetch_all, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_absences_get_statistics_employees(ctx, generalFields, fetch_all, extra_params):
-    """List employees with their absence statistics"""
+    """List employees with their absence statistics
+
+    Source: inferred from the pland dashboard, verified 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/absences/statistics/employees",
@@ -525,7 +573,9 @@ def _cmd_absences_get_statistics_employees(ctx, generalFields, fetch_all, extra_
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_absences_refresh_statistics(ctx, year, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Recompute the absence statistics"""
+    """Recompute the absence statistics
+
+    Source: inferred from the pland dashboard, verified 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/absences/statistics/refresh",
@@ -540,7 +590,9 @@ def _cmd_absences_refresh_statistics(ctx, year, data, dry_run, assume_yes, confi
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_absences_get_type_usage(ctx, fetch_all, extra_params):
-    """Get how often each absence type is used"""
+    """Get how often each absence type is used
+
+    Source: inferred from the pland dashboard, verified 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/absences/typeUsage",
@@ -563,7 +615,9 @@ def _cmd_absences_assign_single_replacement(ctx, id, data, dry_run, assume_yes, 
 
     Body fields (--data JSON): replacement (any)
 
-    Full schema: pland describe absences assign-single-replacement"""
+    Full schema: pland describe absences assign-single-replacement
+
+    Source: inferred from the pland dashboard, verified 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='patch', path="/absences/" + id + "/assignReplacement",
@@ -586,7 +640,9 @@ def _cmd_absences_assign_wrapper(ctx, id, data, dry_run, assume_yes, confirm_tok
 
     Body fields (--data JSON): userId (string), wrapperId (string)
 
-    Full schema: pland describe absences assign-wrapper"""
+    Full schema: pland describe absences assign-wrapper
+
+    Source: inferred from the pland dashboard, verified 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/absences/" + id + "/assignWrapper",
@@ -601,7 +657,9 @@ def _cmd_absences_assign_wrapper(ctx, id, data, dry_run, assume_yes, confirm_tok
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_absences_can_we_notify_customers_about(ctx, id, extra_params):
-    """Check whether customers can be notified about an absence"""
+    """Check whether customers can be notified about an absence
+
+    Source: inferred from the pland dashboard, verified 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/absences/" + id + "/notifyCustomer",
@@ -620,7 +678,9 @@ def _cmd_absences_can_we_notify_customers_about(ctx, id, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_absences_recalculate_paid_time(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Recalculate the paid time of an absence"""
+    """Recalculate the paid time of an absence
+
+    Source: inferred from the pland dashboard, verified 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/absences/" + id + "/recalculatePaidTime",
@@ -635,7 +695,9 @@ def _cmd_absences_recalculate_paid_time(ctx, id, data, dry_run, assume_yes, conf
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_absences_count(ctx, fetch_all, extra_params):
-    """Count absences"""
+    """Count absences
+
+    Source: inferred from the pland dashboard, verified 2026-08-09"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/absences/count",
@@ -650,7 +712,9 @@ def _cmd_absences_count(ctx, fetch_all, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_absences_count_new(ctx, fetch_all, extra_params):
-    """Count new absences"""
+    """Count new absences
+
+    Source: inferred from the pland dashboard, verified 2026-08-09"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/absences/countNewEntities",

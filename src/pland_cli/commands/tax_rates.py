@@ -22,7 +22,9 @@ def tax_rates_group():
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_tax_rates_list(ctx, limit, offset, sort, taxRate, generalField, fetch_all, extra_params):
-    """List tax rates"""
+    """List tax rates
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/taxRates/",
@@ -42,9 +44,11 @@ def _cmd_tax_rates_list(ctx, limit, offset, sort, taxRate, generalField, fetch_a
 def _cmd_tax_rates_create(ctx, data, dry_run, extra_params):
     """Create tax rate
 
-    Body fields (--data JSON): type (string, required), rate (number, required), _id (string), number (integer), companyId (string), status (StatusStruct), description (string), bookingAccountNumber (string), skontoBookingAccountNumber (string), default (boolean)
+    Body fields (--data JSON): type (string, required), rate (number, required), description (string), bookingAccountNumber (string), skontoBookingAccountNumber (string), default (boolean)
 
-    Full schema: pland schema TaxRate"""
+    Full schema: pland schema TaxRate
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/taxRates/",
@@ -59,7 +63,9 @@ def _cmd_tax_rates_create(ctx, data, dry_run, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_tax_rates_get(ctx, id, extra_params):
-    """Get tax rate by ID"""
+    """Get tax rate by ID
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/taxRates/" + id + "",
@@ -78,7 +84,9 @@ def _cmd_tax_rates_get(ctx, id, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_tax_rates_delete(ctx, id, data, dry_run, extra_params):
-    """Delete tax rate"""
+    """Delete tax rate
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='delete', path="/taxRates/" + id + "",
@@ -99,9 +107,11 @@ def _cmd_tax_rates_delete(ctx, id, data, dry_run, extra_params):
 def _cmd_tax_rates_update(ctx, id, data, dry_run, extra_params):
     """Update tax rate
 
-    Body fields (--data JSON): type (string, required), rate (number, required), _id (string), number (integer), companyId (string), status (StatusStruct), description (string), bookingAccountNumber (string), skontoBookingAccountNumber (string), default (boolean)
+    Body fields (--data JSON): type (string, required), rate (number, required), description (string), bookingAccountNumber (string), skontoBookingAccountNumber (string), default (boolean)
 
-    Full schema: pland schema TaxRate"""
+    Full schema: pland schema TaxRate
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='patch', path="/taxRates/" + id + "",
@@ -116,7 +126,9 @@ def _cmd_tax_rates_update(ctx, id, data, dry_run, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_tax_rates_get_default(ctx, fetch_all, extra_params):
-    """Get default tax rate"""
+    """Get default tax rate
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/taxRates/default",

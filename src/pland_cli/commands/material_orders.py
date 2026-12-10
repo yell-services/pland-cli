@@ -20,7 +20,9 @@ def material_orders_group():
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_material_orders_list(ctx, limit, offset, sort, fetch_all, extra_params):
-    """List all orders"""
+    """List all orders
+
+    Source: documented by pland"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/orders/",
@@ -46,7 +48,9 @@ def _cmd_material_orders_list(ctx, limit, offset, sort, fetch_all, extra_params)
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_material_orders_count(ctx, status, ids, objectId, objectIds, objectManagers, objectName, orderStatus, from_, to, customerIds, searchOrders, fetch_all, extra_params):
-    """Count orders"""
+    """Count orders
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/orders/count",
@@ -61,7 +65,9 @@ def _cmd_material_orders_count(ctx, status, ids, objectId, objectIds, objectMana
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_material_orders_count_new(ctx, fetch_all, extra_params):
-    """Count new orders"""
+    """Count new orders
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/orders/countNewEntities",
@@ -77,7 +83,9 @@ def _cmd_material_orders_count_new(ctx, fetch_all, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_material_orders_get_distinct_values(ctx, fieldKey, fetch_all, extra_params):
-    """Get distinct values for orders"""
+    """Get distinct values for orders
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/orders/distinctValues",
@@ -92,7 +100,9 @@ def _cmd_material_orders_get_distinct_values(ctx, fieldKey, fetch_all, extra_par
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_material_orders_get(ctx, id, extra_params):
-    """Get order by ID"""
+    """Get order by ID
+
+    Source: documented by pland"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/orders/" + id + "",
@@ -111,7 +121,9 @@ def _cmd_material_orders_get(ctx, id, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_material_orders_delete(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Delete order"""
+    """Delete order
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='delete', path="/orders/" + id + "",
@@ -132,9 +144,11 @@ def _cmd_material_orders_delete(ctx, id, data, dry_run, assume_yes, confirm_toke
 def _cmd_material_orders_update(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
     """Update order
 
-    Body fields (--data JSON): _id (string), number (integer), companyId (string), status (StatusStruct), chatId (string), items (array), customOrder (boolean), comment (string), orderReferenceId (string), costUnit (string), userId (string), objectId (string), completed (boolean), approvedBy (string), objectManagerId (string), invoiceId (string)
+    Body fields (--data JSON): chatId (string), items (array), customOrder (boolean), comment (string), orderReferenceId (string), costUnit (string), userId (string), objectId (string), completed (boolean), approvedBy (string), objectManagerId (string), invoiceId (string)
 
-    Full schema: pland schema MaterialOrder"""
+    Full schema: pland schema MaterialOrder
+
+    Source: documented by pland"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='patch', path="/orders/" + id + "",
@@ -153,7 +167,9 @@ def _cmd_material_orders_update(ctx, id, data, dry_run, assume_yes, confirm_toke
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_material_orders_get_or_create_chat(ctx, id, data, dry_run, extra_params):
-    """Get/create material order chat"""
+    """Get/create material order chat
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/orders/" + id + "/chat",
@@ -174,7 +190,9 @@ def _cmd_material_orders_get_or_create_chat(ctx, id, data, dry_run, extra_params
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_material_orders_remove_item(ctx, id, type, orderitemid, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Remove order item"""
+    """Remove order item
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='delete', path="/orders/" + id + "/" + type + "/" + orderitemid + "",
@@ -195,7 +213,9 @@ def _cmd_material_orders_remove_item(ctx, id, type, orderitemid, data, dry_run, 
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_material_orders_change_budget(ctx, id, articleid, budget, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Change order items budget or adds article if missing"""
+    """Change order items budget or adds article if missing
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='patch', path="/orders/" + id + "/" + articleid + "/" + budget + "",
@@ -211,7 +231,9 @@ def _cmd_material_orders_change_budget(ctx, id, articleid, budget, data, dry_run
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_material_orders_get_pdf(ctx, id, output, extra_params):
-    """Generate order PDF"""
+    """Generate order PDF
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/orders/" + id + "/pdf",
@@ -230,7 +252,9 @@ def _cmd_material_orders_get_pdf(ctx, id, output, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_material_orders_set_finished(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Mark a material order as finished"""
+    """Mark a material order as finished
+
+    Source: inferred from the pland dashboard, verified 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='patch', path="/orders/" + id + "/finish",

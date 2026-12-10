@@ -21,7 +21,9 @@ def webhooks_group():
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_webhooks_delete(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Delete customer object"""
+    """Delete customer object
+
+    Source: documented by pland"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='delete', path="/integrations/webhooks/" + id + "",
@@ -42,9 +44,11 @@ def _cmd_webhooks_delete(ctx, id, data, dry_run, assume_yes, confirm_token, extr
 def _cmd_webhooks_update(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
     """Update Webhook
 
-    Body fields (--data JSON): type (string, required), entity (string, required), url (string, required), _id (string), number (integer), companyId (string), status (StatusStruct)
+    Body fields (--data JSON): type (string, required), entity (string, required), url (string, required)
 
-    Full schema: pland schema Webhook"""
+    Full schema: pland schema Webhook
+
+    Source: documented by pland"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='patch', path="/integrations/webhooks/" + id + "",
@@ -62,7 +66,9 @@ def _cmd_webhooks_update(ctx, id, data, dry_run, assume_yes, confirm_token, extr
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_webhooks_list(ctx, limit, offset, sort, fetch_all, extra_params):
-    """List Webhooks"""
+    """List Webhooks
+
+    Source: documented by pland"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/integrations/webhooks/",
@@ -82,9 +88,11 @@ def _cmd_webhooks_list(ctx, limit, offset, sort, fetch_all, extra_params):
 def _cmd_webhooks_create(ctx, data, dry_run, extra_params):
     """Create a new webhook
 
-    Body fields (--data JSON): type (string, required), entity (string, required), url (string, required), _id (string), number (integer), companyId (string), status (StatusStruct)
+    Body fields (--data JSON): type (string, required), entity (string, required), url (string, required)
 
-    Full schema: pland schema Webhook"""
+    Full schema: pland schema Webhook
+
+    Source: documented by pland"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/integrations/webhooks/",

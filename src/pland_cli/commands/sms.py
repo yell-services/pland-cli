@@ -24,7 +24,9 @@ def _cmd_sms_callback(ctx, data, dry_run, extra_params):
 
     Body fields (--data JSON): SmsSid (string), MessageStatus (string)
 
-    Full schema: pland describe sms callback"""
+    Full schema: pland describe sms callback
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/sms/callback",
@@ -46,7 +48,9 @@ def _cmd_sms_track_clicked_link(ctx, data, dry_run, extra_params):
 
     Body fields (--data JSON): id (integer)
 
-    Full schema: pland describe sms track-clicked-link"""
+    Full schema: pland describe sms track-clicked-link
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/sms/clickedLink",

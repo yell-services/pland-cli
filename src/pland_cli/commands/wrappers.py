@@ -18,7 +18,9 @@ def wrappers_group():
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_wrappers_list(ctx, generalFields, fetch_all, extra_params):
-    """List tours"""
+    """List tours
+
+    Source: inferred from the pland dashboard, verified 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/wrappers/",
@@ -40,7 +42,9 @@ def _cmd_wrappers_check_capacity(ctx, data, dry_run, extra_params):
 
     Body fields (--data JSON): dtstart (any), from (any), iCalendar (any), to (any), totalTargetTime (any), userIds (array)
 
-    Full schema: pland describe wrappers check-capacity"""
+    Full schema: pland describe wrappers check-capacity
+
+    Source: inferred from the pland dashboard, verified 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/wrappers/checkCapacity",
@@ -58,7 +62,9 @@ def _cmd_wrappers_check_capacity(ctx, data, dry_run, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_wrappers_create_from_template(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Create a tour from a tour template"""
+    """Create a tour from a tour template
+
+    Source: inferred from the pland dashboard, verified 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/wrappers/fromTemplate",
@@ -80,7 +86,9 @@ def _cmd_wrappers_reschedule(ctx, data, dry_run, assume_yes, confirm_token, extr
 
     Body fields (--data JSON): date (any), from (any), iCalendar (any), newUserId (string), splitDate (any), to (any), type (string), updateTeam (boolean), wrapperIds (array)
 
-    Full schema: pland describe wrappers reschedule"""
+    Full schema: pland describe wrappers reschedule
+
+    Source: inferred from the pland dashboard, verified 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/wrappers/reschedule",
@@ -95,7 +103,9 @@ def _cmd_wrappers_reschedule(ctx, data, dry_run, assume_yes, confirm_token, extr
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_wrappers_get(ctx, id, extra_params):
-    """Get a tour"""
+    """Get a tour
+
+    Source: inferred from the pland dashboard, verified 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/wrappers/" + id + "",
@@ -114,7 +124,9 @@ def _cmd_wrappers_get(ctx, id, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_wrappers_update(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Update a tour"""
+    """Update a tour
+
+    Source: inferred from the pland dashboard, verified 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='patch', path="/wrappers/" + id + "",
@@ -133,7 +145,9 @@ def _cmd_wrappers_update(ctx, id, data, dry_run, assume_yes, confirm_token, extr
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_wrappers_delete(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Delete a tour"""
+    """Delete a tour
+
+    Source: inferred from the pland dashboard, verified 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='delete', path="/wrappers/" + id + "",
@@ -153,7 +167,9 @@ def _cmd_wrappers_delete(ctx, id, data, dry_run, assume_yes, confirm_token, extr
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_wrappers_detach_job(ctx, id, detachid, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Detach a job from a tour"""
+    """Detach a job from a tour
+
+    Source: inferred from the pland dashboard, verified 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/wrappers/" + id + "/detach/" + detachid + "",
@@ -172,7 +188,9 @@ def _cmd_wrappers_detach_job(ctx, id, detachid, data, dry_run, assume_yes, confi
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_wrappers_dissolve(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Dissolve a tour"""
+    """Dissolve a tour
+
+    Source: inferred from the pland dashboard, verified 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/wrappers/" + id + "/dissolve",
@@ -191,7 +209,9 @@ def _cmd_wrappers_dissolve(ctx, id, data, dry_run, assume_yes, confirm_token, ex
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_wrappers_duplicate(ctx, id, data, dry_run, extra_params):
-    """Duplicate a tour"""
+    """Duplicate a tour
+
+    Source: inferred from the pland dashboard, verified 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/wrappers/" + id + "/duplicate",
@@ -214,7 +234,9 @@ def _cmd_wrappers_update_job_details(ctx, id, data, dry_run, assume_yes, confirm
 
     Body fields (--data JSON): deleteType (string), jobDetails (any), routeDestination (any), routeMapImageUrl (string), routeStart (any), splitDate (any), updateTeam (boolean), updateTemplate (boolean)
 
-    Full schema: pland describe wrappers update-job-details"""
+    Full schema: pland describe wrappers update-job-details
+
+    Source: inferred from the pland dashboard, verified 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/wrappers/" + id + "/jobDetails",
@@ -237,7 +259,9 @@ def _cmd_wrappers_reassign(ctx, id, data, dry_run, assume_yes, confirm_token, ex
 
     Body fields (--data JSON): splitDate (any), type (string), userId (string)
 
-    Full schema: pland describe wrappers reassign"""
+    Full schema: pland describe wrappers reassign
+
+    Source: inferred from the pland dashboard, verified 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/wrappers/" + id + "/reassign",
@@ -260,7 +284,9 @@ def _cmd_wrappers_patch_v2(ctx, id, data, dry_run, assume_yes, confirm_token, ex
 
     Body fields (--data JSON): schedule_date (any), schedule_from (any), schedule_iCalendar (any), schedule_splitDate (any), schedule_to (any), schedule_type (string), schedule_updateTeam (boolean)
 
-    Full schema: pland describe wrappers patch-v2"""
+    Full schema: pland describe wrappers patch-v2
+
+    Source: inferred from the pland dashboard, verified 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='patch', path="/wrappers/" + id + "/v2",

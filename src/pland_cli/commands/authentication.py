@@ -24,7 +24,9 @@ def _cmd_authentication_create_login(ctx, data, dry_run, extra_params):
 
     Body fields (--data JSON): username (string, required), password (string, required), type (string)
 
-    Full schema: pland describe authentication create-login"""
+    Full schema: pland describe authentication create-login
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/auth/login",
@@ -46,7 +48,9 @@ def _cmd_authentication_create_auth_using_sms(ctx, data, dry_run, extra_params):
 
     Body fields (--data JSON): smsCode (string, required), token (string, required)
 
-    Full schema: pland describe authentication create-auth-using-sms"""
+    Full schema: pland describe authentication create-auth-using-sms
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/auth/authUsingSMS",
@@ -68,7 +72,9 @@ def _cmd_authentication_create_change_password(ctx, data, dry_run, assume_yes, c
 
     Body fields (--data JSON): username (string, required), old_password (string, required), new_password (string, required)
 
-    Full schema: pland describe authentication create-change-password"""
+    Full schema: pland describe authentication create-change-password
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/account/change-password",
@@ -90,7 +96,9 @@ def _cmd_authentication_create_request_auth_code(ctx, data, dry_run, extra_param
 
     Body fields (--data JSON): number (string, required)
 
-    Full schema: pland describe authentication create-request-auth-code"""
+    Full schema: pland describe authentication create-request-auth-code
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/auth/requestAuthCode",
@@ -112,7 +120,9 @@ def _cmd_authentication_create_password(ctx, data, dry_run, extra_params):
 
     Body fields (--data JSON): username (string, required)
 
-    Full schema: pland describe authentication create-password"""
+    Full schema: pland describe authentication create-password
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/forgot/password",
@@ -134,7 +144,9 @@ def _cmd_authentication_create_set(ctx, data, dry_run, extra_params):
 
     Body fields (--data JSON): username (string, required), password (string, required), token (string, required)
 
-    Full schema: pland describe authentication create-set"""
+    Full schema: pland describe authentication create-set
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/forgot/password/set",

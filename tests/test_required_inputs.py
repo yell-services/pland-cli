@@ -109,6 +109,69 @@ def test_body_fields_resolve_refs_and_merge_all_of():
     ]
 
 
+def _body_op(schema: dict, schemas: dict) -> Operation:
+    spec = {"paths": {"/x/": {"post": {"tags": ["X"], "operationId": "createX", "requestBody": {
+        "content": {"application/json": {"schema": schema}}}}}},
+        "components": {"schemas": schemas}}
+    (op,) = extract_operations(spec)
+    return op
+
+
+def test_body_fields_drop_server_set_fields():
+    schemas = {
+        "Entity": {"properties": {"_id": {"type": "string"}, "number": {"type": "integer"},
+                                  "companyId": {"type": "string"}, "status": {"type": "object"}}},
+        "Thing": {"required": ["_id", "name"], "allOf": [
+            {"$ref": "#/components/schemas/Entity"},
+            {"properties": {"name": {"type": "string"}, "__v": {"type": "integer"},
+                            "createdAt": {"type": "string"}, "documentUrl": {"type": "string"},
+                            "slug": {"type": "string", "readOnly": True},
+                            # declared by the record itself: a real input (pay types need it)
+                            "number": {"type": "integer"}}},
+        ]},
+    }
+
+    op = _body_op({"$ref": "#/components/schemas/Thing"}, schemas)
+
+    assert op.body_fields == [("name", "string", True), ("number", "integer", False)]
+
+
+def test_body_fields_keep_server_names_outside_a_record():
+    # pland-products activate: companyId is the target company, not the caller's own
+    op = _body_op({"properties": {"companyId": {"type": "string"},
+                                  "status": {"type": "string"}}}, {})
+
+    assert op.body_fields == [("companyId", "string", False), ("status", "string", False)]
+
+
+def test_one_of_body_lists_the_union_of_its_variants():
+    schemas = {"A": {"required": ["kind", "a"], "properties": {
+        "kind": {"type": "string"}, "a": {"type": "integer"}}}}
+    op = _body_op({"oneOf": [
+        {"$ref": "#/components/schemas/A"},
+        {"required": ["kind"], "properties": {"kind": {"type": "string"}, "b": {"type": "string"}}},
+    ]}, schemas)
+
+    # required only where every variant requires it
+    assert op.body_fields == [("kind", "string", True), ("a", "integer", False),
+                              ("b", "string", False)]
+    assert op.body_schema is None
+
+
+def test_response_fields_of_an_object_and_of_a_list():
+    item = {"properties": {"_id": {"type": "string"}, "name": {"type": "string"}}}
+    spec = {"paths": {"/x/": {
+        "get": {"tags": ["X"], "operationId": "listX", "responses": {"200": {"content": {
+            "application/json": {"schema": {"type": "array", "items": item}}}}}},
+        "post": {"tags": ["X"], "operationId": "createX", "responses": {"201": {"content": {
+            "application/json": {"schema": item}}}}},
+    }}}
+
+    listed, created = extract_operations(spec)
+
+    assert listed.response_fields == created.response_fields == ["_id", "name"]
+
+
 def test_body_fields_docstring_lists_required_first_and_caps_at_25():
     fields = [(f"f{i}", "string", False) for i in range(30)] + [("customerId", "string", True)]
     op = Operation(operation_id="createX", tag="Invoice", method="post", path="/invoices/",

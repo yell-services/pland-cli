@@ -18,7 +18,9 @@ def pland_products_group():
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_pland_products_list(ctx, companyId, fetch_all, extra_params):
-    """List a company's pland products and licences"""
+    """List a company's pland products and licences
+
+    Source: inferred from the pland dashboard, verified 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/pland-products",
@@ -40,7 +42,9 @@ def _cmd_pland_products_activate(ctx, data, dry_run, assume_yes, confirm_token, 
 
     Body fields (--data JSON): activeFrom (any), activeUntil (any), companyId (string), demo (boolean), type (string)
 
-    Full schema: pland describe pland-products activate"""
+    Full schema: pland describe pland-products activate
+
+    Source: inferred from the pland dashboard, verified 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/pland-products/activate",
@@ -62,7 +66,9 @@ def _cmd_pland_products_deactivate(ctx, data, dry_run, assume_yes, confirm_token
 
     Body fields (--data JSON): activeUntil (any), companyId (string), type (string)
 
-    Full schema: pland describe pland-products deactivate"""
+    Full schema: pland describe pland-products deactivate
+
+    Source: inferred from the pland dashboard, verified 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/pland-products/deactivate",
@@ -78,7 +84,9 @@ def _cmd_pland_products_deactivate(ctx, data, dry_run, assume_yes, confirm_token
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_pland_products_get_demo_invitation(ctx, companyId, fetch_all, extra_params):
-    """Show a company's pland demo invitation"""
+    """Show a company's pland demo invitation
+
+    Source: inferred from the pland dashboard, verified 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/pland-products/demo-invitation",
@@ -96,7 +104,9 @@ def _cmd_pland_products_get_demo_invitation(ctx, companyId, fetch_all, extra_par
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_pland_products_create_demo_invitation(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Invite a company to a pland product demo"""
+    """Invite a company to a pland product demo
+
+    Source: inferred from the pland dashboard, verified 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/pland-products/demo-invitation",
@@ -118,7 +128,9 @@ def _cmd_pland_products_revoke_demo_invitation(ctx, data, dry_run, assume_yes, c
 
     Body fields (--data JSON): companyId (string)
 
-    Full schema: pland describe pland-products revoke-demo-invitation"""
+    Full schema: pland describe pland-products revoke-demo-invitation
+
+    Source: inferred from the pland dashboard, verified 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/pland-products/demo-invitation/revoke",

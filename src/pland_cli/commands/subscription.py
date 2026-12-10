@@ -24,7 +24,9 @@ def _cmd_subscription_schedule_hard_ban(ctx, data, dry_run, assume_yes, confirm_
 
     Body fields (--data JSON): dealId (string), disabledAt (any)
 
-    Full schema: pland describe subscription schedule-hard-ban"""
+    Full schema: pland describe subscription schedule-hard-ban
+
+    Source: inferred from the pland dashboard, verified 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/subscription/disable/hard/support",
@@ -46,7 +48,9 @@ def _cmd_subscription_schedule_soft_ban(ctx, data, dry_run, assume_yes, confirm_
 
     Body fields (--data JSON): dealId (string), disabledAt (any)
 
-    Full schema: pland describe subscription schedule-soft-ban"""
+    Full schema: pland describe subscription schedule-soft-ban
+
+    Source: inferred from the pland dashboard, verified 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/subscription/disable/soft/support",

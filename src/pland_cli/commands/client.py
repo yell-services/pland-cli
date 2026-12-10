@@ -24,7 +24,9 @@ def _cmd_client_create_unauthorized_complain(ctx, data, dry_run, assume_yes, con
 
     Body fields (--data JSON): roomDescription (string), desc (string), contactName (string), contact (object), priority (integer)
 
-    Full schema: pland describe client create-unauthorized-complain"""
+    Full schema: pland describe client create-unauthorized-complain
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/client/complain",
@@ -43,7 +45,9 @@ def _cmd_client_create_unauthorized_complain(ctx, data, dry_run, assume_yes, con
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_client_upload_to_complaint(ctx, objectid, file_, dry_run, extra_params):
-    """Upload complaint image"""
+    """Upload complaint image
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/client/" + objectid + "/upload",
@@ -62,7 +66,9 @@ def _cmd_client_upload_to_complaint(ctx, objectid, file_, dry_run, extra_params)
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_client_upload_documents(ctx, objectid, file_, dry_run, extra_params):
-    """Upload documents"""
+    """Upload documents
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/client/" + objectid + "/uploadDocuments",
@@ -77,7 +83,9 @@ def _cmd_client_upload_documents(ctx, objectid, file_, dry_run, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_client_get_object_documentation(ctx, objectid, extra_params):
-    """Get object documentation"""
+    """Get object documentation
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/client/" + objectid + "/documentation",
@@ -92,7 +100,9 @@ def _cmd_client_get_object_documentation(ctx, objectid, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_client_get_company_info_unauthorized(ctx, objectid, extra_params):
-    """Get company info"""
+    """Get company info
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/client/" + objectid + "/company",
@@ -108,7 +118,9 @@ def _cmd_client_get_company_info_unauthorized(ctx, objectid, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_client_get_offer(ctx, id, zipCode, extra_params):
-    """Get offer document"""
+    """Get offer document
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/client/faktura/offers/" + id + "",
@@ -124,7 +136,9 @@ def _cmd_client_get_offer(ctx, id, zipCode, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_client_get_invoice(ctx, id, zipCode, extra_params):
-    """Get invoice document"""
+    """Get invoice document
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/client/faktura/invoices/" + id + "",
@@ -140,7 +154,9 @@ def _cmd_client_get_invoice(ctx, id, zipCode, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_client_get_credit(ctx, id, zipCode, extra_params):
-    """Get credit document"""
+    """Get credit document
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/client/faktura/credits/" + id + "",
@@ -156,7 +172,9 @@ def _cmd_client_get_credit(ctx, id, zipCode, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_client_accept_offer(ctx, id, zipCode, extra_params):
-    """Accept offer"""
+    """Accept offer
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/client/faktura/offers/" + id + "/accept",
@@ -172,7 +190,9 @@ def _cmd_client_accept_offer(ctx, id, zipCode, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_client_decline_offer(ctx, id, zipCode, extra_params):
-    """Decline offer"""
+    """Decline offer
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/client/faktura/offers/" + id + "/decline",
@@ -194,7 +214,9 @@ def _cmd_client_create_unauthorized_task(ctx, data, dry_run, assume_yes, confirm
 
     Body fields (--data JSON): roomDescription (string), desc (string), contactName (string), email (string), telephone (string), priority (integer)
 
-    Full schema: pland describe client create-unauthorized-task"""
+    Full schema: pland describe client create-unauthorized-task
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/client/task",
@@ -209,7 +231,9 @@ def _cmd_client_create_unauthorized_task(ctx, data, dry_run, assume_yes, confirm
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_client_get_form(ctx, token, extra_params):
-    """Get a shared form by its public link token"""
+    """Get a shared form by its public link token
+
+    Source: inferred from the pland dashboard, verified 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/client/forms/" + token + "",
@@ -232,7 +256,9 @@ def _cmd_client_preview_form(ctx, token, data, dry_run, extra_params):
 
     Body fields (--data JSON): answers (any), filledByName (string)
 
-    Full schema: pland describe client preview-form"""
+    Full schema: pland describe client preview-form
+
+    Source: inferred from the pland dashboard, verified 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/client/forms/" + token + "/preview",
@@ -255,7 +281,9 @@ def _cmd_client_submit_form(ctx, token, data, dry_run, assume_yes, confirm_token
 
     Body fields (--data JSON): addresses (any), answers (any), filledByName (string), fillerSignatures (any)
 
-    Full schema: pland describe client submit-form"""
+    Full schema: pland describe client submit-form
+
+    Source: inferred from the pland dashboard, verified 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/client/forms/" + token + "/submit",
@@ -274,7 +302,9 @@ def _cmd_client_submit_form(ctx, token, data, dry_run, assume_yes, confirm_token
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_client_upload_form_documents(ctx, token, file_, dry_run, assume_yes, confirm_token, extra_params):
-    """Upload documents to a shared form"""
+    """Upload documents to a shared form
+
+    Source: inferred from the pland dashboard, verified 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/client/forms/" + token + "/uploadDocuments",
@@ -289,7 +319,9 @@ def _cmd_client_upload_form_documents(ctx, token, file_, dry_run, assume_yes, co
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_client_get_sign_request(ctx, token, extra_params):
-    """Get a signature request by its public link token"""
+    """Get a signature request by its public link token
+
+    Source: inferred from the pland dashboard, verified 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/client/sign/" + token + "",
@@ -312,7 +344,9 @@ def _cmd_client_submit_signature(ctx, token, data, dry_run, assume_yes, confirm_
 
     Body fields (--data JSON): ack (boolean), documentId (string), name (string)
 
-    Full schema: pland describe client submit-signature"""
+    Full schema: pland describe client submit-signature
+
+    Source: inferred from the pland dashboard, verified 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/client/sign/" + token + "",
@@ -331,7 +365,9 @@ def _cmd_client_submit_signature(ctx, token, data, dry_run, assume_yes, confirm_
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_client_upload_signature(ctx, token, file_, dry_run, assume_yes, confirm_token, extra_params):
-    """Upload a signature image via the public signature link"""
+    """Upload a signature image via the public signature link
+
+    Source: inferred from the pland dashboard, verified 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/client/sign/" + token + "/upload",
@@ -346,7 +382,9 @@ def _cmd_client_upload_signature(ctx, token, file_, dry_run, assume_yes, confirm
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_client_get_task_types(ctx, id, extra_params):
-    """List task types offered on the public customer request form"""
+    """List task types offered on the public customer request form
+
+    Source: inferred from the pland dashboard, verified 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/client/" + id + "/tasktypes",
@@ -361,7 +399,9 @@ def _cmd_client_get_task_types(ctx, id, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_client_list_form_templates(ctx, objectid, extra_params):
-    """List form templates a customer can fill for an object"""
+    """List form templates a customer can fill for an object
+
+    Source: inferred from the pland dashboard, verified 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/client/" + objectid + "/formTemplates",
@@ -377,7 +417,9 @@ def _cmd_client_list_form_templates(ctx, objectid, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_client_get_form_template(ctx, objectid, templateid, extra_params):
-    """Get a form template for public filling by a customer"""
+    """Get a form template for public filling by a customer
+
+    Source: inferred from the pland dashboard, verified 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/client/" + objectid + "/formTemplates/" + templateid + "",
@@ -397,7 +439,9 @@ def _cmd_client_get_form_template(ctx, objectid, templateid, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_client_start_form(ctx, objectid, templateid, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Start a new form from a template via the public link"""
+    """Start a new form from a template via the public link
+
+    Source: inferred from the pland dashboard, verified 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/client/" + objectid + "/formTemplates/" + templateid + "/start",

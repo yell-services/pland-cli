@@ -17,7 +17,9 @@ def company_group():
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_company_get_info(ctx, fetch_all, extra_params):
-    """Get company information"""
+    """Get company information
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/company",
@@ -39,7 +41,9 @@ def _cmd_company_set_info(ctx, data, dry_run, assume_yes, confirm_token, extra_p
 
     Body fields (--data JSON): address (AddressStruct, required), contact (ContactStruct), billing (object), settings (object)
 
-    Full schema: pland describe company set-info"""
+    Full schema: pland describe company set-info
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='patch', path="/company/info",
@@ -61,7 +65,9 @@ def _cmd_company_set_custom_email_settings(ctx, data, dry_run, assume_yes, confi
 
     Body fields (--data JSON): email (string, required), host (string, required), username (string, required), password (string, required), port (integer), encryption (string)
 
-    Full schema: pland describe company set-custom-email-settings"""
+    Full schema: pland describe company set-custom-email-settings
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/company/emailSettings",
@@ -79,7 +85,9 @@ def _cmd_company_set_custom_email_settings(ctx, data, dry_run, assume_yes, confi
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_company_disable_custom_email_settings(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Disable custom email settings"""
+    """Disable custom email settings
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/company/disableCustomEmailSettings",
@@ -97,7 +105,9 @@ def _cmd_company_disable_custom_email_settings(ctx, data, dry_run, assume_yes, c
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_company_consent_to_bank_integration(ctx, data, dry_run, extra_params):
-    """Consent to bank integration"""
+    """Consent to bank integration
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/company/consentToBankIntegration",
@@ -119,7 +129,9 @@ def _cmd_company_set_logo(ctx, data, dry_run, extra_params):
 
     Body fields (--data JSON): url (string, required)
 
-    Full schema: pland describe company set-logo"""
+    Full schema: pland describe company set-logo
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/company/companyLogo",
@@ -134,7 +146,9 @@ def _cmd_company_set_logo(ctx, data, dry_run, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_company_list_number_ranges(ctx, fetch_all, extra_params):
-    """List the company's number ranges"""
+    """List the company's number ranges
+
+    Source: inferred from the pland dashboard, verified 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/company/numberRanges",
@@ -152,7 +166,9 @@ def _cmd_company_list_number_ranges(ctx, fetch_all, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_company_preview_number_range(ctx, data, dry_run, extra_params):
-    """Preview the numbers a number range format produces"""
+    """Preview the numbers a number range format produces
+
+    Source: inferred from the pland dashboard, verified 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/company/numberRanges/preview",
@@ -171,7 +187,9 @@ def _cmd_company_preview_number_range(ctx, data, dry_run, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_company_save_active_number_range(ctx, key, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Change the active format of a number range"""
+    """Change the active format of a number range
+
+    Source: inferred from the pland dashboard, verified 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='put', path="/company/numberRanges/" + key + "/active",
@@ -190,7 +208,9 @@ def _cmd_company_save_active_number_range(ctx, key, data, dry_run, assume_yes, c
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_company_save_scheduled_number_range(ctx, key, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Schedule a change of a number range"""
+    """Schedule a change of a number range
+
+    Source: inferred from the pland dashboard, verified 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='put', path="/company/numberRanges/" + key + "/scheduled",
@@ -209,7 +229,9 @@ def _cmd_company_save_scheduled_number_range(ctx, key, data, dry_run, assume_yes
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_company_discard_scheduled_number_range(ctx, key, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Discard the scheduled change of a number range"""
+    """Discard the scheduled change of a number range
+
+    Source: inferred from the pland dashboard, verified 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='delete', path="/company/numberRanges/" + key + "/scheduled",
@@ -228,7 +250,9 @@ def _cmd_company_discard_scheduled_number_range(ctx, key, data, dry_run, assume_
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_company_accept_number_range_suggestion(ctx, key, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Accept the suggested format of a number range"""
+    """Accept the suggested format of a number range
+
+    Source: inferred from the pland dashboard, verified 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/company/numberRanges/" + key + "/suggestion/accept",
@@ -247,7 +271,9 @@ def _cmd_company_accept_number_range_suggestion(ctx, key, data, dry_run, assume_
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_company_decline_number_range_suggestion(ctx, key, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Decline the suggested format of a number range"""
+    """Decline the suggested format of a number range
+
+    Source: inferred from the pland dashboard, verified 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/company/numberRanges/" + key + "/suggestion/decline",

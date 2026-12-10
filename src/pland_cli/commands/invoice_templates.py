@@ -21,7 +21,9 @@ def invoice_templates_group():
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_invoice_templates_list(ctx, limit, offset, sort, status, fetch_all, extra_params):
-    """List invoice templates"""
+    """List invoice templates
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/invoices/templates/",
@@ -41,9 +43,11 @@ def _cmd_invoice_templates_list(ctx, limit, offset, sort, status, fetch_all, ext
 def _cmd_invoice_templates_create(ctx, data, dry_run, extra_params):
     """Create invoice template
 
-    Body fields (--data JSON): name (string, required), invoiceType (string, required), _id (string), number (integer), companyId (string), status (StatusStruct), title (string), headerText (string), footerText (string), emailSubject (string), emailBody (string), paymentGoal (integer), paymentTermId (string), languageCode (string), backgroundImageUrl (string)
+    Body fields (--data JSON): name (string, required), invoiceType (string, required), title (string), headerText (string), footerText (string), emailSubject (string), emailBody (string), paymentGoal (integer), paymentTermId (string), languageCode (string), backgroundImageUrl (string)
 
-    Full schema: pland schema InvoiceTemplate"""
+    Full schema: pland schema InvoiceTemplate
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/invoices/templates/",
@@ -59,7 +63,9 @@ def _cmd_invoice_templates_create(ctx, data, dry_run, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_invoice_templates_get_distinct_values(ctx, fieldKey, fetch_all, extra_params):
-    """Get distinct field values"""
+    """Get distinct field values
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/invoices/templates/distinctValues",
@@ -74,7 +80,9 @@ def _cmd_invoice_templates_get_distinct_values(ctx, fieldKey, fetch_all, extra_p
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_invoice_templates_get(ctx, id, extra_params):
-    """Get invoice template"""
+    """Get invoice template
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/invoices/templates/" + id + "",
@@ -93,7 +101,9 @@ def _cmd_invoice_templates_get(ctx, id, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_invoice_templates_delete(ctx, id, data, dry_run, extra_params):
-    """Delete invoice template"""
+    """Delete invoice template
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='delete', path="/invoices/templates/" + id + "",
@@ -114,9 +124,11 @@ def _cmd_invoice_templates_delete(ctx, id, data, dry_run, extra_params):
 def _cmd_invoice_templates_update(ctx, id, data, dry_run, extra_params):
     """Update invoice template
 
-    Body fields (--data JSON): name (string, required), invoiceType (string, required), _id (string), number (integer), companyId (string), status (StatusStruct), title (string), headerText (string), footerText (string), emailSubject (string), emailBody (string), paymentGoal (integer), paymentTermId (string), languageCode (string), backgroundImageUrl (string)
+    Body fields (--data JSON): name (string, required), invoiceType (string, required), title (string), headerText (string), footerText (string), emailSubject (string), emailBody (string), paymentGoal (integer), paymentTermId (string), languageCode (string), backgroundImageUrl (string)
 
-    Full schema: pland schema InvoiceTemplate"""
+    Full schema: pland schema InvoiceTemplate
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='patch', path="/invoices/templates/" + id + "",

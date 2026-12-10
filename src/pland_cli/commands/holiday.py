@@ -20,7 +20,9 @@ def holiday_group():
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_holiday_list(ctx, limit, offset, sort, fetch_all, extra_params):
-    """List holidays"""
+    """List holidays
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/holidays/",
@@ -40,9 +42,11 @@ def _cmd_holiday_list(ctx, limit, offset, sort, fetch_all, extra_params):
 def _cmd_holiday_create(ctx, data, dry_run, extra_params):
     """Create holiday
 
-    Body fields (--data JSON): date (object, required), name (string, required), countryCode (string, required), _id (string), number (integer), companyId (string), status (StatusStruct), counties (array)
+    Body fields (--data JSON): date (object, required), name (string, required), countryCode (string, required), counties (array)
 
-    Full schema: pland schema Holiday"""
+    Full schema: pland schema Holiday
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/holidays/",
@@ -61,7 +65,9 @@ def _cmd_holiday_create(ctx, data, dry_run, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_holiday_delete(ctx, id, data, dry_run, extra_params):
-    """Delete holiday"""
+    """Delete holiday
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='delete', path="/holidays/" + id + "",
@@ -82,9 +88,11 @@ def _cmd_holiday_delete(ctx, id, data, dry_run, extra_params):
 def _cmd_holiday_update(ctx, id, data, dry_run, extra_params):
     """Update holiday
 
-    Body fields (--data JSON): date (object, required), name (string, required), countryCode (string, required), _id (string), number (integer), companyId (string), status (StatusStruct), counties (array)
+    Body fields (--data JSON): date (object, required), name (string, required), countryCode (string, required), counties (array)
 
-    Full schema: pland schema Holiday"""
+    Full schema: pland schema Holiday
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='patch', path="/holidays/" + id + "",
@@ -106,7 +114,9 @@ def _cmd_holiday_import_(ctx, data, dry_run, extra_params):
 
     Body fields (--data JSON): country (string, required), year (integer, required), county (string)
 
-    Full schema: pland describe holiday import"""
+    Full schema: pland describe holiday import
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/holidays/import",

@@ -32,7 +32,9 @@ def users_group():
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_users_list(ctx, limit, offset, sort, excludeIds, worksOnObject, basedOnObjectManager, name, username, status, employment, ids, tags, activityTypeId, workedOnObjects, currentlyWorking, fetch_all, extra_params):
-    """List users"""
+    """List users
+
+    Source: documented by pland"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/users/",
@@ -52,9 +54,11 @@ def _cmd_users_list(ctx, limit, offset, sort, excludeIds, worksOnObject, basedOn
 def _cmd_users_create(ctx, data, dry_run, extra_params):
     """Create a new user
 
-    Body fields (--data JSON): _id (string), number (integer), companyId (string), status (StatusStruct), chatId (string), id (number), general (UserGeneralStruct), access (UserAccess), contract (ContractStruct), contact (ContactStruct), address (AddressStruct), accessGroupId (string), jobs (array), setUpDone (boolean), location (LocationStruct), activityTypeIds (array), implementation (ImplementationStruct), workedOnObjectIds (array), tags (array), analytics (UserAnalyticsStruct)
+    Body fields (--data JSON): chatId (string), id (number), general (UserGeneralStruct), access (UserAccess), contract (ContractStruct), contact (ContactStruct), address (AddressStruct), accessGroupId (string), jobs (array), setUpDone (boolean), location (LocationStruct), activityTypeIds (array), implementation (ImplementationStruct), workedOnObjectIds (array), tags (array), analytics (UserAnalyticsStruct)
 
-    Full schema: pland schema User"""
+    Full schema: pland schema User
+
+    Source: documented by pland"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/users/",
@@ -69,7 +73,9 @@ def _cmd_users_create(ctx, data, dry_run, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_users_get_last_number(ctx, fetch_all, extra_params):
-    """Get last user number"""
+    """Get last user number
+
+    Source: documented by pland"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/users/lastNumber",
@@ -85,7 +91,9 @@ def _cmd_users_get_last_number(ctx, fetch_all, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_users_get_distinct_values(ctx, fieldKey, fetch_all, extra_params):
-    """Get user distinct values"""
+    """Get user distinct values
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/users/distinctValues",
@@ -112,7 +120,9 @@ def _cmd_users_get_distinct_values(ctx, fieldKey, fetch_all, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_users_count(ctx, name, username, status, employment, ids, excludeIds, tags, activityTypeId, workedOnObjects, worksOnObject, currentlyWorking, basedOnObjectManager, fetch_all, extra_params):
-    """Count users"""
+    """Count users
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/users/count",
@@ -127,7 +137,9 @@ def _cmd_users_count(ctx, name, username, status, employment, ids, excludeIds, t
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_users_get_by_id(ctx, id, extra_params):
-    """Get user by ID"""
+    """Get user by ID
+
+    Source: documented by pland"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/users/" + id + "",
@@ -146,7 +158,9 @@ def _cmd_users_get_by_id(ctx, id, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_users_delete(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Delete user"""
+    """Delete user
+
+    Source: documented by pland"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='delete', path="/users/" + id + "",
@@ -165,7 +179,9 @@ def _cmd_users_delete(ctx, id, data, dry_run, assume_yes, confirm_token, extra_p
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_users_update(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Update user"""
+    """Update user
+
+    Source: documented by pland"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='patch', path="/users/" + id + "",
@@ -187,7 +203,9 @@ def _cmd_users_update_many(ctx, data, dry_run, assume_yes, confirm_token, extra_
 
     Body fields (--data JSON): ids (array, required), data (object, required), operator (string)
 
-    Full schema: pland describe users update-many"""
+    Full schema: pland describe users update-many
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='patch', path="/users/many",
@@ -206,7 +224,9 @@ def _cmd_users_update_many(ctx, data, dry_run, assume_yes, confirm_token, extra_
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_users_get_chat(ctx, id, data, dry_run, extra_params):
-    """Get or create user chat"""
+    """Get or create user chat
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/users/" + id + "/chat",
@@ -229,7 +249,9 @@ def _cmd_users_generate_password(ctx, id, data, dry_run, assume_yes, confirm_tok
 
     Body fields (--data JSON): channel (string)
 
-    Full schema: pland describe users generate-password"""
+    Full schema: pland describe users generate-password
+
+    Source: documented by pland"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/users/" + id + "/generatePassword",
@@ -248,7 +270,9 @@ def _cmd_users_generate_password(ctx, id, data, dry_run, assume_yes, confirm_tok
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_users_set_device_token(ctx, token, data, dry_run, extra_params):
-    """Set device token for push notifications"""
+    """Set device token for push notifications
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/users/setDeviceToken/" + token + "",
@@ -267,7 +291,9 @@ def _cmd_users_set_device_token(ctx, token, data, dry_run, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_users_set_web_push_token(ctx, token, data, dry_run, extra_params):
-    """Set web push token for browser notifications"""
+    """Set web push token for browser notifications
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/users/webPushToken/" + token + "",
@@ -285,7 +311,9 @@ def _cmd_users_set_web_push_token(ctx, token, data, dry_run, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_users_send_smsto_all(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Send SMS credentials to all users"""
+    """Send SMS credentials to all users
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/users/sendSMSToAllUsers",
@@ -308,7 +336,9 @@ def _cmd_users_set_home_location(ctx, userid, data, dry_run, extra_params):
 
     Body fields (--data JSON): latitude (number, required), longitude (number, required)
 
-    Full schema: pland describe users set-home-location"""
+    Full schema: pland describe users set-home-location
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/users/" + userid + "/location",
@@ -331,7 +361,9 @@ def _cmd_users_set_profile_image(ctx, userid, data, dry_run, extra_params):
 
     Body fields (--data JSON): profileImage (string, required)
 
-    Full schema: pland describe users set-profile-image"""
+    Full schema: pland describe users set-profile-image
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/users/" + userid + "/profileImage",
@@ -347,7 +379,9 @@ def _cmd_users_set_profile_image(ctx, userid, data, dry_run, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_users_get_all_employment_types(ctx, filterPassiveUserGroups, fetch_all, extra_params):
-    """Get all employment types"""
+    """Get all employment types
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/users/allEmploymentTypes",
@@ -365,7 +399,9 @@ def _cmd_users_get_all_employment_types(ctx, filterPassiveUserGroups, fetch_all,
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_users_set_last_time_active(ctx, data, dry_run, extra_params):
-    """Update user last active time"""
+    """Update user last active time
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/users/lastTimeActive",
@@ -387,7 +423,9 @@ def _cmd_users_filter(ctx, data, dry_run, extra_params):
 
     Body fields (--data JSON): filters (array, required), limit (integer), skip (integer)
 
-    Full schema: pland describe users filter"""
+    Full schema: pland describe users filter
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/users/filter",
@@ -402,7 +440,9 @@ def _cmd_users_filter(ctx, data, dry_run, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_users_get_by_number(ctx, usernumber, extra_params):
-    """Get user by number"""
+    """Get user by number
+
+    Source: documented by pland"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/users/" + usernumber + "/byNumber",
@@ -429,7 +469,9 @@ def _cmd_users_get_by_number(ctx, usernumber, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_users_get_available_tags(ctx, name, username, status, employment, ids, excludeIds, tags, activityTypeId, workedOnObjects, worksOnObject, currentlyWorking, basedOnObjectManager, fetch_all, extra_params):
-    """Get available user tags"""
+    """Get available user tags
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/users/tags",
@@ -451,7 +493,9 @@ def _cmd_users_update_own_language(ctx, data, dry_run, assume_yes, confirm_token
 
     Body fields (--data JSON): language (string)
 
-    Full schema: pland describe users update-own-language"""
+    Full schema: pland describe users update-own-language
+
+    Source: inferred from the pland dashboard, verified 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/users/self/language",
@@ -469,7 +513,9 @@ def _cmd_users_update_own_language(ctx, data, dry_run, assume_yes, confirm_token
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_users_get_self_salaries(ctx, from_, generalFields, to, fetch_all, extra_params):
-    """List your own salary entries"""
+    """List your own salary entries
+
+    Source: inferred from the pland dashboard, verified 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/users/self/salaries",
@@ -491,7 +537,9 @@ def _cmd_users_update_tag_relation(ctx, data, dry_run, assume_yes, confirm_token
 
     Body fields (--data JSON): operator (string), tags (array), userIds (array)
 
-    Full schema: pland describe users update-tag-relation"""
+    Full schema: pland describe users update-tag-relation
+
+    Source: inferred from the pland dashboard, verified 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/users/updateTags",
@@ -510,7 +558,9 @@ def _cmd_users_update_tag_relation(ctx, data, dry_run, assume_yes, confirm_token
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_users_get_past_contract_versions(ctx, id, at, include, pastBefore, pastLimit, extra_params):
-    """List contract versions of an employee"""
+    """List contract versions of an employee
+
+    Source: inferred from the pland dashboard, verified 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/users/" + id + "/contractVersions",
@@ -533,7 +583,9 @@ def _cmd_users_publish_contract_version(ctx, id, data, dry_run, assume_yes, conf
 
     Body fields (--data JSON): comment (string)
 
-    Full schema: pland describe users publish-contract-version"""
+    Full schema: pland describe users publish-contract-version
+
+    Source: inferred from the pland dashboard, verified 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/users/" + id + "/contractVersions",
@@ -552,7 +604,9 @@ def _cmd_users_publish_contract_version(ctx, id, data, dry_run, assume_yes, conf
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_users_preview_contract_version_leave(ctx, id, data, dry_run, extra_params):
-    """Preview the vacation effect of a contract change"""
+    """Preview the vacation effect of a contract change
+
+    Source: inferred from the pland dashboard, verified 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/users/" + id + "/contractVersions/leavePreview",
@@ -576,7 +630,9 @@ def _cmd_users_move_planned_contract_version(ctx, id, versionid, data, dry_run, 
 
     Body fields (--data JSON): validFrom (integer)
 
-    Full schema: pland describe users move-planned-contract-version"""
+    Full schema: pland describe users move-planned-contract-version
+
+    Source: inferred from the pland dashboard, verified 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='patch', path="/users/" + id + "/contractVersions/" + versionid + "",
@@ -596,7 +652,9 @@ def _cmd_users_move_planned_contract_version(ctx, id, versionid, data, dry_run, 
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_users_delete_planned_contract_version(ctx, id, versionid, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Delete a planned contract version"""
+    """Delete a planned contract version
+
+    Source: inferred from the pland dashboard, verified 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='delete', path="/users/" + id + "/contractVersions/" + versionid + "",
@@ -612,7 +670,9 @@ def _cmd_users_delete_planned_contract_version(ctx, id, versionid, data, dry_run
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_users_get_leave_account(ctx, id, asOf, extra_params):
-    """Get the vacation account of an employee"""
+    """Get the vacation account of an employee
+
+    Source: inferred from the pland dashboard, verified 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/users/" + id + "/leaveAccount",
@@ -627,7 +687,9 @@ def _cmd_users_get_leave_account(ctx, id, asOf, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_users_get_leave_events(ctx, id, extra_params):
-    """List the vacation account entries of an employee"""
+    """List the vacation account entries of an employee
+
+    Source: inferred from the pland dashboard, verified 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/users/" + id + "/leaveEvents",
@@ -650,7 +712,9 @@ def _cmd_users_create_leave_correction(ctx, id, data, dry_run, assume_yes, confi
 
     Body fields (--data JSON): amount (number), comment (string), kind (string), periodKey (string), type (string)
 
-    Full schema: pland describe users create-leave-correction"""
+    Full schema: pland describe users create-leave-correction
+
+    Source: inferred from the pland dashboard, verified 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/users/" + id + "/leaveEvents",
@@ -674,7 +738,9 @@ def _cmd_users_reverse_leave_event(ctx, id, leaveeventid, data, dry_run, assume_
 
     Body fields (--data JSON): comment (string)
 
-    Full schema: pland describe users reverse-leave-event"""
+    Full schema: pland describe users reverse-leave-event
+
+    Source: inferred from the pland dashboard, verified 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/users/" + id + "/leaveEvents/" + leaveeventid + "/reverse",
@@ -689,7 +755,9 @@ def _cmd_users_reverse_leave_event(ctx, id, leaveeventid, data, dry_run, assume_
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_users_list_leave_notices_for(ctx, id, extra_params):
-    """List the leave notices of an employee"""
+    """List the leave notices of an employee
+
+    Source: inferred from the pland dashboard, verified 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/users/" + id + "/leaveNotices",
@@ -704,7 +772,9 @@ def _cmd_users_list_leave_notices_for(ctx, id, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_users_get_leave_periods(ctx, id, extra_params):
-    """List the leave periods of an employee"""
+    """List the leave periods of an employee
+
+    Source: inferred from the pland dashboard, verified 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/users/" + id + "/leavePeriods",
@@ -723,7 +793,9 @@ def _cmd_users_get_leave_periods(ctx, id, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_users_unassign_jobs_after_contract_end(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Unassign an employee from jobs after their contract ends"""
+    """Unassign an employee from jobs after their contract ends
+
+    Source: inferred from the pland dashboard, verified 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/users/" + id + "/unassignJobsAfterContractEnd",
@@ -738,7 +810,9 @@ def _cmd_users_unassign_jobs_after_contract_end(ctx, id, data, dry_run, assume_y
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_users_get_own(ctx, fetch_all, extra_params):
-    """Get the user the API key belongs to"""
+    """Get the user the API key belongs to
+
+    Source: inferred from the pland dashboard, verified 2026-08-09"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/users/self",

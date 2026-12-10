@@ -24,7 +24,9 @@ def implementation_group():
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_implementation_get_progress(ctx, limit, offset, sort, userName, employment, department, tags, fetch_all, extra_params):
-    """Get user implementation progress"""
+    """Get user implementation progress
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/implementation/",

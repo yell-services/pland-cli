@@ -21,7 +21,9 @@ def team_chats_group():
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_team_chats_transcribe_message(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Transcribe a voice message in the team chat"""
+    """Transcribe a voice message in the team chat
+
+    Source: inferred from the pland dashboard, verified 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/team-chats/messages/" + id + "/transcribe",
@@ -36,7 +38,9 @@ def _cmd_team_chats_transcribe_message(ctx, id, data, dry_run, assume_yes, confi
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_team_chats_list_people(ctx, fetch_all, extra_params):
-    """List the people available for team chats"""
+    """List the people available for team chats
+
+    Source: inferred from the pland dashboard, verified 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/team-chats/people",
@@ -51,7 +55,9 @@ def _cmd_team_chats_list_people(ctx, fetch_all, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_team_chats_list_people_groups(ctx, fetch_all, extra_params):
-    """List employee groups for starting a team chat"""
+    """List employee groups for starting a team chat
+
+    Source: inferred from the pland dashboard, verified 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/team-chats/people/groups",
@@ -66,7 +72,9 @@ def _cmd_team_chats_list_people_groups(ctx, fetch_all, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_team_chats_list_people_ids(ctx, fetch_all, extra_params):
-    """List IDs of people available for team chats"""
+    """List IDs of people available for team chats
+
+    Source: inferred from the pland dashboard, verified 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/team-chats/people/ids",
@@ -82,7 +90,9 @@ def _cmd_team_chats_list_people_ids(ctx, fetch_all, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_team_chats_list_suggestions(ctx, channelIds, fetch_all, extra_params):
-    """List Paula suggestions for team chats"""
+    """List Paula suggestions for team chats
+
+    Source: inferred from the pland dashboard, verified 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/team-chats/suggestions",
@@ -98,7 +108,9 @@ def _cmd_team_chats_list_suggestions(ctx, channelIds, fetch_all, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_team_chats_get_suggestion_counts(ctx, channelIds, fetch_all, extra_params):
-    """Count open Paula suggestions per team chat"""
+    """Count open Paula suggestions per team chat
+
+    Source: inferred from the pland dashboard, verified 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/team-chats/suggestions/counts",
@@ -121,7 +133,9 @@ def _cmd_team_chats_set_suggestion_status(ctx, id, data, dry_run, assume_yes, co
 
     Body fields (--data JSON): ignoreReason (string), status (string)
 
-    Full schema: pland describe team-chats set-suggestion-status"""
+    Full schema: pland describe team-chats set-suggestion-status
+
+    Source: inferred from the pland dashboard, verified 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='patch', path="/team-chats/suggestions/" + id + "",

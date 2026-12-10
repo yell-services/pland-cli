@@ -20,7 +20,9 @@ def nps_group():
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_nps_submit_score(ctx, data, dry_run, extra_params):
-    """Submit an answer to pland's NPS survey"""
+    """Submit an answer to pland's NPS survey
+
+    Source: inferred from the pland dashboard, verified 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/nps/",
@@ -38,7 +40,9 @@ def _cmd_nps_submit_score(ctx, data, dry_run, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_nps_skip_survey(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Record that the user skipped pland's NPS survey"""
+    """Record that the user skipped pland's NPS survey
+
+    Source: inferred from the pland dashboard, verified 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/nps/skipped",

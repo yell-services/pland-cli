@@ -25,7 +25,9 @@ def _cmd_invoice_storno_create_pdf(ctx, data, output, dry_run, extra_params):
 
     Body fields (--data JSON): fakturaDocumentIds (array), from (string), to (string)
 
-    Full schema: pland describe invoice-storno create-pdf"""
+    Full schema: pland describe invoice-storno create-pdf
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/stornos/pdf",
@@ -45,9 +47,11 @@ def _cmd_invoice_storno_create_pdf(ctx, data, output, dry_run, extra_params):
 def _cmd_invoice_storno_create_preview(ctx, data, dry_run, extra_params):
     """Create preview of storno document
 
-    Body fields (--data JSON): documentType (string, required), positions (array, required), customerId (string, required), referenceId (string, required), issuedOn (string, required), currency (string, required), address (AddressStruct, required), originalInvoiceNumber (string, required), _id (string), number (integer), companyId (string), status (StatusStruct), chatId (string), documentUrl (string), documentNumber (integer), useRappenrundung (boolean), objectId (string), statusTags (array), recipientId (string), ccRecipientIds (array), letterIds (array), numberPrefix (string), headerText (string), footerText (string), backgroundImageUrl (string), … and 9 more
+    Body fields (--data JSON): documentType (string, required), positions (array, required), customerId (string, required), referenceId (string, required), issuedOn (string, required), currency (string, required), address (AddressStruct, required), originalInvoiceNumber (string, required), chatId (string), documentNumber (integer), useRappenrundung (boolean), objectId (string), statusTags (array), recipientId (string), ccRecipientIds (array), letterIds (array), numberPrefix (string), headerText (string), footerText (string), backgroundImageUrl (string), emailSubject (string), emailBody (string), attachedFakturaDocumentIds (array), attachedDocumentIds (array), languageCode (string), … and 3 more
 
-    Full schema: pland schema InvoiceStorno"""
+    Full schema: pland schema InvoiceStorno
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/stornos/preview",
@@ -69,7 +73,9 @@ def _cmd_invoice_storno_create_send(ctx, data, dry_run, assume_yes, confirm_toke
 
     Body fields (--data JSON): fakturaDocumentIds (array, required), sendToEmail (string), ccEmails (array)
 
-    Full schema: pland describe invoice-storno create-send"""
+    Full schema: pland describe invoice-storno create-send
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/stornos/send",
@@ -84,7 +90,9 @@ def _cmd_invoice_storno_create_send(ctx, data, dry_run, assume_yes, confirm_toke
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_invoice_storno_get(ctx, id, extra_params):
-    """Get storno document details"""
+    """Get storno document details
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/stornos/" + id + "",
@@ -103,7 +111,9 @@ def _cmd_invoice_storno_get(ctx, id, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_invoice_storno_delete(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Delete storno document"""
+    """Delete storno document
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='delete', path="/stornos/" + id + "",
@@ -124,9 +134,11 @@ def _cmd_invoice_storno_delete(ctx, id, data, dry_run, assume_yes, confirm_token
 def _cmd_invoice_storno_update(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
     """Update storno document
 
-    Body fields (--data JSON): documentType (string, required), positions (array, required), customerId (string, required), referenceId (string, required), issuedOn (string, required), currency (string, required), address (AddressStruct, required), originalInvoiceNumber (string, required), _id (string), number (integer), companyId (string), status (StatusStruct), chatId (string), documentUrl (string), documentNumber (integer), useRappenrundung (boolean), objectId (string), statusTags (array), recipientId (string), ccRecipientIds (array), letterIds (array), numberPrefix (string), headerText (string), footerText (string), backgroundImageUrl (string), … and 9 more
+    Body fields (--data JSON): documentType (string, required), positions (array, required), customerId (string, required), referenceId (string, required), issuedOn (string, required), currency (string, required), address (AddressStruct, required), originalInvoiceNumber (string, required), chatId (string), documentNumber (integer), useRappenrundung (boolean), objectId (string), statusTags (array), recipientId (string), ccRecipientIds (array), letterIds (array), numberPrefix (string), headerText (string), footerText (string), backgroundImageUrl (string), emailSubject (string), emailBody (string), attachedFakturaDocumentIds (array), attachedDocumentIds (array), languageCode (string), … and 3 more
 
-    Full schema: pland schema InvoiceStorno"""
+    Full schema: pland schema InvoiceStorno
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='patch', path="/stornos/" + id + "",
@@ -150,7 +162,9 @@ def _cmd_invoice_storno_create_pdf_by_id(ctx, id, data, output, dry_run, extra_p
 
     Body fields (--data JSON): logToHistory (boolean)
 
-    Full schema: pland describe invoice-storno create-pdf-by-id"""
+    Full schema: pland describe invoice-storno create-pdf-by-id
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/stornos/" + id + "/pdf",
@@ -165,7 +179,9 @@ def _cmd_invoice_storno_create_pdf_by_id(ctx, id, data, output, dry_run, extra_p
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_invoice_storno_get_referenced_faktura_documents(ctx, id, extra_params):
-    """Get referenced documents for storno"""
+    """Get referenced documents for storno
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/stornos/" + id + "/referencedFakturaDocuments",
@@ -188,7 +204,9 @@ def _cmd_invoice_storno_create_attach_documents(ctx, id, data, dry_run, extra_pa
 
     Body fields (--data JSON): documentIds (array, required)
 
-    Full schema: pland describe invoice-storno create-attach-documents"""
+    Full schema: pland describe invoice-storno create-attach-documents
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/stornos/" + id + "/attachDocuments",
@@ -207,7 +225,9 @@ def _cmd_invoice_storno_create_attach_documents(ctx, id, data, dry_run, extra_pa
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_invoice_storno_create_add_documents(ctx, id, file_, dry_run, extra_params):
-    """Add new documents to storno"""
+    """Add new documents to storno
+
+    Source: documented by pland until 2026-11, still served"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/stornos/" + id + "/addDocuments",
@@ -229,7 +249,9 @@ def _cmd_invoice_storno_generate_xinvoice(ctx, data, dry_run, assume_yes, confir
 
     Body fields (--data JSON): fakturaDocumentIds (array), setToDelivered (boolean), xInvoiceInfo (object)
 
-    Full schema: pland describe invoice-storno generate-xinvoice"""
+    Full schema: pland describe invoice-storno generate-xinvoice
+
+    Source: inferred from the pland dashboard, verified 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/stornos/generateXInvoice",
@@ -251,7 +273,9 @@ def _cmd_invoice_storno_generate_zugferd_pdf(ctx, data, dry_run, assume_yes, con
 
     Body fields (--data JSON): fakturaDocumentIds (array), setToDelivered (boolean)
 
-    Full schema: pland describe invoice-storno generate-zugferd-pdf"""
+    Full schema: pland describe invoice-storno generate-zugferd-pdf
+
+    Source: inferred from the pland dashboard, verified 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/stornos/generateZugferdPdf",
@@ -273,7 +297,9 @@ def _cmd_invoice_storno_calculate_letter_price(ctx, data, dry_run, extra_params)
 
     Body fields (--data JSON): fakturaDocumentIds (array)
 
-    Full schema: pland describe invoice-storno calculate-letter-price"""
+    Full schema: pland describe invoice-storno calculate-letter-price
+
+    Source: inferred from the pland dashboard, verified 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/stornos/letterPrice",
@@ -295,7 +321,9 @@ def _cmd_invoice_storno_send_letters(ctx, data, dry_run, assume_yes, confirm_tok
 
     Body fields (--data JSON): fakturaDocumentIds (array)
 
-    Full schema: pland describe invoice-storno send-letters"""
+    Full schema: pland describe invoice-storno send-letters
+
+    Source: inferred from the pland dashboard, verified 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/stornos/sendLetter",
@@ -317,7 +345,9 @@ def _cmd_invoice_storno_send_with_xrechnung(ctx, data, dry_run, assume_yes, conf
 
     Body fields (--data JSON): sendToEmail (string), xInvoiceInfo (object), fakturaDocumentIds (array)
 
-    Full schema: pland describe invoice-storno send-with-xrechnung"""
+    Full schema: pland describe invoice-storno send-with-xrechnung
+
+    Source: inferred from the pland dashboard, verified 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/stornos/sendXRechnung",
@@ -339,7 +369,9 @@ def _cmd_invoice_storno_send_with_zugferd(ctx, data, dry_run, assume_yes, confir
 
     Body fields (--data JSON): sendToEmail (string), fakturaDocumentIds (array)
 
-    Full schema: pland describe invoice-storno send-with-zugferd"""
+    Full schema: pland describe invoice-storno send-with-zugferd
+
+    Source: inferred from the pland dashboard, verified 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/stornos/sendZugferd",
@@ -362,7 +394,9 @@ def _cmd_invoice_storno_generate_zip(ctx, data, output, dry_run, extra_params):
 
     Body fields (--data JSON): fakturaDocumentIds (array)
 
-    Full schema: pland describe invoice-storno generate-zip"""
+    Full schema: pland describe invoice-storno generate-zip
+
+    Source: inferred from the pland dashboard, verified 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/stornos/zip",
@@ -377,7 +411,9 @@ def _cmd_invoice_storno_generate_zip(ctx, data, output, dry_run, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_invoice_storno_download_einvoice_report(ctx, id, extra_params):
-    """Download the e-invoice validation report of a cancellation invoice"""
+    """Download the e-invoice validation report of a cancellation invoice
+
+    Source: inferred from the pland dashboard, verified 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/stornos/" + id + "/eInvoiceValidation/report",
@@ -396,7 +432,9 @@ def _cmd_invoice_storno_download_einvoice_report(ctx, id, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_invoice_storno_get_pdf_url(ctx, id, data, dry_run, extra_params):
-    """Get a download URL for the PDF of a cancellation invoice"""
+    """Get a download URL for the PDF of a cancellation invoice
+
+    Source: inferred from the pland dashboard, verified 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/stornos/" + id + "/pdfUrl",
@@ -413,7 +451,9 @@ def _cmd_invoice_storno_get_pdf_url(ctx, id, data, dry_run, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_invoice_storno_list(ctx, limit, offset, fetch_all, extra_params):
-    """List storno documents"""
+    """List storno documents
+
+    Source: inferred from the pland dashboard, verified 2026-08-15"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/stornos/",
@@ -428,7 +468,9 @@ def _cmd_invoice_storno_list(ctx, limit, offset, fetch_all, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_invoice_storno_count(ctx, fetch_all, extra_params):
-    """Count storno documents"""
+    """Count storno documents
+
+    Source: inferred from the pland dashboard, verified 2026-08-15"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/stornos/count",
@@ -444,7 +486,9 @@ def _cmd_invoice_storno_count(ctx, fetch_all, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_invoice_storno_get_distinct_values(ctx, fieldKey, fetch_all, extra_params):
-    """Distinct values for a storno field"""
+    """Distinct values for a storno field
+
+    Source: inferred from the pland dashboard, verified 2026-08-15"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/stornos/distinctValues",

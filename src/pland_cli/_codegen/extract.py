@@ -9,6 +9,11 @@ from pland_cli._codegen.naming import command_name, tag_to_group
 _METHODS = ("get", "post", "put", "patch", "delete")
 _NON_JSON = ("application/pdf", "application/zip", "application/xml",
              "application/octet-stream", "image/jpeg")
+# Body fields the server sets, which the spec does not mark readOnly. The base
+# schema Entity adds _id, number, companyId and status to every stored record.
+_SERVER_SET = {"_id", "__v", "createdAt", "updatedAt", "createdBy", "updatedBy",
+               "documentUrl", "failedAccessCount", "totals"}
+_ENTITY = "#/components/schemas/Entity"
 
 
 @dataclass
@@ -20,6 +25,7 @@ class Operation:
     group: str
     command: str
     summary: str
+    description: str = ""
     path_params: list[dict] = field(default_factory=list)
     query_params: list[dict] = field(default_factory=list)
     has_json_body: bool = False
@@ -31,6 +37,8 @@ class Operation:
     body_fields: list[tuple[str, str, bool]] = field(default_factory=list)
     # components/schemas name of the JSON body, when it is a plain $ref to one
     body_schema: str | None = None
+    # top-level keys of the 200/201 JSON body; for a list, those of one item
+    response_fields: list[str] = field(default_factory=list)
 
 
 def extract_operations(spec: dict) -> list[Operation]:
@@ -62,6 +70,7 @@ def extract_operations(spec: dict) -> list[Operation]:
                     group=group,
                     command=command_name(opid, group, method, path),
                     summary=op.get("summary", "") or (op.get("description") or "")[:80],
+                    description=op.get("description") or "",
                     path_params=path_params,
                     query_params=query_params,
                     has_json_body="application/json" in content,
@@ -71,6 +80,7 @@ def extract_operations(spec: dict) -> list[Operation]:
                     verified=None if verified is None else str(verified),
                     body_fields=_body_fields(content.get("application/json"), spec),
                     body_schema=_body_schema(content.get("application/json")),
+                    response_fields=_response_fields(op.get("responses") or {}, spec),
                 )
             )
     _disambiguate(ops)
@@ -102,14 +112,20 @@ def _query_param(param: dict, spec: dict) -> dict:
     return {**param, "schema": _deref(schema, spec), "from_ref": True}
 
 
-def _merged(schema: dict, spec: dict, depth: int = 0) -> tuple[dict, list[str]]:
-    """Properties and required names of a schema, with ``$ref`` followed and ``allOf`` merged."""
+def _merged(schema: dict, spec: dict, depth: int = 0,
+            skip: str | None = None) -> tuple[dict, list[str]]:
+    """Properties and required names of a schema, with ``$ref`` followed and ``allOf`` merged.
+
+    An ``allOf`` part that is a ``$ref`` to ``skip`` is left out.
+    """
     schema = _deref(schema, spec)
     props: dict = {}
     required: list[str] = []
     if depth < 20:
         for part in schema.get("allOf") or []:
-            p, r = _merged(part, spec, depth + 1)
+            if skip and part.get("$ref") == skip:
+                continue
+            p, r = _merged(part, spec, depth + 1, skip)
             props.update(p)
             required += r
     props.update(schema.get("properties") or {})
@@ -127,11 +143,30 @@ def _type_name(schema: dict) -> str:
 
 
 def _body_fields(media: dict | None, spec: dict) -> list[tuple[str, str, bool]]:
-    props, required = _merged((media or {}).get("schema") or {}, spec)
+    """Top-level fields an agent sends, without the ones the server sets."""
+    schema = _deref((media or {}).get("schema") or {}, spec)
+    props, required = _merged(schema, spec, skip=_ENTITY)
+    # a oneOf body: the union of its variants, required where every variant requires it
+    variants = [_merged(v, spec, skip=_ENTITY) for v in schema.get("oneOf") or schema.get("anyOf") or []]
+    for p, _ in variants:
+        for name, s in p.items():
+            props.setdefault(name, s)
+    if variants:
+        required += [n for n in variants[0][1] if all(n in r for _, r in variants)]
     for name in required:  # required but undocumented: an agent still has to send it
         props.setdefault(name, {})
     return [(name, _type_name(s if isinstance(s, dict) else {}), name in required)
-            for name, s in props.items()]
+            for name, s in props.items()
+            if name not in _SERVER_SET and not (isinstance(s, dict) and s.get("readOnly"))]
+
+
+def _response_fields(responses: dict, spec: dict) -> list[str]:
+    resp = _deref(responses.get("200") or responses.get("201") or {}, spec)
+    schema = _deref(((resp.get("content") or {}).get("application/json") or {}).get("schema") or {},
+                    spec)
+    if schema.get("type") == "array":
+        schema = schema.get("items") or {}
+    return list(_merged(schema, spec)[0])
 
 
 def _body_schema(media: dict | None) -> str | None:
