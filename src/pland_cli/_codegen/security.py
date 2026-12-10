@@ -59,25 +59,28 @@ def _under(p: str, prefix: str) -> bool:
 def classify(method: str, path: str, tag: str) -> str:
     m = method.lower()
     p = path.lower()
-    last = p.rstrip("/").split("/")[-1]
+    bare = p.rstrip("/")
+    last = bare.split("/")[-1]
 
     # 0) 0.8.0 areas, ahead of every generic rule: rule 1 would read "calculate"
     # into recalculatePaidTime, rule 7 would free a time entry edit and rule 14
-    # a create on a resource root (/absences/holidayClaim/).
-    in_area = any(_under(p, a) for a in _CRITICAL_AREAS) or _CRITICAL_AREA_RE.match(p)
-    if (in_area and (m, p) not in _COMPANY_LEGACY) or p in _CRITICAL_PATHS:
+    # a create on a resource root (/absences/holidayClaim/). Matched without the
+    # trailing slash, which pland puts on some routes and not on others.
+    in_area = any(_under(bare, a) for a in _CRITICAL_AREAS) or _CRITICAL_AREA_RE.match(bare)
+    if (in_area and (m, bare) not in _COMPANY_LEGACY) or bare in _CRITICAL_PATHS:
         if m == "post" and last.endswith("preview"):
             return "free"
-        if p.startswith("/leavenotices/") and last == "send":
+        if bare.startswith("/leavenotices/") and last == "send":
             return "confirm"
         return "critical"
     # Time entry edits replace the critical customTime/targetTime.
-    if m in ("patch", "delete") and re.fullmatch(r"/timetracking/\{[^/]+\}", p):
+    if m in ("patch", "delete") and re.fullmatch(r"/timetracking/\{[^/]+\}", bare):
         return "critical"
-    if p.startswith("/integrations/banking") and (m == "delete" or "delete" in last):
+    if bare.startswith("/integrations/banking") and (m == "delete" or "delete" in last):
         return "critical"
-    # Paula automations act on their own.
-    if _under(p, "/task-automations") or p.startswith("/paula/workflows"):
+    # Paula automations act on their own; their bulk deletes stay with rule 8.
+    if (_under(bare, "/task-automations") or bare.startswith("/paula/workflows")) \
+            and last != "delete":
         return "confirm"
 
     # 1) Semantisch lesend trotz POST -> free

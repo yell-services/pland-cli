@@ -77,6 +77,13 @@ from pland_cli._codegen.security import classify, draftable_for
     # workflow create that rule 14 would otherwise free.
     ("post", "/integrations/banking/deleteAll", "Integrations", "critical"),
     ("post", "/paula/workflows/", "Paula", "confirm"),
+    # Paula bulk deletes stay critical (rule 8), not the Paula confirm.
+    ("post", "/task-automations/delete", "Task Automations", "critical"),
+    ("post", "/paula/workflows/delete", "Paula", "critical"),
+    # Trailing-slash variants must not slip past the 0.8.0 rules.
+    ("post", "/absences/{id}/recalculatePaidTime/", "Absences", "critical"),
+    ("post", "/salaries/lockMany/", "Salary", "critical"),
+    ("patch", "/timetracking/{id}/", "Time Tracking", "critical"),
 ])
 def test_classify(method, path, tag, expected):
     assert classify(method, path, tag) == expected
