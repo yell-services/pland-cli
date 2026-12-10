@@ -4,11 +4,12 @@ Regenerieren: python -m pland_cli._codegen.generate
 import click
 
 from pland_cli._codegen.params import Sort, Timestamp  # noqa: F401
+from pland_cli.aliases import ResourceGroup
 
 
-@click.group("templates")
+@click.group("templates", cls=ResourceGroup)
 def templates_group():
-    """templates-Operationen."""
+    """Document templates (Vorlagen), and documents generated from them."""
     pass
 
 @templates_group.command("list")

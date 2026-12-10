@@ -4,11 +4,12 @@ Regenerieren: python -m pland_cli._codegen.generate
 import click
 
 from pland_cli._codegen.params import Sort, Timestamp  # noqa: F401
+from pland_cli.aliases import ResourceGroup
 
 
-@click.group("custom-fields")
+@click.group("custom-fields", cls=ResourceGroup)
 def custom_fields_group():
-    """custom-fields-Operationen."""
+    """Custom field definitions (Zusatzfelder) for records."""
     pass
 
 @custom_fields_group.command("create")

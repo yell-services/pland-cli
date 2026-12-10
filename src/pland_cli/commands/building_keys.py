@@ -4,11 +4,12 @@ Regenerieren: python -m pland_cli._codegen.generate
 import click
 
 from pland_cli._codegen.params import Sort, Timestamp  # noqa: F401
+from pland_cli.aliases import ResourceGroup
 
 
-@click.group("building-keys")
+@click.group("building-keys", cls=ResourceGroup)
 def building_keys_group():
-    """building-keys-Operationen."""
+    """Building keys (Schlüsselverwaltung) held for customer objects, and who holds each key."""
     pass
 
 @building_keys_group.command("list")

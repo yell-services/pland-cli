@@ -4,11 +4,12 @@ Regenerieren: python -m pland_cli._codegen.generate
 import click
 
 from pland_cli._codegen.params import Sort, Timestamp  # noqa: F401
+from pland_cli.aliases import ResourceGroup
 
 
-@click.group("qr")
+@click.group("qr", cls=ResourceGroup)
 def qr_group():
-    """qr-Operationen."""
+    """Render text as a QR code."""
     pass
 
 @qr_group.command("get-code")

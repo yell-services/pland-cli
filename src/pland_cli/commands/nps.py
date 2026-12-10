@@ -4,11 +4,12 @@ Regenerieren: python -m pland_cli._codegen.generate
 import click
 
 from pland_cli._codegen.params import Sort, Timestamp  # noqa: F401
+from pland_cli.aliases import ResourceGroup
 
 
-@click.group("nps")
+@click.group("nps", cls=ResourceGroup)
 def nps_group():
-    """nps-Operationen."""
+    """pland's own NPS survey: answer or skip."""
     pass
 
 @nps_group.command("submit-score")

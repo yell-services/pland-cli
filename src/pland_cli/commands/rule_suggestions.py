@@ -4,11 +4,12 @@ Regenerieren: python -m pland_cli._codegen.generate
 import click
 
 from pland_cli._codegen.params import Sort, Timestamp  # noqa: F401
+from pland_cli.aliases import ResourceGroup
 
 
-@click.group("rule-suggestions")
+@click.group("rule-suggestions", cls=ResourceGroup)
 def rule_suggestions_group():
-    """rule-suggestions-Operationen."""
+    """Rules Paula suggested from earlier decisions: accept or dismiss."""
     pass
 
 @rule_suggestions_group.command("list-pending")

@@ -4,11 +4,12 @@ Regenerieren: python -m pland_cli._codegen.generate
 import click
 
 from pland_cli._codegen.params import Sort, Timestamp  # noqa: F401
+from pland_cli.aliases import ResourceGroup
 
 
-@click.group("forms")
+@click.group("forms", cls=ResourceGroup)
 def forms_group():
-    """forms-Operationen."""
+    """Forms and form templates (Formulare, Checklisten): fill, sign, share, PDF."""
     pass
 
 @forms_group.command("list")

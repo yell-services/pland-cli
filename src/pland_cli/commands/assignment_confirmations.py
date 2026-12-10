@@ -4,11 +4,12 @@ Regenerieren: python -m pland_cli._codegen.generate
 import click
 
 from pland_cli._codegen.params import Sort, Timestamp  # noqa: F401
+from pland_cli.aliases import ResourceGroup
 
 
-@click.group("assignment-confirmations")
+@click.group("assignment-confirmations", cls=ResourceGroup)
 def assignment_confirmations_group():
-    """assignment-confirmations-Operationen."""
+    """Assignment confirmations (Auftragsbestätigungen): create, PDF, send by email or letter."""
     pass
 
 @assignment_confirmations_group.command("get")

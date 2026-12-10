@@ -4,11 +4,12 @@ Regenerieren: python -m pland_cli._codegen.generate
 import click
 
 from pland_cli._codegen.params import Sort, Timestamp  # noqa: F401
+from pland_cli.aliases import ResourceGroup
 
 
-@click.group("chat-legacy")
+@click.group("chat-legacy", cls=ResourceGroup)
 def chat_legacy_group():
-    """chat-legacy-Operationen."""
+    """Old Stream chat channels: token, create, members, invite SMS; messages are in logbuch."""
     pass
 
 @chat_legacy_group.command("get-user-token")

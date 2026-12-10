@@ -4,11 +4,12 @@ Regenerieren: python -m pland_cli._codegen.generate
 import click
 
 from pland_cli._codegen.params import Sort, Timestamp  # noqa: F401
+from pland_cli.aliases import ResourceGroup
 
 
-@click.group("maps")
+@click.group("maps", cls=ResourceGroup)
 def maps_group():
-    """maps-Operationen."""
+    """Route maps: best order of stops, resolve points, render a map."""
     pass
 
 @maps_group.command("optimize-route", short_help="🟡 Find the best order of stops for a route")

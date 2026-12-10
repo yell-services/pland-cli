@@ -4,11 +4,12 @@ Regenerieren: python -m pland_cli._codegen.generate
 import click
 
 from pland_cli._codegen.params import Sort, Timestamp  # noqa: F401
+from pland_cli.aliases import ResourceGroup
 
 
-@click.group("service-products")
+@click.group("service-products", cls=ResourceGroup)
 def service_products_group():
-    """service-products-Operationen."""
+    """Service products (Leistungen): products billed by time or effort, with a wage cost factor."""
     pass
 
 @service_products_group.command("list")

@@ -2,6 +2,8 @@
 
 ## absences
 
+Absences (Abwesenheiten): vacation and sick leave, approval, replacements, vacation entitlements, statistics.
+
 | Command | Methode | Beschreibung |
 |---|---|---|
 | `pland absences approve` | POST | Approve absence |
@@ -39,6 +41,8 @@
 
 ## activity-types
 
+Activity types (Tätigkeiten): categories of work assigned to jobs.
+
 | Command | Methode | Beschreibung |
 |---|---|---|
 | `pland activity-types create` | POST | Create activity type |
@@ -49,6 +53,8 @@
 
 ## api-keys
 
+API keys of the company: list, create, rotate, expire.
+
 | Command | Methode | Beschreibung |
 |---|---|---|
 | `pland api-keys create-api-key` | POST | Create API Key |
@@ -57,6 +63,8 @@
 | `pland api-keys update-api-key` | PATCH | Rotate API Key |
 
 ## articles
+
+Articles (Artikel, Material): stock, default articles per budget, material for objects.
 
 | Command | Methode | Beschreibung |
 |---|---|---|
@@ -78,11 +86,15 @@
 
 ## assets
 
+Secure, time-limited URL for a stored file (asset).
+
 | Command | Methode | Beschreibung |
 |---|---|---|
 | `pland assets redirect-to-secure` | GET | Get secure asset URL |
 
 ## assignment-confirmations
+
+Assignment confirmations (Auftragsbestätigungen): create, PDF, send by email or letter.
 
 | Command | Methode | Beschreibung |
 |---|---|---|
@@ -100,6 +112,8 @@
 | `pland assignment-confirmations send-letters` | POST | Send assignment confirmations as physical letters |
 
 ## assignments
+
+Assignments (Aufträge): customer orders with their jobs, prices, recurring invoices and costs.
 
 | Command | Methode | Beschreibung |
 |---|---|---|
@@ -130,6 +144,8 @@
 | `pland assignments view` | GET | Get assignment by ID |
 
 ## assistant
+
+Paula, the AI chat assistant: chats, messages, approvals, seats, WhatsApp link.
 
 | Command | Methode | Beschreibung |
 |---|---|---|
@@ -162,6 +178,8 @@
 
 ## authentication
 
+Login, SMS codes and password reset or change of a pland user.
+
 | Command | Methode | Beschreibung |
 |---|---|---|
 | `pland authentication create-auth-using-sms` | POST | SMS Authentication |
@@ -172,6 +190,8 @@
 | `pland authentication create-set` | POST | Set New Password with Token |
 
 ## banking
+
+Bank connections via finAPI (Bankanbindung): link accounts, refresh, import transactions.
 
 | Command | Methode | Beschreibung |
 |---|---|---|
@@ -185,6 +205,8 @@
 | `pland banking update-bank-connection-accounts` | PATCH | Update the accounts of a bank connection |
 
 ## banking-transactions
+
+Bank transactions (Kontoumsätze): list, match to invoices, ignore, senders.
 
 | Command | Methode | Beschreibung |
 |---|---|---|
@@ -201,6 +223,8 @@
 
 ## billing
 
+The company's own pland subscription: plans, payment methods, Paula usage, checkout.
+
 | Command | Methode | Beschreibung |
 |---|---|---|
 | `pland billing checkout-erp-upgrade` | POST | Start the checkout to book the ERP upgrade (paid) |
@@ -215,6 +239,8 @@
 
 ## building-keys
 
+Building keys (Schlüsselverwaltung) held for customer objects, and who holds each key.
+
 | Command | Methode | Beschreibung |
 |---|---|---|
 | `pland building-keys create` | POST | Create a building key |
@@ -225,6 +251,8 @@
 | `pland building-keys update` | PATCH | Update a building key |
 
 ## calls
+
+Phone calls Paula, the AI phone assistant, answered: list, read state, rating.
 
 | Command | Methode | Beschreibung |
 |---|---|---|
@@ -240,6 +268,8 @@
 
 ## chat-legacy
 
+Old Stream chat channels: token, create, members, invite SMS; messages are in logbuch.
+
 | Command | Methode | Beschreibung |
 |---|---|---|
 | `pland chat-legacy add-channel-members` | POST | Add channel members |
@@ -250,6 +280,8 @@
 | `pland chat-legacy update-channel` | POST | Update chat channel |
 
 ## client
+
+Public customer portal routes (Kundenportal): accept offers, complaints, shared forms, signatures.
 
 | Command | Methode | Beschreibung |
 |---|---|---|
@@ -278,6 +310,8 @@
 
 ## company
 
+Company data (Firmendaten), logo, email settings and number ranges (Nummernkreise).
+
 | Command | Methode | Beschreibung |
 |---|---|---|
 | `pland company accept-number-range-suggestion` | POST | Accept the suggested format of a number range |
@@ -296,6 +330,8 @@
 
 ## contacts
 
+Contacts (Ansprechpartner) of customers, objects and jobs, and contact groups.
+
 | Command | Methode | Beschreibung |
 |---|---|---|
 | `pland contacts create` | POST | Create contact |
@@ -311,6 +347,8 @@
 | `pland contacts update-many` | PATCH | Batch update contacts |
 
 ## credit
+
+Credit notes (Gutschriften): create, PDF, XRechnung and ZUGFeRD, send.
 
 | Command | Methode | Beschreibung |
 |---|---|---|
@@ -344,6 +382,8 @@
 
 ## custom-fields
 
+Custom field definitions (Zusatzfelder) for records.
+
 | Command | Methode | Beschreibung |
 |---|---|---|
 | `pland custom-fields count` | GET | Count custom field definitions |
@@ -354,6 +394,8 @@
 | `pland custom-fields list` | GET | List custom field definitions |
 
 ## customer-objects
+
+Customer objects (Objekte; API path objects): the sites served, with material, managers, tags.
 
 | Command | Methode | Beschreibung |
 |---|---|---|
@@ -383,6 +425,8 @@
 
 ## customers
 
+Customers (Kunden): master data, end date, documentation.
+
 | Command | Methode | Beschreibung |
 |---|---|---|
 | `pland customers count` | GET | Count customers |
@@ -400,12 +444,16 @@
 
 ## demo
 
+pland demo companies and sample data; writes sample records into the company.
+
 | Command | Methode | Beschreibung |
 |---|---|---|
 | `pland demo activate-data` | POST | Fill the current company with pland's demo data |
 | `pland demo create-company` | POST | Create a pland demo company |
 
 ## documents
+
+Documents (Dokumente) of records: upload, search, tags, automatic analysis.
 
 | Command | Methode | Beschreibung |
 |---|---|---|
@@ -424,6 +472,8 @@
 
 ## email-accounts
 
+Connected email accounts: connect, signatures, writing style, sharing.
+
 | Command | Methode | Beschreibung |
 |---|---|---|
 | `pland email-accounts connect` | POST | Start connecting a new email account |
@@ -438,6 +488,8 @@
 | `pland email-accounts update-style` | PATCH | Update the writing style guide of an email account |
 
 ## emails
+
+Emails of connected mailboxes: read, threads, send, reply, Paula drafts, attachments.
 
 | Command | Methode | Beschreibung |
 |---|---|---|
@@ -467,6 +519,8 @@
 
 ## entity-memory
 
+Rules Paula remembers per entity type.
+
 | Command | Methode | Beschreibung |
 |---|---|---|
 | `pland entity-memory create-rule` | POST | Add a remembered rule for the assistant |
@@ -475,6 +529,8 @@
 | `pland entity-memory update-rule` | PATCH | Change the text of a remembered assistant rule |
 
 ## equipment
+
+Equipment (Geräte, Maschinen): master data and chat.
 
 | Command | Methode | Beschreibung |
 |---|---|---|
@@ -489,6 +545,8 @@
 
 ## equipment-types
 
+Equipment types (Gerätetypen).
+
 | Command | Methode | Beschreibung |
 |---|---|---|
 | `pland equipment-types create` | POST | Create equipment type |
@@ -500,6 +558,8 @@
 
 ## export-configs
 
+Payroll export configurations (e.g. DATEV Lohn): how salary data is exported.
+
 | Command | Methode | Beschreibung |
 |---|---|---|
 | `pland export-configs create` | POST | Create a payroll export configuration |
@@ -510,6 +570,8 @@
 
 ## exports
 
+Background exports (Exportliste), e.g. invoice ZIPs and payroll exports: state, accept, cancel.
+
 | Command | Methode | Beschreibung |
 |---|---|---|
 | `pland exports accept` | POST | Accept an export |
@@ -519,6 +581,8 @@
 | `pland exports list` | GET | List exports |
 
 ## forms
+
+Forms and form templates (Formulare, Checklisten): fill, sign, share, PDF.
 
 | Command | Methode | Beschreibung |
 |---|---|---|
@@ -557,11 +621,15 @@
 
 ## history
 
+Change history of an invoicing document (invoice, credit note, offer).
+
 | Command | Methode | Beschreibung |
 |---|---|---|
 | `pland history get-faktura-document` | GET | Get the history of an invoicing document |
 
 ## holiday
+
+Public holidays (Feiertage): list, import, edit.
 
 | Command | Methode | Beschreibung |
 |---|---|---|
@@ -573,11 +641,15 @@
 
 ## implementation
 
+Onboarding progress (Einführung) of all users: invited, logged in, assigned to jobs.
+
 | Command | Methode | Beschreibung |
 |---|---|---|
 | `pland implementation get-progress` | GET | Get user implementation progress |
 
 ## invoice
+
+Invoices (Rechnungen): create, finalize, PDF, send, cancel, e-invoice (XRechnung, ZUGFeRD) configurations.
 
 | Command | Methode | Beschreibung |
 |---|---|---|
@@ -638,6 +710,8 @@
 
 ## invoice-reminder-templates
 
+Templates for payment reminders (Mahnvorlagen).
+
 | Command | Methode | Beschreibung |
 |---|---|---|
 | `pland invoice-reminder-templates create` | POST | Create invoice reminder template |
@@ -648,6 +722,8 @@
 | `pland invoice-reminder-templates update` | PATCH | Update invoice reminder template |
 
 ## invoice-reminders
+
+Payment reminders (Mahnungen): create from invoices, PDF, send.
 
 | Command | Methode | Beschreibung |
 |---|---|---|
@@ -671,6 +747,8 @@
 | `pland invoice-reminders update` | PATCH | Update invoice reminder |
 
 ## invoice-storno
+
+Cancellation invoices (Stornorechnungen; API path stornos): PDF, XRechnung and ZUGFeRD, send.
 
 | Command | Methode | Beschreibung |
 |---|---|---|
@@ -699,6 +777,8 @@
 
 ## invoice-templates
 
+Invoice templates (Rechnungsvorlagen).
+
 | Command | Methode | Beschreibung |
 |---|---|---|
 | `pland invoice-templates create` | POST | Create invoice template |
@@ -709,6 +789,8 @@
 | `pland invoice-templates update` | PATCH | Update invoice template |
 
 ## jobs
+
+Jobs (Einsätze): scheduled work per employee and object, calendar, open jobs, target times.
 
 | Command | Methode | Beschreibung |
 |---|---|---|
@@ -739,6 +821,8 @@
 
 ## leave-notices
 
+Leave notices: tell employees about remaining vacation and when it expires (Urlaubsverfall).
+
 | Command | Methode | Beschreibung |
 |---|---|---|
 | `pland leave-notices acknowledge` | POST | Acknowledge a leave notice as the employee |
@@ -749,6 +833,8 @@
 | `pland leave-notices send` | POST | Send leave notices to employees |
 
 ## logbuch
+
+Logbuch, the record chat: messages, notes, threads, pins, subscribers.
 
 | Command | Methode | Beschreibung |
 |---|---|---|
@@ -769,6 +855,8 @@
 
 ## maps
 
+Route maps: best order of stops, resolve points, render a map.
+
 | Command | Methode | Beschreibung |
 |---|---|---|
 | `pland maps get-route` | POST | Render a map of a route |
@@ -776,6 +864,8 @@
 | `pland maps resolve-route` | POST | Resolve the points of a route |
 
 ## material-orders
+
+Material orders (Materialbestellungen; API path orders): items, budget, PDF, finish.
 
 | Command | Methode | Beschreibung |
 |---|---|---|
@@ -794,6 +884,8 @@
 
 ## notifications
 
+In-app notifications (Benachrichtigungen) of the current user: list, count, read state.
+
 | Command | Methode | Beschreibung |
 |---|---|---|
 | `pland notifications all-entities-count` | GET | Count all entity types |
@@ -805,12 +897,16 @@
 
 ## nps
 
+pland's own NPS survey: answer or skip.
+
 | Command | Methode | Beschreibung |
 |---|---|---|
 | `pland nps skip-survey` | POST | Record that the user skipped pland's NPS survey |
 | `pland nps submit-score` | POST | Submit an answer to pland's NPS survey |
 
 ## offers
+
+Offers (Angebote): create, PDF, send, accept or decline, link to assignments and invoices.
 
 | Command | Methode | Beschreibung |
 |---|---|---|
@@ -847,6 +943,8 @@
 
 ## paula
 
+Paula phone assistant setup: agents, workflows, opening hours, connectors.
+
 | Command | Methode | Beschreibung |
 |---|---|---|
 | `pland paula create-connector` | POST | Add a connector that gives Paula access to an external service |
@@ -871,6 +969,8 @@
 
 ## pay-type-templates
 
+Ready-made pay type templates (Lohnarten-Vorlagen): preview and apply.
+
 | Command | Methode | Beschreibung |
 |---|---|---|
 | `pland pay-type-templates apply` | POST | Apply a pay type template |
@@ -878,6 +978,8 @@
 | `pland pay-type-templates list` | GET | List pay type templates |
 
 ## pay-types
+
+Pay types (Lohnarten) for salaries and absences.
 
 | Command | Methode | Beschreibung |
 |---|---|---|
@@ -891,6 +993,8 @@
 
 ## payment-methods
 
+Payment methods (Zahlungsarten).
+
 | Command | Methode | Beschreibung |
 |---|---|---|
 | `pland payment-methods create` | POST | Create payment method |
@@ -899,6 +1003,8 @@
 | `pland payment-methods update` | PATCH | Update payment method |
 
 ## payment-terms
+
+Payment terms (Zahlungsbedingungen).
 
 | Command | Methode | Beschreibung |
 |---|---|---|
@@ -910,6 +1016,8 @@
 
 ## payments
 
+Payments (Zahlungseingänge) booked against invoices.
+
 | Command | Methode | Beschreibung |
 |---|---|---|
 | `pland payments create-invoice` | POST | Create payment for invoice |
@@ -919,6 +1027,8 @@
 | `pland payments update` | PATCH | Update payment |
 
 ## pland-products
+
+pland staff only: book or cancel pland products and demo invitations for a company.
 
 | Command | Methode | Beschreibung |
 |---|---|---|
@@ -930,6 +1040,8 @@
 | `pland pland-products revoke-demo-invitation` | POST | Revoke a company's pland demo invitation |
 
 ## push-notifications
+
+Push notifications of the current user: list, mark read, delete.
 
 | Command | Methode | Beschreibung |
 |---|---|---|
@@ -943,11 +1055,15 @@
 
 ## qr
 
+Render text as a QR code.
+
 | Command | Methode | Beschreibung |
 |---|---|---|
 | `pland qr get-code` | GET | Render text as a QR code |
 
 ## quality-control
+
+Quality control (Qualitätskontrolle): assessments of objects, with images.
 
 | Command | Methode | Beschreibung |
 |---|---|---|
@@ -958,6 +1074,8 @@
 
 ## rule-suggestions
 
+Rules Paula suggested from earlier decisions: accept or dismiss.
+
 | Command | Methode | Beschreibung |
 |---|---|---|
 | `pland rule-suggestions accept` | POST | Accept a rule Paula suggested |
@@ -965,6 +1083,8 @@
 | `pland rule-suggestions list-pending` | GET | List the rules Paula suggested that wait for an answer |
 
 ## salary
+
+Payroll rows (Lohn) per employee and job: hours, wages, release, lock, export.
 
 | Command | Methode | Beschreibung |
 |---|---|---|
@@ -991,11 +1111,15 @@
 
 ## search
 
+Global search across all record types.
+
 | Command | Methode | Beschreibung |
 |---|---|---|
 | `pland search perform-global` | GET | Perform Global Search |
 
 ## service-products
+
+Service products (Leistungen): products billed by time or effort, with a wage cost factor.
 
 | Command | Methode | Beschreibung |
 |---|---|---|
@@ -1009,6 +1133,8 @@
 | `pland service-products update` | PATCH | Update service product |
 
 ## service-report
+
+Service reports (Leistungsnachweise; API path serviceReports): create, sign, PDF, send, invoice.
 
 | Command | Methode | Beschreibung |
 |---|---|---|
@@ -1043,6 +1169,8 @@
 | `pland service-report zip` | POST | Download several service reports as a ZIP archive |
 
 ## settings
+
+Company settings: e-invoice upgrade, direct debit, leave policy and migration, access groups, time tracking.
 
 | Command | Methode | Beschreibung |
 |---|---|---|
@@ -1130,12 +1258,16 @@
 
 ## signals
 
+Signals: things Paula noticed in the company's data that need attention.
+
 | Command | Methode | Beschreibung |
 |---|---|---|
 | `pland signals get-dashboard` | GET | Show the overview of Paula's signals |
 | `pland signals list-items` | GET | List Paula's signals of one type |
 
 ## signing
+
+Digital signatures (Unterschriften) on jobs and assignments.
 
 | Command | Methode | Beschreibung |
 |---|---|---|
@@ -1145,6 +1277,8 @@
 
 ## sms
 
+Callbacks for the SMS provider (status, clicked link); not for sending.
+
 | Command | Methode | Beschreibung |
 |---|---|---|
 | `pland sms callback` | POST | SMS status callback |
@@ -1152,12 +1286,16 @@
 
 ## subscription
 
+pland staff only: schedule a soft or full block of a company's account.
+
 | Command | Methode | Beschreibung |
 |---|---|---|
 | `pland subscription schedule-hard-ban` | POST | Schedule a full block of a company's pland account |
 | `pland subscription schedule-soft-ban` | POST | Schedule a soft block of a company's pland account |
 
 ## suppliers
+
+Suppliers (Lieferanten).
 
 | Command | Methode | Beschreibung |
 |---|---|---|
@@ -1169,6 +1307,8 @@
 | `pland suppliers update` | PATCH | Update supplier |
 
 ## support
+
+pland staff only: companies, Paula billing and token prices, registries, review tools.
 
 | Command | Methode | Beschreibung |
 |---|---|---|
@@ -1206,6 +1346,8 @@
 
 ## surcharges
 
+Surcharges (Zuschläge): extra pay rules by time, activity type or holiday.
+
 | Command | Methode | Beschreibung |
 |---|---|---|
 | `pland surcharges create` | POST | Create surcharge |
@@ -1217,6 +1359,8 @@
 | `pland surcharges update-pay-type-relation` | POST | Add or remove pay types on several surcharges |
 
 ## task-automations
+
+Paula automations: tasks Paula runs on its own, schedules, trial runs, limits.
 
 | Command | Methode | Beschreibung |
 |---|---|---|
@@ -1239,6 +1383,8 @@
 
 ## task-runs
 
+Runs of Paula automations: approve, answer, snooze, discard.
+
 | Command | Methode | Beschreibung |
 |---|---|---|
 | `pland task-runs answer-position` | POST | Answer Paula's question about one position of a run |
@@ -1254,6 +1400,8 @@
 
 ## task-types
 
+Task types (Aufgabentypen).
+
 | Command | Methode | Beschreibung |
 |---|---|---|
 | `pland task-types create` | POST | Create a new task type |
@@ -1263,6 +1411,8 @@
 | `pland task-types update` | PATCH | Update task type |
 
 ## tasks
+
+Tasks (Aufgaben): status, completion, kanban board, task templates.
 
 | Command | Methode | Beschreibung |
 |---|---|---|
@@ -1287,6 +1437,8 @@
 
 ## tax-rates
 
+Tax rates (Steuersätze) and the default rate.
+
 | Command | Methode | Beschreibung |
 |---|---|---|
 | `pland tax-rates create` | POST | Create tax rate |
@@ -1297,6 +1449,8 @@
 | `pland tax-rates update` | PATCH | Update tax rate |
 
 ## team-chats
+
+Team chats: people and groups to add, Paula suggestions, voice transcription.
 
 | Command | Methode | Beschreibung |
 |---|---|---|
@@ -1310,6 +1464,8 @@
 
 ## templates
 
+Document templates (Vorlagen), and documents generated from them.
+
 | Command | Methode | Beschreibung |
 |---|---|---|
 | `pland templates count` | GET | Count document templates |
@@ -1320,6 +1476,8 @@
 | `pland templates update` | PATCH | Update a document template |
 
 ## time-tracking
+
+Time tracking (Zeiterfassung): start, stop, entries per user or job, approval state.
 
 | Command | Methode | Beschreibung |
 |---|---|---|
@@ -1340,6 +1498,8 @@
 
 ## upload
 
+Uploads: images, CSV imports, camt bank statements.
+
 | Command | Methode | Beschreibung |
 |---|---|---|
 | `pland upload building-keys-csv` | POST | Import building keys from a CSV file |
@@ -1351,12 +1511,16 @@
 
 ## upsell
 
+Interest in pland products, for pland's sales; books nothing.
+
 | Command | Methode | Beschreibung |
 |---|---|---|
 | `pland upsell request-faktura-from-admins` | POST | Ask the admins to book pland's invoicing module |
 | `pland upsell track-interest` | POST | Record interest in a pland product offer (tracking only) |
 
 ## users
+
+Employees (Mitarbeiter): master data, contract and payroll data versions (Vertrags- und Lohndaten), vacation account (Urlaubskonto), tags.
 
 | Command | Methode | Beschreibung |
 |---|---|---|
@@ -1400,6 +1564,8 @@
 
 ## webhooks
 
+Webhooks: list, create, update, delete.
+
 | Command | Methode | Beschreibung |
 |---|---|---|
 | `pland webhooks create` | POST | Create a new webhook |
@@ -1409,12 +1575,16 @@
 
 ## webinars
 
+pland's webinars.
+
 | Command | Methode | Beschreibung |
 |---|---|---|
 | `pland webinars has-new` | GET | Check whether there is a new pland webinar |
 | `pland webinars list` | GET | List pland's webinars |
 
 ## wrapper-templates
+
+Tour templates (Tourvorlagen; called wrapper templates in the API).
 
 | Command | Methode | Beschreibung |
 |---|---|---|
@@ -1425,6 +1595,8 @@
 | `pland wrapper-templates update` | PATCH | Update a tour template |
 
 ## wrappers
+
+Tours (Touren; called wrappers in the API): jobs one team does on one date.
 
 | Command | Methode | Beschreibung |
 |---|---|---|

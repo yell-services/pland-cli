@@ -4,11 +4,12 @@ Regenerieren: python -m pland_cli._codegen.generate
 import click
 
 from pland_cli._codegen.params import Sort, Timestamp  # noqa: F401
+from pland_cli.aliases import ResourceGroup
 
 
-@click.group("assistant")
+@click.group("assistant", cls=ResourceGroup)
 def assistant_group():
-    """assistant-Operationen."""
+    """Paula, the AI chat assistant: chats, messages, approvals, seats, WhatsApp link."""
     pass
 
 @assistant_group.command("confirm-compliance", short_help="🟡 Confirm the Paula assistant's compliance notice")

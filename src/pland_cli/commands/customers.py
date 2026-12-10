@@ -4,11 +4,12 @@ Regenerieren: python -m pland_cli._codegen.generate
 import click
 
 from pland_cli._codegen.params import Sort, Timestamp  # noqa: F401
+from pland_cli.aliases import ResourceGroup
 
 
-@click.group("customers")
+@click.group("customers", cls=ResourceGroup)
 def customers_group():
-    """customers-Operationen."""
+    """Customers (Kunden): master data, end date, documentation."""
     pass
 
 @customers_group.command("list")

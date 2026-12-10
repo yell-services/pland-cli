@@ -4,11 +4,12 @@ Regenerieren: python -m pland_cli._codegen.generate
 import click
 
 from pland_cli._codegen.params import Sort, Timestamp  # noqa: F401
+from pland_cli.aliases import ResourceGroup
 
 
-@click.group("quality-control")
+@click.group("quality-control", cls=ResourceGroup)
 def quality_control_group():
-    """quality-control-Operationen."""
+    """Quality control (Qualitätskontrolle): assessments of objects, with images."""
     pass
 
 @quality_control_group.command("list")

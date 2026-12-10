@@ -4,11 +4,12 @@ Regenerieren: python -m pland_cli._codegen.generate
 import click
 
 from pland_cli._codegen.params import Sort, Timestamp  # noqa: F401
+from pland_cli.aliases import ResourceGroup
 
 
-@click.group("invoice-reminder-templates")
+@click.group("invoice-reminder-templates", cls=ResourceGroup)
 def invoice_reminder_templates_group():
-    """invoice-reminder-templates-Operationen."""
+    """Templates for payment reminders (Mahnvorlagen)."""
     pass
 
 @invoice_reminder_templates_group.command("get-distinct-values")

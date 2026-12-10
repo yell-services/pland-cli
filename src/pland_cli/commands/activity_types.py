@@ -4,11 +4,12 @@ Regenerieren: python -m pland_cli._codegen.generate
 import click
 
 from pland_cli._codegen.params import Sort, Timestamp  # noqa: F401
+from pland_cli.aliases import ResourceGroup
 
 
-@click.group("activity-types")
+@click.group("activity-types", cls=ResourceGroup)
 def activity_types_group():
-    """activity-types-Operationen."""
+    """Activity types (Tätigkeiten): categories of work assigned to jobs."""
     pass
 
 @activity_types_group.command("list")

@@ -4,6 +4,7 @@ from collections import defaultdict
 from pathlib import Path
 
 from pland_cli._codegen.extract import extract_operations
+from pland_cli._codegen.groups import GROUP_HELP
 from pland_cli._codegen.render import _group_var, render_command
 
 _HEADER = '''"""Auto-generiert aus openapi.yaml — NICHT manuell editieren.
@@ -12,6 +13,7 @@ Regenerieren: python -m pland_cli._codegen.generate
 import click
 
 from pland_cli._codegen.params import Sort, Timestamp  # noqa: F401
+from pland_cli.aliases import ResourceGroup
 '''
 
 
@@ -25,6 +27,9 @@ def generate_modules(spec: dict, out_dir: Path) -> list[Path]:
             raise ValueError(f"Command-Kollision: {key}")
         seen.add(key)
         by_group[op.group].append(op)
+    missing = sorted(set(by_group) - set(GROUP_HELP))
+    if missing:
+        raise ValueError(f"no one-line help for groups {missing}: add them to _codegen/groups.py")
 
     out_dir.mkdir(parents=True, exist_ok=True)
     # Idempotent: drop the previously generated modules first, otherwise
@@ -34,8 +39,8 @@ def generate_modules(spec: dict, out_dir: Path) -> list[Path]:
     written: list[Path] = []
     for group, group_ops in sorted(by_group.items()):
         gvar = _group_var(group)
-        parts = [_HEADER, "", f'@click.group("{group}")', f"def {gvar}():",
-                 f'    """{group}-Operationen."""', "    pass", ""]
+        parts = [_HEADER, "", f'@click.group("{group}", cls=ResourceGroup)', f"def {gvar}():",
+                 f'    """{GROUP_HELP[group]}"""', "    pass", ""]
         for op in group_ops:
             parts.append(render_command(op))
             parts.append("")

@@ -4,11 +4,12 @@ Regenerieren: python -m pland_cli._codegen.generate
 import click
 
 from pland_cli._codegen.params import Sort, Timestamp  # noqa: F401
+from pland_cli.aliases import ResourceGroup
 
 
-@click.group("calls")
+@click.group("calls", cls=ResourceGroup)
 def calls_group():
-    """calls-Operationen."""
+    """Phone calls Paula, the AI phone assistant, answered: list, read state, rating."""
     pass
 
 @calls_group.command("list")

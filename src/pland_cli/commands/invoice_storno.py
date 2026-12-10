@@ -4,11 +4,12 @@ Regenerieren: python -m pland_cli._codegen.generate
 import click
 
 from pland_cli._codegen.params import Sort, Timestamp  # noqa: F401
+from pland_cli.aliases import ResourceGroup
 
 
-@click.group("invoice-storno")
+@click.group("invoice-storno", cls=ResourceGroup)
 def invoice_storno_group():
-    """invoice-storno-Operationen."""
+    """Cancellation invoices (Stornorechnungen; API path stornos): PDF, XRechnung and ZUGFeRD, send."""
     pass
 
 @invoice_storno_group.command("create-pdf")

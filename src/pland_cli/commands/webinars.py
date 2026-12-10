@@ -4,11 +4,12 @@ Regenerieren: python -m pland_cli._codegen.generate
 import click
 
 from pland_cli._codegen.params import Sort, Timestamp  # noqa: F401
+from pland_cli.aliases import ResourceGroup
 
 
-@click.group("webinars")
+@click.group("webinars", cls=ResourceGroup)
 def webinars_group():
-    """webinars-Operationen."""
+    """pland's webinars."""
     pass
 
 @webinars_group.command("list")

@@ -4,11 +4,12 @@ Regenerieren: python -m pland_cli._codegen.generate
 import click
 
 from pland_cli._codegen.params import Sort, Timestamp  # noqa: F401
+from pland_cli.aliases import ResourceGroup
 
 
-@click.group("jobs")
+@click.group("jobs", cls=ResourceGroup)
 def jobs_group():
-    """jobs-Operationen."""
+    """Jobs (Einsätze): scheduled work per employee and object, calendar, open jobs, target times."""
     pass
 
 @jobs_group.command("list")

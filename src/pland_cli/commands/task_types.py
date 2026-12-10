@@ -4,11 +4,12 @@ Regenerieren: python -m pland_cli._codegen.generate
 import click
 
 from pland_cli._codegen.params import Sort, Timestamp  # noqa: F401
+from pland_cli.aliases import ResourceGroup
 
 
-@click.group("task-types")
+@click.group("task-types", cls=ResourceGroup)
 def task_types_group():
-    """task-types-Operationen."""
+    """Task types (Aufgabentypen)."""
     pass
 
 @task_types_group.command("list")

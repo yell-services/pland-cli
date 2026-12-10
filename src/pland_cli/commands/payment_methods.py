@@ -4,11 +4,12 @@ Regenerieren: python -m pland_cli._codegen.generate
 import click
 
 from pland_cli._codegen.params import Sort, Timestamp  # noqa: F401
+from pland_cli.aliases import ResourceGroup
 
 
-@click.group("payment-methods")
+@click.group("payment-methods", cls=ResourceGroup)
 def payment_methods_group():
-    """payment-methods-Operationen."""
+    """Payment methods (Zahlungsarten)."""
     pass
 
 @payment_methods_group.command("list")

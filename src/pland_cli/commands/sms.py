@@ -4,11 +4,12 @@ Regenerieren: python -m pland_cli._codegen.generate
 import click
 
 from pland_cli._codegen.params import Sort, Timestamp  # noqa: F401
+from pland_cli.aliases import ResourceGroup
 
 
-@click.group("sms")
+@click.group("sms", cls=ResourceGroup)
 def sms_group():
-    """sms-Operationen."""
+    """Callbacks for the SMS provider (status, clicked link); not for sending."""
     pass
 
 @sms_group.command("callback")

@@ -4,11 +4,12 @@ Regenerieren: python -m pland_cli._codegen.generate
 import click
 
 from pland_cli._codegen.params import Sort, Timestamp  # noqa: F401
+from pland_cli.aliases import ResourceGroup
 
 
-@click.group("subscription")
+@click.group("subscription", cls=ResourceGroup)
 def subscription_group():
-    """subscription-Operationen."""
+    """pland staff only: schedule a soft or full block of a company's account."""
     pass
 
 @subscription_group.command("schedule-hard-ban", short_help="🔴 Schedule a full block of a company's pland account")

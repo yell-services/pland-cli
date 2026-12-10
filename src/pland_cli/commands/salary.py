@@ -4,11 +4,12 @@ Regenerieren: python -m pland_cli._codegen.generate
 import click
 
 from pland_cli._codegen.params import Sort, Timestamp  # noqa: F401
+from pland_cli.aliases import ResourceGroup
 
 
-@click.group("salary")
+@click.group("salary", cls=ResourceGroup)
 def salary_group():
-    """salary-Operationen."""
+    """Payroll rows (Lohn) per employee and job: hours, wages, release, lock, export."""
     pass
 
 @salary_group.command("list-salaries")

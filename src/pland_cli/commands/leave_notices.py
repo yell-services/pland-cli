@@ -4,11 +4,12 @@ Regenerieren: python -m pland_cli._codegen.generate
 import click
 
 from pland_cli._codegen.params import Sort, Timestamp  # noqa: F401
+from pland_cli.aliases import ResourceGroup
 
 
-@click.group("leave-notices")
+@click.group("leave-notices", cls=ResourceGroup)
 def leave_notices_group():
-    """leave-notices-Operationen."""
+    """Leave notices: tell employees about remaining vacation and when it expires (Urlaubsverfall)."""
     pass
 
 @leave_notices_group.command("get-overview")

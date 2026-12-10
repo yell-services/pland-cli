@@ -4,11 +4,12 @@ Regenerieren: python -m pland_cli._codegen.generate
 import click
 
 from pland_cli._codegen.params import Sort, Timestamp  # noqa: F401
+from pland_cli.aliases import ResourceGroup
 
 
-@click.group("equipment-types")
+@click.group("equipment-types", cls=ResourceGroup)
 def equipment_types_group():
-    """equipment-types-Operationen."""
+    """Equipment types (Gerätetypen)."""
     pass
 
 @equipment_types_group.command("list")

@@ -4,11 +4,12 @@ Regenerieren: python -m pland_cli._codegen.generate
 import click
 
 from pland_cli._codegen.params import Sort, Timestamp  # noqa: F401
+from pland_cli.aliases import ResourceGroup
 
 
-@click.group("invoice-templates")
+@click.group("invoice-templates", cls=ResourceGroup)
 def invoice_templates_group():
-    """invoice-templates-Operationen."""
+    """Invoice templates (Rechnungsvorlagen)."""
     pass
 
 @invoice_templates_group.command("list")

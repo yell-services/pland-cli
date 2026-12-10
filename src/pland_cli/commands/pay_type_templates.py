@@ -4,11 +4,12 @@ Regenerieren: python -m pland_cli._codegen.generate
 import click
 
 from pland_cli._codegen.params import Sort, Timestamp  # noqa: F401
+from pland_cli.aliases import ResourceGroup
 
 
-@click.group("pay-type-templates")
+@click.group("pay-type-templates", cls=ResourceGroup)
 def pay_type_templates_group():
-    """pay-type-templates-Operationen."""
+    """Ready-made pay type templates (Lohnarten-Vorlagen): preview and apply."""
     pass
 
 @pay_type_templates_group.command("apply", short_help="🔴 Apply a pay type template")

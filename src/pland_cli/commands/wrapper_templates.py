@@ -4,11 +4,12 @@ Regenerieren: python -m pland_cli._codegen.generate
 import click
 
 from pland_cli._codegen.params import Sort, Timestamp  # noqa: F401
+from pland_cli.aliases import ResourceGroup
 
 
-@click.group("wrapper-templates")
+@click.group("wrapper-templates", cls=ResourceGroup)
 def wrapper_templates_group():
-    """wrapper-templates-Operationen."""
+    """Tour templates (Tourvorlagen; called wrapper templates in the API)."""
     pass
 
 @wrapper_templates_group.command("list")

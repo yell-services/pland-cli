@@ -4,11 +4,12 @@ Regenerieren: python -m pland_cli._codegen.generate
 import click
 
 from pland_cli._codegen.params import Sort, Timestamp  # noqa: F401
+from pland_cli.aliases import ResourceGroup
 
 
-@click.group("service-report")
+@click.group("service-report", cls=ResourceGroup)
 def service_report_group():
-    """service-report-Operationen."""
+    """Service reports (Leistungsnachweise; API path serviceReports): create, sign, PDF, send, invoice."""
     pass
 
 @service_report_group.command("list")

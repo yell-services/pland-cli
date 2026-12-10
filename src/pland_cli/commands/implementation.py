@@ -4,11 +4,12 @@ Regenerieren: python -m pland_cli._codegen.generate
 import click
 
 from pland_cli._codegen.params import Sort, Timestamp  # noqa: F401
+from pland_cli.aliases import ResourceGroup
 
 
-@click.group("implementation")
+@click.group("implementation", cls=ResourceGroup)
 def implementation_group():
-    """implementation-Operationen."""
+    """Onboarding progress (Einführung) of all users: invited, logged in, assigned to jobs."""
     pass
 
 @implementation_group.command("get-progress")

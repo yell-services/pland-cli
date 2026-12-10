@@ -4,11 +4,12 @@ Regenerieren: python -m pland_cli._codegen.generate
 import click
 
 from pland_cli._codegen.params import Sort, Timestamp  # noqa: F401
+from pland_cli.aliases import ResourceGroup
 
 
-@click.group("task-automations")
+@click.group("task-automations", cls=ResourceGroup)
 def task_automations_group():
-    """task-automations-Operationen."""
+    """Paula automations: tasks Paula runs on its own, schedules, trial runs, limits."""
     pass
 
 @task_automations_group.command("list")

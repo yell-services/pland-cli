@@ -4,11 +4,12 @@ Regenerieren: python -m pland_cli._codegen.generate
 import click
 
 from pland_cli._codegen.params import Sort, Timestamp  # noqa: F401
+from pland_cli.aliases import ResourceGroup
 
 
-@click.group("search")
+@click.group("search", cls=ResourceGroup)
 def search_group():
-    """search-Operationen."""
+    """Global search across all record types."""
     pass
 
 @search_group.command("perform-global")

@@ -4,11 +4,12 @@ Regenerieren: python -m pland_cli._codegen.generate
 import click
 
 from pland_cli._codegen.params import Sort, Timestamp  # noqa: F401
+from pland_cli.aliases import ResourceGroup
 
 
-@click.group("pay-types")
+@click.group("pay-types", cls=ResourceGroup)
 def pay_types_group():
-    """pay-types-Operationen."""
+    """Pay types (Lohnarten) for salaries and absences."""
     pass
 
 @pay_types_group.command("get")

@@ -4,11 +4,12 @@ Regenerieren: python -m pland_cli._codegen.generate
 import click
 
 from pland_cli._codegen.params import Sort, Timestamp  # noqa: F401
+from pland_cli.aliases import ResourceGroup
 
 
-@click.group("team-chats")
+@click.group("team-chats", cls=ResourceGroup)
 def team_chats_group():
-    """team-chats-Operationen."""
+    """Team chats: people and groups to add, Paula suggestions, voice transcription."""
     pass
 
 @team_chats_group.command("transcribe-message", short_help="🟡 Transcribe a voice message in the team chat")

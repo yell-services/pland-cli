@@ -4,11 +4,12 @@ Regenerieren: python -m pland_cli._codegen.generate
 import click
 
 from pland_cli._codegen.params import Sort, Timestamp  # noqa: F401
+from pland_cli.aliases import ResourceGroup
 
 
-@click.group("api-keys")
+@click.group("api-keys", cls=ResourceGroup)
 def api_keys_group():
-    """api-keys-Operationen."""
+    """API keys of the company: list, create, rotate, expire."""
     pass
 
 @api_keys_group.command("get-api-key")

@@ -4,11 +4,12 @@ Regenerieren: python -m pland_cli._codegen.generate
 import click
 
 from pland_cli._codegen.params import Sort, Timestamp  # noqa: F401
+from pland_cli.aliases import ResourceGroup
 
 
-@click.group("entity-memory")
+@click.group("entity-memory", cls=ResourceGroup)
 def entity_memory_group():
-    """entity-memory-Operationen."""
+    """Rules Paula remembers per entity type."""
     pass
 
 @entity_memory_group.command("list-rules")

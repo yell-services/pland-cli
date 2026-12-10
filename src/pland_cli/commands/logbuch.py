@@ -4,11 +4,12 @@ Regenerieren: python -m pland_cli._codegen.generate
 import click
 
 from pland_cli._codegen.params import Sort, Timestamp  # noqa: F401
+from pland_cli.aliases import ResourceGroup
 
 
-@click.group("logbuch")
+@click.group("logbuch", cls=ResourceGroup)
 def logbuch_group():
-    """logbuch-Operationen."""
+    """Logbuch, the record chat: messages, notes, threads, pins, subscribers."""
     pass
 
 @logbuch_group.command("view-chat")

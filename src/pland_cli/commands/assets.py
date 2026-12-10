@@ -4,11 +4,12 @@ Regenerieren: python -m pland_cli._codegen.generate
 import click
 
 from pland_cli._codegen.params import Sort, Timestamp  # noqa: F401
+from pland_cli.aliases import ResourceGroup
 
 
-@click.group("assets")
+@click.group("assets", cls=ResourceGroup)
 def assets_group():
-    """assets-Operationen."""
+    """Secure, time-limited URL for a stored file (asset)."""
     pass
 
 @assets_group.command("redirect-to-secure")

@@ -4,11 +4,12 @@ Regenerieren: python -m pland_cli._codegen.generate
 import click
 
 from pland_cli._codegen.params import Sort, Timestamp  # noqa: F401
+from pland_cli.aliases import ResourceGroup
 
 
-@click.group("authentication")
+@click.group("authentication", cls=ResourceGroup)
 def authentication_group():
-    """authentication-Operationen."""
+    """Login, SMS codes and password reset or change of a pland user."""
     pass
 
 @authentication_group.command("create-login")

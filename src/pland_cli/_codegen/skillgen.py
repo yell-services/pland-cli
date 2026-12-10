@@ -4,6 +4,7 @@ from collections import defaultdict
 from pathlib import Path
 
 from pland_cli._codegen.extract import extract_operations
+from pland_cli._codegen.groups import GROUP_HELP
 
 
 def build_commands_reference(spec: dict) -> str:
@@ -14,6 +15,8 @@ def build_commands_reference(spec: dict) -> str:
     lines = ["# pland — Command-Referenz (generiert)", ""]
     for group in sorted(by_group):
         lines.append(f"## {group}")
+        lines.append("")
+        lines.append(GROUP_HELP[group])
         lines.append("")
         lines.append("| Command | Methode | Beschreibung |")
         lines.append("|---|---|---|")

@@ -4,11 +4,12 @@ Regenerieren: python -m pland_cli._codegen.generate
 import click
 
 from pland_cli._codegen.params import Sort, Timestamp  # noqa: F401
+from pland_cli.aliases import ResourceGroup
 
 
-@click.group("banking-transactions")
+@click.group("banking-transactions", cls=ResourceGroup)
 def banking_transactions_group():
-    """banking-transactions-Operationen."""
+    """Bank transactions (Kontoumsätze): list, match to invoices, ignore, senders."""
     pass
 
 @banking_transactions_group.command("list")

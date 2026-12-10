@@ -4,11 +4,12 @@ Regenerieren: python -m pland_cli._codegen.generate
 import click
 
 from pland_cli._codegen.params import Sort, Timestamp  # noqa: F401
+from pland_cli.aliases import ResourceGroup
 
 
-@click.group("documents")
+@click.group("documents", cls=ResourceGroup)
 def documents_group():
-    """documents-Operationen."""
+    """Documents (Dokumente) of records: upload, search, tags, automatic analysis."""
     pass
 
 @documents_group.command("get")

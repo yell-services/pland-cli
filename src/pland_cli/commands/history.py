@@ -4,11 +4,12 @@ Regenerieren: python -m pland_cli._codegen.generate
 import click
 
 from pland_cli._codegen.params import Sort, Timestamp  # noqa: F401
+from pland_cli.aliases import ResourceGroup
 
 
-@click.group("history")
+@click.group("history", cls=ResourceGroup)
 def history_group():
-    """history-Operationen."""
+    """Change history of an invoicing document (invoice, credit note, offer)."""
     pass
 
 @history_group.command("get-faktura-document")

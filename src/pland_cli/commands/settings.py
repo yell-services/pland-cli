@@ -4,11 +4,12 @@ Regenerieren: python -m pland_cli._codegen.generate
 import click
 
 from pland_cli._codegen.params import Sort, Timestamp  # noqa: F401
+from pland_cli.aliases import ResourceGroup
 
 
-@click.group("settings")
+@click.group("settings", cls=ResourceGroup)
 def settings_group():
-    """settings-Operationen."""
+    """Company settings: e-invoice upgrade, direct debit, leave policy and migration, access groups, time tracking."""
     pass
 
 @settings_group.command("set-absence-emails-activated", short_help="🔴 Turn the absence emails on or off")

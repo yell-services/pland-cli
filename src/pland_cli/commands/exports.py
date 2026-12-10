@@ -4,11 +4,12 @@ Regenerieren: python -m pland_cli._codegen.generate
 import click
 
 from pland_cli._codegen.params import Sort, Timestamp  # noqa: F401
+from pland_cli.aliases import ResourceGroup
 
 
-@click.group("exports")
+@click.group("exports", cls=ResourceGroup)
 def exports_group():
-    """exports-Operationen."""
+    """Background exports (Exportliste), e.g. invoice ZIPs and payroll exports: state, accept, cancel."""
     pass
 
 @exports_group.command("get")

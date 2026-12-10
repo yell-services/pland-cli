@@ -4,11 +4,12 @@ Regenerieren: python -m pland_cli._codegen.generate
 import click
 
 from pland_cli._codegen.params import Sort, Timestamp  # noqa: F401
+from pland_cli.aliases import ResourceGroup
 
 
-@click.group("signals")
+@click.group("signals", cls=ResourceGroup)
 def signals_group():
-    """signals-Operationen."""
+    """Signals: things Paula noticed in the company's data that need attention."""
     pass
 
 @signals_group.command("get-dashboard")

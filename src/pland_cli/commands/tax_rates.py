@@ -4,11 +4,12 @@ Regenerieren: python -m pland_cli._codegen.generate
 import click
 
 from pland_cli._codegen.params import Sort, Timestamp  # noqa: F401
+from pland_cli.aliases import ResourceGroup
 
 
-@click.group("tax-rates")
+@click.group("tax-rates", cls=ResourceGroup)
 def tax_rates_group():
-    """tax-rates-Operationen."""
+    """Tax rates (Steuersätze) and the default rate."""
     pass
 
 @tax_rates_group.command("list")

@@ -4,11 +4,12 @@ Regenerieren: python -m pland_cli._codegen.generate
 import click
 
 from pland_cli._codegen.params import Sort, Timestamp  # noqa: F401
+from pland_cli.aliases import ResourceGroup
 
 
-@click.group("banking")
+@click.group("banking", cls=ResourceGroup)
 def banking_group():
-    """banking-Operationen."""
+    """Bank connections via finAPI (Bankanbindung): link accounts, refresh, import transactions."""
     pass
 
 @banking_group.command("list-bank-connections")

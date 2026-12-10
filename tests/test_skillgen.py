@@ -10,7 +10,7 @@ SPEC = {"paths": {
 
 def test_reference_groups_commands_by_group():
     md = build_commands_reference(SPEC)
-    assert "## absences" in md
+    assert "## absences\n\nAbsences (Abwesenheiten):" in md
     assert "`pland absences list`" in md
     assert "List absences" in md
     assert "`pland absences create`" in md

@@ -4,11 +4,12 @@ Regenerieren: python -m pland_cli._codegen.generate
 import click
 
 from pland_cli._codegen.params import Sort, Timestamp  # noqa: F401
+from pland_cli.aliases import ResourceGroup
 
 
-@click.group("email-accounts")
+@click.group("email-accounts", cls=ResourceGroup)
 def email_accounts_group():
-    """email-accounts-Operationen."""
+    """Connected email accounts: connect, signatures, writing style, sharing."""
     pass
 
 @email_accounts_group.command("get")

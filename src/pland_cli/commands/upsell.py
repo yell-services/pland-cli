@@ -4,11 +4,12 @@ Regenerieren: python -m pland_cli._codegen.generate
 import click
 
 from pland_cli._codegen.params import Sort, Timestamp  # noqa: F401
+from pland_cli.aliases import ResourceGroup
 
 
-@click.group("upsell")
+@click.group("upsell", cls=ResourceGroup)
 def upsell_group():
-    """upsell-Operationen."""
+    """Interest in pland products, for pland's sales; books nothing."""
     pass
 
 @upsell_group.command("request-faktura-from-admins", short_help="🔴 Ask the admins to book pland's invoicing module")

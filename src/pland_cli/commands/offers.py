@@ -4,11 +4,12 @@ Regenerieren: python -m pland_cli._codegen.generate
 import click
 
 from pland_cli._codegen.params import Sort, Timestamp  # noqa: F401
+from pland_cli.aliases import ResourceGroup
 
 
-@click.group("offers")
+@click.group("offers", cls=ResourceGroup)
 def offers_group():
-    """offers-Operationen."""
+    """Offers (Angebote): create, PDF, send, accept or decline, link to assignments and invoices."""
     pass
 
 @offers_group.command("list")

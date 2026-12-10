@@ -4,11 +4,12 @@ Regenerieren: python -m pland_cli._codegen.generate
 import click
 
 from pland_cli._codegen.params import Sort, Timestamp  # noqa: F401
+from pland_cli.aliases import ResourceGroup
 
 
-@click.group("push-notifications")
+@click.group("push-notifications", cls=ResourceGroup)
 def push_notifications_group():
-    """push-notifications-Operationen."""
+    """Push notifications of the current user: list, mark read, delete."""
     pass
 
 @push_notifications_group.command("list")

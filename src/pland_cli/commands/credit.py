@@ -4,11 +4,12 @@ Regenerieren: python -m pland_cli._codegen.generate
 import click
 
 from pland_cli._codegen.params import Sort, Timestamp  # noqa: F401
+from pland_cli.aliases import ResourceGroup
 
 
-@click.group("credit")
+@click.group("credit", cls=ResourceGroup)
 def credit_group():
-    """credit-Operationen."""
+    """Credit notes (Gutschriften): create, PDF, XRechnung and ZUGFeRD, send."""
     pass
 
 @credit_group.command("list")

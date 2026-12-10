@@ -4,11 +4,12 @@ Regenerieren: python -m pland_cli._codegen.generate
 import click
 
 from pland_cli._codegen.params import Sort, Timestamp  # noqa: F401
+from pland_cli.aliases import ResourceGroup
 
 
-@click.group("holiday")
+@click.group("holiday", cls=ResourceGroup)
 def holiday_group():
-    """holiday-Operationen."""
+    """Public holidays (Feiertage): list, import, edit."""
     pass
 
 @holiday_group.command("list")

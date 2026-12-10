@@ -4,11 +4,12 @@ Regenerieren: python -m pland_cli._codegen.generate
 import click
 
 from pland_cli._codegen.params import Sort, Timestamp  # noqa: F401
+from pland_cli.aliases import ResourceGroup
 
 
-@click.group("wrappers")
+@click.group("wrappers", cls=ResourceGroup)
 def wrappers_group():
-    """wrappers-Operationen."""
+    """Tours (Touren; called wrappers in the API): jobs one team does on one date."""
     pass
 
 @wrappers_group.command("list")

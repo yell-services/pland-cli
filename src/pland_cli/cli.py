@@ -12,6 +12,7 @@ from click_repl import repl as _click_repl
 
 import pland_cli.commands as commands_pkg
 from pland_cli import __version__
+from pland_cli.aliases import RootGroup
 from pland_cli.core.client import PlandAuthError, PlandClient
 from pland_cli.core.config import resolve_config
 from pland_cli.utils import output as out_mod
@@ -67,8 +68,8 @@ def _click_errors_as_json(enabled: bool) -> Iterator[None]:
         out_mod.out_fail(e.format_message(), e.exit_code, hint)
 
 
-class _RootGroup(click.Group):
-    """The root group; in JSON mode Click's own errors come out as JSON too.
+class _RootGroup(RootGroup):
+    """The root group, with hidden aliases; in JSON mode Click's own errors come out as JSON too.
 
     A usage error can fire before main's callback runs, or stop parsing before
     a late --json is reached, so the mode is read from the raw args.
