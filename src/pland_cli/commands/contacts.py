@@ -210,7 +210,7 @@ def _cmd_contacts_list_job(ctx, id, extra_params):
 def _cmd_contacts_create_group(ctx, data, dry_run, extra_params):
     """Create a contact group
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/contacts/groups/",
@@ -227,7 +227,7 @@ def _cmd_contacts_create_group(ctx, data, dry_run, extra_params):
 def _cmd_contacts_get_group(ctx, id, extra_params):
     """Get a contact group
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/contacts/groups/" + id + "",

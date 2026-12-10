@@ -20,7 +20,7 @@ def banking_group():
 def _cmd_banking_list_bank_connections(ctx, socketId, fetch_all, extra_params):
     """List bank connections
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/integrations/banking/connections",
@@ -44,7 +44,7 @@ def _cmd_banking_connect_bank(ctx, data, dry_run, assume_yes, confirm_token, ext
 
     Full schema: pland describe banking connect-bank
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/integrations/banking/connections",
@@ -65,7 +65,7 @@ def _cmd_banking_connect_bank(ctx, data, dry_run, assume_yes, confirm_token, ext
 def _cmd_banking_disconnect_bank_connection(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
     """Remove a bank connection
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='delete', path="/integrations/banking/connections/" + id + "",
@@ -90,7 +90,7 @@ def _cmd_banking_sync_bank_connection_accounts(ctx, id, data, dry_run, assume_ye
 
     Full schema: pland describe banking sync-bank-connection-accounts
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/integrations/banking/connections/" + id + "/accounts",
@@ -115,7 +115,7 @@ def _cmd_banking_update_bank_connection_accounts(ctx, id, data, dry_run, assume_
 
     Full schema: pland describe banking update-bank-connection-accounts
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='patch', path="/integrations/banking/connections/" + id + "/accounts",
@@ -134,7 +134,7 @@ def _cmd_banking_update_bank_connection_accounts(ctx, id, data, dry_run, assume_
 def _cmd_banking_delete_all_integrations(ctx, dry_run, assume_yes, confirm_token, extra_params):
     """Remove all bank connections of the company
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/integrations/banking/deleteAllBankingIntegrations",
@@ -151,7 +151,7 @@ def _cmd_banking_delete_all_integrations(ctx, dry_run, assume_yes, confirm_token
 def _cmd_banking_start_background_update(ctx, fetch_all, extra_params):
     """Start a background refresh of all bank connections
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/integrations/banking/startBackgroundUpdate",
@@ -168,7 +168,7 @@ def _cmd_banking_start_background_update(ctx, fetch_all, extra_params):
 def _cmd_banking_sync_fin_api_transactions(ctx, fetch_all, extra_params):
     """Import new bank transactions from finAPI
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/integrations/banking/syncFinAPITransactions",

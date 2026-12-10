@@ -294,7 +294,7 @@ def _cmd_articles_set_as_default(ctx, data, dry_run, assume_yes, confirm_token, 
 
     Full schema: pland describe articles set-as-default
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/articles/defaultMany",
@@ -318,7 +318,7 @@ def _cmd_articles_remove_as_default(ctx, data, dry_run, assume_yes, confirm_toke
 
     Full schema: pland describe articles remove-as-default
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/articles/defaultMany/remove",

@@ -20,7 +20,7 @@ def templates_group():
 def _cmd_templates_list(ctx, generalFields, fetch_all, extra_params):
     """List document templates
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/templates/",
@@ -40,7 +40,7 @@ def _cmd_templates_list(ctx, generalFields, fetch_all, extra_params):
 def _cmd_templates_create(ctx, data, dry_run, extra_params):
     """Create a document template
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/templates/",
@@ -58,7 +58,7 @@ def _cmd_templates_create(ctx, data, dry_run, extra_params):
 def _cmd_templates_count(ctx, generalFields, fetch_all, extra_params):
     """Count document templates
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/templates/count",
@@ -75,7 +75,7 @@ def _cmd_templates_count(ctx, generalFields, fetch_all, extra_params):
 def _cmd_templates_get(ctx, id, extra_params):
     """Get a document template
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/templates/" + id + "",
@@ -96,7 +96,7 @@ def _cmd_templates_get(ctx, id, extra_params):
 def _cmd_templates_update(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
     """Update a document template
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='patch', path="/templates/" + id + "",
@@ -115,7 +115,7 @@ def _cmd_templates_update(ctx, id, data, dry_run, assume_yes, confirm_token, ext
 def _cmd_templates_download(ctx, id, entityIds, sendCopyToEmail, extra_params):
     """Generate and download documents from a template
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/templates/" + id + "/download",

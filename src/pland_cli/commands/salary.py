@@ -436,7 +436,7 @@ def _cmd_salary_assign_time_tracking_to(ctx, data, dry_run, assume_yes, confirm_
 
     Full schema: pland describe salary assign-time-tracking-to
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/salaries/assignTimeTracking",
@@ -459,7 +459,7 @@ def _cmd_salary_assign_time_tracking_to(ctx, data, dry_run, assume_yes, confirm_
 def _cmd_salary_export_salaries_for_users(ctx, exportType, from_, to, data, dry_run, extra_params):
     """Export the salary list of all employees
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/salaries/export",
@@ -483,7 +483,7 @@ def _cmd_salary_lock_many_salaries(ctx, data, dry_run, assume_yes, confirm_token
 
     Full schema: pland describe salary lock-many-salaries
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/salaries/lockMany",

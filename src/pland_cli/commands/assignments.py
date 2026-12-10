@@ -80,7 +80,7 @@ def _cmd_assignments_list(ctx, limit, offset, sort, status, ids, type, objectIds
 def _cmd_assignments_create(ctx, data, dry_run, extra_params):
     """Create an assignment
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/assignments/",
@@ -540,7 +540,7 @@ def _cmd_assignments_get_costs(ctx, data, dry_run, assume_yes, confirm_token, ex
 
     Full schema: pland describe assignments get-costs
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/assignments/costs",
@@ -564,7 +564,7 @@ def _cmd_assignments_get_cost_details(ctx, data, dry_run, assume_yes, confirm_to
 
     Full schema: pland describe assignments get-cost-details
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/assignments/costs/details",
@@ -585,7 +585,7 @@ def _cmd_assignments_get_cost_details(ctx, data, dry_run, assume_yes, confirm_to
 def _cmd_assignments_recheck_einvoice_preview(ctx, assignmentid, data, dry_run, assume_yes, confirm_token, extra_params):
     """Check an assignment's invoice data against the e-invoice rules
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/assignments/" + assignmentid + "/eInvoicePreview",

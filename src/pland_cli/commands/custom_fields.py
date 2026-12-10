@@ -22,7 +22,7 @@ def custom_fields_group():
 def _cmd_custom_fields_create(ctx, data, dry_run, extra_params):
     """Create a custom field
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/customFields/",
@@ -41,7 +41,7 @@ def _cmd_custom_fields_create(ctx, data, dry_run, extra_params):
 def _cmd_custom_fields_list(ctx, limit, offset, fetch_all, extra_params):
     """List custom field definitions
 
-    Source: inferred from the pland dashboard, verified 2026-08-09"""
+    Source: undocumented, verified live 2026-08-09"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/customFields/",
@@ -58,7 +58,7 @@ def _cmd_custom_fields_list(ctx, limit, offset, fetch_all, extra_params):
 def _cmd_custom_fields_get(ctx, id, extra_params):
     """Get a custom field
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/customFields/" + id + "",
@@ -79,7 +79,7 @@ def _cmd_custom_fields_get(ctx, id, extra_params):
 def _cmd_custom_fields_delete(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
     """Delete a custom field
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='delete', path="/customFields/" + id + "",
@@ -96,7 +96,7 @@ def _cmd_custom_fields_delete(ctx, id, data, dry_run, assume_yes, confirm_token,
 def _cmd_custom_fields_count(ctx, fetch_all, extra_params):
     """Count custom field definitions
 
-    Source: inferred from the pland dashboard, verified 2026-08-09"""
+    Source: undocumented, verified live 2026-08-09"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/customFields/count",
@@ -114,7 +114,7 @@ def _cmd_custom_fields_count(ctx, fetch_all, extra_params):
 def _cmd_custom_fields_get_distinct_values(ctx, fieldKey, fetch_all, extra_params):
     """Distinct values for a custom field
 
-    Source: inferred from the pland dashboard, verified 2026-08-09"""
+    Source: undocumented, verified live 2026-08-09"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/customFields/distinctValues",

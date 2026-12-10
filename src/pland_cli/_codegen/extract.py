@@ -138,6 +138,8 @@ def _type_name(schema: dict) -> str:
         return schema["$ref"].rsplit("/", 1)[-1]
     if "type" in schema:
         return str(schema["type"])
+    if "allOf" in schema or "properties" in schema:
+        return "object"
     variants = schema.get("oneOf") or schema.get("anyOf") or []
     return "|".join(_type_name(v) for v in variants) or "any"
 

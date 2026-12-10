@@ -20,7 +20,7 @@ def calls_group():
 def _cmd_calls_list(ctx, generalFields, fetch_all, extra_params):
     """List the phone calls answered by Paula
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/calls/",
@@ -37,7 +37,7 @@ def _cmd_calls_list(ctx, generalFields, fetch_all, extra_params):
 def _cmd_calls_count_new(ctx, fetch_all, extra_params):
     """Count unread Paula calls
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/calls/countNewEntities",
@@ -61,7 +61,7 @@ def _cmd_calls_mark_all_as_read(ctx, data, dry_run, assume_yes, confirm_token, e
 
     Full schema: pland describe calls mark-all-as-read
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/calls/markAllAsRead",
@@ -85,7 +85,7 @@ def _cmd_calls_mark_as_read(ctx, data, dry_run, assume_yes, confirm_token, extra
 
     Full schema: pland describe calls mark-as-read
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/calls/markAsRead",
@@ -109,7 +109,7 @@ def _cmd_calls_rerate(ctx, data, dry_run, assume_yes, confirm_token, extra_param
 
     Full schema: pland describe calls rerate
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/calls/rerate",
@@ -126,7 +126,7 @@ def _cmd_calls_rerate(ctx, data, dry_run, assume_yes, confirm_token, extra_param
 def _cmd_calls_get(ctx, id, extra_params):
     """Get a phone call answered by Paula
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/calls/" + id + "",
@@ -147,7 +147,7 @@ def _cmd_calls_get(ctx, id, extra_params):
 def _cmd_calls_delete(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
     """Delete a phone call answered by Paula
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='delete', path="/calls/" + id + "",
@@ -168,7 +168,7 @@ def _cmd_calls_delete(ctx, id, data, dry_run, assume_yes, confirm_token, extra_p
 def _cmd_calls_update_contact(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
     """Change the contact a Paula call belongs to
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/calls/" + id + "/updateContact",
@@ -193,7 +193,7 @@ def _cmd_calls_submit_user_feedback(ctx, id, data, dry_run, assume_yes, confirm_
 
     Full schema: pland describe calls submit-user-feedback
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/calls/" + id + "/userFeedback",

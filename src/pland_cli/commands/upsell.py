@@ -22,7 +22,7 @@ def upsell_group():
 def _cmd_upsell_request_faktura_from_admins(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
     """Ask the admins to book pland's invoicing module
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/upsell/faktura/admin-request",
@@ -46,7 +46,7 @@ def _cmd_upsell_track_interest(ctx, data, dry_run, assume_yes, confirm_token, ex
 
     Full schema: pland describe upsell track-interest
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/upsell/interest",

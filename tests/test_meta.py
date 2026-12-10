@@ -98,6 +98,13 @@ def test_describe_example_without_required_body_fields_sends_three():
     assert d["example"].startswith("pland absences update ID --data '{")
 
 
+def test_describe_example_samples_an_object_field_as_an_object():
+    d = _describe("jobs", "patch")
+
+    assert {"name": "job", "type": "object", "required": True} in d["body_fields"]
+    assert json.loads(shlex.split(d["example"])[-1]) == {"job": {}}
+
+
 def test_describe_example_names_path_arguments_after_the_api():
     d = _describe("users", "move-planned-contract-version")
 
@@ -175,8 +182,11 @@ def test_describe_enriched_omits_global_options():
 def test_help_shows_source_line():
     assert "Source: documented by pland until 2026-11, still served" in _help("invoice", "list")
     assert "Source: documented by pland" in _help("absences", "list")
-    assert re.search(r"Source: inferred from the pland dashboard, verified \d{4}-\d{2}-\d{2}",
+    assert re.search(r"Source: undocumented, verified live \d{4}-\d{2}-\d{2}",
                      _help("users", "get-past-contract-versions"))
+    # an operation the overlay adds: found by control probes, not in the dashboard
+    assert re.search(r"Source: undocumented, verified live \d{4}-\d{2}-\d{2}",
+                     _help("invoice-storno", "list"))
 
 
 def test_one_of_body_help_points_to_describe():

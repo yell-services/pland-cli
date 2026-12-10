@@ -18,7 +18,7 @@ TS_HELP = "Accepts epoch ms, YYYY-MM-DD or ISO datetime (Europe/Berlin)."
 SOURCE_TEXT = {
     "documented": "documented by pland",
     "legacy": "documented by pland until 2026-11, still served",
-    "discovered": "inferred from the pland dashboard, verified {verified}",
+    "discovered": "undocumented, verified live {verified}",
 }
 
 # Flags a generated leaf has itself or gets at runtime from cli.py (--json,

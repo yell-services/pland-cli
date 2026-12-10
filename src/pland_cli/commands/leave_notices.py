@@ -19,7 +19,7 @@ def leave_notices_group():
 def _cmd_leave_notices_get_overview(ctx, fetch_all, extra_params):
     """List the leave notices of all employees
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/leaveNotices",
@@ -43,7 +43,7 @@ def _cmd_leave_notices_send(ctx, data, dry_run, assume_yes, confirm_token, extra
 
     Full schema: pland describe leave-notices send
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/leaveNotices/send",
@@ -64,7 +64,7 @@ def _cmd_leave_notices_send(ctx, data, dry_run, assume_yes, confirm_token, extra
 def _cmd_leave_notices_acknowledge(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
     """Acknowledge a leave notice as the employee
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/leaveNotices/" + id + "/acknowledge",
@@ -89,7 +89,7 @@ def _cmd_leave_notices_record_letter(ctx, id, data, dry_run, assume_yes, confirm
 
     Full schema: pland describe leave-notices record-letter
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/leaveNotices/" + id + "/letter",
@@ -110,7 +110,7 @@ def _cmd_leave_notices_record_letter(ctx, id, data, dry_run, assume_yes, confirm
 def _cmd_leave_notices_mark_opened(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
     """Mark a leave notice as opened
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/leaveNotices/" + id + "/open",
@@ -128,7 +128,7 @@ def _cmd_leave_notices_mark_opened(ctx, id, data, dry_run, assume_yes, confirm_t
 def _cmd_leave_notices_get_document(ctx, id, output, extra_params):
     """Download a leave notice as PDF
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/leaveNotices/" + id + "/pdf",

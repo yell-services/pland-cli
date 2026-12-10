@@ -20,7 +20,7 @@ def support_group():
 def _cmd_support_list_call_ratings(ctx, mode, fetch_all, extra_params):
     """List AI ratings of Paula calls
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/support/calls",
@@ -39,7 +39,7 @@ def _cmd_support_list_call_ratings(ctx, mode, fetch_all, extra_params):
 def _cmd_support_list_companies(ctx, generalFields, includeDeleted, fetch_all, extra_params):
     """List all companies on pland
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/support/companies",
@@ -56,7 +56,7 @@ def _cmd_support_list_companies(ctx, generalFields, includeDeleted, fetch_all, e
 def _cmd_support_get_billing_audit(ctx, id, extra_params):
     """Show the change log of a company's pland billing
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/support/companies/" + id + "/billing-audit",
@@ -82,7 +82,7 @@ def _cmd_support_apply_billing_change(ctx, id, action, data, dry_run, assume_yes
 
     Full schema: pland describe support apply-billing-change
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/support/companies/" + id + "/billing-references/" + action + "/apply",
@@ -108,7 +108,7 @@ def _cmd_support_preview_billing_change(ctx, id, action, data, dry_run, assume_y
 
     Full schema: pland describe support preview-billing-change
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/support/companies/" + id + "/billing-references/" + action + "/preview",
@@ -133,7 +133,7 @@ def _cmd_support_set_company_user(ctx, id, data, dry_run, assume_yes, confirm_to
 
     Full schema: pland describe support set-company-user
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/support/companies/" + id + "/set-user",
@@ -151,7 +151,7 @@ def _cmd_support_set_company_user(ctx, id, data, dry_run, assume_yes, confirm_to
 def _cmd_support_list_company_users(ctx, id, generalFields, extra_params):
     """List the users of a company
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/support/companies/" + id + "/user-list",
@@ -171,7 +171,7 @@ def _cmd_support_list_company_users(ctx, id, generalFields, extra_params):
 def _cmd_support_generate_init_data(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
     """Create the standard data and settings for the company
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/support/initdata",
@@ -195,7 +195,7 @@ def _cmd_support_send_intercom_event(ctx, data, dry_run, assume_yes, confirm_tok
 
     Full schema: pland describe support send-intercom-event
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/support/intercom/send-event",
@@ -219,7 +219,7 @@ def _cmd_support_update_intercom_user(ctx, data, dry_run, assume_yes, confirm_to
 
     Full schema: pland describe support update-intercom-user
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/support/intercom/update-user",
@@ -236,7 +236,7 @@ def _cmd_support_update_intercom_user(ctx, data, dry_run, assume_yes, confirm_to
 def _cmd_support_list_paula_conversations(ctx, fetch_all, extra_params):
     """List Paula assistant chats for review
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/support/paula/conversations",
@@ -253,7 +253,7 @@ def _cmd_support_list_paula_conversations(ctx, fetch_all, extra_params):
 def _cmd_support_list_paula_conversation_messages(ctx, id, extra_params):
     """List the messages of a Paula chat for review
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/support/paula/conversations/" + id + "/messages",
@@ -270,7 +270,7 @@ def _cmd_support_list_paula_conversation_messages(ctx, id, extra_params):
 def _cmd_support_get_paula_conversation_trace(ctx, id, extra_params):
     """Show the technical trace of a Paula chat
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/support/paula/conversations/" + id + "/trace",
@@ -287,7 +287,7 @@ def _cmd_support_get_paula_conversation_trace(ctx, id, extra_params):
 def _cmd_support_list_registries(ctx, fetch_all, extra_params):
     """List pland's global registries
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/support/registries",
@@ -304,7 +304,7 @@ def _cmd_support_list_registries(ctx, fetch_all, extra_params):
 def _cmd_support_get_registry_current(ctx, id, extra_params):
     """Show the current version of a global registry
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/support/registries/" + id + "/current",
@@ -321,7 +321,7 @@ def _cmd_support_get_registry_current(ctx, id, extra_params):
 def _cmd_support_get_registry_history(ctx, id, extra_params):
     """Show the history of a global registry
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/support/registries/" + id + "/history",
@@ -345,7 +345,7 @@ def _cmd_support_rerate_all_company_calls(ctx, data, dry_run, assume_yes, confir
 
     Full schema: pland describe support rerate-all-company-calls
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/support/rerate-all",
@@ -362,7 +362,7 @@ def _cmd_support_rerate_all_company_calls(ctx, data, dry_run, assume_yes, confir
 def _cmd_support_get_token_billing(ctx, fetch_all, extra_params):
     """Show how Paula usage is turned into billed tokens
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/support/token-billing",
@@ -382,7 +382,7 @@ def _cmd_support_get_token_billing(ctx, fetch_all, extra_params):
 def _cmd_support_seed_token_billing_model_prices(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
     """Fill in the default token prices of AI models
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/support/token-billing/model-prices/seed",
@@ -403,7 +403,7 @@ def _cmd_support_seed_token_billing_model_prices(ctx, data, dry_run, assume_yes,
 def _cmd_support_update_token_billing_model_price(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
     """Set the token price of an AI model
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='put', path="/support/token-billing/model-prices/" + id + "",
@@ -424,7 +424,7 @@ def _cmd_support_update_token_billing_model_price(ctx, id, data, dry_run, assume
 def _cmd_support_delete_token_billing_model_price(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
     """Delete the token price of an AI model
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='delete', path="/support/token-billing/model-prices/" + id + "",
@@ -448,7 +448,7 @@ def _cmd_support_update_token_billing_policy(ctx, data, dry_run, assume_yes, con
 
     Full schema: pland describe support update-token-billing-policy
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='patch', path="/support/token-billing/policy",
@@ -469,7 +469,7 @@ def _cmd_support_update_token_billing_policy(ctx, data, dry_run, assume_yes, con
 def _cmd_support_update_company_settings(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
     """Change a company's support-only settings
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='patch', path="/support/" + id + "/general-settings",
@@ -494,7 +494,7 @@ def _cmd_support_set_company_is_demo(ctx, id, data, dry_run, assume_yes, confirm
 
     Full schema: pland describe support set-company-is-demo
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='patch', path="/support/" + id + "/is-demo",
@@ -511,7 +511,7 @@ def _cmd_support_set_company_is_demo(ctx, id, data, dry_run, assume_yes, confirm
 def _cmd_support_get_paula_billing(ctx, id, extra_params):
     """Show a company's Paula billing
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/support/" + id + "/paula/billing",
@@ -532,7 +532,7 @@ def _cmd_support_get_paula_billing(ctx, id, extra_params):
 def _cmd_support_retry_paula_deprovisioning(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
     """Retry removing a company's Paula phone setup
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/support/" + id + "/paula/deprovisioning/retry",
@@ -557,7 +557,7 @@ def _cmd_support_generate_paula_company_description(ctx, id, data, dry_run, assu
 
     Full schema: pland describe support generate-paula-company-description
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/support/" + id + "/paula/generate-description",
@@ -582,7 +582,7 @@ def _cmd_support_grant_paula_tokens(ctx, id, data, dry_run, assume_yes, confirm_
 
     Full schema: pland describe support grant-paula-tokens
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/support/" + id + "/paula/grant-tokens",
@@ -603,7 +603,7 @@ def _cmd_support_grant_paula_tokens(ctx, id, data, dry_run, assume_yes, confirm_
 def _cmd_support_normalize_paula_phones(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
     """Normalise a company's stored phone numbers for Paula
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/support/" + id + "/paula/normalize-phones",
@@ -628,7 +628,7 @@ def _cmd_support_provision_paula_manually(ctx, id, data, dry_run, assume_yes, co
 
     Full schema: pland describe support provision-paula-manually
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/support/" + id + "/paula/provisioning/manual",
@@ -649,7 +649,7 @@ def _cmd_support_provision_paula_manually(ctx, id, data, dry_run, assume_yes, co
 def _cmd_support_retry_paula_provisioning(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
     """Retry setting up a company's Paula phone assistant
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/support/" + id + "/paula/provisioning/retry",

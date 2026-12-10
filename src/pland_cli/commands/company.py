@@ -148,7 +148,7 @@ def _cmd_company_set_logo(ctx, data, dry_run, extra_params):
 def _cmd_company_list_number_ranges(ctx, fetch_all, extra_params):
     """List the company's number ranges
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/company/numberRanges",
@@ -168,7 +168,7 @@ def _cmd_company_list_number_ranges(ctx, fetch_all, extra_params):
 def _cmd_company_preview_number_range(ctx, data, dry_run, extra_params):
     """Preview the numbers a number range format produces
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/company/numberRanges/preview",
@@ -189,7 +189,7 @@ def _cmd_company_preview_number_range(ctx, data, dry_run, extra_params):
 def _cmd_company_save_active_number_range(ctx, key, data, dry_run, assume_yes, confirm_token, extra_params):
     """Change the active format of a number range
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='put', path="/company/numberRanges/" + key + "/active",
@@ -210,7 +210,7 @@ def _cmd_company_save_active_number_range(ctx, key, data, dry_run, assume_yes, c
 def _cmd_company_save_scheduled_number_range(ctx, key, data, dry_run, assume_yes, confirm_token, extra_params):
     """Schedule a change of a number range
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='put', path="/company/numberRanges/" + key + "/scheduled",
@@ -231,7 +231,7 @@ def _cmd_company_save_scheduled_number_range(ctx, key, data, dry_run, assume_yes
 def _cmd_company_discard_scheduled_number_range(ctx, key, data, dry_run, assume_yes, confirm_token, extra_params):
     """Discard the scheduled change of a number range
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='delete', path="/company/numberRanges/" + key + "/scheduled",
@@ -252,7 +252,7 @@ def _cmd_company_discard_scheduled_number_range(ctx, key, data, dry_run, assume_
 def _cmd_company_accept_number_range_suggestion(ctx, key, data, dry_run, assume_yes, confirm_token, extra_params):
     """Accept the suggested format of a number range
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/company/numberRanges/" + key + "/suggestion/accept",
@@ -273,7 +273,7 @@ def _cmd_company_accept_number_range_suggestion(ctx, key, data, dry_run, assume_
 def _cmd_company_decline_number_range_suggestion(ctx, key, data, dry_run, assume_yes, confirm_token, extra_params):
     """Decline the suggested format of a number range
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/company/numberRanges/" + key + "/suggestion/decline",

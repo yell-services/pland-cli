@@ -22,7 +22,7 @@ def rule_suggestions_group():
 def _cmd_rule_suggestions_list_pending(ctx, chatId, socketId, taskAutomationId, fetch_all, extra_params):
     """List the rules Paula suggested that wait for an answer
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/rule-suggestions/pending",
@@ -43,7 +43,7 @@ def _cmd_rule_suggestions_list_pending(ctx, chatId, socketId, taskAutomationId, 
 def _cmd_rule_suggestions_accept(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
     """Accept a rule Paula suggested
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/rule-suggestions/" + id + "/accept",
@@ -68,7 +68,7 @@ def _cmd_rule_suggestions_dismiss(ctx, id, data, dry_run, assume_yes, confirm_to
 
     Full schema: pland describe rule-suggestions dismiss
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/rule-suggestions/" + id + "/dismiss",

@@ -644,7 +644,7 @@ def _cmd_offers_get_partial_invoices_for(ctx, id, extra_params):
 def _cmd_offers_list_templates(ctx, generalFields, fetch_all, extra_params):
     """List offer templates
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/offers/templates/",
@@ -661,7 +661,7 @@ def _cmd_offers_list_templates(ctx, generalFields, fetch_all, extra_params):
 def _cmd_offers_get_template(ctx, templateid, extra_params):
     """Get an offer template
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/offers/templates/" + templateid + "",
@@ -682,7 +682,7 @@ def _cmd_offers_get_template(ctx, templateid, extra_params):
 def _cmd_offers_get_pdf_url(ctx, id, data, dry_run, extra_params):
     """Get a download URL for the PDF of an offer
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/offers/" + id + "/pdfUrl",

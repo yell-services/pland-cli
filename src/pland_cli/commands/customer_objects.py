@@ -452,7 +452,7 @@ def _cmd_customer_objects_remove_article_from_all(ctx, id, data, dry_run, assume
 
     Full schema: pland describe customer-objects remove-article-from-all
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/objects/removeArticleFromAll/" + id + "",
@@ -473,7 +473,7 @@ def _cmd_customer_objects_remove_article_from_all(ctx, id, data, dry_run, assume
 def _cmd_customer_objects_ensure_location(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
     """Geocode a customer object if needed
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/objects/" + id + "/ensure-location",
@@ -491,7 +491,7 @@ def _cmd_customer_objects_ensure_location(ctx, id, data, dry_run, assume_yes, co
 def _cmd_customer_objects_get_distinct_values(ctx, fieldKey, fetch_all, extra_params):
     """Distinct values for a customer object field
 
-    Source: inferred from the pland dashboard, verified 2026-08-09"""
+    Source: undocumented, verified live 2026-08-09"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/objects/distinctValues",

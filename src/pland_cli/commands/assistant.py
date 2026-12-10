@@ -22,7 +22,7 @@ def assistant_group():
 def _cmd_assistant_confirm_compliance(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
     """Confirm the Paula assistant's compliance notice
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/assistant/compliance/confirm",
@@ -42,7 +42,7 @@ def _cmd_assistant_confirm_compliance(ctx, data, dry_run, assume_yes, confirm_to
 def _cmd_assistant_list_conversations(ctx, conversationStatus, lastMessageAfter, limit, fetch_all, extra_params):
     """List the current user's chats with the Paula assistant
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/assistant/conversations/",
@@ -66,7 +66,7 @@ def _cmd_assistant_create_conversation(ctx, data, dry_run, extra_params):
 
     Full schema: pland describe assistant create-conversation
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/assistant/conversations/",
@@ -83,7 +83,7 @@ def _cmd_assistant_create_conversation(ctx, data, dry_run, extra_params):
 def _cmd_assistant_get_conversation(ctx, id, extra_params):
     """Get a chat with the Paula assistant
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/assistant/conversations/" + id + "",
@@ -108,7 +108,7 @@ def _cmd_assistant_update_conversation_connections(ctx, id, data, dry_run, assum
 
     Full schema: pland describe assistant update-conversation-connections
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='patch', path="/assistant/conversations/" + id + "",
@@ -133,7 +133,7 @@ def _cmd_assistant_submit_approval(ctx, id, data, dry_run, assume_yes, confirm_t
 
     Full schema: pland describe assistant submit-approval
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/assistant/conversations/" + id + "/approval",
@@ -158,7 +158,7 @@ def _cmd_assistant_update_auto_approved_types(ctx, id, data, dry_run, assume_yes
 
     Full schema: pland describe assistant update-auto-approved-types
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/assistant/conversations/" + id + "/auto-approve",
@@ -179,7 +179,7 @@ def _cmd_assistant_update_auto_approved_types(ctx, id, data, dry_run, assume_yes
 def _cmd_assistant_cancel_conversation(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
     """Stop what Paula is currently doing in a chat
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/assistant/conversations/" + id + "/cancel",
@@ -196,7 +196,7 @@ def _cmd_assistant_cancel_conversation(ctx, id, data, dry_run, assume_yes, confi
 def _cmd_assistant_list_conversation_messages(ctx, id, extra_params):
     """List the messages of a Paula assistant chat
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/assistant/conversations/" + id + "/messages",
@@ -221,7 +221,7 @@ def _cmd_assistant_send_message(ctx, id, data, dry_run, assume_yes, confirm_toke
 
     Full schema: pland describe assistant send-message
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/assistant/conversations/" + id + "/messages",
@@ -247,7 +247,7 @@ def _cmd_assistant_submit_message_feedback(ctx, id, messageid, data, dry_run, as
 
     Full schema: pland describe assistant submit-message-feedback
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/assistant/conversations/" + id + "/messages/" + messageid + "/feedback",
@@ -272,7 +272,7 @@ def _cmd_assistant_submit_question_answer(ctx, id, data, dry_run, assume_yes, co
 
     Full schema: pland describe assistant submit-question-answer
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/assistant/conversations/" + id + "/question-answer",
@@ -289,7 +289,7 @@ def _cmd_assistant_submit_question_answer(ctx, id, data, dry_run, assume_yes, co
 def _cmd_assistant_get_quota(ctx, fetch_all, extra_params):
     """Show the Paula assistant's usage quota
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/assistant/quota",
@@ -309,7 +309,7 @@ def _cmd_assistant_get_quota(ctx, fetch_all, extra_params):
 def _cmd_assistant_request_seat(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
     """Ask the admins for a Paula assistant seat
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/assistant/seat-request",
@@ -326,7 +326,7 @@ def _cmd_assistant_request_seat(ctx, data, dry_run, assume_yes, confirm_token, e
 def _cmd_assistant_list_seats(ctx, fetch_all, extra_params):
     """List the Paula assistant seats and their users
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/assistant/seats/",
@@ -350,7 +350,7 @@ def _cmd_assistant_add_seats(ctx, data, dry_run, assume_yes, confirm_token, extr
 
     Full schema: pland describe assistant add-seats
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/assistant/seats/",
@@ -369,7 +369,7 @@ def _cmd_assistant_add_seats(ctx, data, dry_run, assume_yes, confirm_token, extr
 def _cmd_assistant_get_seat_usage_history(ctx, startDate, endDate, fetch_all, extra_params):
     """Show Paula assistant usage per seat over a period
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/assistant/seats/usage",
@@ -388,7 +388,7 @@ def _cmd_assistant_get_seat_usage_history(ctx, startDate, endDate, fetch_all, ex
 def _cmd_assistant_list_seat_usage_conversations(ctx, startDate, endDate, fetch_all, extra_params):
     """List the chats behind the Paula assistant usage
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/assistant/seats/usage/details",
@@ -409,7 +409,7 @@ def _cmd_assistant_list_seat_usage_conversations(ctx, startDate, endDate, fetch_
 def _cmd_assistant_remove_seat(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
     """Remove a Paula assistant seat
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='delete', path="/assistant/seats/" + id + "",
@@ -427,7 +427,7 @@ def _cmd_assistant_remove_seat(ctx, id, data, dry_run, assume_yes, confirm_token
 def _cmd_assistant_list_suggestions(ctx, language, fetch_all, extra_params):
     """List the prompt suggestions for a new Paula chat
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/assistant/suggestions",
@@ -447,7 +447,7 @@ def _cmd_assistant_list_suggestions(ctx, language, fetch_all, extra_params):
 def _cmd_assistant_request_tokens(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
     """Ask for more Paula tokens when the quota runs out
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/assistant/token-request",
@@ -467,7 +467,7 @@ def _cmd_assistant_request_tokens(ctx, data, dry_run, assume_yes, confirm_token,
 def _cmd_assistant_transcribe_voice(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
     """Transcribe a voice recording for a Paula chat
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/assistant/transcribe",
@@ -487,7 +487,7 @@ def _cmd_assistant_transcribe_voice(ctx, data, dry_run, assume_yes, confirm_toke
 def _cmd_assistant_transcribe_voice_stream(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
     """Transcribe a voice recording as a stream
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/assistant/transcribe-stream",
@@ -504,7 +504,7 @@ def _cmd_assistant_transcribe_voice_stream(ctx, data, dry_run, assume_yes, confi
 def _cmd_assistant_get_whatsapp_status(ctx, fetch_all, extra_params):
     """Show whether WhatsApp is connected to Paula
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/assistant/whatsapp",
@@ -524,7 +524,7 @@ def _cmd_assistant_get_whatsapp_status(ctx, fetch_all, extra_params):
 def _cmd_assistant_disconnect_whatsapp(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
     """Disconnect WhatsApp from the Paula assistant
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='delete', path="/assistant/whatsapp",
@@ -544,7 +544,7 @@ def _cmd_assistant_disconnect_whatsapp(ctx, data, dry_run, assume_yes, confirm_t
 def _cmd_assistant_create_whatsapp_link(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
     """Create a link that connects WhatsApp with Paula
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/assistant/whatsapp/link",

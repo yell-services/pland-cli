@@ -127,7 +127,7 @@ def _cmd_tasks_update(ctx, id, data, dry_run, assume_yes, confirm_token, extra_p
 def _cmd_tasks_delete(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
     """Delete a task
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='delete', path="/tasks/" + id + "",
@@ -238,7 +238,7 @@ def _cmd_tasks_load_kanban_data(ctx, data, dry_run, assume_yes, confirm_token, e
 
     Full schema: pland describe tasks load-kanban-data
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/tasks/kanban",
@@ -256,7 +256,7 @@ def _cmd_tasks_load_kanban_data(ctx, data, dry_run, assume_yes, confirm_token, e
 def _cmd_tasks_list_templates(ctx, generalFields, fetch_all, extra_params):
     """List task templates
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/tasks/templates/",
@@ -276,7 +276,7 @@ def _cmd_tasks_list_templates(ctx, generalFields, fetch_all, extra_params):
 def _cmd_tasks_create_template(ctx, data, dry_run, extra_params):
     """Create a task template
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/tasks/templates/",
@@ -293,7 +293,7 @@ def _cmd_tasks_create_template(ctx, data, dry_run, extra_params):
 def _cmd_tasks_get_template(ctx, id, extra_params):
     """Get a task template
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/tasks/templates/" + id + "",
@@ -314,7 +314,7 @@ def _cmd_tasks_get_template(ctx, id, extra_params):
 def _cmd_tasks_update_template(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
     """Update a task template
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='patch', path="/tasks/templates/" + id + "",
@@ -335,7 +335,7 @@ def _cmd_tasks_update_template(ctx, id, data, dry_run, assume_yes, confirm_token
 def _cmd_tasks_delete_template(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
     """Delete a task template
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='delete', path="/tasks/templates/" + id + "",
@@ -360,7 +360,7 @@ def _cmd_tasks_generate_from_template(ctx, id, data, dry_run, assume_yes, confir
 
     Full schema: pland describe tasks generate-from-template
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/tasks/templates/" + id + "/generate",
@@ -385,7 +385,7 @@ def _cmd_tasks_update_status(ctx, id, data, dry_run, assume_yes, confirm_token, 
 
     Full schema: pland describe tasks update-status
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/tasks/" + id + "/status",
@@ -402,7 +402,7 @@ def _cmd_tasks_update_status(ctx, id, data, dry_run, assume_yes, confirm_token, 
 def _cmd_tasks_count_new(ctx, fetch_all, extra_params):
     """Count new tasks
 
-    Source: inferred from the pland dashboard, verified 2026-08-09"""
+    Source: undocumented, verified live 2026-08-09"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/tasks/countNewEntities",

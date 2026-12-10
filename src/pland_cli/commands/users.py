@@ -495,7 +495,7 @@ def _cmd_users_update_own_language(ctx, data, dry_run, assume_yes, confirm_token
 
     Full schema: pland describe users update-own-language
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/users/self/language",
@@ -515,7 +515,7 @@ def _cmd_users_update_own_language(ctx, data, dry_run, assume_yes, confirm_token
 def _cmd_users_get_self_salaries(ctx, from_, generalFields, to, fetch_all, extra_params):
     """List your own salary entries
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/users/self/salaries",
@@ -539,7 +539,7 @@ def _cmd_users_update_tag_relation(ctx, data, dry_run, assume_yes, confirm_token
 
     Full schema: pland describe users update-tag-relation
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/users/updateTags",
@@ -560,7 +560,7 @@ def _cmd_users_update_tag_relation(ctx, data, dry_run, assume_yes, confirm_token
 def _cmd_users_get_past_contract_versions(ctx, id, at, include, pastBefore, pastLimit, extra_params):
     """List contract versions of an employee
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/users/" + id + "/contractVersions",
@@ -585,7 +585,7 @@ def _cmd_users_publish_contract_version(ctx, id, data, dry_run, assume_yes, conf
 
     Full schema: pland describe users publish-contract-version
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/users/" + id + "/contractVersions",
@@ -606,7 +606,7 @@ def _cmd_users_publish_contract_version(ctx, id, data, dry_run, assume_yes, conf
 def _cmd_users_preview_contract_version_leave(ctx, id, data, dry_run, extra_params):
     """Preview the vacation effect of a contract change
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/users/" + id + "/contractVersions/leavePreview",
@@ -632,7 +632,7 @@ def _cmd_users_move_planned_contract_version(ctx, id, versionid, data, dry_run, 
 
     Full schema: pland describe users move-planned-contract-version
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='patch', path="/users/" + id + "/contractVersions/" + versionid + "",
@@ -654,7 +654,7 @@ def _cmd_users_move_planned_contract_version(ctx, id, versionid, data, dry_run, 
 def _cmd_users_delete_planned_contract_version(ctx, id, versionid, data, dry_run, assume_yes, confirm_token, extra_params):
     """Delete a planned contract version
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='delete', path="/users/" + id + "/contractVersions/" + versionid + "",
@@ -672,7 +672,7 @@ def _cmd_users_delete_planned_contract_version(ctx, id, versionid, data, dry_run
 def _cmd_users_get_leave_account(ctx, id, asOf, extra_params):
     """Get the vacation account of an employee
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/users/" + id + "/leaveAccount",
@@ -689,7 +689,7 @@ def _cmd_users_get_leave_account(ctx, id, asOf, extra_params):
 def _cmd_users_get_leave_events(ctx, id, extra_params):
     """List the vacation account entries of an employee
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/users/" + id + "/leaveEvents",
@@ -714,7 +714,7 @@ def _cmd_users_create_leave_correction(ctx, id, data, dry_run, assume_yes, confi
 
     Full schema: pland describe users create-leave-correction
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/users/" + id + "/leaveEvents",
@@ -740,7 +740,7 @@ def _cmd_users_reverse_leave_event(ctx, id, leaveeventid, data, dry_run, assume_
 
     Full schema: pland describe users reverse-leave-event
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/users/" + id + "/leaveEvents/" + leaveeventid + "/reverse",
@@ -757,7 +757,7 @@ def _cmd_users_reverse_leave_event(ctx, id, leaveeventid, data, dry_run, assume_
 def _cmd_users_list_leave_notices_for(ctx, id, extra_params):
     """List the leave notices of an employee
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/users/" + id + "/leaveNotices",
@@ -774,7 +774,7 @@ def _cmd_users_list_leave_notices_for(ctx, id, extra_params):
 def _cmd_users_get_leave_periods(ctx, id, extra_params):
     """List the leave periods of an employee
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/users/" + id + "/leavePeriods",
@@ -795,7 +795,7 @@ def _cmd_users_get_leave_periods(ctx, id, extra_params):
 def _cmd_users_unassign_jobs_after_contract_end(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
     """Unassign an employee from jobs after their contract ends
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/users/" + id + "/unassignJobsAfterContractEnd",
@@ -812,7 +812,7 @@ def _cmd_users_unassign_jobs_after_contract_end(ctx, id, data, dry_run, assume_y
 def _cmd_users_get_own(ctx, fetch_all, extra_params):
     """Get the user the API key belongs to
 
-    Source: inferred from the pland dashboard, verified 2026-08-09"""
+    Source: undocumented, verified live 2026-08-09"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/users/self",

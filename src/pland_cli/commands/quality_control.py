@@ -90,7 +90,7 @@ def _cmd_quality_control_get(ctx, id, extra_params):
 def _cmd_quality_control_delete(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
     """Delete a quality control
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='delete', path="/qualityControl/" + id + "",

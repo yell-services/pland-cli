@@ -22,7 +22,7 @@ def pay_type_templates_group():
 def _cmd_pay_type_templates_apply(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
     """Apply a pay type template
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/payTypeTemplates/apply",
@@ -42,7 +42,7 @@ def _cmd_pay_type_templates_apply(ctx, data, dry_run, assume_yes, confirm_token,
 def _cmd_pay_type_templates_get_preview(ctx, data, dry_run, extra_params):
     """Preview a pay type template
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/payTypeTemplates/preview",
@@ -61,7 +61,7 @@ def _cmd_pay_type_templates_get_preview(ctx, data, dry_run, extra_params):
 def _cmd_pay_type_templates_list(ctx, limit, offset, fetch_all, extra_params):
     """List pay type templates
 
-    Source: inferred from the pland dashboard, verified 2026-08-09"""
+    Source: undocumented, verified live 2026-08-09"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/payTypeTemplates/",

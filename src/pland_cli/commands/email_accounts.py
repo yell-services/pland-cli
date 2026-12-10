@@ -19,7 +19,7 @@ def email_accounts_group():
 def _cmd_email_accounts_list(ctx, fetch_all, extra_params):
     """List connected email accounts
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/emailAccounts",
@@ -39,7 +39,7 @@ def _cmd_email_accounts_list(ctx, fetch_all, extra_params):
 def _cmd_email_accounts_connect(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
     """Start connecting a new email account
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/emailAccounts/connect",
@@ -60,7 +60,7 @@ def _cmd_email_accounts_connect(ctx, data, dry_run, assume_yes, confirm_token, e
 def _cmd_email_accounts_delete(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
     """Disconnect an email account
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='delete', path="/emailAccounts/" + id + "",
@@ -81,7 +81,7 @@ def _cmd_email_accounts_delete(ctx, id, data, dry_run, assume_yes, confirm_token
 def _cmd_email_accounts_generate_style(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
     """Regenerate the writing style of an email account
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/emailAccounts/" + id + "/generateStyle",
@@ -102,7 +102,7 @@ def _cmd_email_accounts_generate_style(ctx, id, data, dry_run, assume_yes, confi
 def _cmd_email_accounts_retrigger_signature(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
     """Re-extract the email signature of an account
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/emailAccounts/" + id + "/retriggerSignature",
@@ -127,7 +127,7 @@ def _cmd_email_accounts_update_settings(ctx, id, data, dry_run, assume_yes, conf
 
     Full schema: pland describe email-accounts update-settings
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='put', path="/emailAccounts/" + id + "/settings",
@@ -152,7 +152,7 @@ def _cmd_email_accounts_update_signature(ctx, id, data, dry_run, assume_yes, con
 
     Full schema: pland describe email-accounts update-signature
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='put', path="/emailAccounts/" + id + "/signature",
@@ -174,7 +174,7 @@ def _cmd_email_accounts_update_signature(ctx, id, data, dry_run, assume_yes, con
 def _cmd_email_accounts_delete_signature(ctx, id, id_query, data, dry_run, assume_yes, confirm_token, extra_params):
     """Delete a signature of an email account
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='delete', path="/emailAccounts/" + id + "/signature",
@@ -199,7 +199,7 @@ def _cmd_email_accounts_update_signature_default(ctx, id, data, dry_run, assume_
 
     Full schema: pland describe email-accounts update-signature-default
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='put', path="/emailAccounts/" + id + "/signatureDefault",
@@ -224,7 +224,7 @@ def _cmd_email_accounts_update_style(ctx, id, data, dry_run, assume_yes, confirm
 
     Full schema: pland describe email-accounts update-style
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='patch', path="/emailAccounts/" + id + "/style",

@@ -254,7 +254,7 @@ def _cmd_material_orders_get_pdf(ctx, id, output, extra_params):
 def _cmd_material_orders_set_finished(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
     """Mark a material order as finished
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='patch', path="/orders/" + id + "/finish",

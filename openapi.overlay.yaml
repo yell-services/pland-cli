@@ -586,9 +586,10 @@ paths:
            required: false, schema: {type: integer, default: 0, minimum: 0}}
         - name: sort
           in: query
+          # Same text as the params fix above, which runs before paths are added.
           description: >-
-            Sort as JSON: {"by":"<field>","direction":1} (1 asc, -1 desc).
-            The spec's "field:1" form returns 400.
+            Sort order: field, -field (descending), field:asc|desc,
+            or JSON {"by":"<field>","direction":1}.
           required: false
           schema: {type: string, example: 'name:1'}
         - {name: status, in: query, schema: {$ref: '#/components/schemas/FilterStatus'}}

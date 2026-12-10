@@ -224,7 +224,7 @@ def _cmd_jobs_patch_old(ctx, id, data, dry_run, assume_yes, confirm_token, extra
 def _cmd_jobs_patch(ctx, id, updateTeam, data, dry_run, assume_yes, confirm_token, extra_params):
     """Update a job
 
-    Body fields (--data JSON): job (any, required), userIds (array), type (string), splitDate (integer), exDate (integer), changedFrom (integer), changedTo (integer), unset (array)
+    Body fields (--data JSON): job (object, required), userIds (array), type (string), splitDate (integer), exDate (integer), changedFrom (integer), changedTo (integer), unset (array)
 
     Full schema: pland describe jobs patch
 
@@ -465,7 +465,7 @@ def _cmd_jobs_get_contract_time(ctx, data, dry_run, assume_yes, confirm_token, e
 
     Full schema: pland describe jobs get-contract-time
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/jobs/contractTime",
@@ -482,7 +482,7 @@ def _cmd_jobs_get_contract_time(ctx, data, dry_run, assume_yes, confirm_token, e
 def _cmd_jobs_get_notification_mute(ctx, fetch_all, extra_params):
     """Check whether job notifications are paused
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/jobs/notification-mute",
@@ -506,7 +506,7 @@ def _cmd_jobs_set_notification_mute(ctx, data, dry_run, extra_params):
 
     Full schema: pland describe jobs set-notification-mute
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='put', path="/jobs/notification-mute",
@@ -525,7 +525,7 @@ def _cmd_jobs_set_notification_mute(ctx, data, dry_run, extra_params):
 def _cmd_jobs_get_overview(ctx, date, generalFields, fetch_all, extra_params):
     """Get the job overview of a day
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/jobs/overview",

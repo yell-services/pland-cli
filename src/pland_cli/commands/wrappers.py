@@ -20,7 +20,7 @@ def wrappers_group():
 def _cmd_wrappers_list(ctx, generalFields, fetch_all, extra_params):
     """List tours
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/wrappers/",
@@ -44,7 +44,7 @@ def _cmd_wrappers_check_capacity(ctx, data, dry_run, extra_params):
 
     Full schema: pland describe wrappers check-capacity
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/wrappers/checkCapacity",
@@ -64,7 +64,7 @@ def _cmd_wrappers_check_capacity(ctx, data, dry_run, extra_params):
 def _cmd_wrappers_create_from_template(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
     """Create a tour from a tour template
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/wrappers/fromTemplate",
@@ -88,7 +88,7 @@ def _cmd_wrappers_reschedule(ctx, data, dry_run, assume_yes, confirm_token, extr
 
     Full schema: pland describe wrappers reschedule
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/wrappers/reschedule",
@@ -105,7 +105,7 @@ def _cmd_wrappers_reschedule(ctx, data, dry_run, assume_yes, confirm_token, extr
 def _cmd_wrappers_get(ctx, id, extra_params):
     """Get a tour
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/wrappers/" + id + "",
@@ -126,7 +126,7 @@ def _cmd_wrappers_get(ctx, id, extra_params):
 def _cmd_wrappers_update(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
     """Update a tour
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='patch', path="/wrappers/" + id + "",
@@ -147,7 +147,7 @@ def _cmd_wrappers_update(ctx, id, data, dry_run, assume_yes, confirm_token, extr
 def _cmd_wrappers_delete(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
     """Delete a tour
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='delete', path="/wrappers/" + id + "",
@@ -169,7 +169,7 @@ def _cmd_wrappers_delete(ctx, id, data, dry_run, assume_yes, confirm_token, extr
 def _cmd_wrappers_detach_job(ctx, id, detachid, data, dry_run, assume_yes, confirm_token, extra_params):
     """Detach a job from a tour
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/wrappers/" + id + "/detach/" + detachid + "",
@@ -190,7 +190,7 @@ def _cmd_wrappers_detach_job(ctx, id, detachid, data, dry_run, assume_yes, confi
 def _cmd_wrappers_dissolve(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
     """Dissolve a tour
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/wrappers/" + id + "/dissolve",
@@ -211,7 +211,7 @@ def _cmd_wrappers_dissolve(ctx, id, data, dry_run, assume_yes, confirm_token, ex
 def _cmd_wrappers_duplicate(ctx, id, data, dry_run, extra_params):
     """Duplicate a tour
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/wrappers/" + id + "/duplicate",
@@ -236,7 +236,7 @@ def _cmd_wrappers_update_job_details(ctx, id, data, dry_run, assume_yes, confirm
 
     Full schema: pland describe wrappers update-job-details
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/wrappers/" + id + "/jobDetails",
@@ -261,7 +261,7 @@ def _cmd_wrappers_reassign(ctx, id, data, dry_run, assume_yes, confirm_token, ex
 
     Full schema: pland describe wrappers reassign
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/wrappers/" + id + "/reassign",
@@ -286,7 +286,7 @@ def _cmd_wrappers_update_schedule(ctx, id, data, dry_run, assume_yes, confirm_to
 
     Full schema: pland describe wrappers update-schedule
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='patch', path="/wrappers/" + id + "/v2",

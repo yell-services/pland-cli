@@ -26,7 +26,7 @@ def _cmd_billing_checkout_erp_upgrade(ctx, data, dry_run, assume_yes, confirm_to
 
     Full schema: pland describe billing checkout-erp-upgrade
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/billing/erp/checkout",
@@ -50,7 +50,7 @@ def _cmd_billing_set_paula_overage_limit(ctx, data, dry_run, assume_yes, confirm
 
     Full schema: pland describe billing set-paula-overage-limit
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='patch', path="/billing/overage-limit",
@@ -74,7 +74,7 @@ def _cmd_billing_checkout_paula_plan(ctx, data, dry_run, assume_yes, confirm_tok
 
     Full schema: pland describe billing checkout-paula-plan
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/billing/paula/checkout",
@@ -91,7 +91,7 @@ def _cmd_billing_checkout_paula_plan(ctx, data, dry_run, assume_yes, confirm_tok
 def _cmd_billing_list_payment_methods(ctx, fetch_all, extra_params):
     """List the payment methods of the pland subscription
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/billing/payment-methods",
@@ -115,7 +115,7 @@ def _cmd_billing_track_plan_interest(ctx, data, dry_run, assume_yes, confirm_tok
 
     Full schema: pland describe billing track-plan-interest
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/billing/plan-interest",
@@ -132,7 +132,7 @@ def _cmd_billing_track_plan_interest(ctx, data, dry_run, assume_yes, confirm_tok
 def _cmd_billing_list_plans(ctx, fetch_all, extra_params):
     """List the bookable pland plans and the active ones
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/billing/plans",
@@ -152,7 +152,7 @@ def _cmd_billing_list_plans(ctx, fetch_all, extra_params):
 def _cmd_billing_create_portal_session(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
     """Open a session in the pland subscription's billing portal
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/billing/portal-session",
@@ -172,7 +172,7 @@ def _cmd_billing_create_portal_session(ctx, data, dry_run, assume_yes, confirm_t
 def _cmd_billing_refresh_plans(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
     """Reload the company's pland plans from the billing system
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/billing/refresh",
@@ -189,7 +189,7 @@ def _cmd_billing_refresh_plans(ctx, data, dry_run, assume_yes, confirm_token, ex
 def _cmd_billing_get_usage(ctx, fetch_all, extra_params):
     """Show the company's Paula usage in the billing cycle
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/billing/usage",

@@ -349,7 +349,7 @@ def _cmd_invoice_reminders_calculate_letter_price(ctx, data, dry_run, extra_para
 
     Full schema: pland describe invoice-reminders calculate-letter-price
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/invoiceReminders/letterPrice",
@@ -373,7 +373,7 @@ def _cmd_invoice_reminders_send_letters(ctx, data, dry_run, assume_yes, confirm_
 
     Full schema: pland describe invoice-reminders send-letters
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/invoiceReminders/sendLetter",
@@ -394,7 +394,7 @@ def _cmd_invoice_reminders_send_letters(ctx, data, dry_run, assume_yes, confirm_
 def _cmd_invoice_reminders_get_pdf_url(ctx, id, data, dry_run, extra_params):
     """Get a download URL for the PDF of an invoice reminder
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/invoiceReminders/" + id + "/pdfUrl",

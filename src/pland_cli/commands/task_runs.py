@@ -19,7 +19,7 @@ def task_runs_group():
 def _cmd_task_runs_list(ctx, fetch_all, extra_params):
     """List runs of Paula's automations
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/task-runs/",
@@ -36,7 +36,7 @@ def _cmd_task_runs_list(ctx, fetch_all, extra_params):
 def _cmd_task_runs_get_open_count(ctx, fetch_all, extra_params):
     """Count Paula's open task runs
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/task-runs/open-count",
@@ -53,7 +53,7 @@ def _cmd_task_runs_get_open_count(ctx, fetch_all, extra_params):
 def _cmd_task_runs_get(ctx, id, extra_params):
     """Get a run of a Paula automation
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/task-runs/" + id + "",
@@ -74,7 +74,7 @@ def _cmd_task_runs_get(ctx, id, extra_params):
 def _cmd_task_runs_delete(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
     """Delete a run of a Paula automation
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='delete', path="/task-runs/" + id + "",
@@ -99,7 +99,7 @@ def _cmd_task_runs_decide(ctx, id, data, dry_run, assume_yes, confirm_token, ext
 
     Full schema: pland describe task-runs decide
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/task-runs/" + id + "/decisions",
@@ -125,7 +125,7 @@ def _cmd_task_runs_answer_position(ctx, id, positionid, data, dry_run, assume_ye
 
     Full schema: pland describe task-runs answer-position
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/task-runs/" + id + "/positions/" + positionid + "/answer",
@@ -150,7 +150,7 @@ def _cmd_task_runs_set_revision_scope(ctx, id, data, dry_run, assume_yes, confir
 
     Full schema: pland describe task-runs set-revision-scope
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='put', path="/task-runs/" + id + "/revision-scope",
@@ -175,7 +175,7 @@ def _cmd_task_runs_snooze(ctx, id, data, dry_run, assume_yes, confirm_token, ext
 
     Full schema: pland describe task-runs snooze
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/task-runs/" + id + "/snooze",
@@ -200,7 +200,7 @@ def _cmd_task_runs_confirm_trial(ctx, id, data, dry_run, assume_yes, confirm_tok
 
     Full schema: pland describe task-runs confirm-trial
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/task-runs/" + id + "/trial/confirm",
@@ -221,7 +221,7 @@ def _cmd_task_runs_confirm_trial(ctx, id, data, dry_run, assume_yes, confirm_tok
 def _cmd_task_runs_discard_trial(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
     """Discard a trial run of a Paula automation
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/task-runs/" + id + "/trial/discard",

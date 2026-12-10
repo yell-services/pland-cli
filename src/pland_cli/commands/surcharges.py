@@ -161,7 +161,7 @@ def _cmd_surcharges_update_pay_type_relation(ctx, data, dry_run, assume_yes, con
 
     Full schema: pland describe surcharges update-pay-type-relation
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/surcharges/updatePayTypes",

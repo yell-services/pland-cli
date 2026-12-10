@@ -536,7 +536,7 @@ def _cmd_invoice_delete_many(ctx, data, dry_run, assume_yes, confirm_token, extr
 
     Full schema: pland describe invoice delete-many
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/invoices/delete",
@@ -560,7 +560,7 @@ def _cmd_invoice_duplicate(ctx, data, dry_run, extra_params):
 
     Full schema: pland describe invoice duplicate
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/invoices/duplicate",
@@ -578,7 +578,7 @@ def _cmd_invoice_duplicate(ctx, data, dry_run, extra_params):
 def _cmd_invoice_list_einvoice_configs(ctx, generalFields, fetch_all, extra_params):
     """List e-invoice configurations
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/invoices/eInvoiceConfigs/",
@@ -602,7 +602,7 @@ def _cmd_invoice_create_einvoice_config(ctx, data, dry_run, assume_yes, confirm_
 
     Full schema: pland describe invoice create-einvoice-config
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/invoices/eInvoiceConfigs/",
@@ -619,7 +619,7 @@ def _cmd_invoice_create_einvoice_config(ctx, data, dry_run, assume_yes, confirm_
 def _cmd_invoice_get_einvoice_field_catalog(ctx, fetch_all, extra_params):
     """List the fields an e-invoice configuration can set
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/invoices/eInvoiceConfigs/fieldCatalog",
@@ -638,7 +638,7 @@ def _cmd_invoice_get_einvoice_field_catalog(ctx, fetch_all, extra_params):
 def _cmd_invoice_get_einvoice_mandatory_fields(ctx, format, documentType, fetch_all, extra_params):
     """List the mandatory e-invoice fields for a format
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/invoices/eInvoiceConfigs/mandatoryFields",
@@ -656,7 +656,7 @@ def _cmd_invoice_get_einvoice_mandatory_fields(ctx, format, documentType, fetch_
 def _cmd_invoice_list_einvoice_field_sources(ctx, bt, fetch_all, extra_params):
     """List where the value of an e-invoice field can come from
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/invoices/eInvoiceConfigs/sources",
@@ -673,7 +673,7 @@ def _cmd_invoice_list_einvoice_field_sources(ctx, bt, fetch_all, extra_params):
 def _cmd_invoice_get_einvoice_config(ctx, id, extra_params):
     """Get an e-invoice configuration
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/invoices/eInvoiceConfigs/" + id + "",
@@ -698,7 +698,7 @@ def _cmd_invoice_update_einvoice_config(ctx, id, data, dry_run, assume_yes, conf
 
     Full schema: pland describe invoice update-einvoice-config
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='patch', path="/invoices/eInvoiceConfigs/" + id + "",
@@ -719,7 +719,7 @@ def _cmd_invoice_update_einvoice_config(ctx, id, data, dry_run, assume_yes, conf
 def _cmd_invoice_delete_einvoice_config(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
     """Delete an unused e-invoice configuration
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='delete', path="/invoices/eInvoiceConfigs/" + id + "",
@@ -744,7 +744,7 @@ def _cmd_invoice_copy_einvoice_config(ctx, id, data, dry_run, assume_yes, confir
 
     Full schema: pland describe invoice copy-einvoice-config
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/invoices/eInvoiceConfigs/" + id + "/copy",
@@ -768,7 +768,7 @@ def _cmd_invoice_calculate_letter_price(ctx, data, dry_run, extra_params):
 
     Full schema: pland describe invoice calculate-letter-price
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/invoices/letterPrice",
@@ -793,7 +793,7 @@ def _cmd_invoice_generate_combined_pdf(ctx, data, output, dry_run, extra_params)
 
     Full schema: pland describe invoice generate-combined-pdf
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/invoices/pdf",
@@ -814,7 +814,7 @@ def _cmd_invoice_generate_combined_pdf(ctx, data, output, dry_run, extra_params)
 def _cmd_invoice_generate_preview(ctx, data, output, dry_run, extra_params):
     """Render a draft invoice as a PDF preview
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/invoices/preview",
@@ -838,7 +838,7 @@ def _cmd_invoice_send(ctx, data, dry_run, assume_yes, confirm_token, extra_param
 
     Full schema: pland describe invoice send
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/invoices/send",
@@ -862,7 +862,7 @@ def _cmd_invoice_send_async(ctx, data, dry_run, assume_yes, confirm_token, extra
 
     Full schema: pland describe invoice send-async
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/invoices/sendAsync",
@@ -886,7 +886,7 @@ def _cmd_invoice_send_letters(ctx, data, dry_run, assume_yes, confirm_token, ext
 
     Full schema: pland describe invoice send-letters
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/invoices/sendLetter",
@@ -910,7 +910,7 @@ def _cmd_invoice_set_fixed_async(ctx, data, dry_run, assume_yes, confirm_token, 
 
     Full schema: pland describe invoice set-fixed-async
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/invoices/setFixedAsync",
@@ -935,7 +935,7 @@ def _cmd_invoice_archive_template(ctx, id, data, dry_run, assume_yes, confirm_to
 
     Full schema: pland describe invoice archive-template
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/invoices/templates/" + id + "/archive",
@@ -960,7 +960,7 @@ def _cmd_invoice_copy_template(ctx, id, data, dry_run, assume_yes, confirm_token
 
     Full schema: pland describe invoice copy-template
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/invoices/templates/" + id + "/copy",
@@ -985,7 +985,7 @@ def _cmd_invoice_check_template_einvoice(ctx, id, data, dry_run, assume_yes, con
 
     Full schema: pland describe invoice check-template-einvoice
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/invoices/templates/" + id + "/eInvoiceCheck",
@@ -1010,7 +1010,7 @@ def _cmd_invoice_save_template_einvoice_check_value(ctx, id, data, dry_run, assu
 
     Full schema: pland describe invoice save-template-einvoice-check-value
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/invoices/templates/" + id + "/eInvoiceCheck/value",
@@ -1027,7 +1027,7 @@ def _cmd_invoice_save_template_einvoice_check_value(ctx, id, data, dry_run, assu
 def _cmd_invoice_get_template_usage(ctx, id, extra_params):
     """Show where an invoice template is used
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/invoices/templates/" + id + "/usage",
@@ -1055,7 +1055,7 @@ def _cmd_invoice_generate_zip_async(ctx, from_, generalFields, mode, to, data, d
 
     Full schema: pland describe invoice generate-zip-async
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/invoices/zipAsync",
@@ -1080,7 +1080,7 @@ def _cmd_invoice_add_documents_to(ctx, id, data, dry_run, extra_params):
 
     Full schema: pland describe invoice add-documents-to
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/invoices/" + id + "/addDocuments",
@@ -1105,7 +1105,7 @@ def _cmd_invoice_attach_documents_to(ctx, id, data, dry_run, extra_params):
 
     Full schema: pland describe invoice attach-documents-to
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/invoices/" + id + "/attachDocuments",
@@ -1123,7 +1123,7 @@ def _cmd_invoice_attach_documents_to(ctx, id, data, dry_run, extra_params):
 def _cmd_invoice_get_correction_draft(ctx, id, full, extra_params):
     """Get a draft correction for an invoice
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/invoices/" + id + "/correctionDraft",
@@ -1144,7 +1144,7 @@ def _cmd_invoice_get_correction_draft(ctx, id, full, extra_params):
 def _cmd_invoice_create_correction(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
     """Create a correction for an invoice
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/invoices/" + id + "/corrections",
@@ -1161,7 +1161,7 @@ def _cmd_invoice_create_correction(ctx, id, data, dry_run, assume_yes, confirm_t
 def _cmd_invoice_get_missing_einvoice_values(ctx, id, extra_params):
     """List the values an invoice lacks for a valid e-invoice
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/invoices/" + id + "/eInvoiceMissingValues",
@@ -1182,7 +1182,7 @@ def _cmd_invoice_get_missing_einvoice_values(ctx, id, extra_params):
 def _cmd_invoice_recheck_einvoice(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
     """Re-run the e-invoice check of an invoice
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/invoices/" + id + "/eInvoiceRecheck",
@@ -1199,7 +1199,7 @@ def _cmd_invoice_recheck_einvoice(ctx, id, data, dry_run, assume_yes, confirm_to
 def _cmd_invoice_download_einvoice_report(ctx, id, extra_params):
     """Download the e-invoice validation report of an invoice
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/invoices/" + id + "/eInvoiceValidation/report",
@@ -1220,7 +1220,7 @@ def _cmd_invoice_download_einvoice_report(ctx, id, extra_params):
 def _cmd_invoice_get_pdf_url(ctx, id, data, dry_run, extra_params):
     """Get a download URL for the PDF of an invoice
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/invoices/" + id + "/pdfUrl",
@@ -1237,7 +1237,7 @@ def _cmd_invoice_get_pdf_url(ctx, id, data, dry_run, extra_params):
 def _cmd_invoice_get_referenced_faktura_documents(ctx, id, extra_params):
     """Get referenced documents for invoice
 
-    Source: inferred from the pland dashboard, verified 2026-08-15"""
+    Source: undocumented, verified live 2026-08-15"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/invoices/" + id + "/referencedFakturaDocuments",

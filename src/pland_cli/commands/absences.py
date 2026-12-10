@@ -314,7 +314,7 @@ def _cmd_absences_approve_many(ctx, data, dry_run, assume_yes, confirm_token, ex
 
     Full schema: pland describe absences approve-many
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/absences/approve",
@@ -333,7 +333,7 @@ def _cmd_absences_approve_many(ctx, data, dry_run, assume_yes, confirm_token, ex
 def _cmd_absences_get_capacities(ctx, from_, to, fetch_all, extra_params):
     """Get staff capacity per day in a period
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/absences/capacities",
@@ -357,7 +357,7 @@ def _cmd_absences_create_for_multiple_users(ctx, data, dry_run, assume_yes, conf
 
     Full schema: pland describe absences create-for-multiple-users
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/absences/createForMultipleUsers",
@@ -381,7 +381,7 @@ def _cmd_absences_preview_days(ctx, data, dry_run, assume_yes, confirm_token, ex
 
     Full schema: pland describe absences preview-days
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/absences/dayPreview",
@@ -405,7 +405,7 @@ def _cmd_absences_preview_days_for_multiple_users(ctx, data, dry_run, assume_yes
 
     Full schema: pland describe absences preview-days-for-multiple-users
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/absences/dayPreview/multiple",
@@ -429,7 +429,7 @@ def _cmd_absences_delete_many(ctx, data, dry_run, assume_yes, confirm_token, ext
 
     Full schema: pland describe absences delete-many
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/absences/delete",
@@ -447,7 +447,7 @@ def _cmd_absences_delete_many(ctx, data, dry_run, assume_yes, confirm_token, ext
 def _cmd_absences_list_holiday_claims(ctx, generalFields, fetch_all, extra_params):
     """List vacation entitlements of employees
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/absences/holidayClaim/",
@@ -471,7 +471,7 @@ def _cmd_absences_create_holiday_claim(ctx, data, dry_run, assume_yes, confirm_t
 
     Full schema: pland describe absences create-holiday-claim
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/absences/holidayClaim/",
@@ -496,7 +496,7 @@ def _cmd_absences_update_holiday_claim(ctx, id, data, dry_run, assume_yes, confi
 
     Full schema: pland describe absences update-holiday-claim
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='patch', path="/absences/holidayClaim/" + id + "",
@@ -517,7 +517,7 @@ def _cmd_absences_update_holiday_claim(ctx, id, data, dry_run, assume_yes, confi
 def _cmd_absences_delete_holiday_claim(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
     """Delete a vacation entitlement
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='delete', path="/absences/holidayClaim/" + id + "",
@@ -536,7 +536,7 @@ def _cmd_absences_delete_holiday_claim(ctx, id, data, dry_run, assume_yes, confi
 def _cmd_absences_get_statistics(ctx, socketId, year, fetch_all, extra_params):
     """Get absence statistics for a year
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/absences/statistics",
@@ -554,7 +554,7 @@ def _cmd_absences_get_statistics(ctx, socketId, year, fetch_all, extra_params):
 def _cmd_absences_get_statistics_employees(ctx, generalFields, fetch_all, extra_params):
     """List employees with their absence statistics
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/absences/statistics/employees",
@@ -575,7 +575,7 @@ def _cmd_absences_get_statistics_employees(ctx, generalFields, fetch_all, extra_
 def _cmd_absences_refresh_statistics(ctx, year, data, dry_run, assume_yes, confirm_token, extra_params):
     """Recompute the absence statistics
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/absences/statistics/refresh",
@@ -592,7 +592,7 @@ def _cmd_absences_refresh_statistics(ctx, year, data, dry_run, assume_yes, confi
 def _cmd_absences_get_type_usage(ctx, fetch_all, extra_params):
     """Get how often each absence type is used
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/absences/typeUsage",
@@ -617,7 +617,7 @@ def _cmd_absences_assign_single_replacement(ctx, id, data, dry_run, assume_yes, 
 
     Full schema: pland describe absences assign-single-replacement
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='patch', path="/absences/" + id + "/assignReplacement",
@@ -642,7 +642,7 @@ def _cmd_absences_assign_wrapper(ctx, id, data, dry_run, assume_yes, confirm_tok
 
     Full schema: pland describe absences assign-wrapper
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/absences/" + id + "/assignWrapper",
@@ -659,7 +659,7 @@ def _cmd_absences_assign_wrapper(ctx, id, data, dry_run, assume_yes, confirm_tok
 def _cmd_absences_can_notify_customers(ctx, id, extra_params):
     """Check whether customers can be notified about an absence
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/absences/" + id + "/notifyCustomer",
@@ -680,7 +680,7 @@ def _cmd_absences_can_notify_customers(ctx, id, extra_params):
 def _cmd_absences_recalculate_paid_time(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
     """Recalculate the paid time of an absence
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/absences/" + id + "/recalculatePaidTime",
@@ -697,7 +697,7 @@ def _cmd_absences_recalculate_paid_time(ctx, id, data, dry_run, assume_yes, conf
 def _cmd_absences_count(ctx, fetch_all, extra_params):
     """Count absences
 
-    Source: inferred from the pland dashboard, verified 2026-08-09"""
+    Source: undocumented, verified live 2026-08-09"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/absences/count",
@@ -714,7 +714,7 @@ def _cmd_absences_count(ctx, fetch_all, extra_params):
 def _cmd_absences_count_new(ctx, fetch_all, extra_params):
     """Count new absences
 
-    Source: inferred from the pland dashboard, verified 2026-08-09"""
+    Source: undocumented, verified live 2026-08-09"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/absences/countNewEntities",

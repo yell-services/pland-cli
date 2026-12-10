@@ -20,7 +20,7 @@ def emails_group():
 def _cmd_emails_list(ctx, generalFields, fetch_all, extra_params):
     """List emails
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/emails/",
@@ -44,7 +44,7 @@ def _cmd_emails_send_new(ctx, data, dry_run, assume_yes, confirm_token, extra_pa
 
     Full schema: pland describe emails send-new
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/emails/compose",
@@ -61,7 +61,7 @@ def _cmd_emails_send_new(ctx, data, dry_run, assume_yes, confirm_token, extra_pa
 def _cmd_emails_count_new(ctx, fetch_all, extra_params):
     """Count new emails
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/emails/countNewEntities",
@@ -85,7 +85,7 @@ def _cmd_emails_delete_many(ctx, data, dry_run, assume_yes, confirm_token, extra
 
     Full schema: pland describe emails delete-many
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/emails/delete",
@@ -102,7 +102,7 @@ def _cmd_emails_delete_many(ctx, data, dry_run, assume_yes, confirm_token, extra
 def _cmd_emails_get_folder_counts(ctx, fetch_all, extra_params):
     """Get email counts per folder
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/emails/folderCounts",
@@ -126,7 +126,7 @@ def _cmd_emails_generate_draft(ctx, data, dry_run, assume_yes, confirm_token, ex
 
     Full schema: pland describe emails generate-draft
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/emails/generateDraft",
@@ -150,7 +150,7 @@ def _cmd_emails_update_many(ctx, data, dry_run, assume_yes, confirm_token, extra
 
     Full schema: pland describe emails update-many
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='patch', path="/emails/many",
@@ -170,7 +170,7 @@ def _cmd_emails_update_many(ctx, data, dry_run, assume_yes, confirm_token, extra
 def _cmd_emails_trigger_sync(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
     """Sync the mailboxes now
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/emails/sync",
@@ -188,7 +188,7 @@ def _cmd_emails_trigger_sync(ctx, data, dry_run, assume_yes, confirm_token, extr
 def _cmd_emails_get_threads(ctx, generalFields, fetch_all, extra_params):
     """List email threads
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/emails/threads",
@@ -205,7 +205,7 @@ def _cmd_emails_get_threads(ctx, generalFields, fetch_all, extra_params):
 def _cmd_emails_get(ctx, id, extra_params):
     """Get an email
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/emails/" + id + "",
@@ -226,7 +226,7 @@ def _cmd_emails_get(ctx, id, extra_params):
 def _cmd_emails_delete(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
     """Delete an email
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='delete', path="/emails/" + id + "",
@@ -251,7 +251,7 @@ def _cmd_emails_set_archived(ctx, id, data, dry_run, assume_yes, confirm_token, 
 
     Full schema: pland describe emails set-archived
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='patch', path="/emails/" + id + "/archived",
@@ -276,7 +276,7 @@ def _cmd_emails_link_attachment(ctx, id, data, dry_run, assume_yes, confirm_toke
 
     Full schema: pland describe emails link-attachment
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/emails/" + id + "/attachments/link",
@@ -294,7 +294,7 @@ def _cmd_emails_link_attachment(ctx, id, data, dry_run, assume_yes, confirm_toke
 def _cmd_emails_download_attachment(ctx, id, attachmentid, extra_params):
     """Download an email attachment
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/emails/" + id + "/attachments/" + attachmentid + "/download",
@@ -319,7 +319,7 @@ def _cmd_emails_set_important(ctx, id, data, dry_run, assume_yes, confirm_token,
 
     Full schema: pland describe emails set-important
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='patch', path="/emails/" + id + "/important",
@@ -340,7 +340,7 @@ def _cmd_emails_set_important(ctx, id, data, dry_run, assume_yes, confirm_token,
 def _cmd_emails_permanently_delete(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
     """Delete an email permanently
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='delete', path="/emails/" + id + "/permanent",
@@ -365,7 +365,7 @@ def _cmd_emails_mark_as_read(ctx, id, data, dry_run, assume_yes, confirm_token, 
 
     Full schema: pland describe emails mark-as-read
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='patch', path="/emails/" + id + "/read-status",
@@ -390,7 +390,7 @@ def _cmd_emails_send_reply(ctx, id, data, dry_run, assume_yes, confirm_token, ex
 
     Full schema: pland describe emails send-reply
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/emails/" + id + "/reply",
@@ -411,7 +411,7 @@ def _cmd_emails_send_reply(ctx, id, data, dry_run, assume_yes, confirm_token, ex
 def _cmd_emails_restore(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
     """Restore a deleted email
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/emails/" + id + "/restore",
@@ -432,7 +432,7 @@ def _cmd_emails_restore(ctx, id, data, dry_run, assume_yes, confirm_token, extra
 def _cmd_emails_sync_draft_to_mailbox(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
     """Copy an email draft to the mailbox
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/emails/" + id + "/syncDraft",
@@ -453,7 +453,7 @@ def _cmd_emails_sync_draft_to_mailbox(ctx, id, data, dry_run, assume_yes, confir
 def _cmd_emails_update_contact(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
     """Assign the sender of an email to a contact
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/emails/" + id + "/updateContact",
@@ -471,7 +471,7 @@ def _cmd_emails_update_contact(ctx, id, data, dry_run, assume_yes, confirm_token
 def _cmd_emails_get_inline_attachment(ctx, messageid, attribute, extra_params):
     """Get an inline image of an email
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/emails/" + messageid + "/attachments/" + attribute + "/inline",
@@ -489,7 +489,7 @@ def _cmd_emails_get_inline_attachment(ctx, messageid, attribute, extra_params):
 def _cmd_emails_get_remote_image(ctx, messageid, src, extra_params):
     """Load a remote image of an email through the server
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/emails/" + messageid + "/remote-image",

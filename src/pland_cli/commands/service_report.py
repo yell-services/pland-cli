@@ -384,7 +384,7 @@ def _cmd_service_report_attach_to_invoice(ctx, data, dry_run, assume_yes, confir
 
     Full schema: pland describe service-report attach-to-invoice
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/serviceReports/attachToInvoice",
@@ -408,7 +408,7 @@ def _cmd_service_report_create_invoices_from(ctx, data, dry_run, assume_yes, con
 
     Full schema: pland describe service-report create-invoices-from
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/serviceReports/createInvoices",
@@ -432,7 +432,7 @@ def _cmd_service_report_duplicate_many(ctx, data, dry_run, extra_params):
 
     Full schema: pland describe service-report duplicate-many
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/serviceReports/duplicate",
@@ -457,7 +457,7 @@ def _cmd_service_report_generate_pdf(ctx, data, output, dry_run, extra_params):
 
     Full schema: pland describe service-report generate-pdf
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/serviceReports/pdf",
@@ -478,7 +478,7 @@ def _cmd_service_report_generate_pdf(ctx, data, output, dry_run, extra_params):
 def _cmd_service_report_generate_preview(ctx, data, output, dry_run, extra_params):
     """Render a draft service report as a PDF preview
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/serviceReports/preview",
@@ -502,7 +502,7 @@ def _cmd_service_report_realize_positions(ctx, data, dry_run, assume_yes, confir
 
     Full schema: pland describe service-report realize-positions
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/serviceReports/realizePositions",
@@ -526,7 +526,7 @@ def _cmd_service_report_send(ctx, data, dry_run, assume_yes, confirm_token, extr
 
     Full schema: pland describe service-report send
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/serviceReports/send",
@@ -550,7 +550,7 @@ def _cmd_service_report_set_many_to_faktured(ctx, data, dry_run, assume_yes, con
 
     Full schema: pland describe service-report set-many-to-faktured
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/serviceReports/setToFaktured",
@@ -568,7 +568,7 @@ def _cmd_service_report_set_many_to_faktured(ctx, data, dry_run, assume_yes, con
 def _cmd_service_report_list_templates(ctx, generalFields, fetch_all, extra_params):
     """List service report templates
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/serviceReports/templates/",
@@ -585,7 +585,7 @@ def _cmd_service_report_list_templates(ctx, generalFields, fetch_all, extra_para
 def _cmd_service_report_get_template(ctx, servicereporttemplateid, extra_params):
     """Get a service report template
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/serviceReports/templates/" + servicereporttemplateid + "",
@@ -610,7 +610,7 @@ def _cmd_service_report_zip(ctx, data, output, dry_run, extra_params):
 
     Full schema: pland describe service-report zip
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/serviceReports/zip",
@@ -631,7 +631,7 @@ def _cmd_service_report_zip(ctx, data, output, dry_run, extra_params):
 def _cmd_service_report_get_pdf_url(ctx, id, data, dry_run, extra_params):
     """Get a download URL for the PDF of a service report
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/serviceReports/" + id + "/pdfUrl",
@@ -649,7 +649,7 @@ def _cmd_service_report_get_pdf_url(ctx, id, data, dry_run, extra_params):
 def _cmd_service_report_get_distinct_values(ctx, fieldKey, fetch_all, extra_params):
     """Distinct values for a service report field
 
-    Source: inferred from the pland dashboard, verified 2026-08-09"""
+    Source: undocumented, verified live 2026-08-09"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/serviceReports/distinctValues",

@@ -119,7 +119,7 @@ def _cmd_upload_get_image_safe(ctx, uploadid, output, extra_params):
 def _cmd_upload_building_keys_csv(ctx, file_, dry_run, assume_yes, confirm_token, extra_params):
     """Import building keys from a CSV file
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/upload/buildingKeys",

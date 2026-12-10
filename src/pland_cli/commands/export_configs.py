@@ -20,7 +20,7 @@ def export_configs_group():
 def _cmd_export_configs_list(ctx, generalFields, fetch_all, extra_params):
     """List payroll export configurations
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/export-configs/",
@@ -40,7 +40,7 @@ def _cmd_export_configs_list(ctx, generalFields, fetch_all, extra_params):
 def _cmd_export_configs_create(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
     """Create a payroll export configuration
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/export-configs/",
@@ -57,7 +57,7 @@ def _cmd_export_configs_create(ctx, data, dry_run, assume_yes, confirm_token, ex
 def _cmd_export_configs_get(ctx, id, extra_params):
     """Get a payroll export configuration
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/export-configs/" + id + "",
@@ -78,7 +78,7 @@ def _cmd_export_configs_get(ctx, id, extra_params):
 def _cmd_export_configs_update(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
     """Update a payroll export configuration
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='patch', path="/export-configs/" + id + "",
@@ -99,7 +99,7 @@ def _cmd_export_configs_update(ctx, id, data, dry_run, assume_yes, confirm_token
 def _cmd_export_configs_delete(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
     """Delete a payroll export configuration
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='delete', path="/export-configs/" + id + "",

@@ -451,7 +451,7 @@ def _cmd_credit_generate_xinvoice(ctx, data, dry_run, assume_yes, confirm_token,
 
     Full schema: pland describe credit generate-xinvoice
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/credits/generateXInvoice",
@@ -475,7 +475,7 @@ def _cmd_credit_generate_zugferd_pdf(ctx, data, dry_run, assume_yes, confirm_tok
 
     Full schema: pland describe credit generate-zugferd-pdf
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/credits/generateZugferdPdf",
@@ -499,7 +499,7 @@ def _cmd_credit_calculate_letter_price(ctx, data, dry_run, extra_params):
 
     Full schema: pland describe credit calculate-letter-price
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/credits/letterPrice",
@@ -523,7 +523,7 @@ def _cmd_credit_send_letters(ctx, data, dry_run, assume_yes, confirm_token, extr
 
     Full schema: pland describe credit send-letters
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/credits/sendLetter",
@@ -547,7 +547,7 @@ def _cmd_credit_send_with_xrechnung(ctx, data, dry_run, assume_yes, confirm_toke
 
     Full schema: pland describe credit send-with-xrechnung
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/credits/sendXRechnung",
@@ -571,7 +571,7 @@ def _cmd_credit_send_with_zugferd(ctx, data, dry_run, assume_yes, confirm_token,
 
     Full schema: pland describe credit send-with-zugferd
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/credits/sendZugferd",
@@ -588,7 +588,7 @@ def _cmd_credit_send_with_zugferd(ctx, data, dry_run, assume_yes, confirm_token,
 def _cmd_credit_download_einvoice_report(ctx, id, extra_params):
     """Download the e-invoice validation report of a credit note
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/credits/" + id + "/eInvoiceValidation/report",
@@ -609,7 +609,7 @@ def _cmd_credit_download_einvoice_report(ctx, id, extra_params):
 def _cmd_credit_get_pdf_url(ctx, id, data, dry_run, extra_params):
     """Get a download URL for the PDF of a credit note
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/credits/" + id + "/pdfUrl",

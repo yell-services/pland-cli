@@ -291,7 +291,7 @@ def _cmd_logbuch_pin_message(ctx, id, messageid, data, dry_run, extra_params):
 def _cmd_logbuch_list_removable_chat_channel_members(ctx, id, extra_params):
     """List members that can be removed from a chat channel
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/chat/" + id + "/removableMembers",
@@ -312,7 +312,7 @@ def _cmd_logbuch_list_removable_chat_channel_members(ctx, id, extra_params):
 def _cmd_logbuch_sync_chat_channel(ctx, id, data, dry_run, extra_params):
     """Sync a chat channel
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/chat/" + id + "/sync",

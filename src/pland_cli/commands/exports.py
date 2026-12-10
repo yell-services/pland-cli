@@ -19,7 +19,7 @@ def exports_group():
 def _cmd_exports_get(ctx, id, extra_params):
     """Get an export
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/exports/" + id + "",
@@ -40,7 +40,7 @@ def _cmd_exports_get(ctx, id, extra_params):
 def _cmd_exports_delete(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
     """Delete an export
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='delete', path="/exports/" + id + "",
@@ -61,7 +61,7 @@ def _cmd_exports_delete(ctx, id, data, dry_run, assume_yes, confirm_token, extra
 def _cmd_exports_accept(ctx, id, data, dry_run, extra_params):
     """Accept an export
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/exports/" + id + "/accept",
@@ -82,7 +82,7 @@ def _cmd_exports_accept(ctx, id, data, dry_run, extra_params):
 def _cmd_exports_cancel(ctx, id, data, dry_run, extra_params):
     """Cancel a running export
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/exports/" + id + "/cancel",
@@ -101,7 +101,7 @@ def _cmd_exports_cancel(ctx, id, data, dry_run, extra_params):
 def _cmd_exports_list(ctx, limit, offset, fetch_all, extra_params):
     """List exports
 
-    Source: inferred from the pland dashboard, verified 2026-08-09"""
+    Source: undocumented, verified live 2026-08-09"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/exports/",

@@ -20,7 +20,7 @@ def forms_group():
 def _cmd_forms_list(ctx, generalFields, fetch_all, extra_params):
     """List forms
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/forms/",
@@ -40,7 +40,7 @@ def _cmd_forms_list(ctx, generalFields, fetch_all, extra_params):
 def _cmd_forms_create_from_template(ctx, data, dry_run, extra_params):
     """Create a form from a form template
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/forms/",
@@ -64,7 +64,7 @@ def _cmd_forms_delete_many(ctx, data, dry_run, assume_yes, confirm_token, extra_
 
     Full schema: pland describe forms delete-many
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/forms/delete",
@@ -82,7 +82,7 @@ def _cmd_forms_delete_many(ctx, data, dry_run, assume_yes, confirm_token, extra_
 def _cmd_forms_list_templates(ctx, generalFields, fetch_all, extra_params):
     """List form templates
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/forms/templates/",
@@ -102,7 +102,7 @@ def _cmd_forms_list_templates(ctx, generalFields, fetch_all, extra_params):
 def _cmd_forms_create_template(ctx, data, dry_run, extra_params):
     """Create a form template
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/forms/templates/",
@@ -126,7 +126,7 @@ def _cmd_forms_delete_many_templates(ctx, data, dry_run, assume_yes, confirm_tok
 
     Full schema: pland describe forms delete-many-templates
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/forms/templates/delete",
@@ -143,7 +143,7 @@ def _cmd_forms_delete_many_templates(ctx, data, dry_run, assume_yes, confirm_tok
 def _cmd_forms_list_system_templates(ctx, fetch_all, extra_params):
     """List pland's ready-made form templates
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/forms/templates/system",
@@ -164,7 +164,7 @@ def _cmd_forms_list_system_templates(ctx, fetch_all, extra_params):
 def _cmd_forms_copy_system_template(ctx, key, data, dry_run, assume_yes, confirm_token, extra_params):
     """Copy a ready-made form template
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/forms/templates/system/" + key + "/copy",
@@ -181,7 +181,7 @@ def _cmd_forms_copy_system_template(ctx, key, data, dry_run, assume_yes, confirm
 def _cmd_forms_get_template(ctx, id, extra_params):
     """Get a form template
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/forms/templates/" + id + "",
@@ -202,7 +202,7 @@ def _cmd_forms_get_template(ctx, id, extra_params):
 def _cmd_forms_update_template(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
     """Update a form template
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='patch', path="/forms/templates/" + id + "",
@@ -223,7 +223,7 @@ def _cmd_forms_update_template(ctx, id, data, dry_run, assume_yes, confirm_token
 def _cmd_forms_delete_template(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
     """Delete a form template
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='delete', path="/forms/templates/" + id + "",
@@ -244,7 +244,7 @@ def _cmd_forms_delete_template(ctx, id, data, dry_run, assume_yes, confirm_token
 def _cmd_forms_duplicate_template(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
     """Duplicate a form template
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/forms/templates/" + id + "/duplicate",
@@ -265,7 +265,7 @@ def _cmd_forms_duplicate_template(ctx, id, data, dry_run, assume_yes, confirm_to
 def _cmd_forms_generate_from_template(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
     """Generate forms from a form template
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/forms/templates/" + id + "/generate",
@@ -283,7 +283,7 @@ def _cmd_forms_generate_from_template(ctx, id, data, dry_run, assume_yes, confir
 def _cmd_forms_get_template_legacy_pdf_blocks(ctx, id, forceLossy, extra_params):
     """Convert a legacy PDF layout of a form template
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/forms/templates/" + id + "/pdfBlocks/legacy",
@@ -300,7 +300,7 @@ def _cmd_forms_get_template_legacy_pdf_blocks(ctx, id, forceLossy, extra_params)
 def _cmd_forms_get(ctx, id, extra_params):
     """Get a form
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/forms/" + id + "",
@@ -321,7 +321,7 @@ def _cmd_forms_get(ctx, id, extra_params):
 def _cmd_forms_update(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
     """Update a form
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='patch', path="/forms/" + id + "",
@@ -342,7 +342,7 @@ def _cmd_forms_update(ctx, id, data, dry_run, assume_yes, confirm_token, extra_p
 def _cmd_forms_delete(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
     """Delete a form
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='delete', path="/forms/" + id + "",
@@ -367,7 +367,7 @@ def _cmd_forms_save_answers(ctx, id, data, dry_run, assume_yes, confirm_token, e
 
     Full schema: pland describe forms save-answers
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/forms/" + id + "/answers",
@@ -384,7 +384,7 @@ def _cmd_forms_save_answers(ctx, id, data, dry_run, assume_yes, confirm_token, e
 def _cmd_forms_get_fill_link(ctx, id, extra_params):
     """Get the link for filling a form
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/forms/" + id + "/fillLink",
@@ -405,7 +405,7 @@ def _cmd_forms_get_fill_link(ctx, id, extra_params):
 def _cmd_forms_generate_pdf(ctx, id, data, dry_run, extra_params):
     """Generate the PDF of a form
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/forms/" + id + "/pdf",
@@ -430,7 +430,7 @@ def _cmd_forms_send_pdf_by_email(ctx, id, data, dry_run, assume_yes, confirm_tok
 
     Full schema: pland describe forms send-pdf-by-email
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/forms/" + id + "/pdf/email",
@@ -455,7 +455,7 @@ def _cmd_forms_apply_prefill_deviation(ctx, id, data, dry_run, assume_yes, confi
 
     Full schema: pland describe forms apply-prefill-deviation
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/forms/" + id + "/prefillDeviations/apply",
@@ -476,7 +476,7 @@ def _cmd_forms_apply_prefill_deviation(ctx, id, data, dry_run, assume_yes, confi
 def _cmd_forms_revoke_share_link(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
     """Revoke the share link of a form
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='delete', path="/forms/" + id + "/share",
@@ -501,7 +501,7 @@ def _cmd_forms_send_share_link_by_email(ctx, id, data, dry_run, assume_yes, conf
 
     Full schema: pland describe forms send-share-link-by-email
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/forms/" + id + "/share/email",
@@ -526,7 +526,7 @@ def _cmd_forms_change_signature_address(ctx, id, data, dry_run, assume_yes, conf
 
     Full schema: pland describe forms change-signature-address
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/forms/" + id + "/signature/address",
@@ -544,7 +544,7 @@ def _cmd_forms_change_signature_address(ctx, id, data, dry_run, assume_yes, conf
 def _cmd_forms_get_signature_link(ctx, id, signerId, extra_params):
     """Get the signature link of a form signer
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/forms/" + id + "/signature/link",
@@ -569,7 +569,7 @@ def _cmd_forms_resend_signature(ctx, id, data, dry_run, assume_yes, confirm_toke
 
     Full schema: pland describe forms resend-signature
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/forms/" + id + "/signature/resend",
@@ -590,7 +590,7 @@ def _cmd_forms_resend_signature(ctx, id, data, dry_run, assume_yes, confirm_toke
 def _cmd_forms_revoke_signature(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
     """Revoke a signature request
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/forms/" + id + "/signature/revoke",
@@ -615,7 +615,7 @@ def _cmd_forms_sign_in_person(ctx, id, data, dry_run, assume_yes, confirm_token,
 
     Full schema: pland describe forms sign-in-person
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/forms/" + id + "/signature/sign-in-person",
@@ -637,7 +637,7 @@ def _cmd_forms_sign_in_person(ctx, id, data, dry_run, assume_yes, confirm_token,
 def _cmd_forms_update_signer(ctx, id, signerid, data, dry_run, assume_yes, confirm_token, extra_params):
     """Update a form signer
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='patch', path="/forms/" + id + "/signers/" + signerid + "",
@@ -662,7 +662,7 @@ def _cmd_forms_update_status(ctx, id, data, dry_run, assume_yes, confirm_token, 
 
     Full schema: pland describe forms update-status
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/forms/" + id + "/status",
@@ -683,7 +683,7 @@ def _cmd_forms_update_status(ctx, id, data, dry_run, assume_yes, confirm_token, 
 def _cmd_forms_unprocess(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
     """Reopen a processed form
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/forms/" + id + "/unprocess",

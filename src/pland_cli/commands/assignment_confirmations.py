@@ -226,7 +226,7 @@ def _cmd_assignment_confirmations_calculate_letter_price(ctx, data, dry_run, ext
 
     Full schema: pland describe assignment-confirmations calculate-letter-price
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/assignmentConfirmations/letterPrice",
@@ -250,7 +250,7 @@ def _cmd_assignment_confirmations_send_letters(ctx, data, dry_run, assume_yes, c
 
     Full schema: pland describe assignment-confirmations send-letters
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/assignmentConfirmations/sendLetter",
@@ -271,7 +271,7 @@ def _cmd_assignment_confirmations_send_letters(ctx, data, dry_run, assume_yes, c
 def _cmd_assignment_confirmations_get_pdf_url(ctx, id, data, dry_run, extra_params):
     """Get a download URL for the PDF of an assignment confirmation
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/assignmentConfirmations/" + id + "/pdfUrl",

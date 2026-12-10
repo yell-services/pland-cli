@@ -20,7 +20,7 @@ def qr_group():
 def _cmd_qr_get_code(ctx, text, fetch_all, extra_params):
     """Render text as a QR code
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/qr",

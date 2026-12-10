@@ -205,7 +205,7 @@ def _cmd_documents_copy_chat_attachment_to(ctx, data, dry_run, assume_yes, confi
 
     Full schema: pland describe documents copy-chat-attachment-to
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/documents/copy",
@@ -224,7 +224,7 @@ def _cmd_documents_copy_chat_attachment_to(ctx, data, dry_run, assume_yes, confi
 def _cmd_documents_search(ctx, limit, term, fetch_all, extra_params):
     """Search documents by text
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/documents/search",
@@ -245,7 +245,7 @@ def _cmd_documents_search(ctx, limit, term, fetch_all, extra_params):
 def _cmd_documents_analyze(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
     """Analyze a document automatically
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/documents/" + id + "/analyze",

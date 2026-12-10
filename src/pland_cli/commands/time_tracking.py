@@ -288,7 +288,7 @@ def _cmd_time_tracking_can_be_approved_by_target(ctx, id, timeToAdd, extra_param
 def _cmd_time_tracking_get_timesheet(ctx, id, extra_params):
     """Get a time tracking entry
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/timetracking/" + id + "",
@@ -305,7 +305,7 @@ def _cmd_time_tracking_get_timesheet(ctx, id, extra_params):
 def _cmd_time_tracking_count_new(ctx, fetch_all, extra_params):
     """Count new time trackings
 
-    Source: inferred from the pland dashboard, verified 2026-08-09"""
+    Source: undocumented, verified live 2026-08-09"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/timetracking/countNewEntities",

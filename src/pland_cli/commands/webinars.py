@@ -19,7 +19,7 @@ def webinars_group():
 def _cmd_webinars_list(ctx, fetch_all, extra_params):
     """List pland's webinars
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/webinars",
@@ -36,7 +36,7 @@ def _cmd_webinars_list(ctx, fetch_all, extra_params):
 def _cmd_webinars_has_new(ctx, fetch_all, extra_params):
     """Check whether there is a new pland webinar
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/webinars/new",

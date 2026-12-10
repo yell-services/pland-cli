@@ -251,7 +251,7 @@ def _cmd_invoice_storno_generate_xinvoice(ctx, data, dry_run, assume_yes, confir
 
     Full schema: pland describe invoice-storno generate-xinvoice
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/stornos/generateXInvoice",
@@ -275,7 +275,7 @@ def _cmd_invoice_storno_generate_zugferd_pdf(ctx, data, dry_run, assume_yes, con
 
     Full schema: pland describe invoice-storno generate-zugferd-pdf
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/stornos/generateZugferdPdf",
@@ -299,7 +299,7 @@ def _cmd_invoice_storno_calculate_letter_price(ctx, data, dry_run, extra_params)
 
     Full schema: pland describe invoice-storno calculate-letter-price
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/stornos/letterPrice",
@@ -323,7 +323,7 @@ def _cmd_invoice_storno_send_letters(ctx, data, dry_run, assume_yes, confirm_tok
 
     Full schema: pland describe invoice-storno send-letters
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/stornos/sendLetter",
@@ -347,7 +347,7 @@ def _cmd_invoice_storno_send_with_xrechnung(ctx, data, dry_run, assume_yes, conf
 
     Full schema: pland describe invoice-storno send-with-xrechnung
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/stornos/sendXRechnung",
@@ -371,7 +371,7 @@ def _cmd_invoice_storno_send_with_zugferd(ctx, data, dry_run, assume_yes, confir
 
     Full schema: pland describe invoice-storno send-with-zugferd
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/stornos/sendZugferd",
@@ -396,7 +396,7 @@ def _cmd_invoice_storno_generate_zip(ctx, data, output, dry_run, extra_params):
 
     Full schema: pland describe invoice-storno generate-zip
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/stornos/zip",
@@ -413,7 +413,7 @@ def _cmd_invoice_storno_generate_zip(ctx, data, output, dry_run, extra_params):
 def _cmd_invoice_storno_download_einvoice_report(ctx, id, extra_params):
     """Download the e-invoice validation report of a cancellation invoice
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/stornos/" + id + "/eInvoiceValidation/report",
@@ -434,7 +434,7 @@ def _cmd_invoice_storno_download_einvoice_report(ctx, id, extra_params):
 def _cmd_invoice_storno_get_pdf_url(ctx, id, data, dry_run, extra_params):
     """Get a download URL for the PDF of a cancellation invoice
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/stornos/" + id + "/pdfUrl",
@@ -453,7 +453,7 @@ def _cmd_invoice_storno_get_pdf_url(ctx, id, data, dry_run, extra_params):
 def _cmd_invoice_storno_list(ctx, limit, offset, fetch_all, extra_params):
     """List storno documents
 
-    Source: inferred from the pland dashboard, verified 2026-08-15"""
+    Source: undocumented, verified live 2026-08-15"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/stornos/",
@@ -470,7 +470,7 @@ def _cmd_invoice_storno_list(ctx, limit, offset, fetch_all, extra_params):
 def _cmd_invoice_storno_count(ctx, fetch_all, extra_params):
     """Count storno documents
 
-    Source: inferred from the pland dashboard, verified 2026-08-15"""
+    Source: undocumented, verified live 2026-08-15"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/stornos/count",
@@ -488,7 +488,7 @@ def _cmd_invoice_storno_count(ctx, fetch_all, extra_params):
 def _cmd_invoice_storno_get_distinct_values(ctx, fieldKey, fetch_all, extra_params):
     """Distinct values for a storno field
 
-    Source: inferred from the pland dashboard, verified 2026-08-15"""
+    Source: undocumented, verified live 2026-08-15"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/stornos/distinctValues",

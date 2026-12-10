@@ -26,7 +26,7 @@ def _cmd_maps_optimize_route(ctx, data, dry_run, assume_yes, confirm_token, extr
 
     Full schema: pland describe maps optimize-route
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/maps/optimize",
@@ -50,7 +50,7 @@ def _cmd_maps_resolve_route(ctx, data, dry_run, assume_yes, confirm_token, extra
 
     Full schema: pland describe maps resolve-route
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/maps/resolve",
@@ -74,7 +74,7 @@ def _cmd_maps_get_route(ctx, data, dry_run, assume_yes, confirm_token, extra_par
 
     Full schema: pland describe maps get-route
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/maps/route-map",

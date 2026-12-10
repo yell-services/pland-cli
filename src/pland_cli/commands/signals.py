@@ -19,7 +19,7 @@ def signals_group():
 def _cmd_signals_get_dashboard(ctx, fetch_all, extra_params):
     """Show the overview of Paula's signals
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/signals/dashboard",
@@ -39,7 +39,7 @@ def _cmd_signals_get_dashboard(ctx, fetch_all, extra_params):
 def _cmd_signals_list_items(ctx, limit, offset, type, fetch_all, extra_params):
     """List Paula's signals of one type
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/signals/items",

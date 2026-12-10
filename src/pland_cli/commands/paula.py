@@ -20,7 +20,7 @@ def paula_group():
 def _cmd_paula_list_agents(ctx, generalFields, fetch_all, extra_params):
     """List the company's Paula phone agents
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/paula/agents/",
@@ -45,7 +45,7 @@ def _cmd_paula_update_agent(ctx, id, data, dry_run, assume_yes, confirm_token, e
 
     Full schema: pland describe paula update-agent
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='patch', path="/paula/agents/" + id + "",
@@ -70,7 +70,7 @@ def _cmd_paula_toggle_agent_consent(ctx, id, data, dry_run, assume_yes, confirm_
 
     Full schema: pland describe paula toggle-agent-consent
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='patch', path="/paula/agents/" + id + "/consent",
@@ -87,7 +87,7 @@ def _cmd_paula_toggle_agent_consent(ctx, id, data, dry_run, assume_yes, confirm_
 def _cmd_paula_list_connectors(ctx, fetch_all, extra_params):
     """List the connectors Paula can use
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/paula/connectors",
@@ -111,7 +111,7 @@ def _cmd_paula_create_connector(ctx, data, dry_run, assume_yes, confirm_token, e
 
     Full schema: pland describe paula create-connector
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/paula/connectors",
@@ -128,7 +128,7 @@ def _cmd_paula_create_connector(ctx, data, dry_run, assume_yes, confirm_token, e
 def _cmd_paula_list_connector_catalog(ctx, fetch_all, extra_params):
     """List the connectors that can be set up for Paula
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/paula/connectors/catalog",
@@ -145,7 +145,7 @@ def _cmd_paula_list_connector_catalog(ctx, fetch_all, extra_params):
 def _cmd_paula_get_connector(ctx, id, extra_params):
     """Get a Paula connector
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/paula/connectors/" + id + "",
@@ -170,7 +170,7 @@ def _cmd_paula_update_connector(ctx, id, data, dry_run, assume_yes, confirm_toke
 
     Full schema: pland describe paula update-connector
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='patch', path="/paula/connectors/" + id + "",
@@ -191,7 +191,7 @@ def _cmd_paula_update_connector(ctx, id, data, dry_run, assume_yes, confirm_toke
 def _cmd_paula_delete_connector(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
     """Delete a Paula connector
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='delete', path="/paula/connectors/" + id + "",
@@ -216,7 +216,7 @@ def _cmd_paula_start_connector_oauth(ctx, id, data, dry_run, assume_yes, confirm
 
     Full schema: pland describe paula start-connector-oauth
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/paula/connectors/" + id + "/oauth/start",
@@ -237,7 +237,7 @@ def _cmd_paula_start_connector_oauth(ctx, id, data, dry_run, assume_yes, confirm
 def _cmd_paula_refresh_connector(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
     """Reload a connector's tools from the external service
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/paula/connectors/" + id + "/refresh",
@@ -255,7 +255,7 @@ def _cmd_paula_refresh_connector(ctx, id, data, dry_run, assume_yes, confirm_tok
 def _cmd_paula_list_opening_hours(ctx, generalFields, fetch_all, extra_params):
     """List the opening hours of the Paula phone assistant
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/paula/openingHours/",
@@ -275,7 +275,7 @@ def _cmd_paula_list_opening_hours(ctx, generalFields, fetch_all, extra_params):
 def _cmd_paula_create_opening_hours(ctx, data, dry_run, extra_params):
     """Create opening hours for the Paula phone assistant
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/paula/openingHours/",
@@ -292,7 +292,7 @@ def _cmd_paula_create_opening_hours(ctx, data, dry_run, extra_params):
 def _cmd_paula_get_opening_hours(ctx, id, extra_params):
     """Get opening hours of the Paula phone assistant
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/paula/openingHours/" + id + "",
@@ -313,7 +313,7 @@ def _cmd_paula_get_opening_hours(ctx, id, extra_params):
 def _cmd_paula_update_opening_hours(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
     """Update opening hours of the Paula phone assistant
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='patch', path="/paula/openingHours/" + id + "",
@@ -331,7 +331,7 @@ def _cmd_paula_update_opening_hours(ctx, id, data, dry_run, assume_yes, confirm_
 def _cmd_paula_list_workflows(ctx, generalFields, fetch_all, extra_params):
     """List the workflows of the Paula phone assistant
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/paula/workflows/",
@@ -351,7 +351,7 @@ def _cmd_paula_list_workflows(ctx, generalFields, fetch_all, extra_params):
 def _cmd_paula_create_workflow(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
     """Create a workflow that Paula follows on its own
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/paula/workflows/",
@@ -368,7 +368,7 @@ def _cmd_paula_create_workflow(ctx, data, dry_run, assume_yes, confirm_token, ex
 def _cmd_paula_get_workflow(ctx, id, extra_params):
     """Get a workflow of the Paula phone assistant
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/paula/workflows/" + id + "",
@@ -393,7 +393,7 @@ def _cmd_paula_update_workflow(ctx, id, data, dry_run, assume_yes, confirm_token
 
     Full schema: pland describe paula update-workflow
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='patch', path="/paula/workflows/" + id + "",

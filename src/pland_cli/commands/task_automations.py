@@ -19,7 +19,7 @@ def task_automations_group():
 def _cmd_task_automations_list(ctx, fetch_all, extra_params):
     """List Paula's automations
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/task-automations/",
@@ -39,7 +39,7 @@ def _cmd_task_automations_list(ctx, fetch_all, extra_params):
 def _cmd_task_automations_create(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
     """Create an automation that Paula runs on its own
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/task-automations/",
@@ -56,7 +56,7 @@ def _cmd_task_automations_create(ctx, data, dry_run, assume_yes, confirm_token, 
 def _cmd_task_automations_get_limits(ctx, fetch_all, extra_params):
     """Show the limits of Paula's automations
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/task-automations/limits",
@@ -73,7 +73,7 @@ def _cmd_task_automations_get_limits(ctx, fetch_all, extra_params):
 def _cmd_task_automations_get_quota(ctx, fetch_all, extra_params):
     """Show how much of the automation quota is used
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/task-automations/quota",
@@ -90,7 +90,7 @@ def _cmd_task_automations_get_quota(ctx, fetch_all, extra_params):
 def _cmd_task_automations_get_setup(ctx, fetch_all, extra_params):
     """Show the Paula setup with suggested automations
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/task-automations/setup",
@@ -114,7 +114,7 @@ def _cmd_task_automations_apply_setup(ctx, data, dry_run, assume_yes, confirm_to
 
     Full schema: pland describe task-automations apply-setup
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/task-automations/setup",
@@ -131,7 +131,7 @@ def _cmd_task_automations_apply_setup(ctx, data, dry_run, assume_yes, confirm_to
 def _cmd_task_automations_list_awaiting_setup(ctx, fetch_all, extra_params):
     """List automations that wait for their setup
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/task-automations/setup-waiting",
@@ -155,7 +155,7 @@ def _cmd_task_automations_preview_state_check(ctx, data, dry_run, assume_yes, co
 
     Full schema: pland describe task-automations preview-state-check
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/task-automations/state-check/preview",
@@ -172,7 +172,7 @@ def _cmd_task_automations_preview_state_check(ctx, data, dry_run, assume_yes, co
 def _cmd_task_automations_list_types(ctx, fetch_all, extra_params):
     """List the kinds of automation Paula offers
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/task-automations/types",
@@ -189,7 +189,7 @@ def _cmd_task_automations_list_types(ctx, fetch_all, extra_params):
 def _cmd_task_automations_list_upcoming_runs(ctx, fetch_all, extra_params):
     """List the automation runs coming up next
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/task-automations/upcoming",
@@ -206,7 +206,7 @@ def _cmd_task_automations_list_upcoming_runs(ctx, fetch_all, extra_params):
 def _cmd_task_automations_get(ctx, id, extra_params):
     """Get a Paula automation
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/task-automations/" + id + "",
@@ -231,7 +231,7 @@ def _cmd_task_automations_update(ctx, id, data, dry_run, assume_yes, confirm_tok
 
     Full schema: pland describe task-automations update
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='patch', path="/task-automations/" + id + "",
@@ -252,7 +252,7 @@ def _cmd_task_automations_update(ctx, id, data, dry_run, assume_yes, confirm_tok
 def _cmd_task_automations_delete(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
     """Delete a Paula automation
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='delete', path="/task-automations/" + id + "",
@@ -273,7 +273,7 @@ def _cmd_task_automations_delete(ctx, id, data, dry_run, assume_yes, confirm_tok
 def _cmd_task_automations_run_now(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
     """Run a Paula automation now
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/task-automations/" + id + "/run-now",
@@ -290,7 +290,7 @@ def _cmd_task_automations_run_now(ctx, id, data, dry_run, assume_yes, confirm_to
 def _cmd_task_automations_get_trial(ctx, id, extra_params):
     """Get the open trial run of a Paula automation
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/task-automations/" + id + "/trial",
@@ -311,7 +311,7 @@ def _cmd_task_automations_get_trial(ctx, id, extra_params):
 def _cmd_task_automations_start_trial(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
     """Start a trial run of a Paula automation
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/task-automations/" + id + "/trial",

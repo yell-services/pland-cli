@@ -26,7 +26,7 @@ def _cmd_settings_set_absence_emails_activated(ctx, data, dry_run, assume_yes, c
 
     Full schema: pland describe settings set-absence-emails-activated
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/settings/absences/activate",
@@ -50,7 +50,7 @@ def _cmd_settings_set_absence_emails_text(ctx, data, dry_run, assume_yes, confir
 
     Full schema: pland describe settings set-absence-emails-text
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/settings/absences/text",
@@ -70,7 +70,7 @@ def _cmd_settings_set_absence_emails_text(ctx, data, dry_run, assume_yes, confir
 def _cmd_settings_set_absence_vacation(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
     """Save the vacation settings
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/settings/absences/vacation",
@@ -90,7 +90,7 @@ def _cmd_settings_set_absence_vacation(ctx, data, dry_run, assume_yes, confirm_t
 def _cmd_settings_create_access_group(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
     """Create an access group
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/settings/accessGroups/",
@@ -108,7 +108,7 @@ def _cmd_settings_create_access_group(ctx, data, dry_run, assume_yes, confirm_to
 def _cmd_settings_list_access_groups_with_default_groups(ctx, generalFields, fetch_all, extra_params):
     """List access groups including the default groups
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/settings/accessGroups/listWithDefaultGroups",
@@ -125,7 +125,7 @@ def _cmd_settings_list_access_groups_with_default_groups(ctx, generalFields, fet
 def _cmd_settings_get_access_group(ctx, id, extra_params):
     """Get an access group
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/settings/accessGroups/" + id + "",
@@ -146,7 +146,7 @@ def _cmd_settings_get_access_group(ctx, id, extra_params):
 def _cmd_settings_update_access_group(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
     """Update an access group
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='patch', path="/settings/accessGroups/" + id + "",
@@ -163,7 +163,7 @@ def _cmd_settings_update_access_group(ctx, id, data, dry_run, assume_yes, confir
 def _cmd_settings_get_einvoice_blocking(ctx, fetch_all, extra_params):
     """Check whether invoicing is blocked by the e-invoice upgrade
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/settings/eInvoiceBlocking",
@@ -180,7 +180,7 @@ def _cmd_settings_get_einvoice_blocking(ctx, fetch_all, extra_params):
 def _cmd_settings_announce_company_einvoice_recheck(ctx, id, extra_params):
     """Announce an e-invoice recheck after editing the company
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/settings/eInvoiceRecheck/company/" + id + "",
@@ -197,7 +197,7 @@ def _cmd_settings_announce_company_einvoice_recheck(ctx, id, extra_params):
 def _cmd_settings_announce_customer_einvoice_recheck(ctx, id, extra_params):
     """Announce an e-invoice recheck after editing a customer
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/settings/eInvoiceRecheck/customer/" + id + "",
@@ -214,7 +214,7 @@ def _cmd_settings_announce_customer_einvoice_recheck(ctx, id, extra_params):
 def _cmd_settings_announce_einvoice_config_einvoice_recheck(ctx, id, extra_params):
     """Announce an e-invoice recheck after editing an e-invoice configuration
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/settings/eInvoiceRecheck/eInvoiceConfig/" + id + "",
@@ -231,7 +231,7 @@ def _cmd_settings_announce_einvoice_config_einvoice_recheck(ctx, id, extra_param
 def _cmd_settings_announce_invoice_template_einvoice_recheck(ctx, id, extra_params):
     """Announce an e-invoice recheck after editing an invoice template
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/settings/eInvoiceRecheck/invoiceTemplate/" + id + "",
@@ -248,7 +248,7 @@ def _cmd_settings_announce_invoice_template_einvoice_recheck(ctx, id, extra_para
 def _cmd_settings_announce_object_einvoice_recheck(ctx, id, extra_params):
     """Announce an e-invoice recheck after editing an object (customer site)
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/settings/eInvoiceRecheck/object/" + id + "",
@@ -265,7 +265,7 @@ def _cmd_settings_announce_object_einvoice_recheck(ctx, id, extra_params):
 def _cmd_settings_announce_tax_rate_einvoice_recheck(ctx, id, extra_params):
     """Announce an e-invoice recheck after editing a tax rate
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/settings/eInvoiceRecheck/taxRate/" + id + "",
@@ -282,7 +282,7 @@ def _cmd_settings_announce_tax_rate_einvoice_recheck(ctx, id, extra_params):
 def _cmd_settings_get_einvoice_upgrade_status(ctx, fetch_all, extra_params):
     """Get the state of the e-invoice upgrade
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/settings/eInvoiceUpgrade",
@@ -299,7 +299,7 @@ def _cmd_settings_get_einvoice_upgrade_status(ctx, fetch_all, extra_params):
 def _cmd_settings_list_einvoice_upgrade_assignments(ctx, fetch_all, extra_params):
     """List assignments to convert in the e-invoice upgrade
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/settings/eInvoiceUpgrade/assignments",
@@ -323,7 +323,7 @@ def _cmd_settings_convert_einvoice_upgrade_assignments(ctx, data, dry_run, assum
 
     Full schema: pland describe settings convert-einvoice-upgrade-assignments
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/settings/eInvoiceUpgrade/assignments",
@@ -340,7 +340,7 @@ def _cmd_settings_convert_einvoice_upgrade_assignments(ctx, data, dry_run, assum
 def _cmd_settings_list_einvoice_upgrade_assignment(ctx, fetch_all, extra_params):
     """List assignments with their own e-invoice settings
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/settings/eInvoiceUpgrade/assignmentSettings",
@@ -365,7 +365,7 @@ def _cmd_settings_save_einvoice_upgrade_assignment_value(ctx, id, data, dry_run,
 
     Full schema: pland describe settings save-einvoice-upgrade-assignment-value
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='patch', path="/settings/eInvoiceUpgrade/customerData/assignment/" + id + "",
@@ -382,7 +382,7 @@ def _cmd_settings_save_einvoice_upgrade_assignment_value(ctx, id, data, dry_run,
 def _cmd_settings_list_einvoice_upgrade_customers(ctx, fetch_all, extra_params):
     """List customers in the e-invoice upgrade
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/settings/eInvoiceUpgrade/customers",
@@ -406,7 +406,7 @@ def _cmd_settings_decide_einvoice_upgrade_customers(ctx, data, dry_run, assume_y
 
     Full schema: pland describe settings decide-einvoice-upgrade-customers
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/settings/eInvoiceUpgrade/customers",
@@ -423,7 +423,7 @@ def _cmd_settings_decide_einvoice_upgrade_customers(ctx, data, dry_run, assume_y
 def _cmd_settings_list_einvoice_upgrade_customer_values(ctx, fetch_all, extra_params):
     """List e-invoice data of business and authority customers
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/settings/eInvoiceUpgrade/customerValues",
@@ -448,7 +448,7 @@ def _cmd_settings_save_einvoice_upgrade_customer_value(ctx, id, data, dry_run, a
 
     Full schema: pland describe settings save-einvoice-upgrade-customer-value
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='patch', path="/settings/eInvoiceUpgrade/customerValues/" + id + "",
@@ -473,7 +473,7 @@ def _cmd_settings_save_einvoice_upgrade_recipient(ctx, id, data, dry_run, assume
 
     Full schema: pland describe settings save-einvoice-upgrade-recipient
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='put', path="/settings/eInvoiceUpgrade/customerValues/" + id + "/recipient",
@@ -490,7 +490,7 @@ def _cmd_settings_save_einvoice_upgrade_recipient(ctx, id, data, dry_run, assume
 def _cmd_settings_get_einvoice_upgrade_direct_debit(ctx, fetch_all, extra_params):
     """Get the direct debit step of the e-invoice upgrade
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/settings/eInvoiceUpgrade/directDebit",
@@ -514,7 +514,7 @@ def _cmd_settings_set_einvoice_upgrade_direct_debit_answer(ctx, data, dry_run, a
 
     Full schema: pland describe settings set-einvoice-upgrade-direct-debit-answer
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/settings/eInvoiceUpgrade/directDebit/answer",
@@ -538,7 +538,7 @@ def _cmd_settings_convert_einvoice_upgrade_direct_debit_assignments(ctx, data, d
 
     Full schema: pland describe settings convert-einvoice-upgrade-direct-debit-assignments
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/settings/eInvoiceUpgrade/directDebit/assignments",
@@ -562,7 +562,7 @@ def _cmd_settings_confirm_einvoice_upgrade_direct_debit(ctx, data, dry_run, assu
 
     Full schema: pland describe settings confirm-einvoice-upgrade-direct-debit
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/settings/eInvoiceUpgrade/directDebit/confirm",
@@ -586,7 +586,7 @@ def _cmd_settings_set_einvoice_upgrade_creditor_id(ctx, data, dry_run, assume_ye
 
     Full schema: pland describe settings set-einvoice-upgrade-creditor-id
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/settings/eInvoiceUpgrade/directDebit/creditorId",
@@ -604,7 +604,7 @@ def _cmd_settings_set_einvoice_upgrade_creditor_id(ctx, data, dry_run, assume_ye
 def _cmd_settings_list_einvoice_upgrade_direct_debit_customer_assignments(ctx, filter, fetch_all, extra_params):
     """List assignments of direct debit customers
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/settings/eInvoiceUpgrade/directDebit/customerAssignments",
@@ -624,7 +624,7 @@ def _cmd_settings_list_einvoice_upgrade_direct_debit_customer_assignments(ctx, f
 def _cmd_settings_list_einvoice_upgrade_direct_debit_customers(ctx, filter, limit, offset, fetch_all, extra_params):
     """List direct debit customers in the e-invoice upgrade
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/settings/eInvoiceUpgrade/directDebit/customers",
@@ -649,7 +649,7 @@ def _cmd_settings_set_einvoice_upgrade_direct_debit_excluded(ctx, id, data, dry_
 
     Full schema: pland describe settings set-einvoice-upgrade-direct-debit-excluded
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/settings/eInvoiceUpgrade/directDebit/customers/" + id + "/excluded",
@@ -669,7 +669,7 @@ def _cmd_settings_set_einvoice_upgrade_direct_debit_excluded(ctx, id, data, dry_
 def _cmd_settings_apply_einvoice_upgrade_direct_debit_file(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
     """Apply an uploaded direct debit mandate file
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/settings/eInvoiceUpgrade/directDebit/file/apply",
@@ -689,7 +689,7 @@ def _cmd_settings_apply_einvoice_upgrade_direct_debit_file(ctx, data, dry_run, a
 def _cmd_settings_preview_einvoice_upgrade_direct_debit_file(ctx, data, dry_run, extra_params):
     """Preview an uploaded direct debit mandate file
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/settings/eInvoiceUpgrade/directDebit/file/preview",
@@ -709,7 +709,7 @@ def _cmd_settings_preview_einvoice_upgrade_direct_debit_file(ctx, data, dry_run,
 def _cmd_settings_read_einvoice_upgrade_direct_debit_file(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
     """Read a direct debit mandate file
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/settings/eInvoiceUpgrade/directDebit/file/read",
@@ -726,7 +726,7 @@ def _cmd_settings_read_einvoice_upgrade_direct_debit_file(ctx, data, dry_run, as
 def _cmd_settings_get_einvoice_upgrade_mandate_mapping(ctx, fetch_all, extra_params):
     """Get the mandate field mapping of the direct debit step
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/settings/eInvoiceUpgrade/directDebit/mapping",
@@ -750,7 +750,7 @@ def _cmd_settings_apply_einvoice_upgrade_mandates(ctx, data, dry_run, assume_yes
 
     Full schema: pland describe settings apply-einvoice-upgrade-mandates
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/settings/eInvoiceUpgrade/directDebit/mapping/apply",
@@ -770,7 +770,7 @@ def _cmd_settings_apply_einvoice_upgrade_mandates(ctx, data, dry_run, assume_yes
 def _cmd_settings_reopen_einvoice_upgrade_direct_debit(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
     """Reopen the direct debit step of the e-invoice upgrade
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/settings/eInvoiceUpgrade/directDebit/reopen",
@@ -787,7 +787,7 @@ def _cmd_settings_reopen_einvoice_upgrade_direct_debit(ctx, data, dry_run, assum
 def _cmd_settings_list_einvoice_upgrade_direct_debit_templates(ctx, fetch_all, extra_params):
     """List invoice templates for the direct debit step
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/settings/eInvoiceUpgrade/directDebit/templates",
@@ -811,7 +811,7 @@ def _cmd_settings_confirm_einvoice_upgrade_direct_debit_templates(ctx, data, dry
 
     Full schema: pland describe settings confirm-einvoice-upgrade-direct-debit-templates
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/settings/eInvoiceUpgrade/directDebit/templates",
@@ -828,7 +828,7 @@ def _cmd_settings_confirm_einvoice_upgrade_direct_debit_templates(ctx, data, dry
 def _cmd_settings_get_einvoice_upgrade_extra_fields(ctx, fetch_all, extra_params):
     """Get the extra fields step of the e-invoice upgrade
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/settings/eInvoiceUpgrade/extraFields",
@@ -852,7 +852,7 @@ def _cmd_settings_set_einvoice_upgrade_extra_fields_answer(ctx, data, dry_run, a
 
     Full schema: pland describe settings set-einvoice-upgrade-extra-fields-answer
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/settings/eInvoiceUpgrade/extraFields/answer",
@@ -872,7 +872,7 @@ def _cmd_settings_set_einvoice_upgrade_extra_fields_answer(ctx, data, dry_run, a
 def _cmd_settings_apply_einvoice_upgrade_extra_fields(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
     """Apply the extra fields setup of the e-invoice upgrade
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/settings/eInvoiceUpgrade/extraFields/apply",
@@ -897,7 +897,7 @@ def _cmd_settings_set_einvoice_upgrade_extra_fields_assignment_template(ctx, id,
 
     Full schema: pland describe settings set-einvoice-upgrade-extra-fields-assignment-template
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/settings/eInvoiceUpgrade/extraFields/assignments/" + id + "/template",
@@ -917,7 +917,7 @@ def _cmd_settings_set_einvoice_upgrade_extra_fields_assignment_template(ctx, id,
 def _cmd_settings_resolve_einvoice_upgrade_extra_fields(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
     """Resolve the extra fields choice of the e-invoice upgrade
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/settings/eInvoiceUpgrade/extraFields/resolve",
@@ -937,7 +937,7 @@ def _cmd_settings_resolve_einvoice_upgrade_extra_fields(ctx, data, dry_run, assu
 def _cmd_settings_set_einvoice_upgrade_standard_terms(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
     """Set the standard terms of the e-invoice
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='put', path="/settings/eInvoiceUpgrade/extraFields/standardTerms",
@@ -958,7 +958,7 @@ def _cmd_settings_set_einvoice_upgrade_standard_terms(ctx, data, dry_run, assume
 def _cmd_settings_list_einvoice_upgrade_extra_fields_targets(ctx, level, limit, offset, search, fetch_all, extra_params):
     """List targets for the extra e-invoice fields
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/settings/eInvoiceUpgrade/extraFields/targets",
@@ -979,7 +979,7 @@ def _cmd_settings_list_einvoice_upgrade_extra_fields_targets(ctx, level, limit, 
 def _cmd_settings_update_einvoice_upgrade_extra_fields_config(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
     """Update an e-invoice extra fields configuration
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='patch', path="/settings/eInvoiceUpgrade/extraFields/" + id + "",
@@ -1000,7 +1000,7 @@ def _cmd_settings_update_einvoice_upgrade_extra_fields_config(ctx, id, data, dry
 def _cmd_settings_delete_einvoice_upgrade_extra_fields_config(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
     """Delete an e-invoice extra fields configuration
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='delete', path="/settings/eInvoiceUpgrade/extraFields/" + id + "",
@@ -1020,7 +1020,7 @@ def _cmd_settings_delete_einvoice_upgrade_extra_fields_config(ctx, id, data, dry
 def _cmd_settings_list_einvoice_upgrade_extra_fields_assignments(ctx, id, limit, offset, search, extra_params):
     """List assignments that use an e-invoice configuration
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/settings/eInvoiceUpgrade/extraFields/" + id + "/assignments",
@@ -1037,7 +1037,7 @@ def _cmd_settings_list_einvoice_upgrade_extra_fields_assignments(ctx, id, limit,
 def _cmd_settings_get_einvoice_upgrade_general(ctx, fetch_all, extra_params):
     """Get the general step of the e-invoice upgrade
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/settings/eInvoiceUpgrade/general",
@@ -1061,7 +1061,7 @@ def _cmd_settings_save_einvoice_upgrade_general(ctx, data, dry_run, assume_yes, 
 
     Full schema: pland describe settings save-einvoice-upgrade-general
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='patch', path="/settings/eInvoiceUpgrade/general",
@@ -1081,7 +1081,7 @@ def _cmd_settings_save_einvoice_upgrade_general(ctx, data, dry_run, assume_yes, 
 def _cmd_settings_apply_einvoice_upgrade_import(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
     """Apply the import of the e-invoice upgrade
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/settings/eInvoiceUpgrade/import/apply",
@@ -1105,7 +1105,7 @@ def _cmd_settings_set_einvoice_upgrade_import_mandate_reference_source(ctx, data
 
     Full schema: pland describe settings set-einvoice-upgrade-import-mandate-reference-source
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/settings/eInvoiceUpgrade/import/mandateReferenceSource",
@@ -1125,7 +1125,7 @@ def _cmd_settings_set_einvoice_upgrade_import_mandate_reference_source(ctx, data
 def _cmd_settings_preview_einvoice_upgrade_import(ctx, data, dry_run, extra_params):
     """Preview the import of the e-invoice upgrade
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/settings/eInvoiceUpgrade/import/preview",
@@ -1145,7 +1145,7 @@ def _cmd_settings_preview_einvoice_upgrade_import(ctx, data, dry_run, extra_para
 def _cmd_settings_read_einvoice_upgrade_import(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
     """Read the import files of the e-invoice upgrade
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/settings/eInvoiceUpgrade/import/read",
@@ -1165,7 +1165,7 @@ def _cmd_settings_read_einvoice_upgrade_import(ctx, data, dry_run, assume_yes, c
 def _cmd_settings_confirm_einvoice_upgrade_own_marking(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
     """Confirm the customer marking step of the e-invoice upgrade
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/settings/eInvoiceUpgrade/ownMarking/confirm",
@@ -1185,7 +1185,7 @@ def _cmd_settings_confirm_einvoice_upgrade_own_marking(ctx, data, dry_run, assum
 def _cmd_settings_reopen_einvoice_upgrade_own_marking(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
     """Reopen the customer marking step of the e-invoice upgrade
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/settings/eInvoiceUpgrade/ownMarking/reopen",
@@ -1205,7 +1205,7 @@ def _cmd_settings_reopen_einvoice_upgrade_own_marking(ctx, data, dry_run, assume
 def _cmd_settings_switch_einvoice_upgrade_private_only(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
     """Mark the company as invoicing private persons only
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/settings/eInvoiceUpgrade/privateOnly",
@@ -1229,7 +1229,7 @@ def _cmd_settings_probe_einvoice_upgrade(ctx, data, dry_run, assume_yes, confirm
 
     Full schema: pland describe settings probe-einvoice-upgrade
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/settings/eInvoiceUpgrade/probe",
@@ -1250,7 +1250,7 @@ def _cmd_settings_probe_einvoice_upgrade(ctx, data, dry_run, assume_yes, confirm
 def _cmd_settings_probe_einvoice_upgrade_customer(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
     """Recheck the e-invoice master data of a customer
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/settings/eInvoiceUpgrade/probe/customer/" + id + "",
@@ -1270,7 +1270,7 @@ def _cmd_settings_probe_einvoice_upgrade_customer(ctx, id, data, dry_run, assume
 def _cmd_settings_start_einvoice_upgrade(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
     """Start the e-invoice upgrade
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/settings/eInvoiceUpgrade/start",
@@ -1290,7 +1290,7 @@ def _cmd_settings_start_einvoice_upgrade(ctx, data, dry_run, assume_yes, confirm
 def _cmd_settings_switch_to_einvoice_v2(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
     """Switch the company to e-invoicing v2
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/settings/eInvoiceUpgrade/switch",
@@ -1307,7 +1307,7 @@ def _cmd_settings_switch_to_einvoice_v2(ctx, data, dry_run, assume_yes, confirm_
 def _cmd_settings_list_einvoice_upgrade_templates(ctx, fetch_all, extra_params):
     """List invoice templates in the e-invoice upgrade
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/settings/eInvoiceUpgrade/templates",
@@ -1324,7 +1324,7 @@ def _cmd_settings_list_einvoice_upgrade_templates(ctx, fetch_all, extra_params):
 def _cmd_settings_get_leave(ctx, fetch_all, extra_params):
     """Get the leave settings
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/settings/leave",
@@ -1348,7 +1348,7 @@ def _cmd_settings_save_leave_negative_balance(ctx, data, dry_run, assume_yes, co
 
     Full schema: pland describe settings save-leave-negative-balance
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='put', path="/settings/leave",
@@ -1365,7 +1365,7 @@ def _cmd_settings_save_leave_negative_balance(ctx, data, dry_run, assume_yes, co
 def _cmd_settings_get_leave_absence_categories(ctx, fetch_all, extra_params):
     """List absence types with their leave category
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/settings/leave/absenceCategories",
@@ -1389,7 +1389,7 @@ def _cmd_settings_save_leave_absence_categories(ctx, data, dry_run, assume_yes, 
 
     Full schema: pland describe settings save-leave-absence-categories
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/settings/leave/absenceCategories",
@@ -1413,7 +1413,7 @@ def _cmd_settings_switch_leave_engine(ctx, data, dry_run, assume_yes, confirm_to
 
     Full schema: pland describe settings switch-leave-engine
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/settings/leave/engine",
@@ -1430,7 +1430,7 @@ def _cmd_settings_switch_leave_engine(ctx, data, dry_run, assume_yes, confirm_to
 def _cmd_settings_get_leave_migration(ctx, fetch_all, extra_params):
     """Get the state of the leave migration
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/settings/leave/migration",
@@ -1454,7 +1454,7 @@ def _cmd_settings_start_leave_migration(ctx, data, dry_run, assume_yes, confirm_
 
     Full schema: pland describe settings start-leave-migration
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/settings/leave/migration",
@@ -1474,7 +1474,7 @@ def _cmd_settings_start_leave_migration(ctx, data, dry_run, assume_yes, confirm_
 def _cmd_settings_request_leave_migration_from_admins(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
     """Ask the admins to run the leave migration
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/settings/leave/migration/interest",
@@ -1491,7 +1491,7 @@ def _cmd_settings_request_leave_migration_from_admins(ctx, data, dry_run, assume
 def _cmd_settings_get_leave_missing_workdays(ctx, fetch_all, extra_params):
     """List contract versions without working days
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/settings/leave/missingWorkdays",
@@ -1515,7 +1515,7 @@ def _cmd_settings_fill_leave_missing_workdays(ctx, data, dry_run, assume_yes, co
 
     Full schema: pland describe settings fill-leave-missing-workdays
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/settings/leave/missingWorkdays",
@@ -1532,7 +1532,7 @@ def _cmd_settings_fill_leave_missing_workdays(ctx, data, dry_run, assume_yes, co
 def _cmd_settings_get_leave_shadow_report(ctx, fetch_all, extra_params):
     """Get the shadow report of the leave migration
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/settings/leave/shadowReport",
@@ -1556,7 +1556,7 @@ def _cmd_settings_publish_leave_policy(ctx, data, dry_run, assume_yes, confirm_t
 
     Full schema: pland describe settings publish-leave-policy
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/settings/leavePolicy",
@@ -1573,7 +1573,7 @@ def _cmd_settings_publish_leave_policy(ctx, data, dry_run, assume_yes, confirm_t
 def _cmd_settings_get_leave_policy_preset(ctx, id, extra_params):
     """Get a country preset of the leave policy
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/settings/leavePolicy/presets/" + id + "",
@@ -1590,7 +1590,7 @@ def _cmd_settings_get_leave_policy_preset(ctx, id, extra_params):
 def _cmd_settings_list_leave_policy_versions(ctx, fetch_all, extra_params):
     """List the versions of the leave policy
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/settings/leavePolicy/versions",
@@ -1614,7 +1614,7 @@ def _cmd_settings_save_salary(ctx, data, dry_run, assume_yes, confirm_token, ext
 
     Full schema: pland describe settings save-salary
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/settings/salary",
@@ -1631,7 +1631,7 @@ def _cmd_settings_save_salary(ctx, data, dry_run, assume_yes, confirm_token, ext
 def _cmd_settings_get_time_tracking(ctx, fetch_all, extra_params):
     """Get the time tracking settings
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/settings/timeTracking",
@@ -1651,7 +1651,7 @@ def _cmd_settings_get_time_tracking(ctx, fetch_all, extra_params):
 def _cmd_settings_update_time_tracking(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
     """Update the time tracking settings
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/settings/timeTracking",

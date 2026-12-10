@@ -20,7 +20,7 @@ def history_group():
 def _cmd_history_get(ctx, id, generalFields, extra_params):
     """Get the history of an invoicing document
 
-    Source: inferred from the pland dashboard, verified 2026-12-10"""
+    Source: undocumented, verified live 2026-12-10"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/history/" + id + "",
