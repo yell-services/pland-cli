@@ -208,5 +208,23 @@ def _cmd_material_orders_get_pdf(ctx, id, output, extra_params):
         confirm_token=None,
     )
 
+@material_orders_group.command("set-finished", short_help="🟡 Mark a material order as finished")
+@click.argument("ID")
+@click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
+@click.option("--yes", "assume_yes", is_flag=True, help="Skip the confirmation (🟡 only; 🔴 needs a terminal or --confirm).")
+@click.option("--confirm", "confirm_token", metavar="TOKEN", help="Pass the confirmation token instead of typing it at a terminal. For a caller without a TTY that has the user's explicit go; the token still has to match.")
+@click.option("--extra-params", default=None, help="Additional query params as JSON.")
+@click.pass_context
+def _cmd_material_orders_set_finished(ctx, id, dry_run, assume_yes, confirm_token, extra_params):
+    """Mark a material order as finished"""
+    from pland_cli._codegen.runtime import run_operation
+    run_operation(
+        ctx, method='patch', path="/orders/" + id + "/finish",
+        query={}, extra_params=extra_params, fetch_all=False,
+        data=None, file_=None, output=None, dry_run=dry_run,
+        risk="confirm", draftable=None, assume_yes=assume_yes,
+        confirm_token=confirm_token,
+    )
+
 def register(root):
     root.add_command(material_orders_group)

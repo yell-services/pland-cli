@@ -157,5 +157,58 @@ def _cmd_documents_get_tags(ctx, fetch_all, extra_params):
         confirm_token=None,
     )
 
+@documents_group.command("copy-chat-attachment-to", short_help="🟡 Save a chat attachment as a document of a record")
+@click.option("--data", default=None, help="Request body as a JSON string.")
+@click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
+@click.option("--yes", "assume_yes", is_flag=True, help="Skip the confirmation (🟡 only; 🔴 needs a terminal or --confirm).")
+@click.option("--confirm", "confirm_token", metavar="TOKEN", help="Pass the confirmation token instead of typing it at a terminal. For a caller without a TTY that has the user's explicit go; the token still has to match.")
+@click.option("--extra-params", default=None, help="Additional query params as JSON.")
+@click.pass_context
+def _cmd_documents_copy_chat_attachment_to(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
+    """Save a chat attachment as a document of a record"""
+    from pland_cli._codegen.runtime import run_operation
+    run_operation(
+        ctx, method='post', path="/documents/copy",
+        query={}, extra_params=extra_params, fetch_all=False,
+        data=data, file_=None, output=None, dry_run=dry_run,
+        risk="confirm", draftable=None, assume_yes=assume_yes,
+        confirm_token=confirm_token,
+    )
+
+@documents_group.command("search")
+@click.option("--limit", "limit", default=None, type=int, help="Maximum number of results")
+@click.option("--term", "term", default=None, help="Search text")
+@click.option("--all", "fetch_all", is_flag=True, help="Paginate through all pages.")
+@click.option("--extra-params", default=None, help="Additional query params as JSON.")
+@click.pass_context
+def _cmd_documents_search(ctx, limit, term, fetch_all, extra_params):
+    """Search documents by text"""
+    from pland_cli._codegen.runtime import run_operation
+    run_operation(
+        ctx, method='get', path="/documents/search",
+        query={"limit": limit, "term": term}, extra_params=extra_params, fetch_all=fetch_all,
+        data=None, file_=None, output=None, dry_run=False,
+        risk="free", draftable=None, assume_yes=False,
+        confirm_token=None,
+    )
+
+@documents_group.command("analyze", short_help="🟡 Analyze a document automatically")
+@click.argument("ID")
+@click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
+@click.option("--yes", "assume_yes", is_flag=True, help="Skip the confirmation (🟡 only; 🔴 needs a terminal or --confirm).")
+@click.option("--confirm", "confirm_token", metavar="TOKEN", help="Pass the confirmation token instead of typing it at a terminal. For a caller without a TTY that has the user's explicit go; the token still has to match.")
+@click.option("--extra-params", default=None, help="Additional query params as JSON.")
+@click.pass_context
+def _cmd_documents_analyze(ctx, id, dry_run, assume_yes, confirm_token, extra_params):
+    """Analyze a document automatically"""
+    from pland_cli._codegen.runtime import run_operation
+    run_operation(
+        ctx, method='post', path="/documents/" + id + "/analyze",
+        query={}, extra_params=extra_params, fetch_all=False,
+        data=None, file_=None, output=None, dry_run=dry_run,
+        risk="confirm", draftable=None, assume_yes=assume_yes,
+        confirm_token=confirm_token,
+    )
+
 def register(root):
     root.add_command(documents_group)

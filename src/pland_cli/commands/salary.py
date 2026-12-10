@@ -325,5 +325,59 @@ def _cmd_salary_release_job_occurrences(ctx, data, dry_run, assume_yes, confirm_
         confirm_token=confirm_token,
     )
 
+@salary_group.command("assign-time-tracking-to", short_help="🔴 Link a time tracking entry to its salary entry")
+@click.option("--data", default=None, help="Request body as a JSON string.")
+@click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
+@click.option("--yes", "assume_yes", is_flag=True, help="Skip the confirmation (🟡 only; 🔴 needs a terminal or --confirm).")
+@click.option("--confirm", "confirm_token", metavar="TOKEN", help="Pass the confirmation token instead of typing it at a terminal. For a caller without a TTY that has the user's explicit go; the token still has to match.")
+@click.option("--extra-params", default=None, help="Additional query params as JSON.")
+@click.pass_context
+def _cmd_salary_assign_time_tracking_to(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
+    """Link a time tracking entry to its salary entry"""
+    from pland_cli._codegen.runtime import run_operation
+    run_operation(
+        ctx, method='post', path="/salaries/assignTimeTracking",
+        query={}, extra_params=extra_params, fetch_all=False,
+        data=data, file_=None, output=None, dry_run=dry_run,
+        risk="critical", draftable=None, assume_yes=assume_yes,
+        confirm_token=confirm_token,
+    )
+
+@salary_group.command("export-salaries-for-users")
+@click.option("--exportType", "exportType", default=None, help="Export format (e.g. csv, excel, pdf)")
+@click.option("--from", "from_", default=None, type=int, help="Start of the period (epoch milliseconds)")
+@click.option("--to", "to", default=None, type=int, help="End of the period (epoch milliseconds)")
+@click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
+@click.option("--extra-params", default=None, help="Additional query params as JSON.")
+@click.pass_context
+def _cmd_salary_export_salaries_for_users(ctx, exportType, from_, to, dry_run, extra_params):
+    """Export the salary list of all employees"""
+    from pland_cli._codegen.runtime import run_operation
+    run_operation(
+        ctx, method='post', path="/salaries/export",
+        query={"exportType": exportType, "from": from_, "to": to}, extra_params=extra_params, fetch_all=False,
+        data=None, file_=None, output=None, dry_run=dry_run,
+        risk="free", draftable=None, assume_yes=False,
+        confirm_token=None,
+    )
+
+@salary_group.command("lock-many-salaries", short_help="🔴 Lock several salary entries")
+@click.option("--data", default=None, help="Request body as a JSON string.")
+@click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
+@click.option("--yes", "assume_yes", is_flag=True, help="Skip the confirmation (🟡 only; 🔴 needs a terminal or --confirm).")
+@click.option("--confirm", "confirm_token", metavar="TOKEN", help="Pass the confirmation token instead of typing it at a terminal. For a caller without a TTY that has the user's explicit go; the token still has to match.")
+@click.option("--extra-params", default=None, help="Additional query params as JSON.")
+@click.pass_context
+def _cmd_salary_lock_many_salaries(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
+    """Lock several salary entries"""
+    from pland_cli._codegen.runtime import run_operation
+    run_operation(
+        ctx, method='post', path="/salaries/lockMany",
+        query={}, extra_params=extra_params, fetch_all=False,
+        data=data, file_=None, output=None, dry_run=dry_run,
+        risk="critical", draftable=None, assume_yes=assume_yes,
+        confirm_token=confirm_token,
+    )
+
 def register(root):
     root.add_command(salary_group)

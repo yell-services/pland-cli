@@ -25,9 +25,12 @@ def test_distribution_matches_spec():
     # 5 free, 14 confirm) and moves the reminder-template create to its
     # trailing-slash path, where rule 14 makes it free like every create on a
     # resource root (30 -> 25 / 167 -> 163 / 122 -> 107).
-    assert c["critical"] == 25, c
-    assert c["free"] == 163, c
+    # 0.8.0: discovered routes add 345 writes (128 critical, 53 free, 164 confirm)
+    # (25 -> 153 / 163 -> 216 / 107 -> 271).
+    assert c["critical"] == 153, c
+    assert c["free"] == 216, c
     # 123 -> 122: the overlay drops PATCH /company, a 🟡 the API cannot serve.
-    assert c["confirm"] == 107, c
+    assert c["confirm"] == 271, c
     # 0.8.0: four spec layers added two GETs, so only the 24 dropped writes count.
-    assert sum(c.values()) == 295, c
+    # 0.8.0: discovered routes (295 -> 640).
+    assert sum(c.values()) == 640, c

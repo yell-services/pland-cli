@@ -1,0 +1,29 @@
+"""Auto-generiert aus openapi.yaml — NICHT manuell editieren.
+Regenerieren: python -m pland_cli._codegen.generate
+"""
+import click
+
+
+@click.group("history")
+def history_group():
+    """history-Operationen."""
+    pass
+
+@history_group.command("get-faktura-document")
+@click.argument("ID")
+@click.option("--generalFields", "generalFields", default=None, help="Filter on any field (GeneralFieldFilter, as used by the list routes)")
+@click.option("--extra-params", default=None, help="Additional query params as JSON.")
+@click.pass_context
+def _cmd_history_get_faktura_document(ctx, id, generalFields, extra_params):
+    """Get the history of an invoicing document"""
+    from pland_cli._codegen.runtime import run_operation
+    run_operation(
+        ctx, method='get', path="/history/" + id + "",
+        query={"generalFields": generalFields}, extra_params=extra_params, fetch_all=False,
+        data=None, file_=None, output=None, dry_run=False,
+        risk="free", draftable=None, assume_yes=False,
+        confirm_token=None,
+    )
+
+def register(root):
+    root.add_command(history_group)

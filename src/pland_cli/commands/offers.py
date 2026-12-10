@@ -489,5 +489,52 @@ def _cmd_offers_get_partial_invoices_for(ctx, id, extra_params):
         confirm_token=None,
     )
 
+@offers_group.command("list-templates")
+@click.option("--generalFields", "generalFields", default=None, help="Filter on any field (GeneralFieldFilter, as used by the list routes)")
+@click.option("--all", "fetch_all", is_flag=True, help="Paginate through all pages.")
+@click.option("--extra-params", default=None, help="Additional query params as JSON.")
+@click.pass_context
+def _cmd_offers_list_templates(ctx, generalFields, fetch_all, extra_params):
+    """List offer templates"""
+    from pland_cli._codegen.runtime import run_operation
+    run_operation(
+        ctx, method='get', path="/offers/templates/",
+        query={"generalFields": generalFields}, extra_params=extra_params, fetch_all=fetch_all,
+        data=None, file_=None, output=None, dry_run=False,
+        risk="free", draftable=None, assume_yes=False,
+        confirm_token=None,
+    )
+
+@offers_group.command("get-template")
+@click.argument("TEMPLATEID")
+@click.option("--extra-params", default=None, help="Additional query params as JSON.")
+@click.pass_context
+def _cmd_offers_get_template(ctx, templateid, extra_params):
+    """Get an offer template"""
+    from pland_cli._codegen.runtime import run_operation
+    run_operation(
+        ctx, method='get', path="/offers/templates/" + templateid + "",
+        query={}, extra_params=extra_params, fetch_all=False,
+        data=None, file_=None, output=None, dry_run=False,
+        risk="free", draftable=None, assume_yes=False,
+        confirm_token=None,
+    )
+
+@offers_group.command("get-pdf-url")
+@click.argument("ID")
+@click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
+@click.option("--extra-params", default=None, help="Additional query params as JSON.")
+@click.pass_context
+def _cmd_offers_get_pdf_url(ctx, id, dry_run, extra_params):
+    """Get a download URL for the PDF of an offer"""
+    from pland_cli._codegen.runtime import run_operation
+    run_operation(
+        ctx, method='post', path="/offers/" + id + "/pdfUrl",
+        query={}, extra_params=extra_params, fetch_all=False,
+        data=None, file_=None, output=None, dry_run=dry_run,
+        risk="free", draftable=None, assume_yes=False,
+        confirm_token=None,
+    )
+
 def register(root):
     root.add_command(offers_group)

@@ -249,6 +249,321 @@ def _cmd_absences_get_user_days_absent(ctx, userid, from_, to, extra_params):
         confirm_token=None,
     )
 
+@absences_group.command("approve-many", short_help="🔴 Approve several absences at once")
+@click.option("--data", default=None, help="Request body as a JSON string.")
+@click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
+@click.option("--yes", "assume_yes", is_flag=True, help="Skip the confirmation (🟡 only; 🔴 needs a terminal or --confirm).")
+@click.option("--confirm", "confirm_token", metavar="TOKEN", help="Pass the confirmation token instead of typing it at a terminal. For a caller without a TTY that has the user's explicit go; the token still has to match.")
+@click.option("--extra-params", default=None, help="Additional query params as JSON.")
+@click.pass_context
+def _cmd_absences_approve_many(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
+    """Approve several absences at once"""
+    from pland_cli._codegen.runtime import run_operation
+    run_operation(
+        ctx, method='post', path="/absences/approve",
+        query={}, extra_params=extra_params, fetch_all=False,
+        data=data, file_=None, output=None, dry_run=dry_run,
+        risk="critical", draftable=None, assume_yes=assume_yes,
+        confirm_token=confirm_token,
+    )
+
+@absences_group.command("get-capacities")
+@click.option("--from", "from_", default=None, type=int, help="Start of the period (epoch milliseconds)")
+@click.option("--to", "to", default=None, type=int, help="End of the period (epoch milliseconds)")
+@click.option("--all", "fetch_all", is_flag=True, help="Paginate through all pages.")
+@click.option("--extra-params", default=None, help="Additional query params as JSON.")
+@click.pass_context
+def _cmd_absences_get_capacities(ctx, from_, to, fetch_all, extra_params):
+    """Get staff capacity per day in a period"""
+    from pland_cli._codegen.runtime import run_operation
+    run_operation(
+        ctx, method='get', path="/absences/capacities",
+        query={"from": from_, "to": to}, extra_params=extra_params, fetch_all=fetch_all,
+        data=None, file_=None, output=None, dry_run=False,
+        risk="free", draftable=None, assume_yes=False,
+        confirm_token=None,
+    )
+
+@absences_group.command("create-for-multiple-users", short_help="🔴 Create the same absence for several employees")
+@click.option("--data", default=None, help="Request body as a JSON string.")
+@click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
+@click.option("--yes", "assume_yes", is_flag=True, help="Skip the confirmation (🟡 only; 🔴 needs a terminal or --confirm).")
+@click.option("--confirm", "confirm_token", metavar="TOKEN", help="Pass the confirmation token instead of typing it at a terminal. For a caller without a TTY that has the user's explicit go; the token still has to match.")
+@click.option("--extra-params", default=None, help="Additional query params as JSON.")
+@click.pass_context
+def _cmd_absences_create_for_multiple_users(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
+    """Create the same absence for several employees"""
+    from pland_cli._codegen.runtime import run_operation
+    run_operation(
+        ctx, method='post', path="/absences/createForMultipleUsers",
+        query={}, extra_params=extra_params, fetch_all=False,
+        data=data, file_=None, output=None, dry_run=dry_run,
+        risk="critical", draftable=None, assume_yes=assume_yes,
+        confirm_token=confirm_token,
+    )
+
+@absences_group.command("preview-days", short_help="🟡 Preview how many days an absence would take for an employee")
+@click.option("--data", default=None, help="Request body as a JSON string.")
+@click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
+@click.option("--yes", "assume_yes", is_flag=True, help="Skip the confirmation (🟡 only; 🔴 needs a terminal or --confirm).")
+@click.option("--confirm", "confirm_token", metavar="TOKEN", help="Pass the confirmation token instead of typing it at a terminal. For a caller without a TTY that has the user's explicit go; the token still has to match.")
+@click.option("--extra-params", default=None, help="Additional query params as JSON.")
+@click.pass_context
+def _cmd_absences_preview_days(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
+    """Preview how many days an absence would take for an employee"""
+    from pland_cli._codegen.runtime import run_operation
+    run_operation(
+        ctx, method='post', path="/absences/dayPreview",
+        query={}, extra_params=extra_params, fetch_all=False,
+        data=data, file_=None, output=None, dry_run=dry_run,
+        risk="confirm", draftable=None, assume_yes=assume_yes,
+        confirm_token=confirm_token,
+    )
+
+@absences_group.command("preview-days-for-multiple-users", short_help="🟡 Preview the absence day count for several employees")
+@click.option("--data", default=None, help="Request body as a JSON string.")
+@click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
+@click.option("--yes", "assume_yes", is_flag=True, help="Skip the confirmation (🟡 only; 🔴 needs a terminal or --confirm).")
+@click.option("--confirm", "confirm_token", metavar="TOKEN", help="Pass the confirmation token instead of typing it at a terminal. For a caller without a TTY that has the user's explicit go; the token still has to match.")
+@click.option("--extra-params", default=None, help="Additional query params as JSON.")
+@click.pass_context
+def _cmd_absences_preview_days_for_multiple_users(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
+    """Preview the absence day count for several employees"""
+    from pland_cli._codegen.runtime import run_operation
+    run_operation(
+        ctx, method='post', path="/absences/dayPreview/multiple",
+        query={}, extra_params=extra_params, fetch_all=False,
+        data=data, file_=None, output=None, dry_run=dry_run,
+        risk="confirm", draftable=None, assume_yes=assume_yes,
+        confirm_token=confirm_token,
+    )
+
+@absences_group.command("delete-many", short_help="🔴 Delete several absences at once")
+@click.option("--data", default=None, help="Request body as a JSON string.")
+@click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
+@click.option("--yes", "assume_yes", is_flag=True, help="Skip the confirmation (🟡 only; 🔴 needs a terminal or --confirm).")
+@click.option("--confirm", "confirm_token", metavar="TOKEN", help="Pass the confirmation token instead of typing it at a terminal. For a caller without a TTY that has the user's explicit go; the token still has to match.")
+@click.option("--extra-params", default=None, help="Additional query params as JSON.")
+@click.pass_context
+def _cmd_absences_delete_many(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
+    """Delete several absences at once"""
+    from pland_cli._codegen.runtime import run_operation
+    run_operation(
+        ctx, method='post', path="/absences/delete",
+        query={}, extra_params=extra_params, fetch_all=False,
+        data=data, file_=None, output=None, dry_run=dry_run,
+        risk="critical", draftable=None, assume_yes=assume_yes,
+        confirm_token=confirm_token,
+    )
+
+@absences_group.command("list-holiday-claims")
+@click.option("--generalFields", "generalFields", default=None, help="Filter on general (custom) fields, see GeneralFieldFilter")
+@click.option("--all", "fetch_all", is_flag=True, help="Paginate through all pages.")
+@click.option("--extra-params", default=None, help="Additional query params as JSON.")
+@click.pass_context
+def _cmd_absences_list_holiday_claims(ctx, generalFields, fetch_all, extra_params):
+    """List vacation entitlements of employees"""
+    from pland_cli._codegen.runtime import run_operation
+    run_operation(
+        ctx, method='get', path="/absences/holidayClaim/",
+        query={"generalFields": generalFields}, extra_params=extra_params, fetch_all=fetch_all,
+        data=None, file_=None, output=None, dry_run=False,
+        risk="free", draftable=None, assume_yes=False,
+        confirm_token=None,
+    )
+
+@absences_group.command("create-holiday-claim", short_help="🔴 Add a vacation entitlement for an employee")
+@click.option("--data", default=None, help="Request body as a JSON string.")
+@click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
+@click.option("--yes", "assume_yes", is_flag=True, help="Skip the confirmation (🟡 only; 🔴 needs a terminal or --confirm).")
+@click.option("--confirm", "confirm_token", metavar="TOKEN", help="Pass the confirmation token instead of typing it at a terminal. For a caller without a TTY that has the user's explicit go; the token still has to match.")
+@click.option("--extra-params", default=None, help="Additional query params as JSON.")
+@click.pass_context
+def _cmd_absences_create_holiday_claim(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
+    """Add a vacation entitlement for an employee"""
+    from pland_cli._codegen.runtime import run_operation
+    run_operation(
+        ctx, method='post', path="/absences/holidayClaim/",
+        query={}, extra_params=extra_params, fetch_all=False,
+        data=data, file_=None, output=None, dry_run=dry_run,
+        risk="critical", draftable=None, assume_yes=assume_yes,
+        confirm_token=confirm_token,
+    )
+
+@absences_group.command("update-holiday-claim", short_help="🔴 Update a vacation entitlement")
+@click.argument("ID")
+@click.option("--data", default=None, help="Request body as a JSON string.")
+@click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
+@click.option("--yes", "assume_yes", is_flag=True, help="Skip the confirmation (🟡 only; 🔴 needs a terminal or --confirm).")
+@click.option("--confirm", "confirm_token", metavar="TOKEN", help="Pass the confirmation token instead of typing it at a terminal. For a caller without a TTY that has the user's explicit go; the token still has to match.")
+@click.option("--extra-params", default=None, help="Additional query params as JSON.")
+@click.pass_context
+def _cmd_absences_update_holiday_claim(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
+    """Update a vacation entitlement"""
+    from pland_cli._codegen.runtime import run_operation
+    run_operation(
+        ctx, method='patch', path="/absences/holidayClaim/" + id + "",
+        query={}, extra_params=extra_params, fetch_all=False,
+        data=data, file_=None, output=None, dry_run=dry_run,
+        risk="critical", draftable=None, assume_yes=assume_yes,
+        confirm_token=confirm_token,
+    )
+
+@absences_group.command("delete-holiday-claim", short_help="🔴 Delete a vacation entitlement")
+@click.argument("ID")
+@click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
+@click.option("--yes", "assume_yes", is_flag=True, help="Skip the confirmation (🟡 only; 🔴 needs a terminal or --confirm).")
+@click.option("--confirm", "confirm_token", metavar="TOKEN", help="Pass the confirmation token instead of typing it at a terminal. For a caller without a TTY that has the user's explicit go; the token still has to match.")
+@click.option("--extra-params", default=None, help="Additional query params as JSON.")
+@click.pass_context
+def _cmd_absences_delete_holiday_claim(ctx, id, dry_run, assume_yes, confirm_token, extra_params):
+    """Delete a vacation entitlement"""
+    from pland_cli._codegen.runtime import run_operation
+    run_operation(
+        ctx, method='delete', path="/absences/holidayClaim/" + id + "",
+        query={}, extra_params=extra_params, fetch_all=False,
+        data=None, file_=None, output=None, dry_run=dry_run,
+        risk="critical", draftable=None, assume_yes=assume_yes,
+        confirm_token=confirm_token,
+    )
+
+@absences_group.command("get-statistics")
+@click.option("--socketId", "socketId", default=None, help="Socket connection ID that receives live progress updates")
+@click.option("--year", "year", default=None, type=int, help="Year, e.g. 2026")
+@click.option("--all", "fetch_all", is_flag=True, help="Paginate through all pages.")
+@click.option("--extra-params", default=None, help="Additional query params as JSON.")
+@click.pass_context
+def _cmd_absences_get_statistics(ctx, socketId, year, fetch_all, extra_params):
+    """Get absence statistics for a year"""
+    from pland_cli._codegen.runtime import run_operation
+    run_operation(
+        ctx, method='get', path="/absences/statistics",
+        query={"socketId": socketId, "year": year}, extra_params=extra_params, fetch_all=fetch_all,
+        data=None, file_=None, output=None, dry_run=False,
+        risk="free", draftable=None, assume_yes=False,
+        confirm_token=None,
+    )
+
+@absences_group.command("get-statistics-employees")
+@click.option("--generalFields", "generalFields", default=None, help="Filter on general (custom) fields, see GeneralFieldFilter")
+@click.option("--all", "fetch_all", is_flag=True, help="Paginate through all pages.")
+@click.option("--extra-params", default=None, help="Additional query params as JSON.")
+@click.pass_context
+def _cmd_absences_get_statistics_employees(ctx, generalFields, fetch_all, extra_params):
+    """List employees with their absence statistics"""
+    from pland_cli._codegen.runtime import run_operation
+    run_operation(
+        ctx, method='get', path="/absences/statistics/employees",
+        query={"generalFields": generalFields}, extra_params=extra_params, fetch_all=fetch_all,
+        data=None, file_=None, output=None, dry_run=False,
+        risk="free", draftable=None, assume_yes=False,
+        confirm_token=None,
+    )
+
+@absences_group.command("refresh-statistics", short_help="🟡 Recompute the absence statistics")
+@click.option("--year", "year", default=None, type=int, help="Year, e.g. 2026")
+@click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
+@click.option("--yes", "assume_yes", is_flag=True, help="Skip the confirmation (🟡 only; 🔴 needs a terminal or --confirm).")
+@click.option("--confirm", "confirm_token", metavar="TOKEN", help="Pass the confirmation token instead of typing it at a terminal. For a caller without a TTY that has the user's explicit go; the token still has to match.")
+@click.option("--extra-params", default=None, help="Additional query params as JSON.")
+@click.pass_context
+def _cmd_absences_refresh_statistics(ctx, year, dry_run, assume_yes, confirm_token, extra_params):
+    """Recompute the absence statistics"""
+    from pland_cli._codegen.runtime import run_operation
+    run_operation(
+        ctx, method='post', path="/absences/statistics/refresh",
+        query={"year": year}, extra_params=extra_params, fetch_all=False,
+        data=None, file_=None, output=None, dry_run=dry_run,
+        risk="confirm", draftable=None, assume_yes=assume_yes,
+        confirm_token=confirm_token,
+    )
+
+@absences_group.command("get-type-usage")
+@click.option("--all", "fetch_all", is_flag=True, help="Paginate through all pages.")
+@click.option("--extra-params", default=None, help="Additional query params as JSON.")
+@click.pass_context
+def _cmd_absences_get_type_usage(ctx, fetch_all, extra_params):
+    """Get how often each absence type is used"""
+    from pland_cli._codegen.runtime import run_operation
+    run_operation(
+        ctx, method='get', path="/absences/typeUsage",
+        query={}, extra_params=extra_params, fetch_all=fetch_all,
+        data=None, file_=None, output=None, dry_run=False,
+        risk="free", draftable=None, assume_yes=False,
+        confirm_token=None,
+    )
+
+@absences_group.command("assign-single-replacement", short_help="🟡 Assign one replacement for a job affected by an absence")
+@click.argument("ID")
+@click.option("--data", default=None, help="Request body as a JSON string.")
+@click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
+@click.option("--yes", "assume_yes", is_flag=True, help="Skip the confirmation (🟡 only; 🔴 needs a terminal or --confirm).")
+@click.option("--confirm", "confirm_token", metavar="TOKEN", help="Pass the confirmation token instead of typing it at a terminal. For a caller without a TTY that has the user's explicit go; the token still has to match.")
+@click.option("--extra-params", default=None, help="Additional query params as JSON.")
+@click.pass_context
+def _cmd_absences_assign_single_replacement(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
+    """Assign one replacement for a job affected by an absence"""
+    from pland_cli._codegen.runtime import run_operation
+    run_operation(
+        ctx, method='patch', path="/absences/" + id + "/assignReplacement",
+        query={}, extra_params=extra_params, fetch_all=False,
+        data=data, file_=None, output=None, dry_run=dry_run,
+        risk="confirm", draftable=None, assume_yes=assume_yes,
+        confirm_token=confirm_token,
+    )
+
+@absences_group.command("assign-wrapper", short_help="🟡 Hand a tour of an absent employee to another employee")
+@click.argument("ID")
+@click.option("--data", default=None, help="Request body as a JSON string.")
+@click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
+@click.option("--yes", "assume_yes", is_flag=True, help="Skip the confirmation (🟡 only; 🔴 needs a terminal or --confirm).")
+@click.option("--confirm", "confirm_token", metavar="TOKEN", help="Pass the confirmation token instead of typing it at a terminal. For a caller without a TTY that has the user's explicit go; the token still has to match.")
+@click.option("--extra-params", default=None, help="Additional query params as JSON.")
+@click.pass_context
+def _cmd_absences_assign_wrapper(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
+    """Hand a tour of an absent employee to another employee"""
+    from pland_cli._codegen.runtime import run_operation
+    run_operation(
+        ctx, method='post', path="/absences/" + id + "/assignWrapper",
+        query={}, extra_params=extra_params, fetch_all=False,
+        data=data, file_=None, output=None, dry_run=dry_run,
+        risk="confirm", draftable=None, assume_yes=assume_yes,
+        confirm_token=confirm_token,
+    )
+
+@absences_group.command("can-we-notify-customers-about")
+@click.argument("ID")
+@click.option("--extra-params", default=None, help="Additional query params as JSON.")
+@click.pass_context
+def _cmd_absences_can_we_notify_customers_about(ctx, id, extra_params):
+    """Check whether customers can be notified about an absence"""
+    from pland_cli._codegen.runtime import run_operation
+    run_operation(
+        ctx, method='get', path="/absences/" + id + "/notifyCustomer",
+        query={}, extra_params=extra_params, fetch_all=False,
+        data=None, file_=None, output=None, dry_run=False,
+        risk="free", draftable=None, assume_yes=False,
+        confirm_token=None,
+    )
+
+@absences_group.command("recalculate-paid-time", short_help="🔴 Recalculate the paid time of an absence")
+@click.argument("ID")
+@click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
+@click.option("--yes", "assume_yes", is_flag=True, help="Skip the confirmation (🟡 only; 🔴 needs a terminal or --confirm).")
+@click.option("--confirm", "confirm_token", metavar="TOKEN", help="Pass the confirmation token instead of typing it at a terminal. For a caller without a TTY that has the user's explicit go; the token still has to match.")
+@click.option("--extra-params", default=None, help="Additional query params as JSON.")
+@click.pass_context
+def _cmd_absences_recalculate_paid_time(ctx, id, dry_run, assume_yes, confirm_token, extra_params):
+    """Recalculate the paid time of an absence"""
+    from pland_cli._codegen.runtime import run_operation
+    run_operation(
+        ctx, method='post', path="/absences/" + id + "/recalculatePaidTime",
+        query={}, extra_params=extra_params, fetch_all=False,
+        data=None, file_=None, output=None, dry_run=dry_run,
+        risk="critical", draftable=None, assume_yes=assume_yes,
+        confirm_token=confirm_token,
+    )
+
 @absences_group.command("count")
 @click.option("--all", "fetch_all", is_flag=True, help="Paginate through all pages.")
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")

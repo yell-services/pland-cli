@@ -189,5 +189,193 @@ def _cmd_client_create_unauthorized_task(ctx, data, dry_run, assume_yes, confirm
         confirm_token=confirm_token,
     )
 
+@client_group.command("get-form")
+@click.argument("TOKEN")
+@click.option("--extra-params", default=None, help="Additional query params as JSON.")
+@click.pass_context
+def _cmd_client_get_form(ctx, token, extra_params):
+    """Get a shared form by its public link token"""
+    from pland_cli._codegen.runtime import run_operation
+    run_operation(
+        ctx, method='get', path="/client/forms/" + token + "",
+        query={}, extra_params=extra_params, fetch_all=False,
+        data=None, file_=None, output=None, dry_run=False,
+        risk="free", draftable=None, assume_yes=False,
+        confirm_token=None,
+    )
+
+@client_group.command("preview-form")
+@click.argument("TOKEN")
+@click.option("--data", default=None, help="Request body as a JSON string.")
+@click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
+@click.option("--extra-params", default=None, help="Additional query params as JSON.")
+@click.pass_context
+def _cmd_client_preview_form(ctx, token, data, dry_run, extra_params):
+    """Preview a publicly shared form with the given answers"""
+    from pland_cli._codegen.runtime import run_operation
+    run_operation(
+        ctx, method='post', path="/client/forms/" + token + "/preview",
+        query={}, extra_params=extra_params, fetch_all=False,
+        data=data, file_=None, output=None, dry_run=dry_run,
+        risk="free", draftable=None, assume_yes=False,
+        confirm_token=None,
+    )
+
+@client_group.command("submit-form", short_help="🔴 Submit a publicly shared form")
+@click.argument("TOKEN")
+@click.option("--data", default=None, help="Request body as a JSON string.")
+@click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
+@click.option("--yes", "assume_yes", is_flag=True, help="Skip the confirmation (🟡 only; 🔴 needs a terminal or --confirm).")
+@click.option("--confirm", "confirm_token", metavar="TOKEN", help="Pass the confirmation token instead of typing it at a terminal. For a caller without a TTY that has the user's explicit go; the token still has to match.")
+@click.option("--extra-params", default=None, help="Additional query params as JSON.")
+@click.pass_context
+def _cmd_client_submit_form(ctx, token, data, dry_run, assume_yes, confirm_token, extra_params):
+    """Submit a publicly shared form"""
+    from pland_cli._codegen.runtime import run_operation
+    run_operation(
+        ctx, method='post', path="/client/forms/" + token + "/submit",
+        query={}, extra_params=extra_params, fetch_all=False,
+        data=data, file_=None, output=None, dry_run=dry_run,
+        risk="critical", draftable=None, assume_yes=assume_yes,
+        confirm_token=confirm_token,
+    )
+
+@client_group.command("upload-form-documents", short_help="🔴 Upload documents to a shared form")
+@click.argument("TOKEN")
+@click.option("--file", "file_", type=click.Path(exists=True), help="File (multipart).")
+@click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
+@click.option("--yes", "assume_yes", is_flag=True, help="Skip the confirmation (🟡 only; 🔴 needs a terminal or --confirm).")
+@click.option("--confirm", "confirm_token", metavar="TOKEN", help="Pass the confirmation token instead of typing it at a terminal. For a caller without a TTY that has the user's explicit go; the token still has to match.")
+@click.option("--extra-params", default=None, help="Additional query params as JSON.")
+@click.pass_context
+def _cmd_client_upload_form_documents(ctx, token, file_, dry_run, assume_yes, confirm_token, extra_params):
+    """Upload documents to a shared form"""
+    from pland_cli._codegen.runtime import run_operation
+    run_operation(
+        ctx, method='post', path="/client/forms/" + token + "/uploadDocuments",
+        query={}, extra_params=extra_params, fetch_all=False,
+        data=None, file_=file_, output=None, dry_run=dry_run,
+        risk="critical", draftable=None, assume_yes=assume_yes,
+        confirm_token=confirm_token,
+    )
+
+@client_group.command("get-sign-request")
+@click.argument("TOKEN")
+@click.option("--extra-params", default=None, help="Additional query params as JSON.")
+@click.pass_context
+def _cmd_client_get_sign_request(ctx, token, extra_params):
+    """Get a signature request by its public link token"""
+    from pland_cli._codegen.runtime import run_operation
+    run_operation(
+        ctx, method='get', path="/client/sign/" + token + "",
+        query={}, extra_params=extra_params, fetch_all=False,
+        data=None, file_=None, output=None, dry_run=False,
+        risk="free", draftable=None, assume_yes=False,
+        confirm_token=None,
+    )
+
+@client_group.command("submit-signature", short_help="🔴 Sign a form document via the public signature link")
+@click.argument("TOKEN")
+@click.option("--data", default=None, help="Request body as a JSON string.")
+@click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
+@click.option("--yes", "assume_yes", is_flag=True, help="Skip the confirmation (🟡 only; 🔴 needs a terminal or --confirm).")
+@click.option("--confirm", "confirm_token", metavar="TOKEN", help="Pass the confirmation token instead of typing it at a terminal. For a caller without a TTY that has the user's explicit go; the token still has to match.")
+@click.option("--extra-params", default=None, help="Additional query params as JSON.")
+@click.pass_context
+def _cmd_client_submit_signature(ctx, token, data, dry_run, assume_yes, confirm_token, extra_params):
+    """Sign a form document via the public signature link"""
+    from pland_cli._codegen.runtime import run_operation
+    run_operation(
+        ctx, method='post', path="/client/sign/" + token + "",
+        query={}, extra_params=extra_params, fetch_all=False,
+        data=data, file_=None, output=None, dry_run=dry_run,
+        risk="critical", draftable=None, assume_yes=assume_yes,
+        confirm_token=confirm_token,
+    )
+
+@client_group.command("upload-signature", short_help="🔴 Upload a signature image via the public signature link")
+@click.argument("TOKEN")
+@click.option("--file", "file_", type=click.Path(exists=True), help="File (multipart).")
+@click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
+@click.option("--yes", "assume_yes", is_flag=True, help="Skip the confirmation (🟡 only; 🔴 needs a terminal or --confirm).")
+@click.option("--confirm", "confirm_token", metavar="TOKEN", help="Pass the confirmation token instead of typing it at a terminal. For a caller without a TTY that has the user's explicit go; the token still has to match.")
+@click.option("--extra-params", default=None, help="Additional query params as JSON.")
+@click.pass_context
+def _cmd_client_upload_signature(ctx, token, file_, dry_run, assume_yes, confirm_token, extra_params):
+    """Upload a signature image via the public signature link"""
+    from pland_cli._codegen.runtime import run_operation
+    run_operation(
+        ctx, method='post', path="/client/sign/" + token + "/upload",
+        query={}, extra_params=extra_params, fetch_all=False,
+        data=None, file_=file_, output=None, dry_run=dry_run,
+        risk="critical", draftable=None, assume_yes=assume_yes,
+        confirm_token=confirm_token,
+    )
+
+@client_group.command("get-task-types")
+@click.argument("ID")
+@click.option("--extra-params", default=None, help="Additional query params as JSON.")
+@click.pass_context
+def _cmd_client_get_task_types(ctx, id, extra_params):
+    """List task types offered on the public customer request form"""
+    from pland_cli._codegen.runtime import run_operation
+    run_operation(
+        ctx, method='get', path="/client/" + id + "/tasktypes",
+        query={}, extra_params=extra_params, fetch_all=False,
+        data=None, file_=None, output=None, dry_run=False,
+        risk="free", draftable=None, assume_yes=False,
+        confirm_token=None,
+    )
+
+@client_group.command("list-form-templates")
+@click.argument("OBJECTID")
+@click.option("--extra-params", default=None, help="Additional query params as JSON.")
+@click.pass_context
+def _cmd_client_list_form_templates(ctx, objectid, extra_params):
+    """List form templates a customer can fill for an object"""
+    from pland_cli._codegen.runtime import run_operation
+    run_operation(
+        ctx, method='get', path="/client/" + objectid + "/formTemplates",
+        query={}, extra_params=extra_params, fetch_all=False,
+        data=None, file_=None, output=None, dry_run=False,
+        risk="free", draftable=None, assume_yes=False,
+        confirm_token=None,
+    )
+
+@client_group.command("get-form-template")
+@click.argument("OBJECTID")
+@click.argument("TEMPLATEID")
+@click.option("--extra-params", default=None, help="Additional query params as JSON.")
+@click.pass_context
+def _cmd_client_get_form_template(ctx, objectid, templateid, extra_params):
+    """Get a form template for public filling by a customer"""
+    from pland_cli._codegen.runtime import run_operation
+    run_operation(
+        ctx, method='get', path="/client/" + objectid + "/formTemplates/" + templateid + "",
+        query={}, extra_params=extra_params, fetch_all=False,
+        data=None, file_=None, output=None, dry_run=False,
+        risk="free", draftable=None, assume_yes=False,
+        confirm_token=None,
+    )
+
+@client_group.command("start-form", short_help="🟡 Start a new form from a template via the public link")
+@click.argument("OBJECTID")
+@click.argument("TEMPLATEID")
+@click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
+@click.option("--yes", "assume_yes", is_flag=True, help="Skip the confirmation (🟡 only; 🔴 needs a terminal or --confirm).")
+@click.option("--confirm", "confirm_token", metavar="TOKEN", help="Pass the confirmation token instead of typing it at a terminal. For a caller without a TTY that has the user's explicit go; the token still has to match.")
+@click.option("--extra-params", default=None, help="Additional query params as JSON.")
+@click.pass_context
+def _cmd_client_start_form(ctx, objectid, templateid, dry_run, assume_yes, confirm_token, extra_params):
+    """Start a new form from a template via the public link"""
+    from pland_cli._codegen.runtime import run_operation
+    run_operation(
+        ctx, method='post', path="/client/" + objectid + "/formTemplates/" + templateid + "/start",
+        query={}, extra_params=extra_params, fetch_all=False,
+        data=None, file_=None, output=None, dry_run=dry_run,
+        risk="confirm", draftable=None, assume_yes=assume_yes,
+        confirm_token=confirm_token,
+    )
+
 def register(root):
     root.add_command(client_group)

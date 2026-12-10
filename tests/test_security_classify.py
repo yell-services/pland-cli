@@ -87,6 +87,21 @@ from pland_cli._codegen.security import classify, draftable_for, risk_of
     # The dashboard's real delete-all banking route is a GET; risk_of() hands
     # GETs with a delete segment to classify().
     ("get", "/integrations/banking/deleteAllBankingIntegrations", "Banking", "critical"),
+    # pland's staff area acts on other companies, partly on what they pay pland;
+    # its previews stay gated too.
+    ("post", "/support/{id}/paula/grant-tokens", "Support", "critical"),
+    ("patch", "/support/token-billing/policy", "Support", "critical"),
+    ("post", "/support/initdata", "Support", "critical"),
+    ("post", "/support/companies/{id}/billing-references/{action}/preview", "Support",
+     "critical"),
+    # Paula seats are licences pland bills; a Paula agent carries its billing type.
+    ("post", "/assistant/seats/", "Assistant", "critical"),
+    ("delete", "/assistant/seats/{id}", "Assistant", "critical"),
+    ("patch", "/paula/agents/{id}", "Paula", "critical"),
+    ("patch", "/paula/agents/{id}/consent", "Paula", "confirm"),
+    # Export configurations shape the payroll export (DATEV Lohn).
+    ("post", "/export-configs/", "Export Configs", "critical"),
+    ("patch", "/export-configs/{id}", "Export Configs", "critical"),
 ])
 def test_classify(method, path, tag, expected):
     assert classify(method, path, tag) == expected

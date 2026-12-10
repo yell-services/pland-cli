@@ -296,6 +296,209 @@ def _cmd_service_report_set_to_faktured(ctx, id, data, dry_run, assume_yes, conf
         confirm_token=confirm_token,
     )
 
+@service_report_group.command("attach-to-invoice", short_help="🟡 Add service reports to an existing invoice")
+@click.option("--data", default=None, help="Request body as a JSON string.")
+@click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
+@click.option("--yes", "assume_yes", is_flag=True, help="Skip the confirmation (🟡 only; 🔴 needs a terminal or --confirm).")
+@click.option("--confirm", "confirm_token", metavar="TOKEN", help="Pass the confirmation token instead of typing it at a terminal. For a caller without a TTY that has the user's explicit go; the token still has to match.")
+@click.option("--extra-params", default=None, help="Additional query params as JSON.")
+@click.pass_context
+def _cmd_service_report_attach_to_invoice(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
+    """Add service reports to an existing invoice"""
+    from pland_cli._codegen.runtime import run_operation
+    run_operation(
+        ctx, method='post', path="/serviceReports/attachToInvoice",
+        query={}, extra_params=extra_params, fetch_all=False,
+        data=data, file_=None, output=None, dry_run=dry_run,
+        risk="confirm", draftable=None, assume_yes=assume_yes,
+        confirm_token=confirm_token,
+    )
+
+@service_report_group.command("create-invoices-from", short_help="🟡 Create invoices from service reports")
+@click.option("--data", default=None, help="Request body as a JSON string.")
+@click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
+@click.option("--yes", "assume_yes", is_flag=True, help="Skip the confirmation (🟡 only; 🔴 needs a terminal or --confirm).")
+@click.option("--confirm", "confirm_token", metavar="TOKEN", help="Pass the confirmation token instead of typing it at a terminal. For a caller without a TTY that has the user's explicit go; the token still has to match.")
+@click.option("--extra-params", default=None, help="Additional query params as JSON.")
+@click.pass_context
+def _cmd_service_report_create_invoices_from(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
+    """Create invoices from service reports"""
+    from pland_cli._codegen.runtime import run_operation
+    run_operation(
+        ctx, method='post', path="/serviceReports/createInvoices",
+        query={}, extra_params=extra_params, fetch_all=False,
+        data=data, file_=None, output=None, dry_run=dry_run,
+        risk="confirm", draftable=None, assume_yes=assume_yes,
+        confirm_token=confirm_token,
+    )
+
+@service_report_group.command("duplicate-many")
+@click.option("--data", default=None, help="Request body as a JSON string.")
+@click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
+@click.option("--extra-params", default=None, help="Additional query params as JSON.")
+@click.pass_context
+def _cmd_service_report_duplicate_many(ctx, data, dry_run, extra_params):
+    """Duplicate several service reports"""
+    from pland_cli._codegen.runtime import run_operation
+    run_operation(
+        ctx, method='post', path="/serviceReports/duplicate",
+        query={}, extra_params=extra_params, fetch_all=False,
+        data=data, file_=None, output=None, dry_run=dry_run,
+        risk="free", draftable=None, assume_yes=False,
+        confirm_token=None,
+    )
+
+@service_report_group.command("generate-pdf")
+@click.option("--data", default=None, help="Request body as a JSON string.")
+@click.option("--output", type=click.Path(), help="Write the response to a file.")
+@click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
+@click.option("--extra-params", default=None, help="Additional query params as JSON.")
+@click.pass_context
+def _cmd_service_report_generate_pdf(ctx, data, output, dry_run, extra_params):
+    """Generate one PDF that contains several service reports"""
+    from pland_cli._codegen.runtime import run_operation
+    run_operation(
+        ctx, method='post', path="/serviceReports/pdf",
+        query={}, extra_params=extra_params, fetch_all=False,
+        data=data, file_=None, output=output, dry_run=dry_run,
+        risk="free", draftable=None, assume_yes=False,
+        confirm_token=None,
+    )
+
+@service_report_group.command("generate-preview")
+@click.option("--output", type=click.Path(), help="Write the response to a file.")
+@click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
+@click.option("--extra-params", default=None, help="Additional query params as JSON.")
+@click.pass_context
+def _cmd_service_report_generate_preview(ctx, output, dry_run, extra_params):
+    """Render a draft service report as a PDF preview"""
+    from pland_cli._codegen.runtime import run_operation
+    run_operation(
+        ctx, method='post', path="/serviceReports/preview",
+        query={}, extra_params=extra_params, fetch_all=False,
+        data=None, file_=None, output=output, dry_run=dry_run,
+        risk="free", draftable=None, assume_yes=False,
+        confirm_token=None,
+    )
+
+@service_report_group.command("realize-positions", short_help="🟡 Turn service report positions into invoice positions")
+@click.option("--data", default=None, help="Request body as a JSON string.")
+@click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
+@click.option("--yes", "assume_yes", is_flag=True, help="Skip the confirmation (🟡 only; 🔴 needs a terminal or --confirm).")
+@click.option("--confirm", "confirm_token", metavar="TOKEN", help="Pass the confirmation token instead of typing it at a terminal. For a caller without a TTY that has the user's explicit go; the token still has to match.")
+@click.option("--extra-params", default=None, help="Additional query params as JSON.")
+@click.pass_context
+def _cmd_service_report_realize_positions(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
+    """Turn service report positions into invoice positions"""
+    from pland_cli._codegen.runtime import run_operation
+    run_operation(
+        ctx, method='post', path="/serviceReports/realizePositions",
+        query={}, extra_params=extra_params, fetch_all=False,
+        data=data, file_=None, output=None, dry_run=dry_run,
+        risk="confirm", draftable=None, assume_yes=assume_yes,
+        confirm_token=confirm_token,
+    )
+
+@service_report_group.command("send", short_help="🟡 Send service reports by email")
+@click.option("--data", default=None, help="Request body as a JSON string.")
+@click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
+@click.option("--yes", "assume_yes", is_flag=True, help="Skip the confirmation (🟡 only; 🔴 needs a terminal or --confirm).")
+@click.option("--confirm", "confirm_token", metavar="TOKEN", help="Pass the confirmation token instead of typing it at a terminal. For a caller without a TTY that has the user's explicit go; the token still has to match.")
+@click.option("--extra-params", default=None, help="Additional query params as JSON.")
+@click.pass_context
+def _cmd_service_report_send(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
+    """Send service reports by email"""
+    from pland_cli._codegen.runtime import run_operation
+    run_operation(
+        ctx, method='post', path="/serviceReports/send",
+        query={}, extra_params=extra_params, fetch_all=False,
+        data=data, file_=None, output=None, dry_run=dry_run,
+        risk="confirm", draftable=None, assume_yes=assume_yes,
+        confirm_token=confirm_token,
+    )
+
+@service_report_group.command("set-many-to-faktured", short_help="🟡 Mark several service reports as invoiced")
+@click.option("--data", default=None, help="Request body as a JSON string.")
+@click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
+@click.option("--yes", "assume_yes", is_flag=True, help="Skip the confirmation (🟡 only; 🔴 needs a terminal or --confirm).")
+@click.option("--confirm", "confirm_token", metavar="TOKEN", help="Pass the confirmation token instead of typing it at a terminal. For a caller without a TTY that has the user's explicit go; the token still has to match.")
+@click.option("--extra-params", default=None, help="Additional query params as JSON.")
+@click.pass_context
+def _cmd_service_report_set_many_to_faktured(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
+    """Mark several service reports as invoiced"""
+    from pland_cli._codegen.runtime import run_operation
+    run_operation(
+        ctx, method='post', path="/serviceReports/setToFaktured",
+        query={}, extra_params=extra_params, fetch_all=False,
+        data=data, file_=None, output=None, dry_run=dry_run,
+        risk="confirm", draftable=None, assume_yes=assume_yes,
+        confirm_token=confirm_token,
+    )
+
+@service_report_group.command("list-templates")
+@click.option("--generalFields", "generalFields", default=None, help="Filter on any field (GeneralFieldFilter, as used by the list routes)")
+@click.option("--all", "fetch_all", is_flag=True, help="Paginate through all pages.")
+@click.option("--extra-params", default=None, help="Additional query params as JSON.")
+@click.pass_context
+def _cmd_service_report_list_templates(ctx, generalFields, fetch_all, extra_params):
+    """List service report templates"""
+    from pland_cli._codegen.runtime import run_operation
+    run_operation(
+        ctx, method='get', path="/serviceReports/templates/",
+        query={"generalFields": generalFields}, extra_params=extra_params, fetch_all=fetch_all,
+        data=None, file_=None, output=None, dry_run=False,
+        risk="free", draftable=None, assume_yes=False,
+        confirm_token=None,
+    )
+
+@service_report_group.command("get-template")
+@click.argument("SERVICEREPORTTEMPLATEID")
+@click.option("--extra-params", default=None, help="Additional query params as JSON.")
+@click.pass_context
+def _cmd_service_report_get_template(ctx, servicereporttemplateid, extra_params):
+    """Get a service report template"""
+    from pland_cli._codegen.runtime import run_operation
+    run_operation(
+        ctx, method='get', path="/serviceReports/templates/" + servicereporttemplateid + "",
+        query={}, extra_params=extra_params, fetch_all=False,
+        data=None, file_=None, output=None, dry_run=False,
+        risk="free", draftable=None, assume_yes=False,
+        confirm_token=None,
+    )
+
+@service_report_group.command("zip")
+@click.option("--data", default=None, help="Request body as a JSON string.")
+@click.option("--output", type=click.Path(), help="Write the response to a file.")
+@click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
+@click.option("--extra-params", default=None, help="Additional query params as JSON.")
+@click.pass_context
+def _cmd_service_report_zip(ctx, data, output, dry_run, extra_params):
+    """Download several service reports as a ZIP archive"""
+    from pland_cli._codegen.runtime import run_operation
+    run_operation(
+        ctx, method='post', path="/serviceReports/zip",
+        query={}, extra_params=extra_params, fetch_all=False,
+        data=data, file_=None, output=output, dry_run=dry_run,
+        risk="free", draftable=None, assume_yes=False,
+        confirm_token=None,
+    )
+
+@service_report_group.command("get-pdf-url")
+@click.argument("ID")
+@click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
+@click.option("--extra-params", default=None, help="Additional query params as JSON.")
+@click.pass_context
+def _cmd_service_report_get_pdf_url(ctx, id, dry_run, extra_params):
+    """Get a download URL for the PDF of a service report"""
+    from pland_cli._codegen.runtime import run_operation
+    run_operation(
+        ctx, method='post', path="/serviceReports/" + id + "/pdfUrl",
+        query={}, extra_params=extra_params, fetch_all=False,
+        data=None, file_=None, output=None, dry_run=dry_run,
+        risk="free", draftable=None, assume_yes=False,
+        confirm_token=None,
+    )
+
 @service_report_group.command("get-distinct-values")
 @click.option("--fieldKey", "fieldKey", default=None, help="Field name to get distinct values for")
 @click.option("--all", "fetch_all", is_flag=True, help="Paginate through all pages.")

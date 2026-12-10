@@ -209,5 +209,36 @@ def _cmd_logbuch_pin_message(ctx, id, messageid, data, dry_run, extra_params):
         confirm_token=None,
     )
 
+@logbuch_group.command("list-removable-chat-channel-members")
+@click.argument("ID")
+@click.option("--extra-params", default=None, help="Additional query params as JSON.")
+@click.pass_context
+def _cmd_logbuch_list_removable_chat_channel_members(ctx, id, extra_params):
+    """List members that can be removed from a chat channel"""
+    from pland_cli._codegen.runtime import run_operation
+    run_operation(
+        ctx, method='get', path="/chat/" + id + "/removableMembers",
+        query={}, extra_params=extra_params, fetch_all=False,
+        data=None, file_=None, output=None, dry_run=False,
+        risk="free", draftable=None, assume_yes=False,
+        confirm_token=None,
+    )
+
+@logbuch_group.command("sync-chat-channel")
+@click.argument("ID")
+@click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
+@click.option("--extra-params", default=None, help="Additional query params as JSON.")
+@click.pass_context
+def _cmd_logbuch_sync_chat_channel(ctx, id, dry_run, extra_params):
+    """Sync a chat channel"""
+    from pland_cli._codegen.runtime import run_operation
+    run_operation(
+        ctx, method='post', path="/chat/" + id + "/sync",
+        query={}, extra_params=extra_params, fetch_all=False,
+        data=None, file_=None, output=None, dry_run=dry_run,
+        risk="free", draftable=None, assume_yes=False,
+        confirm_token=None,
+    )
+
 def register(root):
     root.add_command(logbuch_group)

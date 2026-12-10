@@ -1,0 +1,29 @@
+"""Auto-generiert aus openapi.yaml — NICHT manuell editieren.
+Regenerieren: python -m pland_cli._codegen.generate
+"""
+import click
+
+
+@click.group("qr")
+def qr_group():
+    """qr-Operationen."""
+    pass
+
+@qr_group.command("get-code")
+@click.option("--text", "text", default=None, help="Text to encode in the QR code")
+@click.option("--all", "fetch_all", is_flag=True, help="Paginate through all pages.")
+@click.option("--extra-params", default=None, help="Additional query params as JSON.")
+@click.pass_context
+def _cmd_qr_get_code(ctx, text, fetch_all, extra_params):
+    """Render text as a QR code"""
+    from pland_cli._codegen.runtime import run_operation
+    run_operation(
+        ctx, method='get', path="/qr",
+        query={"text": text}, extra_params=extra_params, fetch_all=fetch_all,
+        data=None, file_=None, output=None, dry_run=False,
+        risk="free", draftable=None, assume_yes=False,
+        confirm_token=None,
+    )
+
+def register(root):
+    root.add_command(qr_group)

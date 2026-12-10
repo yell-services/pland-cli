@@ -172,7 +172,9 @@ def test_runtime_risk_matches_generated_risk():
     # longer serves, one of them the refused complaints `get-distinct-values`,
     # and the reminder templates gained `list` on their trailing-slash path
     # (483/44 -> 450/43).
-    assert (checked, refused) == (450, 43), f"compared {checked}, refused {refused}"
+    # 0.8.0: discovered routes add 518 operations, 8 of them with a query
+    # parameter a server answer proved required (450/43 -> 960/51).
+    assert (checked, refused) == (960, 51), f"compared {checked}, refused {refused}"
 
 
 def _entry(i, group, command, method, path, risk):

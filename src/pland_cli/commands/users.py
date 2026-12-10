@@ -390,6 +390,271 @@ def _cmd_users_get_available_tags(ctx, name, username, status, employment, ids, 
         confirm_token=None,
     )
 
+@users_group.command("update-own-language", short_help="🟡 Change your own language")
+@click.option("--data", default=None, help="Request body as a JSON string.")
+@click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
+@click.option("--yes", "assume_yes", is_flag=True, help="Skip the confirmation (🟡 only; 🔴 needs a terminal or --confirm).")
+@click.option("--confirm", "confirm_token", metavar="TOKEN", help="Pass the confirmation token instead of typing it at a terminal. For a caller without a TTY that has the user's explicit go; the token still has to match.")
+@click.option("--extra-params", default=None, help="Additional query params as JSON.")
+@click.pass_context
+def _cmd_users_update_own_language(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
+    """Change your own language"""
+    from pland_cli._codegen.runtime import run_operation
+    run_operation(
+        ctx, method='post', path="/users/self/language",
+        query={}, extra_params=extra_params, fetch_all=False,
+        data=data, file_=None, output=None, dry_run=dry_run,
+        risk="confirm", draftable=None, assume_yes=assume_yes,
+        confirm_token=confirm_token,
+    )
+
+@users_group.command("get-self-salaries")
+@click.option("--from", "from_", default=None, type=int, help="Start of the period (epoch milliseconds)")
+@click.option("--generalFields", "generalFields", default=None, help="Filter on general (custom) fields, see GeneralFieldFilter")
+@click.option("--to", "to", default=None, type=int, help="End of the period (epoch milliseconds)")
+@click.option("--all", "fetch_all", is_flag=True, help="Paginate through all pages.")
+@click.option("--extra-params", default=None, help="Additional query params as JSON.")
+@click.pass_context
+def _cmd_users_get_self_salaries(ctx, from_, generalFields, to, fetch_all, extra_params):
+    """List your own salary entries"""
+    from pland_cli._codegen.runtime import run_operation
+    run_operation(
+        ctx, method='get', path="/users/self/salaries",
+        query={"from": from_, "generalFields": generalFields, "to": to}, extra_params=extra_params, fetch_all=fetch_all,
+        data=None, file_=None, output=None, dry_run=False,
+        risk="free", draftable=None, assume_yes=False,
+        confirm_token=None,
+    )
+
+@users_group.command("update-tag-relation", short_help="🟡 Add or remove tags on several employees")
+@click.option("--data", default=None, help="Request body as a JSON string.")
+@click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
+@click.option("--yes", "assume_yes", is_flag=True, help="Skip the confirmation (🟡 only; 🔴 needs a terminal or --confirm).")
+@click.option("--confirm", "confirm_token", metavar="TOKEN", help="Pass the confirmation token instead of typing it at a terminal. For a caller without a TTY that has the user's explicit go; the token still has to match.")
+@click.option("--extra-params", default=None, help="Additional query params as JSON.")
+@click.pass_context
+def _cmd_users_update_tag_relation(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
+    """Add or remove tags on several employees"""
+    from pland_cli._codegen.runtime import run_operation
+    run_operation(
+        ctx, method='post', path="/users/updateTags",
+        query={}, extra_params=extra_params, fetch_all=False,
+        data=data, file_=None, output=None, dry_run=dry_run,
+        risk="confirm", draftable=None, assume_yes=assume_yes,
+        confirm_token=confirm_token,
+    )
+
+@users_group.command("get-past-contract-versions")
+@click.argument("ID")
+@click.option("--at", "at", default=None, type=int, help="Point in time whose valid version is returned (epoch milliseconds)")
+@click.option("--include", "include", default=None, help="Which version groups to include (e.g. past, planned)")
+@click.option("--pastBefore", "pastBefore", default=None, type=int, help="Return past versions valid before this time (epoch milliseconds), for paging")
+@click.option("--pastLimit", "pastLimit", default=None, type=int, help="Maximum number of past versions to return")
+@click.option("--extra-params", default=None, help="Additional query params as JSON.")
+@click.pass_context
+def _cmd_users_get_past_contract_versions(ctx, id, at, include, pastBefore, pastLimit, extra_params):
+    """List contract versions of an employee"""
+    from pland_cli._codegen.runtime import run_operation
+    run_operation(
+        ctx, method='get', path="/users/" + id + "/contractVersions",
+        query={"at": at, "include": include, "pastBefore": pastBefore, "pastLimit": pastLimit}, extra_params=extra_params, fetch_all=False,
+        data=None, file_=None, output=None, dry_run=False,
+        risk="free", draftable=None, assume_yes=False,
+        confirm_token=None,
+    )
+
+@users_group.command("publish-contract-version", short_help="🔴 Publish a new contract version")
+@click.argument("ID")
+@click.option("--data", default=None, help="Request body as a JSON string.")
+@click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
+@click.option("--yes", "assume_yes", is_flag=True, help="Skip the confirmation (🟡 only; 🔴 needs a terminal or --confirm).")
+@click.option("--confirm", "confirm_token", metavar="TOKEN", help="Pass the confirmation token instead of typing it at a terminal. For a caller without a TTY that has the user's explicit go; the token still has to match.")
+@click.option("--extra-params", default=None, help="Additional query params as JSON.")
+@click.pass_context
+def _cmd_users_publish_contract_version(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
+    """Publish a new contract version"""
+    from pland_cli._codegen.runtime import run_operation
+    run_operation(
+        ctx, method='post', path="/users/" + id + "/contractVersions",
+        query={}, extra_params=extra_params, fetch_all=False,
+        data=data, file_=None, output=None, dry_run=dry_run,
+        risk="critical", draftable=None, assume_yes=assume_yes,
+        confirm_token=confirm_token,
+    )
+
+@users_group.command("preview-contract-version-leave")
+@click.argument("ID")
+@click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
+@click.option("--extra-params", default=None, help="Additional query params as JSON.")
+@click.pass_context
+def _cmd_users_preview_contract_version_leave(ctx, id, dry_run, extra_params):
+    """Preview the vacation effect of a contract change"""
+    from pland_cli._codegen.runtime import run_operation
+    run_operation(
+        ctx, method='post', path="/users/" + id + "/contractVersions/leavePreview",
+        query={}, extra_params=extra_params, fetch_all=False,
+        data=None, file_=None, output=None, dry_run=dry_run,
+        risk="free", draftable=None, assume_yes=False,
+        confirm_token=None,
+    )
+
+@users_group.command("move-planned-contract-version", short_help="🔴 Move a planned contract version to another date")
+@click.argument("ID")
+@click.argument("VERSIONID")
+@click.option("--data", default=None, help="Request body as a JSON string.")
+@click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
+@click.option("--yes", "assume_yes", is_flag=True, help="Skip the confirmation (🟡 only; 🔴 needs a terminal or --confirm).")
+@click.option("--confirm", "confirm_token", metavar="TOKEN", help="Pass the confirmation token instead of typing it at a terminal. For a caller without a TTY that has the user's explicit go; the token still has to match.")
+@click.option("--extra-params", default=None, help="Additional query params as JSON.")
+@click.pass_context
+def _cmd_users_move_planned_contract_version(ctx, id, versionid, data, dry_run, assume_yes, confirm_token, extra_params):
+    """Move a planned contract version to another date"""
+    from pland_cli._codegen.runtime import run_operation
+    run_operation(
+        ctx, method='patch', path="/users/" + id + "/contractVersions/" + versionid + "",
+        query={}, extra_params=extra_params, fetch_all=False,
+        data=data, file_=None, output=None, dry_run=dry_run,
+        risk="critical", draftable=None, assume_yes=assume_yes,
+        confirm_token=confirm_token,
+    )
+
+@users_group.command("delete-planned-contract-version", short_help="🔴 Delete a planned contract version")
+@click.argument("ID")
+@click.argument("VERSIONID")
+@click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
+@click.option("--yes", "assume_yes", is_flag=True, help="Skip the confirmation (🟡 only; 🔴 needs a terminal or --confirm).")
+@click.option("--confirm", "confirm_token", metavar="TOKEN", help="Pass the confirmation token instead of typing it at a terminal. For a caller without a TTY that has the user's explicit go; the token still has to match.")
+@click.option("--extra-params", default=None, help="Additional query params as JSON.")
+@click.pass_context
+def _cmd_users_delete_planned_contract_version(ctx, id, versionid, dry_run, assume_yes, confirm_token, extra_params):
+    """Delete a planned contract version"""
+    from pland_cli._codegen.runtime import run_operation
+    run_operation(
+        ctx, method='delete', path="/users/" + id + "/contractVersions/" + versionid + "",
+        query={}, extra_params=extra_params, fetch_all=False,
+        data=None, file_=None, output=None, dry_run=dry_run,
+        risk="critical", draftable=None, assume_yes=assume_yes,
+        confirm_token=confirm_token,
+    )
+
+@users_group.command("get-leave-account")
+@click.argument("ID")
+@click.option("--asOf", "asOf", default=None, type=int, help="Date the balance is computed for (epoch milliseconds)")
+@click.option("--extra-params", default=None, help="Additional query params as JSON.")
+@click.pass_context
+def _cmd_users_get_leave_account(ctx, id, asOf, extra_params):
+    """Get the vacation account of an employee"""
+    from pland_cli._codegen.runtime import run_operation
+    run_operation(
+        ctx, method='get', path="/users/" + id + "/leaveAccount",
+        query={"asOf": asOf}, extra_params=extra_params, fetch_all=False,
+        data=None, file_=None, output=None, dry_run=False,
+        risk="free", draftable=None, assume_yes=False,
+        confirm_token=None,
+    )
+
+@users_group.command("get-leave-events")
+@click.argument("ID")
+@click.option("--extra-params", default=None, help="Additional query params as JSON.")
+@click.pass_context
+def _cmd_users_get_leave_events(ctx, id, extra_params):
+    """List the vacation account entries of an employee"""
+    from pland_cli._codegen.runtime import run_operation
+    run_operation(
+        ctx, method='get', path="/users/" + id + "/leaveEvents",
+        query={}, extra_params=extra_params, fetch_all=False,
+        data=None, file_=None, output=None, dry_run=False,
+        risk="free", draftable=None, assume_yes=False,
+        confirm_token=None,
+    )
+
+@users_group.command("create-leave-correction", short_help="🔴 Book a correction on a vacation account")
+@click.argument("ID")
+@click.option("--data", default=None, help="Request body as a JSON string.")
+@click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
+@click.option("--yes", "assume_yes", is_flag=True, help="Skip the confirmation (🟡 only; 🔴 needs a terminal or --confirm).")
+@click.option("--confirm", "confirm_token", metavar="TOKEN", help="Pass the confirmation token instead of typing it at a terminal. For a caller without a TTY that has the user's explicit go; the token still has to match.")
+@click.option("--extra-params", default=None, help="Additional query params as JSON.")
+@click.pass_context
+def _cmd_users_create_leave_correction(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
+    """Book a correction on a vacation account"""
+    from pland_cli._codegen.runtime import run_operation
+    run_operation(
+        ctx, method='post', path="/users/" + id + "/leaveEvents",
+        query={}, extra_params=extra_params, fetch_all=False,
+        data=data, file_=None, output=None, dry_run=dry_run,
+        risk="critical", draftable=None, assume_yes=assume_yes,
+        confirm_token=confirm_token,
+    )
+
+@users_group.command("reverse-leave-event", short_help="🔴 Reverse a vacation account entry")
+@click.argument("ID")
+@click.argument("LEAVEEVENTID")
+@click.option("--data", default=None, help="Request body as a JSON string.")
+@click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
+@click.option("--yes", "assume_yes", is_flag=True, help="Skip the confirmation (🟡 only; 🔴 needs a terminal or --confirm).")
+@click.option("--confirm", "confirm_token", metavar="TOKEN", help="Pass the confirmation token instead of typing it at a terminal. For a caller without a TTY that has the user's explicit go; the token still has to match.")
+@click.option("--extra-params", default=None, help="Additional query params as JSON.")
+@click.pass_context
+def _cmd_users_reverse_leave_event(ctx, id, leaveeventid, data, dry_run, assume_yes, confirm_token, extra_params):
+    """Reverse a vacation account entry"""
+    from pland_cli._codegen.runtime import run_operation
+    run_operation(
+        ctx, method='post', path="/users/" + id + "/leaveEvents/" + leaveeventid + "/reverse",
+        query={}, extra_params=extra_params, fetch_all=False,
+        data=data, file_=None, output=None, dry_run=dry_run,
+        risk="critical", draftable=None, assume_yes=assume_yes,
+        confirm_token=confirm_token,
+    )
+
+@users_group.command("list-leave-notices-for")
+@click.argument("ID")
+@click.option("--extra-params", default=None, help="Additional query params as JSON.")
+@click.pass_context
+def _cmd_users_list_leave_notices_for(ctx, id, extra_params):
+    """List the leave notices of an employee"""
+    from pland_cli._codegen.runtime import run_operation
+    run_operation(
+        ctx, method='get', path="/users/" + id + "/leaveNotices",
+        query={}, extra_params=extra_params, fetch_all=False,
+        data=None, file_=None, output=None, dry_run=False,
+        risk="free", draftable=None, assume_yes=False,
+        confirm_token=None,
+    )
+
+@users_group.command("get-leave-periods")
+@click.argument("ID")
+@click.option("--extra-params", default=None, help="Additional query params as JSON.")
+@click.pass_context
+def _cmd_users_get_leave_periods(ctx, id, extra_params):
+    """List the leave periods of an employee"""
+    from pland_cli._codegen.runtime import run_operation
+    run_operation(
+        ctx, method='get', path="/users/" + id + "/leavePeriods",
+        query={}, extra_params=extra_params, fetch_all=False,
+        data=None, file_=None, output=None, dry_run=False,
+        risk="free", draftable=None, assume_yes=False,
+        confirm_token=None,
+    )
+
+@users_group.command("unassign-jobs-after-contract-end", short_help="🟡 Unassign an employee from jobs after their contract ends")
+@click.argument("ID")
+@click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
+@click.option("--yes", "assume_yes", is_flag=True, help="Skip the confirmation (🟡 only; 🔴 needs a terminal or --confirm).")
+@click.option("--confirm", "confirm_token", metavar="TOKEN", help="Pass the confirmation token instead of typing it at a terminal. For a caller without a TTY that has the user's explicit go; the token still has to match.")
+@click.option("--extra-params", default=None, help="Additional query params as JSON.")
+@click.pass_context
+def _cmd_users_unassign_jobs_after_contract_end(ctx, id, dry_run, assume_yes, confirm_token, extra_params):
+    """Unassign an employee from jobs after their contract ends"""
+    from pland_cli._codegen.runtime import run_operation
+    run_operation(
+        ctx, method='post', path="/users/" + id + "/unassignJobsAfterContractEnd",
+        query={}, extra_params=extra_params, fetch_all=False,
+        data=None, file_=None, output=None, dry_run=dry_run,
+        risk="confirm", draftable=None, assume_yes=assume_yes,
+        confirm_token=confirm_token,
+    )
+
 @users_group.command("get-own")
 @click.option("--all", "fetch_all", is_flag=True, help="Paginate through all pages.")
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")

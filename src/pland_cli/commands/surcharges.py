@@ -113,5 +113,23 @@ def _cmd_surcharges_update_many(ctx, data, dry_run, assume_yes, confirm_token, e
         confirm_token=confirm_token,
     )
 
+@surcharges_group.command("update-pay-type-relation", short_help="🔴 Add or remove pay types on several surcharges")
+@click.option("--data", default=None, help="Request body as a JSON string.")
+@click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
+@click.option("--yes", "assume_yes", is_flag=True, help="Skip the confirmation (🟡 only; 🔴 needs a terminal or --confirm).")
+@click.option("--confirm", "confirm_token", metavar="TOKEN", help="Pass the confirmation token instead of typing it at a terminal. For a caller without a TTY that has the user's explicit go; the token still has to match.")
+@click.option("--extra-params", default=None, help="Additional query params as JSON.")
+@click.pass_context
+def _cmd_surcharges_update_pay_type_relation(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
+    """Add or remove pay types on several surcharges"""
+    from pland_cli._codegen.runtime import run_operation
+    run_operation(
+        ctx, method='post', path="/surcharges/updatePayTypes",
+        query={}, extra_params=extra_params, fetch_all=False,
+        data=data, file_=None, output=None, dry_run=dry_run,
+        risk="critical", draftable=None, assume_yes=assume_yes,
+        confirm_token=confirm_token,
+    )
+
 def register(root):
     root.add_command(surcharges_group)

@@ -164,5 +164,35 @@ def _cmd_contacts_list_job(ctx, id, extra_params):
         confirm_token=None,
     )
 
+@contacts_group.command("create-group")
+@click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
+@click.option("--extra-params", default=None, help="Additional query params as JSON.")
+@click.pass_context
+def _cmd_contacts_create_group(ctx, dry_run, extra_params):
+    """Create a contact group"""
+    from pland_cli._codegen.runtime import run_operation
+    run_operation(
+        ctx, method='post', path="/contacts/groups/",
+        query={}, extra_params=extra_params, fetch_all=False,
+        data=None, file_=None, output=None, dry_run=dry_run,
+        risk="free", draftable=None, assume_yes=False,
+        confirm_token=None,
+    )
+
+@contacts_group.command("get-group")
+@click.argument("ID")
+@click.option("--extra-params", default=None, help="Additional query params as JSON.")
+@click.pass_context
+def _cmd_contacts_get_group(ctx, id, extra_params):
+    """Get a contact group"""
+    from pland_cli._codegen.runtime import run_operation
+    run_operation(
+        ctx, method='get', path="/contacts/groups/" + id + "",
+        query={}, extra_params=extra_params, fetch_all=False,
+        data=None, file_=None, output=None, dry_run=False,
+        risk="free", draftable=None, assume_yes=False,
+        confirm_token=None,
+    )
+
 def register(root):
     root.add_command(contacts_group)

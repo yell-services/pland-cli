@@ -1,0 +1,68 @@
+"""Auto-generiert aus openapi.yaml — NICHT manuell editieren.
+Regenerieren: python -m pland_cli._codegen.generate
+"""
+import click
+
+
+@click.group("rule-suggestions")
+def rule_suggestions_group():
+    """rule-suggestions-Operationen."""
+    pass
+
+@rule_suggestions_group.command("list-pending")
+@click.option("--chatId", "chatId", default=None, help="Only suggestions from this chat")
+@click.option("--socketId", "socketId", default=None, help="Socket ID of the dashboard session, for live updates")
+@click.option("--taskAutomationId", "taskAutomationId", default=None, help="Only suggestions for this automation")
+@click.option("--all", "fetch_all", is_flag=True, help="Paginate through all pages.")
+@click.option("--extra-params", default=None, help="Additional query params as JSON.")
+@click.pass_context
+def _cmd_rule_suggestions_list_pending(ctx, chatId, socketId, taskAutomationId, fetch_all, extra_params):
+    """List the rules Paula suggested that wait for an answer"""
+    from pland_cli._codegen.runtime import run_operation
+    run_operation(
+        ctx, method='get', path="/rule-suggestions/pending",
+        query={"chatId": chatId, "socketId": socketId, "taskAutomationId": taskAutomationId}, extra_params=extra_params, fetch_all=fetch_all,
+        data=None, file_=None, output=None, dry_run=False,
+        risk="free", draftable=None, assume_yes=False,
+        confirm_token=None,
+    )
+
+@rule_suggestions_group.command("accept", short_help="🟡 Accept a rule Paula suggested")
+@click.argument("ID")
+@click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
+@click.option("--yes", "assume_yes", is_flag=True, help="Skip the confirmation (🟡 only; 🔴 needs a terminal or --confirm).")
+@click.option("--confirm", "confirm_token", metavar="TOKEN", help="Pass the confirmation token instead of typing it at a terminal. For a caller without a TTY that has the user's explicit go; the token still has to match.")
+@click.option("--extra-params", default=None, help="Additional query params as JSON.")
+@click.pass_context
+def _cmd_rule_suggestions_accept(ctx, id, dry_run, assume_yes, confirm_token, extra_params):
+    """Accept a rule Paula suggested"""
+    from pland_cli._codegen.runtime import run_operation
+    run_operation(
+        ctx, method='post', path="/rule-suggestions/" + id + "/accept",
+        query={}, extra_params=extra_params, fetch_all=False,
+        data=None, file_=None, output=None, dry_run=dry_run,
+        risk="confirm", draftable=None, assume_yes=assume_yes,
+        confirm_token=confirm_token,
+    )
+
+@rule_suggestions_group.command("dismiss", short_help="🟡 Dismiss a rule Paula suggested")
+@click.argument("ID")
+@click.option("--data", default=None, help="Request body as a JSON string.")
+@click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
+@click.option("--yes", "assume_yes", is_flag=True, help="Skip the confirmation (🟡 only; 🔴 needs a terminal or --confirm).")
+@click.option("--confirm", "confirm_token", metavar="TOKEN", help="Pass the confirmation token instead of typing it at a terminal. For a caller without a TTY that has the user's explicit go; the token still has to match.")
+@click.option("--extra-params", default=None, help="Additional query params as JSON.")
+@click.pass_context
+def _cmd_rule_suggestions_dismiss(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
+    """Dismiss a rule Paula suggested"""
+    from pland_cli._codegen.runtime import run_operation
+    run_operation(
+        ctx, method='post', path="/rule-suggestions/" + id + "/dismiss",
+        query={}, extra_params=extra_params, fetch_all=False,
+        data=data, file_=None, output=None, dry_run=dry_run,
+        risk="confirm", draftable=None, assume_yes=assume_yes,
+        confirm_token=confirm_token,
+    )
+
+def register(root):
+    root.add_command(rule_suggestions_group)

@@ -28,16 +28,21 @@ _READISH = (
 # 0.8.0 areas (design 2026-12-10 §6.4): writes here touch payroll, vacation
 # balances, number ranges, signatures, company-wide settings or pland's own
 # billing, so a route pland adds under them later is critical without a new rule.
+# Found with the dashboard routes: Paula seats are licences pland bills, export
+# configs shape the payroll export, a Paula agent carries its billing type, and
+# /support is pland's staff area, whose writes act on other companies.
 _CRITICAL_AREAS = (
     "/settings", "/company", "/leavenotices", "/absences/holidayclaim",
     "/invoices/einvoiceconfigs", "/paytypetemplates", "/billing", "/pland-products",
-    "/subscription", "/upsell", "/client/forms", "/client/sign",
+    "/subscription", "/upsell", "/client/forms", "/client/sign", "/support",
+    "/assistant/seats", "/export-configs",
 )
 _CRITICAL_AREA_RE = re.compile(
     r"/users/[^/]+/(contractversions|leave)"
     r"|/forms/[^/]+/signature(/|$)"
     r"|/invoices/[^/]+/corrections(/|$)"
     r"|/absences/([^/]+/)?recalculatepaidtime$"
+    r"|/paula/agents/[^/]+$"
 )
 # Writes under /company that predate 0.8.0 keep their tier.
 _COMPANY_LEGACY = {
@@ -68,7 +73,7 @@ def classify(method: str, path: str, tag: str) -> str:
     # trailing slash, which pland puts on some routes and not on others.
     in_area = any(_under(bare, a) for a in _CRITICAL_AREAS) or _CRITICAL_AREA_RE.match(bare)
     if (in_area and (m, bare) not in _COMPANY_LEGACY) or bare in _CRITICAL_PATHS:
-        if m == "post" and last.endswith("preview"):
+        if m == "post" and last.endswith("preview") and not bare.startswith("/support/"):
             return "free"
         if bare.startswith("/leavenotices/") and last == "send":
             return "confirm"

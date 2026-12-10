@@ -70,12 +70,13 @@ def test_load_spec_dev_tree_resolves_real_spec():
 
     The package resources ``pland_cli/openapi*.yaml`` are absent from the src
     tree (force-included only on wheel build), so load_spec falls back to the
-    repo root. Legacy and upstream merge to 423 paths; the overlay drops the
-    ones the API does not serve and adds the ones it serves without documenting.
+    repo root. Legacy and upstream merge to 423 paths, the discovered layer adds
+    442; the overlay drops the ones the API does not serve and adds the ones it
+    serves without documenting.
     """
     root = Path(__file__).resolve().parents[1]
     raw = load_layers()
-    assert len(raw["paths"]) == 423
+    assert len(raw["paths"]) == 865  # 0.8.0: discovered routes (423 -> 865)
 
     overlay = yaml.safe_load((root / "openapi.overlay.yaml").read_text(encoding="utf-8"))
     methods = {"get", "post", "put", "patch", "delete"}

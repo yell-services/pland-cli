@@ -160,5 +160,55 @@ def _cmd_assignment_confirmations_add_documents_to(ctx, id, file_, dry_run, extr
         confirm_token=None,
     )
 
+@assignment_confirmations_group.command("calculate-letter-price")
+@click.option("--data", default=None, help="Request body as a JSON string.")
+@click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
+@click.option("--extra-params", default=None, help="Additional query params as JSON.")
+@click.pass_context
+def _cmd_assignment_confirmations_calculate_letter_price(ctx, data, dry_run, extra_params):
+    """Calculate the cost of sending assignment confirmations as letters"""
+    from pland_cli._codegen.runtime import run_operation
+    run_operation(
+        ctx, method='post', path="/assignmentConfirmations/letterPrice",
+        query={}, extra_params=extra_params, fetch_all=False,
+        data=data, file_=None, output=None, dry_run=dry_run,
+        risk="free", draftable=None, assume_yes=False,
+        confirm_token=None,
+    )
+
+@assignment_confirmations_group.command("send-letters", short_help="🟡 Send assignment confirmations as physical letters")
+@click.option("--data", default=None, help="Request body as a JSON string.")
+@click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
+@click.option("--yes", "assume_yes", is_flag=True, help="Skip the confirmation (🟡 only; 🔴 needs a terminal or --confirm).")
+@click.option("--confirm", "confirm_token", metavar="TOKEN", help="Pass the confirmation token instead of typing it at a terminal. For a caller without a TTY that has the user's explicit go; the token still has to match.")
+@click.option("--extra-params", default=None, help="Additional query params as JSON.")
+@click.pass_context
+def _cmd_assignment_confirmations_send_letters(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
+    """Send assignment confirmations as physical letters"""
+    from pland_cli._codegen.runtime import run_operation
+    run_operation(
+        ctx, method='post', path="/assignmentConfirmations/sendLetter",
+        query={}, extra_params=extra_params, fetch_all=False,
+        data=data, file_=None, output=None, dry_run=dry_run,
+        risk="confirm", draftable=None, assume_yes=assume_yes,
+        confirm_token=confirm_token,
+    )
+
+@assignment_confirmations_group.command("get-pdf-url")
+@click.argument("ID")
+@click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
+@click.option("--extra-params", default=None, help="Additional query params as JSON.")
+@click.pass_context
+def _cmd_assignment_confirmations_get_pdf_url(ctx, id, dry_run, extra_params):
+    """Get a download URL for the PDF of an assignment confirmation"""
+    from pland_cli._codegen.runtime import run_operation
+    run_operation(
+        ctx, method='post', path="/assignmentConfirmations/" + id + "/pdfUrl",
+        query={}, extra_params=extra_params, fetch_all=False,
+        data=None, file_=None, output=None, dry_run=dry_run,
+        risk="free", draftable=None, assume_yes=False,
+        confirm_token=None,
+    )
+
 def register(root):
     root.add_command(assignment_confirmations_group)
