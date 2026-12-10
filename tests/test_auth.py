@@ -11,6 +11,19 @@ def test_auth_set_key_writes_config(tmp_path, monkeypatch):
     assert (tmp_path / "config.toml").exists()
 
 
+def test_auth_set_key_honours_the_global_profile(tmp_path, monkeypatch):
+    monkeypatch.setattr(config_mod, "CONFIG_PATH", tmp_path / "config.toml")
+    result = CliRunner().invoke(main, ["--profile", "beta", "auth", "set-key"], input="abc:def\n")
+    assert result.exit_code == 0, result.output
+    saved = (tmp_path / "config.toml").read_text()
+    assert "beta" in saved and "prod" not in saved
+    # its own --profile still wins
+    result = CliRunner().invoke(main, ["--profile", "beta", "auth", "set-key", "--profile", "local"],
+                                input="ghi:jkl\n")
+    assert result.exit_code == 0, result.output
+    assert "local" in (tmp_path / "config.toml").read_text()
+
+
 def test_auth_bootstrap_saves_key_not_credentials(tmp_path, monkeypatch):
     monkeypatch.setattr(config_mod, "CONFIG_PATH", tmp_path / "config.toml")
     captured = {}

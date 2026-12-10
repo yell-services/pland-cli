@@ -14,10 +14,13 @@ def auth_group() -> None:
 
 
 @auth_group.command("set-key")
-@click.option("--profile", default="prod")
+@click.option("--profile", default=None, help="Target profile (default: the global --profile, else prod).")
 @click.password_option("--key", prompt="API-Key", confirmation_prompt=False)
-def set_key(profile: str, key: str) -> None:
+@click.pass_context
+def set_key(ctx: click.Context, profile: str | None, key: str) -> None:
     """Speichert den API-Key in ~/.config/pland/config.toml (chmod 600)."""
+    # pland --profile beta auth set-key must not overwrite the prod key
+    profile = profile or ctx.obj.get("profile") or DEFAULT_PROFILE
     path = save_api_key(key, profile=profile, path=config_mod.CONFIG_PATH)
     click.echo(f"Key for profile '{profile}' saved → {path}")
 
