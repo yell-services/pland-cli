@@ -2,22 +2,32 @@
 
     uv run python -I scripts/agent_usage_report.py             # ~/.claude, ~/.codex sessions
     uv run python -I scripts/agent_usage_report.py --list FILE # transcript paths, one per line
+    uv run python -I scripts/agent_usage_report.py --since 2027-01-15
 
 Prints aggregates only: counts, output sizes and error categories. Transcripts hold
 account data (names, salaries, API responses), so no command, output or error text
-ever reaches the report; error lines are reduced to a fixed set of categories. The
-scan skips sessions whose working directory is inside this repo.
+ever reaches the report; error lines are reduced to a fixed set of categories. Both
+modes skip sessions whose working directory is inside this repo, and Claude Code
+subagent transcripts unless --include-subagents is given.
+
+Baseline before 0.8.0 (default settings, no --since): ~/.local/share/pland-cli/
+usage-baseline-2026-12-10.json. To measure 0.8.0, run with --since <release date>
+and compare the lookup, failure and piping shares against that file.
 """
 
 from __future__ import annotations
 
 import argparse
+import builtins
 import json
 import re
 import shlex
 import sys
 from collections import Counter
+from datetime import date, datetime, time
 from pathlib import Path
+
+from pland_cli.utils.timestamps import BERLIN
 
 REPO = Path(__file__).resolve().parents[1]
 
@@ -38,6 +48,7 @@ _EXCEPTION = re.compile(
     r"^(?:[A-Za-z_]\w*\.)*([A-Z]\w*(?:Error|Exception|Interrupt|Exit|Iteration|Warning))(?::|$)",
     re.M,
 )
+_KNOWN_EXCEPTIONS = set(vars(builtins)) | {"JSONDecodeError"}
 
 
 def _text(content: object) -> str:
@@ -141,8 +152,10 @@ def _category(out: str) -> str:
         return "missing-parameters"
     if m := _STATUS.search(out):
         return f"http-{m.group(1) or m.group(2)}"
-    if "Traceback" in out and (types := _EXCEPTION.findall(out)):
-        return f"traceback-{types[-1]}"
+    if "Traceback" in out:
+        # Only known names: any identifier-shaped line of output (data, a custom class) is text.
+        known = [t for t in _EXCEPTION.findall(out) if t in _KNOWN_EXCEPTIONS]
+        return f"traceback-{known[-1] if known else 'other'}"
     return "other"
 
 
@@ -213,15 +226,42 @@ def in_repo(path: Path) -> bool:
     return False
 
 
+def session_start(path: Path) -> datetime:
+    """The first event's timestamp; the file's mtime if no record carries one."""
+    with path.open("rb") as f:
+        for line in f:
+            if b'"timestamp"' not in line:
+                continue
+            try:
+                start = datetime.fromisoformat(json.loads(line).get("timestamp"))
+            except (AttributeError, TypeError, ValueError):
+                continue
+            return start if start.tzinfo else start.replace(tzinfo=BERLIN)
+    return datetime.fromtimestamp(path.stat().st_mtime, BERLIN)
+
+
+def _selected(path: Path, since: datetime | None, include_subagents: bool) -> bool:
+    if "subagents" in path.parts and not include_subagents:
+        return False
+    # shortcut: a session counts whole by its start, filter per record if many straddle --since.
+    return not in_repo(path) and (since is None or session_start(path) >= since)
+
+
 def main(argv: list[str]) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--list", type=Path, help="file with transcript paths, one per line")
+    parser.add_argument("--since", type=date.fromisoformat, metavar="YYYY-MM-DD",
+                        help="only sessions that started on or after this day (Europe/Berlin)")
+    parser.add_argument("--include-subagents", action="store_true",
+                        help="count Claude Code subagent transcripts as sessions too")
     args = parser.parse_args(argv)
     if args.list:
         files = [Path(x.strip()) for x in args.list.read_text().splitlines() if x.strip()]
     else:
         roots = [Path.home() / ".claude" / "projects", Path.home() / ".codex" / "sessions"]
-        files = [f for r in roots for f in sorted(r.rglob("*.jsonl")) if not in_repo(f)]
+        files = [f for r in roots for f in sorted(r.rglob("*.jsonl"))]
+    since = datetime.combine(args.since, time.min, BERLIN) if args.since else None
+    files = [f for f in files if _selected(f, since, args.include_subagents)]
     print(json.dumps(analyze(files), indent=2))
     return 0
 
