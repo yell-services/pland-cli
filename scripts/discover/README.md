@@ -41,12 +41,19 @@ Prints every operation of the spec (`load_spec()`) that the live router does not
    uv run python -I scripts/discover/build_candidates.py
    ```
 
-   This drops every route `load_spec()` already has. It then probes the rest:
+   This drops every route `load_spec()` already has and gives each path one set of placeholder
+   names. It then probes the rest:
 
-   - A read gets a GET with dummy ids. If the answer is "Not found." or a 5xx, it is
-     re-checked with `PROBE`.
-   - A write, or a read that looks like an action, only gets `PROBE`. It stays a candidate
-     only if the method the dashboard uses is in the allowed list.
+   - A real GET, with dummy ids, only goes to a read whose frontend method starts with a read
+     verb (`getX`, `loadX`, `countX`, …) and whose path has no action-like segment.
+   - Every other route only gets `PROBE`. It stays a candidate only if the method the dashboard
+     uses is in the allowed list.
+   - A GET answer of "Failed to parse Id: <segment>", where the segment is one of the path's own
+     literal segments, means a `/{id}` route caught the request: the route is dropped.
+   - A GET answer of "Method not allowed. …" is read like a PROBE answer.
+   - "Not found.", an empty message, 401/403 and 5xx are re-checked with `PROBE`.
+   - A route kept by `PROBE` alone, whose last segment is literal and whose methods equal those
+     of its `{id}` sibling, may be that `{id}` route: it stays a candidate, flagged unverified.
 
    It writes two files:
 

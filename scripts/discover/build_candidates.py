@@ -6,14 +6,19 @@ upstream spec already has, probes the rest live and writes out/candidates.yaml
 routes as tables). Prints the must-have routes of
 tests/fixtures/discovered_must_have.tsv that are not live candidates.
 
-Probing sends only GET and the non-existent ``PROBE`` (see probe.py). A read is
-probed with GET and dummy ids; a write, or a read whose path looks like an action
-(``syncSumUp``, ``sendAsync``), only with PROBE and kept only if the method the
-dashboard uses is in the allowed list. A GET answering "Not found." or 5xx is
-re-checked with PROBE: a handler can answer "Not found." for a missing entity.
-A route behind an auth guard (401/403 on PROBE) stays a candidate, flagged
-unverified. Only status codes and ``errors[].message`` are kept, for a 2xx the
-JSON type.
+Probing sends only GET and the non-existent ``PROBE`` (see probe.py). A real GET
+(with dummy ids) goes only to a read whose frontend method starts with a read verb
+(``getX``, ``loadX``, ...) and whose path has no action-like segment; every other
+route gets PROBE only and is kept only if the method the dashboard uses is in the
+allowed list. A GET answer counts as follows: 2xx is live; "Failed to parse Id:
+<segment>" naming one of the path's own literal segments means a ``/{id}`` route
+caught the request, and the route is dropped; "Method not allowed. ..." is read
+like a PROBE answer; "Not found.", an empty message, 401/403 and 5xx are
+re-checked with PROBE; any other 4xx message is live. A route kept by PROBE alone
+whose last segment is literal and whose methods equal those of its ``{id}``
+sibling may be caught by that route: it stays a candidate, flagged unverified, as
+does a route behind an auth guard (401/403 on PROBE). Only status codes and
+``errors[].message`` are kept, for a 2xx the JSON type.
 
     uv run python -I scripts/discover/build_candidates.py [--no-probe]
 """
@@ -51,14 +56,18 @@ _METHODS = ("get", "post", "put", "patch", "delete")
 _PLACEHOLDER = re.compile(r"\{[^}]*\}")
 # Path params that are keys, not ids: a dummy id would read "Not found." in the handler.
 _KEYS = {"key": "invoice", "entity": "objects"}
-# A read whose sub-path segment or frontend method starts with a verb may act
-# (`syncSumUp`, `bustCompanyCache`); it gets PROBE only.
+# A real GET only goes to a read the dashboard names as one ...
+_READ_FN = re.compile(r"^(get|list|load|fetch|find|search|count|has|is|download)(?![a-z])")
+# ... on a path without an action-like segment (`syncSumUp`, `resendInvite`).
 _ACTION = re.compile(
-    r"^(sync|send|trigger|refresh|generate|create|delete|remove|reset|logout|connect|disconnect"
-    r"|start|stop|run|execute|import|accept|decline|approve|cancel|activate|deactivate|revoke"
-    r"|renew|invite|notify|provision|checkout|charge|release|lock|unlock|seed|apply|publish"
-    r"|confirm|reopen|restore|retry|grant|archive|dissolve|duplicate|copy|mark|toggle|verify"
-    r"|subscribe|unsubscribe|bust|clear|flush|invalidate|recalculate|process)(?![a-z])")
+    r"^(sync|send|resend|trigger|refresh|generate|regenerate|create|delete|remove|reset|logout"
+    r"|connect|disconnect|start|stop|run|execute|import|accept|decline|approve|cancel|activate"
+    r"|deactivate|enable|disable|revoke|renew|invite|notify|provision|checkout|charge|release"
+    r"|lock|unlock|seed|apply|publish|confirm|reopen|restore|retry|grant|archive|dissolve"
+    r"|duplicate|copy|mark|toggle|verify|subscribe|unsubscribe|bust|clear|flush|invalidate"
+    r"|recalculate|process|submit|sign|close|complete|assign|reassign|reschedule|join|update"
+    r"|set|save|upload|announce|rerate)(?![a-z])")
+_PARSE_ID = re.compile(r"Failed to parse Id: (\S+)")
 
 
 def normalize(path: str) -> str:
@@ -103,40 +112,97 @@ def _shape(resp: httpx.Response) -> str:
     return "array" if isinstance(body, list) else "object" if isinstance(body, dict) else "value"
 
 
-def is_action(path: str, fn: str) -> bool:
-    segments = [s for s in path.split("/")[2:] if s and "{" not in s]
-    return any(_ACTION.match(s) for s in [*segments, fn])
+def _literals(path: str) -> list[str]:
+    return [seg for seg in path.split("/") if seg and "{" not in seg]
 
 
-def probe_route(client: httpx.Client, method: str, path: str, fn: str = "") -> dict:
+def sends_get(path: str, fn: str) -> bool:
+    """A real GET only for a read the dashboard names as one, on a path without an action."""
+    return bool(_READ_FN.match(fn)) and not any(_ACTION.match(seg) for seg in _literals(path))
+
+
+def _caught_by_id(path: str, msg: str) -> bool:
+    match = _PARSE_ID.search(msg)
+    return match is not None and match.group(1).rstrip(".,;") in _literals(path)
+
+
+def _verdict(method: str, allowed: set[str], note: str) -> dict:
+    if method not in allowed:
+        return {"live": False, "verified": True, "status": "PROBE",
+                "message": f"{note}{method} not allowed (only {', '.join(sorted(allowed))})"}
+    return {"live": True, "verified": True, "status": "PROBE",
+            "message": f"{note}route serves {', '.join(sorted(allowed))}"}
+
+
+def _sibling_methods(client: httpx.Client, url: str, cache: dict) -> set[str] | None:
+    sibling = url.rsplit("/", 1)[0] + "/" + probe.DUMMY_ID
+    if sibling not in cache:
+        try:
+            cache[sibling] = probe.probe_methods(client, sibling)
+        except RuntimeError:
+            cache[sibling] = None
+    return cache[sibling]
+
+
+def probe_route(client: httpx.Client, method: str, path: str, fn: str = "",
+                cache: dict | None = None) -> dict:
     """``{live, verified, status, message}`` for one route; the response body is never kept."""
     url = probe.fill_path(path, _KEYS)
-    first = ""
-    if method == "GET" and not is_action(path, fn):
+    note = ""
+    if method == "GET" and sends_get(path, fn):
         resp = _get(client, url)
         if resp.is_success:
             return {"live": True, "verified": True, "status": resp.status_code,
                     "message": _shape(resp)}
         msg = _messages(resp)
-        if resp.status_code < 500 and resp.status_code not in (401, 403) and msg != "Not found.":
+        if _caught_by_id(path, msg):
+            return {"live": False, "verified": True, "status": resp.status_code,
+                    "message": f"caught by the {{id}} route: {msg}"}
+        allowed = probe.parse_allowed(msg) if msg else None
+        if allowed:
+            return _verdict(method, allowed, f"GET {resp.status_code}: ")
+        if (msg and allowed is not None and resp.status_code < 500
+                and resp.status_code not in (401, 403)):
             return {"live": True, "verified": True, "status": resp.status_code, "message": msg}
-        first = f"GET {resp.status_code} {msg}".strip()
+        note = f"GET {resp.status_code} {msg}".strip() + "; "
     try:
         allowed = probe.probe_methods(client, url)
     except RuntimeError as exc:
         # An auth guard or server error in front of the router: the route stays a
         # candidate (it is called and did not answer "Not found."), flagged unverified.
-        note = f"{first}; " if first else ""
         return {"live": True, "verified": False, "status": "unverified", "message": f"{note}{exc}"}
     if allowed is None:
         return {"live": False, "verified": True, "status": "PROBE", "message": "Not found."}
-    note = f"{first}; " if first else ""
-    if allowed and method not in allowed:
-        return {"live": False, "verified": True, "status": "PROBE",
-                "message": f"{note}{method} not allowed (only {', '.join(sorted(allowed))})"}
-    served = ", ".join(sorted(allowed)) if allowed else "methods unknown"
-    return {"live": True, "verified": True, "status": "PROBE",
-            "message": f"{note}route serves {served}"}
+    if not allowed:
+        return {"live": True, "verified": True, "status": "PROBE",
+                "message": f"{note}route exists, methods unknown"}
+    result = _verdict(method, allowed, note)
+    # Without a GET, `/x/literal` answering exactly like `/x/{id}` may just be `/x/{id}`.
+    last = path.rsplit("/", 1)[1]
+    if result["live"] and last and "{" not in last and path.count("/") > 1:
+        if _sibling_methods(client, url, cache if cache is not None else {}) == allowed:
+            result.update(verified=False, status="unverified",
+                          message=result["message"] + "; same methods as the {id} route next to it")
+    return result
+
+
+def unify_placeholders(routes: list[dict]) -> list[dict]:
+    """One placeholder name per path across methods: key-like, else `id`, else the most common."""
+    groups: dict[str, list[dict]] = {}
+    for r in routes:
+        groups.setdefault(normalize(r["path"]), []).append(r)
+    out = []
+    for norm, group in groups.items():
+        chosen: list[str] = []
+        for names in zip(*(_PLACEHOLDER.findall(r["path"]) for r in group)):
+            seen = [n[1:-1].lstrip("_") or "id" for n in names]
+            ranked = sorted(set(seen), key=lambda n: (n not in ("key", "token", "entity"),
+                                                      n != "id", -seen.count(n), n))
+            chosen.append(next((n for n in ranked if n not in chosen), f"{ranked[0]}{len(chosen)}"))
+        names_iter = iter(chosen)
+        path = re.sub(r"\{\}", lambda _m: "{" + next(names_iter) + "}", norm)
+        out += [{**r, "path": path} for r in group]
+    return out
 
 
 def to_operation(route: dict, result: dict | None) -> dict:
@@ -186,7 +252,7 @@ def main(argv: list[str]) -> int:
     args = parser.parse_args(argv)
     routes = json.loads((_OUT / "routes.json").read_text(encoding="utf-8"))
     # load_spec(): the overlay's added routes are commands already; its dead ones get re-probed.
-    new = subtract(routes, load_spec())
+    new = unify_placeholders(subtract(routes, load_spec()))
     results: list[tuple[dict, dict | None]] = []
     if args.no_probe:
         results = [(r, None) for r in new]
@@ -200,7 +266,9 @@ def main(argv: list[str]) -> int:
             if not _get(client, "/users/self").is_success:
                 print("GET /users/self failed: check the API key.", file=sys.stderr)
                 return 1
-            results = [(r, probe_route(client, r["method"], r["path"], r["fn"])) for r in new]
+            cache: dict = {}
+            results = [(r, probe_route(client, r["method"], r["path"], r["fn"], cache))
+                       for r in new]
 
     live = [(r, res) for r, res in results if res is None or res["live"]]
     dropped = [(r, res) for r, res in results if res is not None and not res["live"]]
@@ -214,12 +282,13 @@ def main(argv: list[str]) -> int:
                        allow_unicode=True, width=120), encoding="utf-8")
     not_found = sum(1 for _, res in dropped if res and res["message"] == "Not found.")
     unverified = sum(1 for _, res in live if res and not res["verified"])
+    caught = sum(1 for _, res in dropped if res and res["message"].startswith("caught by"))
     summary = [f"- method+route pairs in the dashboard: {len(routes)}",
                f"- in neither legacy nor upstream spec (nor the overlay): {len(new)}",
-               f"- live candidates: {len(live)} "
-               f"({unverified} unverified: auth guard or server error)",
-               f"- dropped: {len(dropped)} ({not_found} \"Not found.\", "
-               f"{len(dropped) - not_found} method not served)"]
+               f"- live candidates: {len(live)} ({unverified} unverified: auth guard, server "
+               f"error, or same methods as the {{id}} route next to it)",
+               f"- dropped: {len(dropped)} ({not_found} \"Not found.\", {caught} caught by an "
+               f"{{id}} route, {len(dropped) - not_found - caught} method not served)"]
     md = ["# Dashboard route candidates", "", *summary, "", "## Live", "", *_table(live), "",
           "## Dropped", "", *_table(dropped), ""]
     (_OUT / "candidates.md").write_text("\n".join(md), encoding="utf-8")
