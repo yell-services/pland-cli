@@ -2,6 +2,9 @@ from __future__ import annotations
 
 import importlib
 import pkgutil
+import sys
+from collections.abc import Callable
+from typing import Any
 
 import click
 from click_repl import repl as _click_repl
@@ -45,16 +48,24 @@ def _attach_client(ctx: click.Context) -> None:
         ctx.exit(3)
 
 
+def _stdout_is_tty() -> bool:
+    return sys.stdout.isatty()
+
+
 @click.group(invoke_without_command=True)
-@click.option("--json", "as_json", is_flag=True, help="Machine-readable JSON output.")
+@click.option("--json", "as_json", is_flag=True,
+              help="Machine-readable JSON output (default when stdout is not a terminal).")
 @click.option("--profile", default=None, help="API-Profil: prod | beta | local.")
 @click.version_option(__version__, "--version")
 @click.pass_context
 def main(ctx: click.Context, as_json: bool, profile: str | None) -> None:
     """pland — CLI for the pland.app API."""
     ctx.ensure_object(dict)
-    ctx.obj["as_json"] = as_json
+    ctx.obj["as_json"] = as_json or not _stdout_is_tty()
     ctx.obj["profile"] = profile
+    # The REPL re-runs main per line on the same obj, and a late --profile can
+    # change the target per line: a cached client must not outlive its line.
+    ctx.obj.pop("client", None)
     if ctx.invoked_subcommand is None:
         _start_repl(ctx)
 
@@ -77,6 +88,38 @@ def _apply_enrichments() -> None:
         if isinstance(cmd, click.Group):
             apply_enrichment(name, cmd)
     validate_overrides(main)
+
+
+def _store_on_root(key: str) -> Callable[[click.Context, click.Parameter, Any], None]:
+    def callback(ctx: click.Context, _param: click.Parameter, value: Any) -> None:
+        # an absent late option must not undo what main or an early option set
+        if value:
+            ctx.find_root().obj[key] = value
+    return callback
+
+
+def _add_global_options(root: click.Group, extra: list[click.Option] | None = None) -> None:
+    """Accept the root's options after the subcommand too, where agents tend to put them.
+
+    The same hidden Option objects go onto every leaf, so patching ~1,000
+    commands stays a list append each. A leaf that already has an option with
+    the same flag (auth set-key's own --profile) keeps its own.
+    """
+    options = [
+        click.Option(["--json"], is_flag=True, hidden=True, expose_value=False,
+                     callback=_store_on_root("as_json")),
+        click.Option(["--profile"], hidden=True, expose_value=False,
+                     callback=_store_on_root("profile")),
+        *(extra or []),
+    ]
+    pending = list(root.commands.values())
+    while pending:
+        cmd = pending.pop()
+        if isinstance(cmd, click.Group):
+            pending.extend(cmd.commands.values())
+            continue
+        taken = {flag for p in cmd.params for flag in p.opts}
+        cmd.params.extend(o for o in options if taken.isdisjoint(o.opts))
 
 
 @click.group("batch")
@@ -103,6 +146,8 @@ from pland_cli.skill_install import register_skill  # noqa: E402
 register_skill(main)
 
 main.add_command(repl_cmd)
+# Last: every leaf must already be registered.
+_add_global_options(main)
 
 
 if __name__ == "__main__":

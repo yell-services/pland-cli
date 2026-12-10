@@ -44,7 +44,8 @@ def describe_cmd(ctx: click.Context, group: str, command: str) -> None:
         out_mod.out({
             "group": group, "command": command, "source": "enriched",
             "help": (cmd.help or "").strip(),
-            "options": [p.name for p in cmd.params if isinstance(p, click.Option)],
+            # hidden = the global options every leaf accepts, not this command's own
+            "options": [p.name for p in cmd.params if isinstance(p, click.Option) and not p.hidden],
             "arguments": [p.name for p in cmd.params if isinstance(p, click.Argument)],
         })
         return

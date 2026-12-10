@@ -510,6 +510,7 @@ def test_failure_makes_exit_code_nonzero(tmp_path, monkeypatch):
         {"group": "jobs", "command": "view", "args": ["ok"]},
         {"group": "jobs", "command": "view", "args": ["bad"]},
     ])
+    monkeypatch.setattr("pland_cli.cli._stdout_is_tty", lambda: True)  # the human summary
     result = CliRunner().invoke(main, ["batch", "run", "--file", file])
     assert result.exit_code == 1
     assert "1 failed" in result.output
@@ -590,6 +591,7 @@ def test_the_plan_names_the_token_to_pass(tmp_path, monkeypatch):
     file = _write(tmp_path, [
         {"group": "salary", "command": "release-using-time-tracking", "data": {"timeTrackingId": "t"}},
     ])
+    monkeypatch.setattr("pland_cli.cli._stdout_is_tty", lambda: True)  # the human plan
     result = CliRunner().invoke(main, ["batch", "run", "--file", file, "--dry-run"])
     assert result.exit_code == 0
     assert "--confirm releaseWithTimeTracking" in result.output
