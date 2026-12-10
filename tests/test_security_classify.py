@@ -113,14 +113,23 @@ from pland_cli._codegen.security import classify, draftable_for, risk_of
     ("post", "/articles/defaultMany", "Articles", "critical"),
     # Bulk create of Paula automations: critical, not the Paula confirm cap.
     ("post", "/task-automations/setup", "Task Automations", "critical"),
+    # Demo data lands in the company's real data and cannot be taken back.
+    ("post", "/demo/data", "Demo", "critical"),
+    # A customer's token link accepts or declines an offer on their behalf, with a GET.
+    ("get", "/client/faktura/offers/{id}/accept", "Client", "critical"),
+    ("get", "/client/faktura/offers/{id}/decline", "Client", "critical"),
 ])
 def test_classify(method, path, tag, expected):
     assert classify(method, path, tag) == expected
 
-def test_risk_of_frees_reads_unless_they_delete():
+def test_risk_of_frees_reads_unless_they_act():
     assert risk_of("get", "/salaries/{id}", "Salary") == "free"
     assert risk_of("get", "/integrations/banking/deleteAllBankingIntegrations",
                    "Banking") == "critical"
+    assert risk_of("get", "/client/faktura/offers/{id}/accept", "Client") == "critical"
+    assert risk_of("get", "/client/faktura/offers/{id}/decline", "Client") == "critical"
+    # the client's own offer view stays a free read
+    assert risk_of("get", "/client/faktura/offers/{id}", "Client") == "free"
     assert risk_of("delete", "/salaries/{id}", "Salary") == "critical"
 
 

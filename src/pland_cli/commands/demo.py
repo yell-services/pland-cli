@@ -32,7 +32,7 @@ def _cmd_demo_create_company(ctx, data, dry_run, extra_params):
         confirm_token=None, has_body=True,
     )
 
-@demo_group.command("activate-data", short_help="🟡 Fill the current company with pland's demo data")
+@demo_group.command("activate-data", short_help="🔴 Fill the current company with pland's demo data")
 @click.option("--data", default=None, help="Request body as a JSON string.")
 @click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
 @click.option("--yes", "assume_yes", is_flag=True, help="Skip the confirmation (🟡 only; 🔴 needs a terminal or --confirm).")
@@ -48,7 +48,7 @@ def _cmd_demo_activate_data(ctx, data, dry_run, assume_yes, confirm_token, extra
         ctx, method='post', path="/demo/data",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
-        risk="confirm", draftable=None, assume_yes=assume_yes,
+        risk="critical", draftable=None, assume_yes=assume_yes,
         confirm_token=confirm_token, has_body=True,
     )
 

@@ -37,6 +37,8 @@ _CRITICAL_AREAS = (
     "/subscription", "/upsell", "/client/forms", "/client/sign", "/support",
     "/assistant/seats", "/export-configs",
 )
+# Accepting or declining an offer through the customer's token link binds the
+# customer, like the other client token-link actions (/client/forms, /client/sign).
 _CRITICAL_AREA_RE = re.compile(
     r"/users/[^/]+/(contractversions|leave)"
     r"|/forms/[^/]+/signature(/|$)"
@@ -44,6 +46,7 @@ _CRITICAL_AREA_RE = re.compile(
     r"|/absences/([^/]+/)?recalculatepaidtime$"
     r"|/paula/agents/[^/]+$"
     r"|/objects/removearticlefromall(/|$)"
+    r"|/client/faktura/offers/[^/]+/(accept|decline)$"
 )
 # Writes under /company that predate 0.8.0 keep their tier.
 _COMPANY_LEGACY = {
@@ -54,12 +57,21 @@ _COMPANY_LEGACY = {
 # Payroll writes, and bulk variants one tier above their single-item counterpart
 # (design §6.4), on resources whose other writes stay lower. Removing an article
 # from every object's material list sits in _CRITICAL_AREA_RE (its path has an id).
+# Demo data writes many sample records into the company's real data: invoices
+# that take real numbers, jobs that reach payroll, and no way to take them back.
 _CRITICAL_PATHS = {
     "/salaries/lockmany", "/salaries/assigntimetracking", "/surcharges/updatepaytypes",
     "/absences/approve", "/absences/createformultipleusers",
     "/servicereports/settofaktured", "/emails/many", "/articles/defaultmany",
-    "/task-automations/setup",
+    "/task-automations/setup", "/demo/data",
 }
+# §6.4 floor: mailing a document and copying a template ask first. Rule 1
+# would read "/pdf" into .../pdf/email, rule 14 "duplicate" into a template copy.
+_TEMPLATE_DUPLICATE = re.compile(r"/templates/[^/]+/duplicate$")
+
+
+def _confirm_floor(bare: str, last: str) -> bool:
+    return last == "email" or bool(_TEMPLATE_DUPLICATE.search(bare))
 
 
 def _under(p: str, prefix: str) -> bool:
@@ -94,9 +106,9 @@ def classify(method: str, path: str, tag: str) -> str:
             and last != "delete":
         return "confirm"
 
-    # §6.4 floor: mailing a document and copying a template ask first. Rule 1
-    # would read "/pdf" into .../pdf/email, rule 14 "duplicate" into a template copy.
-    if last == "email" or re.search(r"/templates/[^/]+/duplicate$", bare):
+    # The floor returns early, so it would hide a later critical rule; a
+    # conformance test pins that it lowers nothing today.
+    if _confirm_floor(bare, last):
         return "confirm"
 
     # 1) Semantisch lesend trotz POST -> free
@@ -216,11 +228,12 @@ def risk_of(method: str, path: str, tag: str) -> str:
     """The tier a generated command and a batch entry enforce.
 
     classify() reasons about writes and would fall through to its confirm
-    fail-safe for reads, so a GET is free — unless a path segment names a
-    deletion: pland's dashboard deletes every banking integration with a GET.
+    fail-safe for reads, so a GET is free — unless a path segment names an
+    action: pland's dashboard deletes every banking integration with a GET, and
+    a customer's token link accepts or declines an offer with one.
     """
     if method.lower() == "get" and not any(
-            seg.lower().startswith("delete") for seg in path.split("/")):
+            seg.lower().startswith(("delete", "accept", "decline")) for seg in path.split("/")):
         return "free"
     return classify(method, path, tag)
 

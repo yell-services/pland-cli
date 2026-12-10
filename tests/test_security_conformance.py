@@ -1,4 +1,6 @@
-from pland_cli._codegen.security import classify
+from pland_cli._codegen import security
+from pland_cli._codegen.extract import extract_operations
+from pland_cli._codegen.security import classify, risk_of
 from pland_cli._codegen.spec import load_spec
 
 _WRITE = {"post", "put", "patch", "delete"}
@@ -30,10 +32,36 @@ def test_distribution_matches_spec():
     # template duplicated: free -> confirm) and three bulk variants one tier above
     # their single item (confirm -> critical): 153 -> 156 / 216 -> 214 / 271 -> 270.
     # Two more bulk variants (article defaults, automation setup): 156 -> 158 / 270 -> 268.
-    assert c["critical"] == 158, c
+    # Demo data writes sample records into the real company: 158 -> 159 / 268 -> 267.
+    assert c["critical"] == 159, c
     assert c["free"] == 214, c
     # 123 -> 122: the overlay drops PATCH /company, a 🟡 the API cannot serve.
-    assert c["confirm"] == 268, c
+    assert c["confirm"] == 267, c
     # 0.8.0: four spec layers added two GETs, so only the 24 dropped writes count.
     # 0.8.0: discovered routes (295 -> 640).
     assert sum(c.values()) == 640, c
+
+
+def test_gated_gets_are_exactly_these():
+    """A GET is free unless a path segment names an action (risk_of); a new one must be seen."""
+    gated = sorted(
+        f"{op.group} {op.command} {risk_of(op.method, op.path, op.tag)}"
+        for op in extract_operations(load_spec())
+        if op.method == "get" and risk_of(op.method, op.path, op.tag) != "free"
+    )
+    assert gated == [
+        "banking delete-all-integrations critical",
+        "client accept-offer critical",
+        "client decline-offer critical",
+    ]
+
+
+def test_confirm_floor_lowers_nothing_critical(monkeypatch):
+    """The floor returns early: it must not hide a rule further down that says critical."""
+    ops = list(_write_ops())
+    floored = {op: classify(*op) for op in ops}
+    monkeypatch.setattr(security, "_confirm_floor", lambda bare, last: False)
+    unfloored = {op: classify(*op) for op in ops}
+    changed = [op for op in ops if floored[op] != unfloored[op]]
+    assert changed, "the floor applies to no write: the test checks nothing"
+    assert not [op for op in changed if unfloored[op] == "critical"]

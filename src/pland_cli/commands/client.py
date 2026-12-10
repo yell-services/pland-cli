@@ -166,12 +166,15 @@ def _cmd_client_get_credit(ctx, id, zipCode, extra_params):
         confirm_token=None, has_body=False,
     )
 
-@client_group.command("accept-offer")
+@client_group.command("accept-offer", short_help="🔴 Accept offer")
 @click.argument("ID")
 @click.option("--zip-code", "--zipCode", "zipCode", required=True, help="ZIP code of the customer for verification")
+@click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
+@click.option("--yes", "assume_yes", is_flag=True, help="Skip the confirmation (🟡 only; 🔴 needs a terminal or --confirm).")
+@click.option("--confirm", "confirm_token", metavar="TOKEN", help="Pass the confirmation token instead of typing it at a terminal. For a caller without a TTY that has the user's explicit go; the token still has to match.")
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
-def _cmd_client_accept_offer(ctx, id, zipCode, extra_params):
+def _cmd_client_accept_offer(ctx, id, zipCode, dry_run, assume_yes, confirm_token, extra_params):
     """Accept offer
 
     Source: documented by pland until 2026-11, still served"""
@@ -179,17 +182,20 @@ def _cmd_client_accept_offer(ctx, id, zipCode, extra_params):
     run_operation(
         ctx, method='get', path="/client/faktura/offers/" + id + "/accept",
         query={"zipCode": zipCode}, extra_params=extra_params, fetch_all=False,
-        data=None, file_=None, output=None, dry_run=False,
-        risk="free", draftable=None, assume_yes=False,
-        confirm_token=None, has_body=False,
+        data=None, file_=None, output=None, dry_run=dry_run,
+        risk="critical", draftable=None, assume_yes=assume_yes,
+        confirm_token=confirm_token, has_body=False,
     )
 
-@client_group.command("decline-offer")
+@client_group.command("decline-offer", short_help="🔴 Decline offer")
 @click.argument("ID")
 @click.option("--zip-code", "--zipCode", "zipCode", required=True, help="ZIP code of the customer for verification")
+@click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
+@click.option("--yes", "assume_yes", is_flag=True, help="Skip the confirmation (🟡 only; 🔴 needs a terminal or --confirm).")
+@click.option("--confirm", "confirm_token", metavar="TOKEN", help="Pass the confirmation token instead of typing it at a terminal. For a caller without a TTY that has the user's explicit go; the token still has to match.")
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
-def _cmd_client_decline_offer(ctx, id, zipCode, extra_params):
+def _cmd_client_decline_offer(ctx, id, zipCode, dry_run, assume_yes, confirm_token, extra_params):
     """Decline offer
 
     Source: documented by pland until 2026-11, still served"""
@@ -197,9 +203,9 @@ def _cmd_client_decline_offer(ctx, id, zipCode, extra_params):
     run_operation(
         ctx, method='get', path="/client/faktura/offers/" + id + "/decline",
         query={"zipCode": zipCode}, extra_params=extra_params, fetch_all=False,
-        data=None, file_=None, output=None, dry_run=False,
-        risk="free", draftable=None, assume_yes=False,
-        confirm_token=None, has_body=False,
+        data=None, file_=None, output=None, dry_run=dry_run,
+        risk="critical", draftable=None, assume_yes=assume_yes,
+        confirm_token=confirm_token, has_body=False,
     )
 
 @client_group.command("create-unauthorized-task", short_help="🟡 Create task")
