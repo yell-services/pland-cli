@@ -6,6 +6,8 @@ docs/superpowers/specs/2026-06-01-pland-cli-destructive-guard-design.md.
 """
 from __future__ import annotations
 
+import re
+
 # Stammdaten/Konfiguration: delete/update gilt als unkritisch (leicht neu anlegbar)
 CONFIG_TAGS = {
     "Activity Types", "Equipment Types", "Task Types", "Tax Rates",
@@ -23,11 +25,60 @@ _READISH = (
     "objectexport",
 )
 
+# 0.8.0 areas (design 2026-12-10 §6.4): writes here touch payroll, vacation
+# balances, number ranges, signatures, company-wide settings or pland's own
+# billing, so a route pland adds under them later is critical without a new rule.
+_CRITICAL_AREAS = (
+    "/settings", "/company", "/leavenotices", "/absences/holidayclaim",
+    "/invoices/einvoiceconfigs", "/paytypetemplates", "/billing", "/pland-products",
+    "/subscription", "/upsell", "/client/forms", "/client/sign",
+)
+_CRITICAL_AREA_RE = re.compile(
+    r"/users/[^/]+/(contractversions|leave)"
+    r"|/forms/[^/]+/signature(/|$)"
+    r"|/invoices/[^/]+/corrections(/|$)"
+    r"|/absences/([^/]+/)?recalculatepaidtime$"
+)
+# Writes under /company that predate 0.8.0 keep their tier.
+_COMPANY_LEGACY = {
+    ("post", "/company/companylogo"), ("post", "/company/consenttobankintegration"),
+    ("post", "/company/disablecustomemailsettings"), ("post", "/company/emailsettings"),
+    ("patch", "/company/info"),
+}
+# Payroll writes and bulk absence actions on resources whose other writes stay lower.
+_CRITICAL_PATHS = {
+    "/salaries/lockmany", "/salaries/assigntimetracking", "/surcharges/updatepaytypes",
+    "/absences/approve", "/absences/createformultipleusers",
+}
+
+
+def _under(p: str, prefix: str) -> bool:
+    return p == prefix or p.startswith(prefix + "/")
+
 
 def classify(method: str, path: str, tag: str) -> str:
     m = method.lower()
     p = path.lower()
     last = p.rstrip("/").split("/")[-1]
+
+    # 0) 0.8.0 areas, ahead of every generic rule: rule 1 would read "calculate"
+    # into recalculatePaidTime, rule 7 would free a time entry edit and rule 14
+    # a create on a resource root (/absences/holidayClaim/).
+    in_area = any(_under(p, a) for a in _CRITICAL_AREAS) or _CRITICAL_AREA_RE.match(p)
+    if (in_area and (m, p) not in _COMPANY_LEGACY) or p in _CRITICAL_PATHS:
+        if m == "post" and last.endswith("preview"):
+            return "free"
+        if p.startswith("/leavenotices/") and last == "send":
+            return "confirm"
+        return "critical"
+    # Time entry edits replace the critical customTime/targetTime.
+    if m in ("patch", "delete") and re.fullmatch(r"/timetracking/\{[^/]+\}", p):
+        return "critical"
+    if p.startswith("/integrations/banking") and (m == "delete" or "delete" in last):
+        return "critical"
+    # Paula automations act on their own.
+    if _under(p, "/task-automations") or p.startswith("/paula/workflows"):
+        return "confirm"
 
     # 1) Semantisch lesend trotz POST -> free
     if m == "post" and any(k in p for k in _READISH):

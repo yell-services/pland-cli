@@ -37,6 +37,46 @@ from pland_cli._codegen.security import classify, draftable_for
     # critical it is. The rule has to win over rule 15, which matches the "setto"
     # in the path and would otherwise make it confirm.
     ("post", "/invoices/setToCanceled", "Invoice", "critical"),
+    # 0.8.0 areas (design 2026-12-10 §6.4): payroll, vacation balances, number
+    # ranges, signatures, company-wide settings and pland's own billing.
+    ("post", "/users/{id}/contractVersions", "Users", "critical"),
+    ("patch", "/users/{id}/contractVersions/{vid}", "Users", "critical"),
+    ("delete", "/users/{id}/contractVersions/{vid}", "Users", "critical"),
+    ("post", "/users/{id}/contractVersions/leavePreview", "Users", "free"),
+    ("post", "/settings/salary", "Settings", "critical"),
+    ("post", "/settings/timeTracking", "Settings", "critical"),
+    ("post", "/payTypeTemplates/apply", "Pay Type Templates", "critical"),
+    ("post", "/salaries/lockMany", "Salary", "critical"),
+    ("post", "/salaries/assignTimeTracking", "Salary", "critical"),
+    ("post", "/surcharges/updatePayTypes", "Surcharges", "critical"),
+    ("patch", "/timetracking/{id}", "Time Tracking", "critical"),
+    ("delete", "/timetracking/{id}", "Time Tracking", "critical"),
+    ("post", "/users/{id}/leaveEvents", "Users", "critical"),
+    ("post", "/users/{id}/leaveEvents/{eid}/reverse", "Users", "critical"),
+    ("post", "/leaveNotices/send", "Leave Notices", "confirm"),
+    ("post", "/absences/holidayClaim/", "Absences", "critical"),
+    ("put", "/settings/leave", "Settings", "critical"),
+    ("post", "/settings/leavePolicy", "Settings", "critical"),
+    ("post", "/absences/{id}/recalculatePaidTime", "Absences", "critical"),
+    ("post", "/absences/approve", "Absences", "critical"),
+    ("post", "/absences/createForMultipleUsers", "Absences", "critical"),
+    ("put", "/company/numberRanges/{key}/active", "Company", "critical"),
+    ("post", "/company/numberRanges/preview", "Company", "free"),
+    ("post", "/invoices/{id}/corrections", "Invoice", "critical"),
+    ("post", "/invoices/eInvoiceConfigs/", "Invoice", "critical"),
+    ("post", "/settings/eInvoiceUpgrade/directDebit/creditorId", "Settings", "critical"),
+    ("post", "/forms/{id}/signature/sign-in-person", "Forms", "critical"),
+    ("post", "/forms/{id}/signature/revoke", "Forms", "critical"),
+    ("delete", "/integrations/banking/connections/{id}", "Integrations", "critical"),
+    ("post", "/billing/seats", "Billing", "critical"),
+    ("post", "/pland-products/{id}/activate", "Pland Products", "critical"),
+    ("post", "/client/sign/{token}", "Client", "critical"),
+    ("post", "/client/forms/{token}/submit", "Client", "critical"),
+    ("post", "/task-automations/", "Task Automations", "confirm"),
+    # Rule cases beyond the known routes: a delete-all banking route, a Paula
+    # workflow create that rule 14 would otherwise free.
+    ("post", "/integrations/banking/deleteAll", "Integrations", "critical"),
+    ("post", "/paula/workflows/", "Paula", "confirm"),
 ])
 def test_classify(method, path, tag, expected):
     assert classify(method, path, tag) == expected
