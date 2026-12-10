@@ -24,9 +24,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   All four ship in the wheel.
 - Source tiers. Every API command says where it comes from — `documented`,
   `legacy` ("documented by pland until 2026-11, still served") or `discovered`
-  ("inferred from the pland dashboard, verified <date>") — in a `Source:` line of
-  its `--help` and in `find` and `describe`. Discovered writes were never
-  executed live.
+  ("undocumented, verified live <date>") — in a `Source:` line of its `--help`
+  and in `find` and `describe`. Discovered writes were never executed live.
 - `pland find <words>` ranks commands by keyword, German domain words included
   (Lohn, Rechnung, Urlaub, Übertrag). No match prints an empty list, exit 0, with
   a hint on stderr.
@@ -53,6 +52,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   accepted formats, body fields, response fields, risk, source, the verification
   date and a runnable `example`. It resolves group aliases.
 - `--help` of a body command lists the body fields and points to the full schema.
+- `jobs patch --update-team true` applies the update to all jobs of the team (a
+  query parameter the spec documents).
 - Free writes accept `--yes` and `--confirm` as hidden no-ops, so a cautious agent
   no longer fails on a write that needs no confirmation.
 - `scripts/agent_usage_report.py`: aggregate statistics of how agents call the CLI,
@@ -79,7 +80,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   objects.
 - Every write offers `--data`, also where the spec documents no body, and a
   DELETE sends a body when `--data` is given. `PlandClient.delete` takes an
-  optional `json` argument.
+  optional `json` argument. `batch run` sends a DELETE entry's `data` the same
+  way, as its dry run shows; `data` on a GET entry is refused.
+- 45 commands from 0.7.2 now refuse to run without the query parameters the spec
+  marks required (exit 2, before any request), where 0.7.2 sent the request and
+  let the server decide. Among them: `jobs delete` needs `--split-date` and
+  `--type`, `search perform-global` needs `--search-term`, `jobs get-open`,
+  `invoice export` and the salary overviews and exports need `--from` and `--to`,
+  the `client` document and offer commands need `--zip-code`, and every
+  `get-distinct-values` needs `--field-key`.
+- Query options whose schema is a `$ref` to a boolean are typed as booleans
+  (`users list --currently-working true`) instead of free text.
 - `invoice-reminder-templates create` uses the trailing-slash path
   `/invoiceReminders/templates/` — without the slash the API falls into
   `/invoiceReminders/{id}` — and is free now (no `--yes` / `--confirm`), like the
@@ -117,6 +128,14 @@ the overlay's `remove`, and `scripts/discover/probe.py dead` reruns the check.
   either; a time entry goes into payroll with `salary release-using-time-tracking`.
 - `users set-end-date-for-and-all-jobs`.
 
+### Fixed
+
+- The enriched `absences in-range`, `time-tracking in-range`, `salary for-object`
+  and `salary monthly-report` end `--to` at 23:59:59.999 local time on DST days
+  too; they added a fixed 24 h before, one hour off on a 23 h or 25 h day.
+- `pland --profile beta auth set-key` saves the key to `beta`; it wrote to `prod`
+  unless `auth set-key` got its own `--profile`.
+
 ### Security
 
 - New 🔴 areas: payroll data versions, vacation account, entitlements and leave
@@ -127,11 +146,17 @@ the overlay's `remove`, and `scripts/discover/probe.py dead` reruns the check.
 - Bulk variants sit one tier above their single-item command (e.g.
   `absences approve-many` 🔴 over `absences approve` 🟡, automation setup over a
   single automation).
-- A GET whose path names a deletion is gated like a write:
-  `banking delete-all-integrations` deletes every bank connection and is 🔴.
+- A GET whose path names a deletion, an acceptance or a decline is gated like a
+  write: `banking delete-all-integrations` deletes every bank connection, and
+  `client accept-offer` / `client decline-offer` (free in 0.7.2) accept or
+  decline an offer on the customer's behalf. All three are 🔴.
+- `demo activate-data` is 🔴: it writes sample records into the company's real
+  data (invoices take real numbers, jobs reach payroll) and cannot be undone.
+- Invoice corrections and the customer's public token links (`/client/forms`,
+  `/client/sign`) are 🔴.
 - A 🟡 floor for discovered sends and copies: mailing a document and duplicating
   a template ask first.
-- Distribution of the 640 write operations: 158 🔴, 268 🟡, 214 free.
+- Distribution of the 640 write operations: 159 🔴, 267 🟡, 214 free.
 
 ## [0.7.2] - 2026-09-30
 
