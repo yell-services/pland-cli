@@ -29,18 +29,19 @@ class Timestamp(click.ParamType):
         if isinstance(value, int):
             return value
         text = str(value).strip()
-        if re.fullmatch(r"[0-9]+", text):
-            return int(text)
+        # Out of range (year 10000, more digits than int() parses) is a usage error too.
         try:
-            return end_of_day_ms(text) if self.upper else to_ms(parse_date(text))
-        except ValueError:
-            pass
-        try:
+            if re.fullmatch(r"[0-9]+", text):
+                return int(text)
+            try:
+                return end_of_day_ms(text) if self.upper else to_ms(parse_date(text))
+            except ValueError:
+                pass
             dt = datetime.fromisoformat(text)
-        except ValueError:
-            self.fail(f"{value!r} is not a point in time. Use epoch ms, YYYY-MM-DD or ISO "
-                      "datetime (e.g. 2026-12-01T08:00, naive = Europe/Berlin).", param, ctx)
-        return to_ms(dt if dt.tzinfo else dt.replace(tzinfo=BERLIN))
+            return to_ms(dt if dt.tzinfo else dt.replace(tzinfo=BERLIN))
+        except (ValueError, OverflowError):
+            self.fail(f"{value!r} is not a valid point in time. Use epoch ms, YYYY-MM-DD or "
+                      "ISO datetime (e.g. 2026-12-01T08:00, naive = Europe/Berlin).", param, ctx)
 
 
 class Sort(click.ParamType):

@@ -59,3 +59,20 @@ def test_in_range_without_approved_only_keeps_all_in_window(monkeypatch):
     )
     assert result.exit_code == 0
     assert [r["_id"] for r in json.loads(result.output)] == ["a1", "a2"]
+
+
+def test_in_range_accepts_the_last_representable_day(monkeypatch):
+    rows = [{"_id": "a1", "dtStart": 1713175200000, "approvedBy": "mgr"}]  # 2024-04-15
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        offset = int(request.url.params.get("offset", "0"))
+        return httpx.Response(200, json=rows if offset == 0 else [])
+
+    import pland_cli.enrichment.absences as ab
+    monkeypatch.setattr(ab, "get_client", lambda ctx: _mk(handler))
+
+    result = CliRunner().invoke(
+        main, ["--json", "absences", "in-range", "--from", "2024-04-01", "--to", "9999-12-31"])
+
+    assert result.exit_code == 0, result.output
+    assert [r["_id"] for r in json.loads(result.output)] == ["a1"]

@@ -37,6 +37,8 @@ def test_timestamp_bare_date_lower():
 def test_timestamp_upper_end_of_day():
     assert (Timestamp(upper=True).convert("2026-12-01", None, None)
             == _ms("2026-12-01T23:59:59.999+01:00"))
+    assert (Timestamp(upper=True).convert("9999-12-31", None, None)
+            == _ms("9999-12-31T23:59:59.999+01:00"))
 
 
 def test_timestamp_iso_offset_honoured():
@@ -51,7 +53,9 @@ def test_timestamp_epoch_passthrough():
     assert Timestamp(upper=True).convert(1764543600000, None, None) == 1764543600000
 
 
-@pytest.mark.parametrize("value", ["yesterday", "2026-02-30", "01.12.2026", ""])
+# The last two are out of range: year 10000, and more digits than int() parses.
+@pytest.mark.parametrize("value", ["yesterday", "2026-02-30", "01.12.2026", "",
+                                   "10000-01-01T00:00", pytest.param("9" * 5000, id="5000-digits")])
 def test_timestamp_rejects_garbage(value):
     with pytest.raises(click.BadParameter) as exc:
         Timestamp().convert(value, None, None)
@@ -95,6 +99,16 @@ def test_timestamp_option_help_names_the_forms():
     assert result.exit_code == 0, result.output
     assert "Accepts epoch ms, YYYY-MM-DD or ISO datetime (Europe/Berlin)." in " ".join(
         result.output.split())
+
+
+def test_out_of_range_timestamp_is_a_usage_error():
+    result = CliRunner().invoke(main, ["users", "get-self-salaries",
+                                       "--from", "2026-01-01", "--to", "10000-01-01T00:00"])
+
+    assert result.exit_code == 2, result.output
+    assert isinstance(result.exception, SystemExit)
+    assert "Traceback" not in result.output
+    assert "epoch ms, YYYY-MM-DD or ISO datetime" in result.output
 
 
 @respx.mock

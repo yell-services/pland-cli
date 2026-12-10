@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from datetime import datetime, timedelta
+from datetime import datetime
 from zoneinfo import ZoneInfo
 
 BERLIN = ZoneInfo("Europe/Berlin")
@@ -23,8 +23,10 @@ def parse_date(value: str, tz: ZoneInfo = BERLIN) -> datetime:
 
 
 def end_of_day_ms(value: str, tz: ZoneInfo = BERLIN) -> int:
-    """Last millisecond of the local day 'YYYY-MM-DD': next local midnight minus 1 ms.
+    """Last millisecond of the local day 'YYYY-MM-DD': 23:59:59.999 on the wall clock.
 
-    Aware-datetime arithmetic is wall-clock, so the day has 23 or 25 hours on DST changes.
+    The zone's offset at that instant applies, so DST days need no special case, and
+    without a step into the next day 9999-12-31 cannot overflow.
     """
-    return to_ms(parse_date(value, tz) + timedelta(days=1)) - 1
+    return to_ms(parse_date(value, tz).replace(hour=23, minute=59, second=59,
+                                               microsecond=999000))

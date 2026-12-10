@@ -35,3 +35,8 @@ def test_parse_date_returns_berlin_midnight():
     dt = parse_date("2024-04-15")
     assert (dt.year, dt.month, dt.day) == (2024, 4, 15)
     assert dt.tzinfo is not None
+
+
+def test_end_of_day_last_representable_day():
+    # Stepping to the next midnight would overflow past year 9999.
+    assert end_of_day_ms("9999-12-31") == _ms("9999-12-31T23:59:59.999+01:00")
