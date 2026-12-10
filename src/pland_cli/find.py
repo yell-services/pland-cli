@@ -29,6 +29,7 @@ SYNONYMS: dict[str, list[str]] = {
     "stornieren": ["cancel", "storno"],
     "angebot": ["offer"],
     "objekt": ["object"],
+    "kundenobjekt": ["customer", "object"],  # not kunde: Kundenobjekte are objects
     "mitarbeiter": ["user", "employee"],
     "einsatz": ["job"],
     "tour": ["wrapper", "wrappers"],
@@ -44,8 +45,12 @@ SYNONYMS: dict[str, list[str]] = {
     "zuschlag": ["surcharge"],
     # compounds the prefix rule misses or sends elsewhere
     "arbeitszeit": ["time", "tracking", "timetracking"],
-    "krankmeldung": ["sick", "absence"],  # not krank: Krankenkasse is health insurance
+    "krank": ["sick", "absence"],
+    "krankmeldung": ["sick", "absence"],
     "krankheit": ["sick", "absence"],
+    # health insurance, not sick leave: longer keys without synonyms beat krank
+    "krankenkasse": [],
+    "krankenversicherung": [],
     "stundenlohn": ["hourly", "wage"],
     "rechnungsnummer": ["invoice", "number"],
     "kundenportal": ["client", "portal"],
@@ -71,6 +76,7 @@ _UMLAUTS = str.maketrans({"ä": "ae", "ö": "oe", "ü": "ue", "ß": "ss"})
 _CAMEL = re.compile(r"(?<=[a-z0-9])(?=[A-Z])")
 _NON_WORD = re.compile(r"[^a-z0-9]+")
 _MIN_PREFIX = 3  # shorter terms ("e" of e-rechnung) match whole tokens only
+_RISK_RANK = {"free": 0, "confirm": 1, "varies": 1, "critical": 2}
 
 
 @dataclass
@@ -130,8 +136,13 @@ def _matches(term: str, tokens: set[str]) -> bool:
 def search(entries: list[Entry], words: list[str], limit: int = 15) -> list[Entry]:
     """Entries ranked by matched terms: name 3, summary 2, path and keywords 1 each.
 
-    Ties go by group, then a group's list commands first (a bare noun such as
-    Kunden cannot tell list from count or delete), then command.
+    Ties go by group; inside a group to reads, then the lower risk, so a write
+    never outranks an equal read of the same thing (Lohndaten); then to list
+    commands (a bare noun such as Kunden cannot tell list from count or
+    delete), then command. Group first keeps a verb query on its target:
+    Rechnung stornieren must not bury invoice set-canceled under every equal
+    read of the invoice-storno group. Enriched commands have no method and
+    count as reads: all but batch run only read.
     """
     terms: set[str] = set().union(*(_terms(w) for w in words))
     scored = []
@@ -140,9 +151,11 @@ def search(entries: list[Entry], words: list[str], limit: int = 15) -> list[Entr
                   (1, _tokens(f"{e.path} {e.keywords}")))
         score = sum(w for t in terms for w, toks in fields if _matches(t, toks))
         if score:
-            scored.append((-score, e.group, not e.command.startswith("list"), e.command, e))
-    scored.sort(key=lambda s: s[:4])
-    return [s[4] for s in scored[:limit]]
+            scored.append((-score, e.group, e.method not in ("get", ""),
+                           _RISK_RANK.get(e.risk, 1), not e.command.startswith("list"),
+                           e.command, e))
+    scored.sort(key=lambda s: s[:6])
+    return [s[6] for s in scored[:limit]]
 
 
 def _group_keywords() -> dict[str, str]:

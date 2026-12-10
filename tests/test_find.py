@@ -13,6 +13,20 @@ def _top(words: list[str], n: int) -> list[Entry]:
 def test_find_lohndaten():
     top = [(e.method, e.path) for e in _top(["lohndaten"], 3)]
     assert ("get", "/users/{id}/contractVersions") in top
+    # an equal-scoring 🔴 write must not come before the read
+    assert top[0][0] == "get"
+
+
+def test_find_krank_and_health_insurance():
+    assert "absences" in {e.group for e in _top(["krankschreibung"], 5)}
+    assert "absences" in {e.group for e in _top(["krank"], 5)}
+    # Krankenkasse is health insurance, not sick leave
+    for word in ("krankenkasse", "krankenversicherung"):
+        assert "absences" not in {e.group for e in _top([word], 15)}, word
+
+
+def test_find_kundenobjekte():
+    assert _top(["kundenobjekte"], 1)[0].group == "customer-objects"
 
 
 def test_find_rechnung_stornieren():
@@ -58,6 +72,22 @@ def test_search_weights_and_ties():
     ]
     # name 3 > summary 2 > path 1 (prefix match), equal scores by group, no match left out
     assert [e.group for e in search(entries, ["cancel"])] == ["c", "a", "b", "d"]
+
+
+def test_search_ties_inside_a_group_go_to_reads_then_lower_risk():
+    # every entry scores name 3 + summary 2; the paths match nothing
+    entries = [
+        Entry("g", "delete-x", "Remove x", "delete", "/g/item", "critical", "legacy"),
+        Entry("g", "update-x", "Change x", "patch", "/g/item", "confirm", "legacy"),
+        Entry("g", "send-x", "Send x", "post", "/g/item", "critical", "legacy"),
+        Entry("g", "x", "Show x", "get", "/g/item", "free", "legacy"),
+        Entry("g", "x-report", "Report x", "", "", "free", "enriched"),
+        Entry("a", "remove-x", "Remove x", "delete", "/a/item", "critical", "legacy"),
+    ]
+    assert [(e.group, e.command) for e in search(entries, ["x"])] == [
+        ("a", "remove-x"),  # the group still comes first
+        ("g", "x"), ("g", "x-report"), ("g", "update-x"), ("g", "delete-x"), ("g", "send-x"),
+    ]
 
 
 def test_find_no_match():
