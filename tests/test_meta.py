@@ -2,6 +2,7 @@ import json
 import re
 import shlex
 import subprocess
+import sys
 
 import click
 import respx
@@ -121,10 +122,12 @@ def test_every_example_runs_as_printed(tmp_path, monkeypatch):
                 for cmd in grp.commands.values()]
     assert len(examples) > len(ops)
 
-    script = tmp_path / "examples.sh"
-    script.write_text("\n".join(examples) + "\n")
-    syntax = subprocess.run(["bash", "-n", str(script)], capture_output=True, text=True)
-    assert syntax.returncode == 0, syntax.stderr
+    # on Windows `bash` resolves to the WSL launcher, which has no distro on CI runners
+    if sys.platform != "win32":
+        script = tmp_path / "examples.sh"
+        script.write_text("\n".join(examples) + "\n")
+        syntax = subprocess.run(["bash", "-n", str(script)], capture_output=True, text=True)
+        assert syntax.returncode == 0, syntax.stderr
 
     failures = []
     # auth set-key and bootstrap prompt for the credentials their examples leave out on purpose
