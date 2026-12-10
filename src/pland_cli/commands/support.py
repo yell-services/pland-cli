@@ -22,7 +22,7 @@ def _cmd_support_list_call_ratings(ctx, mode, fetch_all, extra_params):
         query={"mode": mode}, extra_params=extra_params, fetch_all=fetch_all,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @support_group.command("list-companies")
@@ -39,7 +39,7 @@ def _cmd_support_list_companies(ctx, generalFields, includeDeleted, fetch_all, e
         query={"generalFields": generalFields, "includeDeleted": includeDeleted}, extra_params=extra_params, fetch_all=fetch_all,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @support_group.command("get-billing-audit")
@@ -54,7 +54,7 @@ def _cmd_support_get_billing_audit(ctx, id, extra_params):
         query={}, extra_params=extra_params, fetch_all=False,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @support_group.command("apply-billing-change", short_help="🔴 Apply a change to how pland bills a company")
@@ -67,14 +67,16 @@ def _cmd_support_get_billing_audit(ctx, id, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_support_apply_billing_change(ctx, id, action, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Apply a change to how pland bills a company"""
+    """Apply a change to how pland bills a company
+
+    Body fields (--data JSON): comment (string), input (any), previewHash (string)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/support/companies/" + id + "/billing-references/" + action + "/apply",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="critical", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @support_group.command("preview-billing-change", short_help="🔴 Preview a change to how pland bills a company")
@@ -87,14 +89,16 @@ def _cmd_support_apply_billing_change(ctx, id, action, data, dry_run, assume_yes
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_support_preview_billing_change(ctx, id, action, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Preview a change to how pland bills a company"""
+    """Preview a change to how pland bills a company
+
+    Body fields (--data JSON): input (any)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/support/companies/" + id + "/billing-references/" + action + "/preview",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="critical", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @support_group.command("set-company-user", short_help="🔴 Change which user pland support acts as in a company")
@@ -106,14 +110,16 @@ def _cmd_support_preview_billing_change(ctx, id, action, data, dry_run, assume_y
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_support_set_company_user(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Change which user pland support acts as in a company"""
+    """Change which user pland support acts as in a company
+
+    Body fields (--data JSON): targetUserId (string)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/support/companies/" + id + "/set-user",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="critical", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @support_group.command("list-company-users")
@@ -129,7 +135,7 @@ def _cmd_support_list_company_users(ctx, id, generalFields, extra_params):
         query={"generalFields": generalFields}, extra_params=extra_params, fetch_all=False,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @support_group.command("generate-init-data", short_help="🔴 Create the standard data and settings for the company")
@@ -147,7 +153,7 @@ def _cmd_support_generate_init_data(ctx, data, dry_run, assume_yes, confirm_toke
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="critical", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @support_group.command("send-intercom-event", short_help="🔴 Send a user event to Intercom")
@@ -158,14 +164,16 @@ def _cmd_support_generate_init_data(ctx, data, dry_run, assume_yes, confirm_toke
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_support_send_intercom_event(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Send a user event to Intercom"""
+    """Send a user event to Intercom
+
+    Body fields (--data JSON): metadata (any), name (string), userId (string)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/support/intercom/send-event",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="critical", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @support_group.command("update-intercom-user", short_help="🔴 Update a user's data in Intercom")
@@ -176,14 +184,16 @@ def _cmd_support_send_intercom_event(ctx, data, dry_run, assume_yes, confirm_tok
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_support_update_intercom_user(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Update a user's data in Intercom"""
+    """Update a user's data in Intercom
+
+    Body fields (--data JSON): data (any), userId (string)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/support/intercom/update-user",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="critical", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @support_group.command("list-paula-conversations")
@@ -198,7 +208,7 @@ def _cmd_support_list_paula_conversations(ctx, fetch_all, extra_params):
         query={}, extra_params=extra_params, fetch_all=fetch_all,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @support_group.command("list-paula-conversation-messages")
@@ -213,7 +223,7 @@ def _cmd_support_list_paula_conversation_messages(ctx, id, extra_params):
         query={}, extra_params=extra_params, fetch_all=False,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @support_group.command("get-paula-conversation-trace")
@@ -228,7 +238,7 @@ def _cmd_support_get_paula_conversation_trace(ctx, id, extra_params):
         query={}, extra_params=extra_params, fetch_all=False,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @support_group.command("list-registries")
@@ -243,7 +253,7 @@ def _cmd_support_list_registries(ctx, fetch_all, extra_params):
         query={}, extra_params=extra_params, fetch_all=fetch_all,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @support_group.command("get-registry-current")
@@ -258,7 +268,7 @@ def _cmd_support_get_registry_current(ctx, id, extra_params):
         query={}, extra_params=extra_params, fetch_all=False,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @support_group.command("get-registry-history")
@@ -273,7 +283,7 @@ def _cmd_support_get_registry_history(ctx, id, extra_params):
         query={}, extra_params=extra_params, fetch_all=False,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @support_group.command("rerate-all-company-calls", short_help="🔴 Re-run the AI rating of Paula calls of all companies")
@@ -284,14 +294,16 @@ def _cmd_support_get_registry_history(ctx, id, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_support_rerate_all_company_calls(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Re-run the AI rating of Paula calls of all companies"""
+    """Re-run the AI rating of Paula calls of all companies
+
+    Body fields (--data JSON): version (string)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/support/rerate-all",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="critical", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @support_group.command("get-token-billing")
@@ -306,7 +318,7 @@ def _cmd_support_get_token_billing(ctx, fetch_all, extra_params):
         query={}, extra_params=extra_params, fetch_all=fetch_all,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @support_group.command("seed-token-billing-model-prices", short_help="🔴 Fill in the default token prices of AI models")
@@ -324,7 +336,7 @@ def _cmd_support_seed_token_billing_model_prices(ctx, data, dry_run, assume_yes,
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="critical", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @support_group.command("put-token-billing-model-price", short_help="🔴 Set the token price of an AI model")
@@ -343,7 +355,7 @@ def _cmd_support_put_token_billing_model_price(ctx, id, data, dry_run, assume_ye
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="critical", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @support_group.command("delete-token-billing-model-price", short_help="🔴 Delete the token price of an AI model")
@@ -362,7 +374,7 @@ def _cmd_support_delete_token_billing_model_price(ctx, id, data, dry_run, assume
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="critical", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @support_group.command("patch-token-billing-policy", short_help="🔴 Change how Paula usage is turned into billed tokens")
@@ -373,14 +385,16 @@ def _cmd_support_delete_token_billing_model_price(ctx, id, data, dry_run, assume
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_support_patch_token_billing_policy(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Change how Paula usage is turned into billed tokens"""
+    """Change how Paula usage is turned into billed tokens
+
+    Body fields (--data JSON): billableUsageTypes (array), conversionMode (string), expectedRevision (any), grantMultiplier (number), rates (any), usageMultiplier (number), validFrom (any)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='patch', path="/support/token-billing/policy",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="critical", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @support_group.command("update-company-settings", short_help="🔴 Change a company's support-only settings")
@@ -399,7 +413,7 @@ def _cmd_support_update_company_settings(ctx, id, data, dry_run, assume_yes, con
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="critical", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @support_group.command("set-company-is-demo", short_help="🔴 Mark a company as a demo company or not")
@@ -411,14 +425,16 @@ def _cmd_support_update_company_settings(ctx, id, data, dry_run, assume_yes, con
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_support_set_company_is_demo(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Mark a company as a demo company or not"""
+    """Mark a company as a demo company or not
+
+    Body fields (--data JSON): isDemo (boolean)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='patch', path="/support/" + id + "/is-demo",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="critical", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @support_group.command("get-paula-billing")
@@ -433,7 +449,7 @@ def _cmd_support_get_paula_billing(ctx, id, extra_params):
         query={}, extra_params=extra_params, fetch_all=False,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @support_group.command("retry-paula-deprovisioning", short_help="🔴 Retry removing a company's Paula phone setup")
@@ -452,7 +468,7 @@ def _cmd_support_retry_paula_deprovisioning(ctx, id, data, dry_run, assume_yes, 
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="critical", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @support_group.command("generate-paula-company-description", short_help="🔴 Let AI write a company description for Paula")
@@ -464,14 +480,16 @@ def _cmd_support_retry_paula_deprovisioning(ctx, id, data, dry_run, assume_yes, 
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_support_generate_paula_company_description(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Let AI write a company description for Paula"""
+    """Let AI write a company description for Paula
+
+    Body fields (--data JSON): url (string)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/support/" + id + "/paula/generate-description",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="critical", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @support_group.command("grant-paula-tokens", short_help="🔴 Credit free Paula tokens to a company")
@@ -483,14 +501,16 @@ def _cmd_support_generate_paula_company_description(ctx, id, data, dry_run, assu
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_support_grant_paula_tokens(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Credit free Paula tokens to a company"""
+    """Credit free Paula tokens to a company
+
+    Body fields (--data JSON): note (string), tokens (integer)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/support/" + id + "/paula/grant-tokens",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="critical", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @support_group.command("normalize-paula-phones", short_help="🔴 Normalise a company's stored phone numbers for Paula")
@@ -509,7 +529,7 @@ def _cmd_support_normalize_paula_phones(ctx, id, data, dry_run, assume_yes, conf
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="critical", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @support_group.command("provision-paula-manually", short_help="🔴 Set the phone number of a company's Paula by hand")
@@ -521,14 +541,16 @@ def _cmd_support_normalize_paula_phones(ctx, id, data, dry_run, assume_yes, conf
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_support_provision_paula_manually(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Set the phone number of a company's Paula by hand"""
+    """Set the phone number of a company's Paula by hand
+
+    Body fields (--data JSON): number (string), sid (string)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/support/" + id + "/paula/provisioning/manual",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="critical", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @support_group.command("retry-paula-provisioning", short_help="🔴 Retry setting up a company's Paula phone assistant")
@@ -547,7 +569,7 @@ def _cmd_support_retry_paula_provisioning(ctx, id, data, dry_run, assume_yes, co
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="critical", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 def register(root):

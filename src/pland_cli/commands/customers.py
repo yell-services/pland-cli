@@ -32,7 +32,7 @@ def _cmd_customers_list(ctx, limit, offset, sort, number, customerHasAssignedObj
         query={"limit": limit, "offset": offset, "sort": sort, "number": number, "customerHasAssignedObjectManager": customerHasAssignedObjectManager, "objectIds": objectIds, "nameAndAddress": nameAndAddress, "generalField": generalField, "status": status, "name": name, "ids": ids}, extra_params=extra_params, fetch_all=fetch_all,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @customers_group.command("create")
@@ -43,14 +43,16 @@ def _cmd_customers_list(ctx, limit, offset, sort, number, customerHasAssignedObj
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_customers_create(ctx, data, dry_run, extra_params):
-    """Create customer"""
+    """Create customer
+
+    Body fields (--data JSON): number (integer, required), name (string, required), _id (string), companyId (string), status (StatusStruct), chatId (string), contactPerson (string), address (AddressStruct), contact (ContactStruct), contract (ContractPeriodStruct), invoiceRecipientId (string), invoiceCCRecipientIds (array), hideRecipientOnDocuments (boolean), buyerReference (string), orderReferenceId (string), vatNumber (string), debitorNumber (string), paymentTermId (string)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/customers/",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=True,
     )
 
 @customers_group.command("count")
@@ -70,7 +72,7 @@ def _cmd_customers_count(ctx, number, customerHasAssignedObjectManager, objectId
         query={"number": number, "customerHasAssignedObjectManager": customerHasAssignedObjectManager, "objectIds": objectIds, "nameAndAddress": nameAndAddress, "generalField": generalField}, extra_params=extra_params, fetch_all=fetch_all,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @customers_group.command("get-last-number")
@@ -85,11 +87,11 @@ def _cmd_customers_get_last_number(ctx, fetch_all, extra_params):
         query={}, extra_params=extra_params, fetch_all=fetch_all,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @customers_group.command("get-distinct-values")
-@click.option("--field-key", "--fieldKey", "fieldKey", default=None, help="Field name to get distinct values for (e.g. contactPerson, vatNumber, address.city)")
+@click.option("--field-key", "--fieldKey", "fieldKey", required=True, help="Field name to get distinct values for (e.g. contactPerson, vatNumber, address.city)")
 @click.option("--all", "fetch_all", is_flag=True, help="Paginate through all pages.")
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
@@ -101,7 +103,7 @@ def _cmd_customers_get_distinct_values(ctx, fieldKey, fetch_all, extra_params):
         query={"fieldKey": fieldKey}, extra_params=extra_params, fetch_all=fetch_all,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @customers_group.command("get")
@@ -116,7 +118,7 @@ def _cmd_customers_get(ctx, id, extra_params):
         query={}, extra_params=extra_params, fetch_all=False,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @customers_group.command("delete", short_help="🟡 Delete customer")
@@ -135,7 +137,7 @@ def _cmd_customers_delete(ctx, id, data, dry_run, assume_yes, confirm_token, ext
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="confirm", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @customers_group.command("update", short_help="🟡 Update customer")
@@ -147,14 +149,16 @@ def _cmd_customers_delete(ctx, id, data, dry_run, assume_yes, confirm_token, ext
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_customers_update(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Update customer"""
+    """Update customer
+
+    Body fields (--data JSON): number (integer, required), name (string, required), _id (string), companyId (string), status (StatusStruct), chatId (string), contactPerson (string), address (AddressStruct), contact (ContactStruct), contract (ContractPeriodStruct), invoiceRecipientId (string), invoiceCCRecipientIds (array), hideRecipientOnDocuments (boolean), buyerReference (string), orderReferenceId (string), vatNumber (string), debitorNumber (string), paymentTermId (string)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='patch', path="/customers/" + id + "",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="confirm", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @customers_group.command("update-many", short_help="🟡 Batch update customers")
@@ -165,14 +169,16 @@ def _cmd_customers_update(ctx, id, data, dry_run, assume_yes, confirm_token, ext
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_customers_update_many(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Batch update customers"""
+    """Batch update customers
+
+    Body fields (--data JSON): ids (array, required), data (Customer, required)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='patch', path="/customers/many",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="confirm", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @customers_group.command("get-or-create-chat")
@@ -191,13 +197,13 @@ def _cmd_customers_get_or_create_chat(ctx, id, data, dry_run, extra_params):
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=True,
     )
 
 @customers_group.command("get-documentation")
 @click.argument("ID")
-@click.option("--time-start", "--timeStart", "timeStart", default=None, type=int, help="Start timestamp for documentation period")
-@click.option("--time-end", "--timeEnd", "timeEnd", default=None, type=int, help="End timestamp for documentation period")
+@click.option("--time-start", "--timeStart", "timeStart", required=True, type=int, help="Start timestamp for documentation period")
+@click.option("--time-end", "--timeEnd", "timeEnd", required=True, type=int, help="End timestamp for documentation period")
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_customers_get_documentation(ctx, id, timeStart, timeEnd, extra_params):
@@ -208,7 +214,7 @@ def _cmd_customers_get_documentation(ctx, id, timeStart, timeEnd, extra_params):
         query={"timeStart": timeStart, "timeEnd": timeEnd}, extra_params=extra_params, fetch_all=False,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @customers_group.command("set-end-date", short_help="🔴 Set customer end date")
@@ -220,14 +226,16 @@ def _cmd_customers_get_documentation(ctx, id, timeStart, timeEnd, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_customers_set_end_date(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Set customer end date"""
+    """Set customer end date
+
+    Body fields (--data JSON): endDate (integer, required)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/customers/" + id + "/setEndDateForCustomerAndAllObjectsOnCustomer",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="critical", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 def register(root):

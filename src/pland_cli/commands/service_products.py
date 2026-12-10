@@ -24,7 +24,7 @@ def _cmd_service_products_list(ctx, limit, offset, sort, fetch_all, extra_params
         query={"limit": limit, "offset": offset, "sort": sort}, extra_params=extra_params, fetch_all=fetch_all,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @service_products_group.command("create")
@@ -35,14 +35,16 @@ def _cmd_service_products_list(ctx, limit, offset, sort, fetch_all, extra_params
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_service_products_create(ctx, data, dry_run, extra_params):
-    """Create a new service product"""
+    """Create a new service product
+
+    Body fields (--data JSON): _id (string), number (integer), companyId (string), status (StatusStruct), chatId (string), type (string), name (string), price (number), unit (string), description (string), numberExtern (string), prices (array), bookingAccountNumber (string), skontoBookingAccountNumber (string), comment (string), attachmentIds (array), wageCostFactor (number)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/serviceProducts/",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=True,
     )
 
 @service_products_group.command("get-last-number")
@@ -57,7 +59,7 @@ def _cmd_service_products_get_last_number(ctx, fetch_all, extra_params):
         query={}, extra_params=extra_params, fetch_all=fetch_all,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @service_products_group.command("count")
@@ -72,11 +74,11 @@ def _cmd_service_products_count(ctx, fetch_all, extra_params):
         query={}, extra_params=extra_params, fetch_all=fetch_all,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @service_products_group.command("get-distinct-values")
-@click.option("--field-key", "--fieldKey", "fieldKey", default=None, help="Field name to get distinct values for")
+@click.option("--field-key", "--fieldKey", "fieldKey", required=True, help="Field name to get distinct values for")
 @click.option("--all", "fetch_all", is_flag=True, help="Paginate through all pages.")
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
@@ -88,7 +90,7 @@ def _cmd_service_products_get_distinct_values(ctx, fieldKey, fetch_all, extra_pa
         query={"fieldKey": fieldKey}, extra_params=extra_params, fetch_all=fetch_all,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @service_products_group.command("get")
@@ -103,7 +105,7 @@ def _cmd_service_products_get(ctx, id, extra_params):
         query={}, extra_params=extra_params, fetch_all=False,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @service_products_group.command("delete")
@@ -122,7 +124,7 @@ def _cmd_service_products_delete(ctx, id, data, dry_run, extra_params):
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=True,
     )
 
 @service_products_group.command("update")
@@ -134,14 +136,16 @@ def _cmd_service_products_delete(ctx, id, data, dry_run, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_service_products_update(ctx, id, data, dry_run, extra_params):
-    """Update service product"""
+    """Update service product
+
+    Body fields (--data JSON): _id (string), number (integer), companyId (string), status (StatusStruct), chatId (string), type (string), name (string), price (number), unit (string), description (string), numberExtern (string), prices (array), bookingAccountNumber (string), skontoBookingAccountNumber (string), comment (string), attachmentIds (array), wageCostFactor (number)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='patch', path="/serviceProducts/" + id + "",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=True,
     )
 
 def register(root):

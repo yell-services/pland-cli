@@ -29,7 +29,7 @@ def _cmd_service_report_list(ctx, limit, offset, serviceReportTypeOf, assignment
         query={"limit": limit, "offset": offset, "serviceReportTypeOf": serviceReportTypeOf, "assignmentIds": assignmentIds, "activityTypeId": activityTypeId, "customerId": customerId, "objectIds": objectIds, "generalField": generalField}, extra_params=extra_params, fetch_all=fetch_all,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @service_report_group.command("create")
@@ -40,14 +40,16 @@ def _cmd_service_report_list(ctx, limit, offset, serviceReportTypeOf, assignment
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_service_report_create(ctx, data, dry_run, extra_params):
-    """Create service report"""
+    """Create service report
+
+    Body fields (--data JSON): documentType (string, required), positions (array, required), customerId (string, required), referenceId (string, required), issuedOn (string, required), currency (string, required), address (AddressStruct, required), _id (string), number (integer), companyId (string), status (StatusStruct), chatId (string), documentUrl (string), documentNumber (integer), useRappenrundung (boolean), objectId (string), statusTags (array), recipientId (string), ccRecipientIds (array), letterIds (array), numberPrefix (string), headerText (string), footerText (string), backgroundImageUrl (string), emailSubject (string), … and 14 more: pland describe service-report create"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/serviceReports/",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=True,
     )
 
 @service_report_group.command("get")
@@ -62,7 +64,7 @@ def _cmd_service_report_get(ctx, id, extra_params):
         query={}, extra_params=extra_params, fetch_all=False,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @service_report_group.command("delete", short_help="🟡 Delete service report")
@@ -81,7 +83,7 @@ def _cmd_service_report_delete(ctx, id, data, dry_run, assume_yes, confirm_token
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="confirm", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @service_report_group.command("update", short_help="🟡 Update service report")
@@ -93,14 +95,16 @@ def _cmd_service_report_delete(ctx, id, data, dry_run, assume_yes, confirm_token
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_service_report_update(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Update service report"""
+    """Update service report
+
+    Body fields (--data JSON): documentType (string, required), positions (array, required), customerId (string, required), referenceId (string, required), issuedOn (string, required), currency (string, required), address (AddressStruct, required), _id (string), number (integer), companyId (string), status (StatusStruct), chatId (string), documentUrl (string), documentNumber (integer), useRappenrundung (boolean), objectId (string), statusTags (array), recipientId (string), ccRecipientIds (array), letterIds (array), numberPrefix (string), headerText (string), footerText (string), backgroundImageUrl (string), emailSubject (string), … and 14 more: pland describe service-report update"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='patch', path="/serviceReports/" + id + "",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="confirm", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @service_report_group.command("get-last-number")
@@ -115,7 +119,7 @@ def _cmd_service_report_get_last_number(ctx, fetch_all, extra_params):
         query={}, extra_params=extra_params, fetch_all=fetch_all,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @service_report_group.command("get-count")
@@ -136,7 +140,7 @@ def _cmd_service_report_get_count(ctx, serviceReportTypeOf, assignmentIds, activ
         query={"serviceReportTypeOf": serviceReportTypeOf, "assignmentIds": assignmentIds, "activityTypeId": activityTypeId, "customerId": customerId, "objectIds": objectIds, "generalField": generalField}, extra_params=extra_params, fetch_all=fetch_all,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @service_report_group.command("list-referenced-faktura-documents")
@@ -151,7 +155,7 @@ def _cmd_service_report_list_referenced_faktura_documents(ctx, id, extra_params)
         query={}, extra_params=extra_params, fetch_all=False,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @service_report_group.command("attach-documents-to")
@@ -163,14 +167,16 @@ def _cmd_service_report_list_referenced_faktura_documents(ctx, id, extra_params)
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_service_report_attach_documents_to(ctx, id, data, dry_run, extra_params):
-    """Attach documents to service report"""
+    """Attach documents to service report
+
+    Body fields (--data JSON): documentIds (array, required)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/serviceReports/" + id + "/attachDocuments",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=True,
     )
 
 @service_report_group.command("add-documents-to")
@@ -189,7 +195,7 @@ def _cmd_service_report_add_documents_to(ctx, id, file_, dry_run, extra_params):
         query={}, extra_params=extra_params, fetch_all=False,
         data=None, file_=file_, output=None, dry_run=dry_run,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @service_report_group.command("set-fixed", short_help="🟡 Set service reports to fixed")
@@ -200,14 +206,16 @@ def _cmd_service_report_add_documents_to(ctx, id, file_, dry_run, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_service_report_set_fixed(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Set service reports to fixed"""
+    """Set service reports to fixed
+
+    Body fields (--data JSON): ids (array, required), fixedAtDate (string)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/serviceReports/setFixed",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="confirm", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @service_report_group.command("get-user")
@@ -224,7 +232,7 @@ def _cmd_service_report_get_user(ctx, userid, assignmentId, includeFaktured, ext
         query={"assignmentId": assignmentId, "includeFaktured": includeFaktured}, extra_params=extra_params, fetch_all=False,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @service_report_group.command("create-from-app", short_help="🟡 Create service report from app")
@@ -236,14 +244,16 @@ def _cmd_service_report_get_user(ctx, userid, assignmentId, includeFaktured, ext
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_service_report_create_from_app(ctx, userid, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Create service report from app"""
+    """Create service report from app
+
+    Body fields (--data JSON): assignmentId (string, required), serviceReportTimeFrame (object, required), comment (string)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/users/" + userid + "/serviceReports",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="confirm", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @service_report_group.command("sign", short_help="🟡 Sign service report")
@@ -256,14 +266,16 @@ def _cmd_service_report_create_from_app(ctx, userid, data, dry_run, assume_yes, 
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_service_report_sign(ctx, userid, servicereportid, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Sign service report"""
+    """Sign service report
+
+    Body fields (--data JSON): signingId (string, required), comment (string), attachedDocumentIds (array)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/users/" + userid + "/serviceReports/" + servicereportid + "/sign",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="confirm", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @service_report_group.command("set-to-finished", short_help="🟡 Set service reports to finished")
@@ -274,14 +286,16 @@ def _cmd_service_report_sign(ctx, userid, servicereportid, data, dry_run, assume
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_service_report_set_to_finished(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Set service reports to finished"""
+    """Set service reports to finished
+
+    Body fields (--data JSON): ids (array, required), finishedAt (string)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/serviceReports/setToFinished",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="confirm", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @service_report_group.command("set-to-faktured", short_help="🟡 Set service report to faktured")
@@ -293,14 +307,16 @@ def _cmd_service_report_set_to_finished(ctx, data, dry_run, assume_yes, confirm_
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_service_report_set_to_faktured(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Set service report to faktured"""
+    """Set service report to faktured
+
+    Body fields (--data JSON): invoiceId (string)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/serviceReports/" + id + "/setToFaktured",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="confirm", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @service_report_group.command("attach-to-invoice", short_help="🟡 Add service reports to an existing invoice")
@@ -311,14 +327,16 @@ def _cmd_service_report_set_to_faktured(ctx, id, data, dry_run, assume_yes, conf
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_service_report_attach_to_invoice(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Add service reports to an existing invoice"""
+    """Add service reports to an existing invoice
+
+    Body fields (--data JSON): invoiceId (string), serviceReportIds (array)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/serviceReports/attachToInvoice",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="confirm", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @service_report_group.command("create-invoices-from", short_help="🟡 Create invoices from service reports")
@@ -329,14 +347,16 @@ def _cmd_service_report_attach_to_invoice(ctx, data, dry_run, assume_yes, confir
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_service_report_create_invoices_from(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Create invoices from service reports"""
+    """Create invoices from service reports
+
+    Body fields (--data JSON): appendServiceReport (boolean), fakturaDocumentIds (array), invoiceDate (any), sendMail (boolean)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/serviceReports/createInvoices",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="confirm", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @service_report_group.command("duplicate-many")
@@ -347,14 +367,16 @@ def _cmd_service_report_create_invoices_from(ctx, data, dry_run, assume_yes, con
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_service_report_duplicate_many(ctx, data, dry_run, extra_params):
-    """Duplicate several service reports"""
+    """Duplicate several service reports
+
+    Body fields (--data JSON): fakturaDocumentIds (array)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/serviceReports/duplicate",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=True,
     )
 
 @service_report_group.command("generate-pdf")
@@ -366,14 +388,16 @@ def _cmd_service_report_duplicate_many(ctx, data, dry_run, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_service_report_generate_pdf(ctx, data, output, dry_run, extra_params):
-    """Generate one PDF that contains several service reports"""
+    """Generate one PDF that contains several service reports
+
+    Body fields (--data JSON): fakturaDocumentIds (array), logToHistory (boolean)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/serviceReports/pdf",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=output, dry_run=dry_run,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=True,
     )
 
 @service_report_group.command("generate-preview")
@@ -392,7 +416,7 @@ def _cmd_service_report_generate_preview(ctx, data, output, dry_run, extra_param
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=output, dry_run=dry_run,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=True,
     )
 
 @service_report_group.command("realize-positions", short_help="🟡 Turn service report positions into invoice positions")
@@ -403,14 +427,16 @@ def _cmd_service_report_generate_preview(ctx, data, output, dry_run, extra_param
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_service_report_realize_positions(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Turn service report positions into invoice positions"""
+    """Turn service report positions into invoice positions
+
+    Body fields (--data JSON): ids (array), mergePositions (boolean)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/serviceReports/realizePositions",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="confirm", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @service_report_group.command("send", short_help="🟡 Send service reports by email")
@@ -421,14 +447,16 @@ def _cmd_service_report_realize_positions(ctx, data, dry_run, assume_yes, confir
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_service_report_send(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Send service reports by email"""
+    """Send service reports by email
+
+    Body fields (--data JSON): fakturaDocumentIds (array)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/serviceReports/send",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="confirm", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @service_report_group.command("set-many-to-faktured", short_help="🔴 Mark several service reports as invoiced")
@@ -439,14 +467,16 @@ def _cmd_service_report_send(ctx, data, dry_run, assume_yes, confirm_token, extr
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_service_report_set_many_to_faktured(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Mark several service reports as invoiced"""
+    """Mark several service reports as invoiced
+
+    Body fields (--data JSON): ids (array)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/serviceReports/setToFaktured",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="critical", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @service_report_group.command("list-templates")
@@ -462,7 +492,7 @@ def _cmd_service_report_list_templates(ctx, generalFields, fetch_all, extra_para
         query={"generalFields": generalFields}, extra_params=extra_params, fetch_all=fetch_all,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @service_report_group.command("get-template")
@@ -477,7 +507,7 @@ def _cmd_service_report_get_template(ctx, servicereporttemplateid, extra_params)
         query={}, extra_params=extra_params, fetch_all=False,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @service_report_group.command("zip")
@@ -489,14 +519,16 @@ def _cmd_service_report_get_template(ctx, servicereporttemplateid, extra_params)
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_service_report_zip(ctx, data, output, dry_run, extra_params):
-    """Download several service reports as a ZIP archive"""
+    """Download several service reports as a ZIP archive
+
+    Body fields (--data JSON): fakturaDocumentIds (array)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/serviceReports/zip",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=output, dry_run=dry_run,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=True,
     )
 
 @service_report_group.command("get-pdf-url")
@@ -515,11 +547,11 @@ def _cmd_service_report_get_pdf_url(ctx, id, data, dry_run, extra_params):
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=True,
     )
 
 @service_report_group.command("get-distinct-values")
-@click.option("--field-key", "--fieldKey", "fieldKey", default=None, help="Field name to get distinct values for")
+@click.option("--field-key", "--fieldKey", "fieldKey", required=True, help="Field name to get distinct values for")
 @click.option("--all", "fetch_all", is_flag=True, help="Paginate through all pages.")
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
@@ -531,7 +563,7 @@ def _cmd_service_report_get_distinct_values(ctx, fieldKey, fetch_all, extra_para
         query={"fieldKey": fieldKey}, extra_params=extra_params, fetch_all=fetch_all,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 def register(root):

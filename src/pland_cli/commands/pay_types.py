@@ -21,7 +21,7 @@ def _cmd_pay_types_get(ctx, id, extra_params):
         query={}, extra_params=extra_params, fetch_all=False,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @pay_types_group.command("delete", short_help="🟡 Delete pay type")
@@ -40,7 +40,7 @@ def _cmd_pay_types_delete(ctx, id, data, dry_run, assume_yes, confirm_token, ext
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="confirm", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @pay_types_group.command("update", short_help="🟡 Update pay type")
@@ -59,7 +59,7 @@ def _cmd_pay_types_update(ctx, id, data, dry_run, assume_yes, confirm_token, ext
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="confirm", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @pay_types_group.command("get-salaries")
@@ -81,7 +81,7 @@ def _cmd_pay_types_get_salaries(ctx, limit, offset, sort, status, ids, name, req
         query={"limit": limit, "offset": offset, "sort": sort, "status": status, "ids": ids, "name": name, "requestable": requestable}, extra_params=extra_params, fetch_all=fetch_all,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @pay_types_group.command("create-salary")
@@ -92,14 +92,16 @@ def _cmd_pay_types_get_salaries(ctx, limit, offset, sort, status, ids, name, req
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_pay_types_create_salary(ctx, data, dry_run, extra_params):
-    """Create salary pay type"""
+    """Create salary pay type
+
+    Body fields (--data JSON): name (string, required), number (integer, required), wage (number, required), surcharges (array, required), wageCost (number), description (string)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/payTypes/salary",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=True,
     )
 
 @pay_types_group.command("get-absences")
@@ -121,7 +123,7 @@ def _cmd_pay_types_get_absences(ctx, limit, offset, sort, status, ids, name, req
         query={"limit": limit, "offset": offset, "sort": sort, "status": status, "ids": ids, "name": name, "requestable": requestable}, extra_params=extra_params, fetch_all=fetch_all,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @pay_types_group.command("create-absence")
@@ -132,14 +134,16 @@ def _cmd_pay_types_get_absences(ctx, limit, offset, sort, status, ids, name, req
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_pay_types_create_absence(ctx, data, dry_run, extra_params):
-    """Create absence pay type"""
+    """Create absence pay type
+
+    Body fields (--data JSON): name (string, required), number (integer, required), reduceVacationDays (boolean), paidAbsence (boolean), requestable (boolean), editable (boolean), hexCode (string)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/payTypes/absence",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=True,
     )
 
 def register(root):

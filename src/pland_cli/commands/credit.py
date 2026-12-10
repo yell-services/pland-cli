@@ -29,7 +29,7 @@ def _cmd_credit_list(ctx, limit, offset, creditTypeOf, assignmentIds, activityTy
         query={"limit": limit, "offset": offset, "creditTypeOf": creditTypeOf, "assignmentIds": assignmentIds, "activityTypeId": activityTypeId, "customerId": customerId, "objectIds": objectIds, "generalField": generalField}, extra_params=extra_params, fetch_all=fetch_all,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @credit_group.command("create")
@@ -40,14 +40,16 @@ def _cmd_credit_list(ctx, limit, offset, creditTypeOf, assignmentIds, activityTy
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_credit_create(ctx, data, dry_run, extra_params):
-    """Create credit note"""
+    """Create credit note
+
+    Body fields (--data JSON): documentType (string, required), positions (array, required), customerId (string, required), referenceId (string, required), issuedOn (string, required), currency (string, required), address (AddressStruct, required), _id (string), number (integer), companyId (string), status (StatusStruct), chatId (string), documentUrl (string), documentNumber (integer), useRappenrundung (boolean), objectId (string), statusTags (array), recipientId (string), ccRecipientIds (array), letterIds (array), numberPrefix (string), headerText (string), footerText (string), backgroundImageUrl (string), emailSubject (string), … and 9 more: pland describe credit create"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/credits/",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=True,
     )
 
 @credit_group.command("get-last-number")
@@ -62,7 +64,7 @@ def _cmd_credit_get_last_number(ctx, fetch_all, extra_params):
         query={}, extra_params=extra_params, fetch_all=fetch_all,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @credit_group.command("get-count")
@@ -83,11 +85,11 @@ def _cmd_credit_get_count(ctx, creditTypeOf, assignmentIds, activityTypeId, cust
         query={"creditTypeOf": creditTypeOf, "assignmentIds": assignmentIds, "activityTypeId": activityTypeId, "customerId": customerId, "objectIds": objectIds, "generalField": generalField}, extra_params=extra_params, fetch_all=fetch_all,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @credit_group.command("get-distinct-values")
-@click.option("--field-key", "--fieldKey", "fieldKey", default=None, help="Field name to get distinct values for")
+@click.option("--field-key", "--fieldKey", "fieldKey", required=True, help="Field name to get distinct values for")
 @click.option("--all", "fetch_all", is_flag=True, help="Paginate through all pages.")
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
@@ -99,7 +101,7 @@ def _cmd_credit_get_distinct_values(ctx, fieldKey, fetch_all, extra_params):
         query={"fieldKey": fieldKey}, extra_params=extra_params, fetch_all=fetch_all,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @credit_group.command("get")
@@ -114,7 +116,7 @@ def _cmd_credit_get(ctx, id, extra_params):
         query={}, extra_params=extra_params, fetch_all=False,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @credit_group.command("delete", short_help="🟡 Delete credit note")
@@ -133,7 +135,7 @@ def _cmd_credit_delete(ctx, id, data, dry_run, assume_yes, confirm_token, extra_
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="confirm", draftable="Credit", assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @credit_group.command("update", short_help="🟡 Update credit note")
@@ -145,14 +147,16 @@ def _cmd_credit_delete(ctx, id, data, dry_run, assume_yes, confirm_token, extra_
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_credit_update(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Update credit note"""
+    """Update credit note
+
+    Body fields (--data JSON): documentType (string, required), positions (array, required), customerId (string, required), referenceId (string, required), issuedOn (string, required), currency (string, required), address (AddressStruct, required), _id (string), number (integer), companyId (string), status (StatusStruct), chatId (string), documentUrl (string), documentNumber (integer), useRappenrundung (boolean), objectId (string), statusTags (array), recipientId (string), ccRecipientIds (array), letterIds (array), numberPrefix (string), headerText (string), footerText (string), backgroundImageUrl (string), emailSubject (string), … and 9 more: pland describe credit update"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='patch', path="/credits/" + id + "",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="confirm", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @credit_group.command("generate-pdf")
@@ -164,14 +168,16 @@ def _cmd_credit_update(ctx, id, data, dry_run, assume_yes, confirm_token, extra_
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_credit_generate_pdf(ctx, id, data, dry_run, extra_params):
-    """Generate credit note PDF"""
+    """Generate credit note PDF
+
+    Body fields (--data JSON): logToHistory (boolean)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/credits/" + id + "/pdf",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=True,
     )
 
 @credit_group.command("list-referenced-faktura-documents-from")
@@ -186,7 +192,7 @@ def _cmd_credit_list_referenced_faktura_documents_from(ctx, id, extra_params):
         query={}, extra_params=extra_params, fetch_all=False,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @credit_group.command("attach-documents-to")
@@ -198,14 +204,16 @@ def _cmd_credit_list_referenced_faktura_documents_from(ctx, id, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_credit_attach_documents_to(ctx, id, data, dry_run, extra_params):
-    """Attach documents to credit note"""
+    """Attach documents to credit note
+
+    Body fields (--data JSON): documentIds (array, required)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/credits/" + id + "/attachDocuments",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=True,
     )
 
 @credit_group.command("add-documents-to")
@@ -224,7 +232,7 @@ def _cmd_credit_add_documents_to(ctx, id, file_, dry_run, extra_params):
         query={}, extra_params=extra_params, fetch_all=False,
         data=None, file_=file_, output=None, dry_run=dry_run,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @credit_group.command("get-or-create-chat")
@@ -243,7 +251,7 @@ def _cmd_credit_get_or_create_chat(ctx, id, data, dry_run, extra_params):
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=True,
     )
 
 @credit_group.command("create-preview")
@@ -254,14 +262,16 @@ def _cmd_credit_get_or_create_chat(ctx, id, data, dry_run, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_credit_create_preview(ctx, data, dry_run, extra_params):
-    """Create credit note preview"""
+    """Create credit note preview
+
+    Body fields (--data JSON): documentType (string, required), positions (array, required), customerId (string, required), referenceId (string, required), issuedOn (string, required), currency (string, required), address (AddressStruct, required), _id (string), number (integer), companyId (string), status (StatusStruct), chatId (string), documentUrl (string), documentNumber (integer), useRappenrundung (boolean), objectId (string), statusTags (array), recipientId (string), ccRecipientIds (array), letterIds (array), numberPrefix (string), headerText (string), footerText (string), backgroundImageUrl (string), emailSubject (string), … and 9 more: pland describe credit create-preview"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/credits/preview",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=True,
     )
 
 @credit_group.command("duplicate")
@@ -272,14 +282,16 @@ def _cmd_credit_create_preview(ctx, data, dry_run, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_credit_duplicate(ctx, data, dry_run, extra_params):
-    """Duplicate credit note"""
+    """Duplicate credit note
+
+    Body fields (--data JSON): id (string, required)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/credits/duplicate",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=True,
     )
 
 @credit_group.command("generate-combined-pdf")
@@ -291,14 +303,16 @@ def _cmd_credit_duplicate(ctx, data, dry_run, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_credit_generate_combined_pdf(ctx, data, output, dry_run, extra_params):
-    """Generate combined credit PDF"""
+    """Generate combined credit PDF
+
+    Body fields (--data JSON): ids (array, required), filename (string)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/credits/pdf",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=output, dry_run=dry_run,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=True,
     )
 
 @credit_group.command("generate-zip")
@@ -310,14 +324,16 @@ def _cmd_credit_generate_combined_pdf(ctx, data, output, dry_run, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_credit_generate_zip(ctx, data, output, dry_run, extra_params):
-    """Generate credit ZIP archive"""
+    """Generate credit ZIP archive
+
+    Body fields (--data JSON): ids (array, required), includeAttachments (boolean), filename (string)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/credits/zip",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=output, dry_run=dry_run,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=True,
     )
 
 @credit_group.command("send", short_help="🟡 Send credit notes")
@@ -328,14 +344,16 @@ def _cmd_credit_generate_zip(ctx, data, output, dry_run, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_credit_send(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Send credit notes"""
+    """Send credit notes
+
+    Body fields (--data JSON): fakturaDocumentIds (array, required), sendToEmail (string)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/credits/send",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="confirm", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @credit_group.command("set-fixed", short_help="🟡 Set credit notes to fixed")
@@ -346,14 +364,16 @@ def _cmd_credit_send(ctx, data, dry_run, assume_yes, confirm_token, extra_params
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_credit_set_fixed(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Set credit notes to fixed"""
+    """Set credit notes to fixed
+
+    Body fields (--data JSON): ids (array, required), fixedAtDate (string)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/credits/setFixed",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="confirm", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @credit_group.command("generate-xinvoice", short_help="🟡 Generate XRechnung XML for credit notes")
@@ -364,14 +384,16 @@ def _cmd_credit_set_fixed(ctx, data, dry_run, assume_yes, confirm_token, extra_p
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_credit_generate_xinvoice(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Generate XRechnung XML for credit notes"""
+    """Generate XRechnung XML for credit notes
+
+    Body fields (--data JSON): fakturaDocumentIds (array), setToDelivered (boolean), xInvoiceInfo (object)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/credits/generateXInvoice",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="confirm", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @credit_group.command("generate-zugferd-pdf", short_help="🟡 Generate ZUGFeRD PDFs for credit notes")
@@ -382,14 +404,16 @@ def _cmd_credit_generate_xinvoice(ctx, data, dry_run, assume_yes, confirm_token,
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_credit_generate_zugferd_pdf(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Generate ZUGFeRD PDFs for credit notes"""
+    """Generate ZUGFeRD PDFs for credit notes
+
+    Body fields (--data JSON): fakturaDocumentIds (array), setToDelivered (boolean)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/credits/generateZugferdPdf",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="confirm", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @credit_group.command("calculate-letter-price")
@@ -400,14 +424,16 @@ def _cmd_credit_generate_zugferd_pdf(ctx, data, dry_run, assume_yes, confirm_tok
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_credit_calculate_letter_price(ctx, data, dry_run, extra_params):
-    """Calculate the cost of sending credit notes as letters"""
+    """Calculate the cost of sending credit notes as letters
+
+    Body fields (--data JSON): fakturaDocumentIds (array)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/credits/letterPrice",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=True,
     )
 
 @credit_group.command("send-letters", short_help="🟡 Send credit notes as physical letters")
@@ -418,14 +444,16 @@ def _cmd_credit_calculate_letter_price(ctx, data, dry_run, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_credit_send_letters(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Send credit notes as physical letters"""
+    """Send credit notes as physical letters
+
+    Body fields (--data JSON): fakturaDocumentIds (array)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/credits/sendLetter",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="confirm", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @credit_group.command("send-with-xrechnung", short_help="🟡 Send credit notes by email with XRechnung attachments")
@@ -436,14 +464,16 @@ def _cmd_credit_send_letters(ctx, data, dry_run, assume_yes, confirm_token, extr
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_credit_send_with_xrechnung(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Send credit notes by email with XRechnung attachments"""
+    """Send credit notes by email with XRechnung attachments
+
+    Body fields (--data JSON): sendToEmail (string), xInvoiceInfo (object), fakturaDocumentIds (array)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/credits/sendXRechnung",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="confirm", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @credit_group.command("send-with-zugferd", short_help="🟡 Send credit notes by email as ZUGFeRD PDFs")
@@ -454,14 +484,16 @@ def _cmd_credit_send_with_xrechnung(ctx, data, dry_run, assume_yes, confirm_toke
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_credit_send_with_zugferd(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Send credit notes by email as ZUGFeRD PDFs"""
+    """Send credit notes by email as ZUGFeRD PDFs
+
+    Body fields (--data JSON): sendToEmail (string), fakturaDocumentIds (array)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/credits/sendZugferd",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="confirm", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @credit_group.command("download-einvoice-report")
@@ -476,7 +508,7 @@ def _cmd_credit_download_einvoice_report(ctx, id, extra_params):
         query={}, extra_params=extra_params, fetch_all=False,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @credit_group.command("get-pdf-url")
@@ -495,7 +527,7 @@ def _cmd_credit_get_pdf_url(ctx, id, data, dry_run, extra_params):
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=True,
     )
 
 def register(root):

@@ -22,7 +22,7 @@ def _cmd_wrapper_templates_list(ctx, generalFields, fetch_all, extra_params):
         query={"generalFields": generalFields}, extra_params=extra_params, fetch_all=fetch_all,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @wrapper_templates_group.command("create")
@@ -40,7 +40,7 @@ def _cmd_wrapper_templates_create(ctx, data, dry_run, extra_params):
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=True,
     )
 
 @wrapper_templates_group.command("get")
@@ -55,7 +55,7 @@ def _cmd_wrapper_templates_get(ctx, id, extra_params):
         query={}, extra_params=extra_params, fetch_all=False,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @wrapper_templates_group.command("update", short_help="🟡 Update a tour template")
@@ -74,7 +74,7 @@ def _cmd_wrapper_templates_update(ctx, id, data, dry_run, assume_yes, confirm_to
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="confirm", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @wrapper_templates_group.command("delete", short_help="🟡 Delete a tour template")
@@ -93,7 +93,7 @@ def _cmd_wrapper_templates_delete(ctx, id, data, dry_run, assume_yes, confirm_to
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="confirm", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 def register(root):

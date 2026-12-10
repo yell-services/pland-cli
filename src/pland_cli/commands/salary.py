@@ -38,7 +38,7 @@ def _cmd_salary_list_salaries(ctx, limit, offset, sort, objectName, status, ids,
         query={"limit": limit, "offset": offset, "sort": sort, "objectName": objectName, "status": status, "ids": ids, "user": user, "from": from_, "to": to, "object": object, "objectIds": objectIds, "objectsByName": objectsByName, "fromWithIncludedTrackingDate": fromWithIncludedTrackingDate, "activityTypeId": activityTypeId, "jobIds": jobIds, "trackingJobDate": trackingJobDate, "generalField": generalField}, extra_params=extra_params, fetch_all=fetch_all,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @salary_group.command("get")
@@ -53,7 +53,7 @@ def _cmd_salary_get(ctx, id, extra_params):
         query={}, extra_params=extra_params, fetch_all=False,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @salary_group.command("delete", short_help="🔴 Delete salary")
@@ -72,7 +72,7 @@ def _cmd_salary_delete(ctx, id, data, dry_run, assume_yes, confirm_token, extra_
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="critical", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @salary_group.command("update", short_help="🔴 Update salary")
@@ -84,14 +84,16 @@ def _cmd_salary_delete(ctx, id, data, dry_run, assume_yes, confirm_token, extra_
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_salary_update(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Update salary"""
+    """Update salary
+
+    Body fields (--data JSON): _id (string), number (integer), companyId (string), status (StatusStruct), chatId (string), userId (string), timeTrackingId (string), type (string), objectId (string), workingTime (integer), targetTime (integer), reason (string), approvedByUserId (string), updatedByUserId (string), from (string), to (string), break (integer), minBreakTime (integer), absenceId (string), jobId (string), trackingJobDate (string), ignoreDoubleSalaries (boolean), roundedUp (boolean), roundUpSeconds (integer), payType (string), … and 13 more: pland describe salary update"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='patch', path="/salaries/" + id + "",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="critical", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @salary_group.command("get-chat")
@@ -110,7 +112,7 @@ def _cmd_salary_get_chat(ctx, id, data, dry_run, extra_params):
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=True,
     )
 
 @salary_group.command("release-using-time-tracking", short_help="🔴 Release salary using time tracking")
@@ -121,14 +123,16 @@ def _cmd_salary_get_chat(ctx, id, data, dry_run, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_salary_release_using_time_tracking(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Release salary using time tracking"""
+    """Release salary using time tracking
+
+    Body fields (--data JSON): timeStart (integer, required), timeEnd (integer, required), break (integer, required), timeTrackingId (string, required), drivingTime (integer, required), forceBreakTimeRemove (boolean), releaseReason (string)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/salaries/releaseWithTimeTracking",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="critical", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @salary_group.command("release-using-job", short_help="🔴 Release salary using job")
@@ -139,14 +143,16 @@ def _cmd_salary_release_using_time_tracking(ctx, data, dry_run, assume_yes, conf
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_salary_release_using_job(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Release salary using job"""
+    """Release salary using job
+
+    Body fields (--data JSON): timeStart (integer, required), timeEnd (integer, required), break (integer, required), jobId (string, required), trackingJobDate (integer, required), drivingTime (integer), releaseReason (string)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/salaries/releaseWithJob",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="critical", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @salary_group.command("get-groups")
@@ -157,19 +163,21 @@ def _cmd_salary_release_using_job(ctx, data, dry_run, assume_yes, confirm_token,
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_salary_get_groups(ctx, data, dry_run, extra_params):
-    """Get salary groups"""
+    """Get salary groups
+
+    Body fields (--data JSON): settings (object, required)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/salaries/getSalaryGroups",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=True,
     )
 
 @salary_group.command("get-overview-for-users")
-@click.option("--from", "from_", default=None, type=int, help="Start date for the salary period (UTC timestamp)")
-@click.option("--to", "to", default=None, type=int, help="End date for the salary period (UTC timestamp)")
+@click.option("--from", "from_", required=True, type=int, help="Start date for the salary period (UTC timestamp)")
+@click.option("--to", "to", required=True, type=int, help="End date for the salary period (UTC timestamp)")
 @click.option("--data", default=None, help="Request body as a JSON string.")
 @click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
 @click.option("--yes", is_flag=True, hidden=True, expose_value=False)
@@ -177,19 +185,21 @@ def _cmd_salary_get_groups(ctx, data, dry_run, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_salary_get_overview_for_users(ctx, from_, to, data, dry_run, extra_params):
-    """Get salary overview for users"""
+    """Get salary overview for users
+
+    Body fields (--data JSON): limit (integer), offset (integer), filters (object)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/salaries/overview/users",
         query={"from": from_, "to": to}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=True,
     )
 
 @salary_group.command("get-overview-for-objects")
-@click.option("--from", "from_", default=None, type=int, help="Start date for the salary period (UTC timestamp)")
-@click.option("--to", "to", default=None, type=int, help="End date for the salary period (UTC timestamp)")
+@click.option("--from", "from_", required=True, type=int, help="Start date for the salary period (UTC timestamp)")
+@click.option("--to", "to", required=True, type=int, help="End date for the salary period (UTC timestamp)")
 @click.option("--data", default=None, help="Request body as a JSON string.")
 @click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
 @click.option("--yes", is_flag=True, hidden=True, expose_value=False)
@@ -197,20 +207,22 @@ def _cmd_salary_get_overview_for_users(ctx, from_, to, data, dry_run, extra_para
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_salary_get_overview_for_objects(ctx, from_, to, data, dry_run, extra_params):
-    """Get salary overview for objects"""
+    """Get salary overview for objects
+
+    Body fields (--data JSON): limit (integer), offset (integer), filters (object)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/salaries/overview/objects",
         query={"from": from_, "to": to}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=True,
     )
 
 @salary_group.command("get-user-absence-salaries")
 @click.argument("USERID")
-@click.option("--from", "from_", default=None, type=int, help="Start date for the salary period (UTC timestamp)")
-@click.option("--to", "to", default=None, type=int, help="End date for the salary period (UTC timestamp)")
+@click.option("--from", "from_", required=True, type=int, help="Start date for the salary period (UTC timestamp)")
+@click.option("--to", "to", required=True, type=int, help="End date for the salary period (UTC timestamp)")
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_salary_get_user_absence_salaries(ctx, userid, from_, to, extra_params):
@@ -221,13 +233,13 @@ def _cmd_salary_get_user_absence_salaries(ctx, userid, from_, to, extra_params):
         query={"from": from_, "to": to}, extra_params=extra_params, fetch_all=False,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @salary_group.command("get-user-salaries")
 @click.argument("USERID")
-@click.option("--from", "from_", default=None, type=int, help="Start date for the salary period (UTC timestamp)")
-@click.option("--to", "to", default=None, type=int, help="End date for the salary period (UTC timestamp)")
+@click.option("--from", "from_", required=True, type=int, help="Start date for the salary period (UTC timestamp)")
+@click.option("--to", "to", required=True, type=int, help="End date for the salary period (UTC timestamp)")
 @click.option("--include-for-tracking-date", "--includeForTrackingDate", "includeForTrackingDate", default=None, type=bool, help="Include salaries based on tracking date instead of salary period")
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
@@ -239,12 +251,12 @@ def _cmd_salary_get_user_salaries(ctx, userid, from_, to, includeForTrackingDate
         query={"from": from_, "to": to, "includeForTrackingDate": includeForTrackingDate}, extra_params=extra_params, fetch_all=False,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @salary_group.command("export-rows-in-background")
-@click.option("--from", "from_", default=None, type=int, help="Start date for the salary period (UTC timestamp)")
-@click.option("--to", "to", default=None, type=int, help="End date for the salary period (UTC timestamp)")
+@click.option("--from", "from_", required=True, type=int, help="Start date for the salary period (UTC timestamp)")
+@click.option("--to", "to", required=True, type=int, help="End date for the salary period (UTC timestamp)")
 @click.option("--data", default=None, help="Request body as a JSON string.")
 @click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
 @click.option("--yes", is_flag=True, hidden=True, expose_value=False)
@@ -252,19 +264,21 @@ def _cmd_salary_get_user_salaries(ctx, userid, from_, to, includeForTrackingDate
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_salary_export_rows_in_background(ctx, from_, to, data, dry_run, extra_params):
-    """Export salary rows in background"""
+    """Export salary rows in background
+
+    Body fields (--data JSON): rowSettings (object, required), rowExportSettings (object, required), exportEmail (string, required)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/salaries/exportSalaryRowsInBackground",
         query={"from": from_, "to": to}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=True,
     )
 
 @salary_group.command("export-rows")
-@click.option("--from", "from_", default=None, type=int, help="Start date for the salary period (UTC timestamp)")
-@click.option("--to", "to", default=None, type=int, help="End date for the salary period (UTC timestamp)")
+@click.option("--from", "from_", required=True, type=int, help="Start date for the salary period (UTC timestamp)")
+@click.option("--to", "to", required=True, type=int, help="End date for the salary period (UTC timestamp)")
 @click.option("--data", default=None, help="Request body as a JSON string.")
 @click.option("--output", type=click.Path(), help="Write the response to a file.")
 @click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
@@ -273,20 +287,22 @@ def _cmd_salary_export_rows_in_background(ctx, from_, to, data, dry_run, extra_p
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_salary_export_rows(ctx, from_, to, data, output, dry_run, extra_params):
-    """Export salary rows"""
+    """Export salary rows
+
+    Body fields (--data JSON): rowSettings (object, required), rowExportSettings (object, required)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/salaries/exportSalaryRows",
         query={"from": from_, "to": to}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=output, dry_run=dry_run,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=True,
     )
 
 @salary_group.command("export-for-objects")
-@click.option("--export-type", "--exportType", "exportType", default=None, help="Type of export format (e.g., csv, excel, pdf)")
-@click.option("--from", "from_", default=None, type=int, help="Start date for the salary period (UTC timestamp)")
-@click.option("--to", "to", default=None, type=int, help="End date for the salary period (UTC timestamp)")
+@click.option("--export-type", "--exportType", "exportType", required=True, help="Type of export format (e.g., csv, excel, pdf)")
+@click.option("--from", "from_", required=True, type=int, help="Start date for the salary period (UTC timestamp)")
+@click.option("--to", "to", required=True, type=int, help="End date for the salary period (UTC timestamp)")
 @click.option("--data", default=None, help="Request body as a JSON string.")
 @click.option("--output", type=click.Path(), help="Write the response to a file.")
 @click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
@@ -295,14 +311,16 @@ def _cmd_salary_export_rows(ctx, from_, to, data, output, dry_run, extra_params)
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_salary_export_for_objects(ctx, exportType, from_, to, data, output, dry_run, extra_params):
-    """Export salary data for objects"""
+    """Export salary data for objects
+
+    Body fields (--data JSON): objectFilters (object), salariesFilters (object)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/salaries/objectExport",
         query={"exportType": exportType, "from": from_, "to": to}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=output, dry_run=dry_run,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=True,
     )
 
 @salary_group.command("release-all-times-in-time-frame", short_help="🔴 Release all times in time frame")
@@ -313,14 +331,16 @@ def _cmd_salary_export_for_objects(ctx, exportType, from_, to, data, output, dry
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_salary_release_all_times_in_time_frame(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Release all times in time frame"""
+    """Release all times in time frame
+
+    Body fields (--data JSON): from (integer, required), to (integer, required), limit (integer), offset (integer), filters (object), advancedFilters (object)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/salaries/releaseInTimeFrame",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="critical", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @salary_group.command("release-job-occurrences", short_help="🔴 Release job occurrences")
@@ -331,14 +351,16 @@ def _cmd_salary_release_all_times_in_time_frame(ctx, data, dry_run, assume_yes, 
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_salary_release_job_occurrences(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Release job occurrences"""
+    """Release job occurrences
+
+    Body fields (--data JSON): jobDates (array, required)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/salaries/releaseJobOccurrences",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="critical", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @salary_group.command("assign-time-tracking-to", short_help="🔴 Link a time tracking entry to its salary entry")
@@ -349,14 +371,16 @@ def _cmd_salary_release_job_occurrences(ctx, data, dry_run, assume_yes, confirm_
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_salary_assign_time_tracking_to(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Link a time tracking entry to its salary entry"""
+    """Link a time tracking entry to its salary entry
+
+    Body fields (--data JSON): timeTrackingId (string)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/salaries/assignTimeTracking",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="critical", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @salary_group.command("export-salaries-for-users")
@@ -377,7 +401,7 @@ def _cmd_salary_export_salaries_for_users(ctx, exportType, from_, to, data, dry_
         query={"exportType": exportType, "from": from_, "to": to}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=True,
     )
 
 @salary_group.command("lock-many-salaries", short_help="🔴 Lock several salary entries")
@@ -388,14 +412,16 @@ def _cmd_salary_export_salaries_for_users(ctx, exportType, from_, to, data, dry_
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_salary_lock_many_salaries(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Lock several salary entries"""
+    """Lock several salary entries
+
+    Body fields (--data JSON): ids (array)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/salaries/lockMany",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="critical", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 def register(root):

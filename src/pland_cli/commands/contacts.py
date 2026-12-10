@@ -29,7 +29,7 @@ def _cmd_contacts_list(ctx, limit, offset, sort, objectIds, customerId, name, sh
         query={"limit": limit, "offset": offset, "sort": sort, "objectIds": objectIds, "customerId": customerId, "name": name, "showInApp": showInApp, "generalField": generalField}, extra_params=extra_params, fetch_all=fetch_all,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @contacts_group.command("create")
@@ -40,14 +40,16 @@ def _cmd_contacts_list(ctx, limit, offset, sort, objectIds, customerId, name, sh
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_contacts_create(ctx, data, dry_run, extra_params):
-    """Create contact"""
+    """Create contact
+
+    Body fields (--data JSON): _id (string), number (integer), companyId (string), status (StatusStruct), firstName (string), lastName (string), customerId (string), objectId (string), salutation (string), email (string), phone (string), mobile (string), fax (string), position (string), comment (string), responsibilities (object)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/contacts/",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=True,
     )
 
 @contacts_group.command("get")
@@ -62,7 +64,7 @@ def _cmd_contacts_get(ctx, id, extra_params):
         query={}, extra_params=extra_params, fetch_all=False,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @contacts_group.command("delete", short_help="🟡 Delete contact")
@@ -81,7 +83,7 @@ def _cmd_contacts_delete(ctx, id, data, dry_run, assume_yes, confirm_token, extr
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="confirm", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @contacts_group.command("update", short_help="🟡 Update contact")
@@ -93,18 +95,20 @@ def _cmd_contacts_delete(ctx, id, data, dry_run, assume_yes, confirm_token, extr
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_contacts_update(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Update contact"""
+    """Update contact
+
+    Body fields (--data JSON): _id (string), number (integer), companyId (string), status (StatusStruct), firstName (string), lastName (string), customerId (string), objectId (string), salutation (string), email (string), phone (string), mobile (string), fax (string), position (string), comment (string), responsibilities (object)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='patch', path="/contacts/" + id + "",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="confirm", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @contacts_group.command("get-distinct-values")
-@click.option("--field-key", "--fieldKey", "fieldKey", default=None, help="Field name to get distinct values for (e.g. position, salutation, email)")
+@click.option("--field-key", "--fieldKey", "fieldKey", required=True, help="Field name to get distinct values for (e.g. position, salutation, email)")
 @click.option("--all", "fetch_all", is_flag=True, help="Paginate through all pages.")
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
@@ -116,7 +120,7 @@ def _cmd_contacts_get_distinct_values(ctx, fieldKey, fetch_all, extra_params):
         query={"fieldKey": fieldKey}, extra_params=extra_params, fetch_all=fetch_all,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @contacts_group.command("update-many", short_help="🟡 Batch update contacts")
@@ -127,14 +131,16 @@ def _cmd_contacts_get_distinct_values(ctx, fieldKey, fetch_all, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_contacts_update_many(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Batch update contacts"""
+    """Batch update contacts
+
+    Body fields (--data JSON): ids (array, required), data (Contact, required)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='patch', path="/contacts/many",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="confirm", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @contacts_group.command("list-for-object")
@@ -149,7 +155,7 @@ def _cmd_contacts_list_for_object(ctx, objectid, extra_params):
         query={}, extra_params=extra_params, fetch_all=False,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @contacts_group.command("list-job")
@@ -164,7 +170,7 @@ def _cmd_contacts_list_job(ctx, id, extra_params):
         query={}, extra_params=extra_params, fetch_all=False,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @contacts_group.command("create-group")
@@ -182,7 +188,7 @@ def _cmd_contacts_create_group(ctx, data, dry_run, extra_params):
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=True,
     )
 
 @contacts_group.command("get-group")
@@ -197,7 +203,7 @@ def _cmd_contacts_get_group(ctx, id, extra_params):
         query={}, extra_params=extra_params, fetch_all=False,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 def register(root):

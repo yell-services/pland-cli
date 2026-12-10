@@ -24,7 +24,7 @@ def _cmd_custom_fields_create(ctx, data, dry_run, extra_params):
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=True,
     )
 
 @custom_fields_group.command("list")
@@ -41,7 +41,7 @@ def _cmd_custom_fields_list(ctx, limit, offset, fetch_all, extra_params):
         query={"limit": limit, "offset": offset}, extra_params=extra_params, fetch_all=fetch_all,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @custom_fields_group.command("get")
@@ -56,7 +56,7 @@ def _cmd_custom_fields_get(ctx, id, extra_params):
         query={}, extra_params=extra_params, fetch_all=False,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @custom_fields_group.command("delete", short_help="🟡 Delete a custom field")
@@ -75,7 +75,7 @@ def _cmd_custom_fields_delete(ctx, id, data, dry_run, assume_yes, confirm_token,
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="confirm", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @custom_fields_group.command("count")
@@ -90,11 +90,11 @@ def _cmd_custom_fields_count(ctx, fetch_all, extra_params):
         query={}, extra_params=extra_params, fetch_all=fetch_all,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @custom_fields_group.command("get-distinct-values")
-@click.option("--field-key", "--fieldKey", "fieldKey", default=None, help="Field name to get distinct values for")
+@click.option("--field-key", "--fieldKey", "fieldKey", required=True, help="Field name to get distinct values for")
 @click.option("--all", "fetch_all", is_flag=True, help="Paginate through all pages.")
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
@@ -106,7 +106,7 @@ def _cmd_custom_fields_get_distinct_values(ctx, fieldKey, fetch_all, extra_param
         query={"fieldKey": fieldKey}, extra_params=extra_params, fetch_all=fetch_all,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 def register(root):

@@ -3,7 +3,7 @@ from pathlib import Path
 import yaml
 
 from pland_cli._codegen.generate import generate_modules
-from pland_cli._codegen.spec import load_layers, load_spec
+from pland_cli._codegen.spec import apply_overlay, load_layers, load_spec
 
 SPEC = {
     "paths": {
@@ -137,8 +137,23 @@ def test_overlay_is_a_pure_correction_layer():
         for method, op in ops.items():
             merged = {k: v for k, v in (raw["paths"][path].get(method) or {}).items()
                       if k != "x-pland-source"}
-            assert merged != op, (
+            assert merged != {k: v for k, v in op.items() if k != "x-pland-source"}, (
                 f"paths: {method} {path} now matches upstream — drop the entry")
+
+    # A required_params entry must change what the rest of the overlay leaves:
+    # an absent parameter counts as not required.
+    base = apply_overlay(load_layers(),
+                         {k: v for k, v in overlay.items() if k != "required_params"})
+    for path, methods in (overlay.get("required_params") or {}).items():
+        for method, names in methods.items():
+            op = base["paths"].get(path, {}).get(method)
+            assert op is not None, f"required_params: {method} {path} is gone"
+            for name, required in names.items():
+                current = next((bool(p.get("required")) for p in op.get("parameters") or []
+                                if p.get("in") == "query" and p.get("name") == name), False)
+                assert current != required, (
+                    f"required_params: {name} on {method} {path} already is {required} — "
+                    "drop the entry")
 
     # Same contract for schema corrections.
     upstream_schemas = (raw.get("components") or {}).get("schemas") or {}

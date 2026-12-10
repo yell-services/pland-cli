@@ -22,7 +22,7 @@ def _cmd_emails_list(ctx, generalFields, fetch_all, extra_params):
         query={"generalFields": generalFields}, extra_params=extra_params, fetch_all=fetch_all,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @emails_group.command("send-new", short_help="🟡 Send a new email")
@@ -33,14 +33,16 @@ def _cmd_emails_list(ctx, generalFields, fetch_all, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_emails_send_new(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Send a new email"""
+    """Send a new email
+
+    Body fields (--data JSON): accountId (string), body (string), cc (any), documentIds (array), signatureId (string), subject (string), to (any)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/emails/compose",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="confirm", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @emails_group.command("count-new")
@@ -55,7 +57,7 @@ def _cmd_emails_count_new(ctx, fetch_all, extra_params):
         query={}, extra_params=extra_params, fetch_all=fetch_all,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @emails_group.command("delete-many", short_help="🔴 Delete several emails")
@@ -66,14 +68,16 @@ def _cmd_emails_count_new(ctx, fetch_all, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_emails_delete_many(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Delete several emails"""
+    """Delete several emails
+
+    Body fields (--data JSON): ids (array)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/emails/delete",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="critical", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @emails_group.command("get-folder-counts")
@@ -88,7 +92,7 @@ def _cmd_emails_get_folder_counts(ctx, fetch_all, extra_params):
         query={}, extra_params=extra_params, fetch_all=fetch_all,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @emails_group.command("generate-draft", short_help="🟡 Generate an email draft with Paula")
@@ -99,14 +103,16 @@ def _cmd_emails_get_folder_counts(ctx, fetch_all, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_emails_generate_draft(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Generate an email draft with Paula"""
+    """Generate an email draft with Paula
+
+    Body fields (--data JSON): accountId (string), currentBody (string), messageId (string), prompt (string), subject (string)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/emails/generateDraft",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="confirm", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @emails_group.command("update-many", short_help="🔴 Update several emails at once")
@@ -117,14 +123,16 @@ def _cmd_emails_generate_draft(ctx, data, dry_run, assume_yes, confirm_token, ex
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_emails_update_many(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Update several emails at once"""
+    """Update several emails at once
+
+    Body fields (--data JSON): data (object), ids (array), operator (string)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='patch', path="/emails/many",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="critical", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @emails_group.command("trigger-sync", short_help="🟡 Sync the mailboxes now")
@@ -142,7 +150,7 @@ def _cmd_emails_trigger_sync(ctx, data, dry_run, assume_yes, confirm_token, extr
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="confirm", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @emails_group.command("get-threads")
@@ -158,7 +166,7 @@ def _cmd_emails_get_threads(ctx, generalFields, fetch_all, extra_params):
         query={"generalFields": generalFields}, extra_params=extra_params, fetch_all=fetch_all,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @emails_group.command("get")
@@ -173,7 +181,7 @@ def _cmd_emails_get(ctx, id, extra_params):
         query={}, extra_params=extra_params, fetch_all=False,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @emails_group.command("delete", short_help="🟡 Delete an email")
@@ -192,7 +200,7 @@ def _cmd_emails_delete(ctx, id, data, dry_run, assume_yes, confirm_token, extra_
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="confirm", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @emails_group.command("set-archived", short_help="🟡 Archive or unarchive an email")
@@ -204,14 +212,16 @@ def _cmd_emails_delete(ctx, id, data, dry_run, assume_yes, confirm_token, extra_
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_emails_set_archived(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Archive or unarchive an email"""
+    """Archive or unarchive an email
+
+    Body fields (--data JSON): archived (boolean)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='patch', path="/emails/" + id + "/archived",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="confirm", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @emails_group.command("link-attachment", short_help="🟡 Link an email attachment to a record")
@@ -223,14 +233,16 @@ def _cmd_emails_set_archived(ctx, id, data, dry_run, assume_yes, confirm_token, 
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_emails_link_attachment(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Link an email attachment to a record"""
+    """Link an email attachment to a record
+
+    Body fields (--data JSON): attachmentId (string), entityId (string), entityType (string)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/emails/" + id + "/attachments/link",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="confirm", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @emails_group.command("download-attachment")
@@ -246,7 +258,7 @@ def _cmd_emails_download_attachment(ctx, id, attachmentid, extra_params):
         query={}, extra_params=extra_params, fetch_all=False,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @emails_group.command("set-important", short_help="🟡 Mark an email as important or not")
@@ -258,14 +270,16 @@ def _cmd_emails_download_attachment(ctx, id, attachmentid, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_emails_set_important(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Mark an email as important or not"""
+    """Mark an email as important or not
+
+    Body fields (--data JSON): important (boolean)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='patch', path="/emails/" + id + "/important",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="confirm", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @emails_group.command("permanently-delete", short_help="🟡 Delete an email permanently")
@@ -284,7 +298,7 @@ def _cmd_emails_permanently_delete(ctx, id, data, dry_run, assume_yes, confirm_t
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="confirm", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @emails_group.command("mark-as-read", short_help="🟡 Mark an email as read or unread")
@@ -296,14 +310,16 @@ def _cmd_emails_permanently_delete(ctx, id, data, dry_run, assume_yes, confirm_t
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_emails_mark_as_read(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Mark an email as read or unread"""
+    """Mark an email as read or unread
+
+    Body fields (--data JSON): unread (boolean)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='patch', path="/emails/" + id + "/read-status",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="confirm", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @emails_group.command("send-reply", short_help="🟡 Send a reply to an email")
@@ -315,14 +331,16 @@ def _cmd_emails_mark_as_read(ctx, id, data, dry_run, assume_yes, confirm_token, 
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_emails_send_reply(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Send a reply to an email"""
+    """Send a reply to an email
+
+    Body fields (--data JSON): body (string), bodyHtml (string), documentIds (array), signatureId (string)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/emails/" + id + "/reply",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="confirm", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @emails_group.command("restore", short_help="🟡 Restore a deleted email")
@@ -341,7 +359,7 @@ def _cmd_emails_restore(ctx, id, data, dry_run, assume_yes, confirm_token, extra
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="confirm", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @emails_group.command("sync-draft-to-mailbox", short_help="🟡 Copy an email draft to the mailbox")
@@ -360,7 +378,7 @@ def _cmd_emails_sync_draft_to_mailbox(ctx, id, data, dry_run, assume_yes, confir
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="confirm", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @emails_group.command("update-contact", short_help="🟡 Assign the sender of an email to a contact")
@@ -379,7 +397,7 @@ def _cmd_emails_update_contact(ctx, id, data, dry_run, assume_yes, confirm_token
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="confirm", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @emails_group.command("get-inline-attachment")
@@ -395,12 +413,12 @@ def _cmd_emails_get_inline_attachment(ctx, messageid, attribute, extra_params):
         query={}, extra_params=extra_params, fetch_all=False,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @emails_group.command("get-remote-image")
 @click.argument("MESSAGEID")
-@click.option("--src", "src", default=None, help="URL of the remote image")
+@click.option("--src", "src", required=True, help="URL of the remote image")
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_emails_get_remote_image(ctx, messageid, src, extra_params):
@@ -411,7 +429,7 @@ def _cmd_emails_get_remote_image(ctx, messageid, src, extra_params):
         query={"src": src}, extra_params=extra_params, fetch_all=False,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 def register(root):

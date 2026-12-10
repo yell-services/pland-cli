@@ -34,7 +34,7 @@ def _cmd_invoice_reminders_list(ctx, limit, offset, sort, status, customerId, ob
         query={"limit": limit, "offset": offset, "sort": sort, "status": status, "customerId": customerId, "objectIds": objectIds, "issuedOnFrom": issuedOnFrom, "issuedOnTo": issuedOnTo, "referenceIds": referenceIds, "documentNumber": documentNumber, "name": name, "statusTags": statusTags, "generalFields": generalFields}, extra_params=extra_params, fetch_all=fetch_all,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @invoice_reminders_group.command("create")
@@ -45,18 +45,20 @@ def _cmd_invoice_reminders_list(ctx, limit, offset, sort, status, customerId, ob
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_invoice_reminders_create(ctx, data, dry_run, extra_params):
-    """Create invoice reminder"""
+    """Create invoice reminder
+
+    Body fields (--data JSON): documentType (string, required), positions (array, required), customerId (string, required), referenceId (string, required), issuedOn (string, required), currency (string, required), address (AddressStruct, required), invoiceId (string, required), invoiceReminderTitle (string, required), paymentGoal (integer, required), _id (string), number (integer), companyId (string), status (StatusStruct), chatId (string), documentUrl (string), documentNumber (integer), useRappenrundung (boolean), objectId (string), statusTags (array), recipientId (string), ccRecipientIds (array), letterIds (array), numberPrefix (string), headerText (string), … and 14 more: pland describe invoice-reminders create"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/invoiceReminders/",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=True,
     )
 
 @invoice_reminders_group.command("get-distinct-values")
-@click.option("--field-key", "--fieldKey", "fieldKey", default=None, help="Field name to get distinct values for")
+@click.option("--field-key", "--fieldKey", "fieldKey", required=True, help="Field name to get distinct values for")
 @click.option("--status", "status", default=None, help="")
 @click.option("--all", "fetch_all", is_flag=True, help="Paginate through all pages.")
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
@@ -69,7 +71,7 @@ def _cmd_invoice_reminders_get_distinct_values(ctx, fieldKey, status, fetch_all,
         query={"fieldKey": fieldKey, "status": status}, extra_params=extra_params, fetch_all=fetch_all,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @invoice_reminders_group.command("get")
@@ -84,7 +86,7 @@ def _cmd_invoice_reminders_get(ctx, id, extra_params):
         query={}, extra_params=extra_params, fetch_all=False,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @invoice_reminders_group.command("delete", short_help="🟡 Delete invoice reminder")
@@ -103,7 +105,7 @@ def _cmd_invoice_reminders_delete(ctx, id, data, dry_run, assume_yes, confirm_to
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="confirm", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @invoice_reminders_group.command("update", short_help="🟡 Update invoice reminder")
@@ -115,14 +117,16 @@ def _cmd_invoice_reminders_delete(ctx, id, data, dry_run, assume_yes, confirm_to
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_invoice_reminders_update(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Update invoice reminder"""
+    """Update invoice reminder
+
+    Body fields (--data JSON): documentType (string, required), positions (array, required), customerId (string, required), referenceId (string, required), issuedOn (string, required), currency (string, required), address (AddressStruct, required), invoiceId (string, required), invoiceReminderTitle (string, required), paymentGoal (integer, required), _id (string), number (integer), companyId (string), status (StatusStruct), chatId (string), documentUrl (string), documentNumber (integer), useRappenrundung (boolean), objectId (string), statusTags (array), recipientId (string), ccRecipientIds (array), letterIds (array), numberPrefix (string), headerText (string), … and 14 more: pland describe invoice-reminders update"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='patch', path="/invoiceReminders/" + id + "",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="confirm", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @invoice_reminders_group.command("generate-combined-pdf")
@@ -141,7 +145,7 @@ def _cmd_invoice_reminders_generate_combined_pdf(ctx, data, output, dry_run, ext
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=output, dry_run=dry_run,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=True,
     )
 
 @invoice_reminders_group.command("create-preview")
@@ -159,7 +163,7 @@ def _cmd_invoice_reminders_create_preview(ctx, data, dry_run, extra_params):
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=True,
     )
 
 @invoice_reminders_group.command("send", short_help="🟡 Send reminders via email")
@@ -177,7 +181,7 @@ def _cmd_invoice_reminders_send(ctx, data, dry_run, assume_yes, confirm_token, e
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="confirm", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @invoice_reminders_group.command("generate-pdf")
@@ -197,7 +201,7 @@ def _cmd_invoice_reminders_generate_pdf(ctx, id, data, output, dry_run, extra_pa
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=output, dry_run=dry_run,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=True,
     )
 
 @invoice_reminders_group.command("list-referenced-faktura-documents-for")
@@ -212,7 +216,7 @@ def _cmd_invoice_reminders_list_referenced_faktura_documents_for(ctx, id, extra_
         query={}, extra_params=extra_params, fetch_all=False,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @invoice_reminders_group.command("attach-documents-to")
@@ -231,7 +235,7 @@ def _cmd_invoice_reminders_attach_documents_to(ctx, id, data, dry_run, extra_par
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=True,
     )
 
 @invoice_reminders_group.command("add-documents-to")
@@ -250,7 +254,7 @@ def _cmd_invoice_reminders_add_documents_to(ctx, id, data, dry_run, extra_params
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=True,
     )
 
 @invoice_reminders_group.command("get-or-create-chat")
@@ -269,7 +273,7 @@ def _cmd_invoice_reminders_get_or_create_chat(ctx, id, data, dry_run, extra_para
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=True,
     )
 
 @invoice_reminders_group.command("create-from", short_help="🟡 Create reminders from invoices")
@@ -280,14 +284,16 @@ def _cmd_invoice_reminders_get_or_create_chat(ctx, id, data, dry_run, extra_para
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_invoice_reminders_create_from(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Create reminders from invoices"""
+    """Create reminders from invoices
+
+    Body fields (--data JSON): ids (array, required), date (integer, required), templateId (string, required)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/invoiceReminders/createInvoiceReminders",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="confirm", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @invoice_reminders_group.command("calculate-letter-price")
@@ -298,14 +304,16 @@ def _cmd_invoice_reminders_create_from(ctx, data, dry_run, assume_yes, confirm_t
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_invoice_reminders_calculate_letter_price(ctx, data, dry_run, extra_params):
-    """Calculate the cost of sending invoice reminders as letters"""
+    """Calculate the cost of sending invoice reminders as letters
+
+    Body fields (--data JSON): fakturaDocumentIds (array)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/invoiceReminders/letterPrice",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=True,
     )
 
 @invoice_reminders_group.command("send-letters", short_help="🟡 Send invoice reminders as physical letters")
@@ -316,14 +324,16 @@ def _cmd_invoice_reminders_calculate_letter_price(ctx, data, dry_run, extra_para
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_invoice_reminders_send_letters(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Send invoice reminders as physical letters"""
+    """Send invoice reminders as physical letters
+
+    Body fields (--data JSON): fakturaDocumentIds (array)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/invoiceReminders/sendLetter",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="confirm", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @invoice_reminders_group.command("get-pdf-url")
@@ -342,7 +352,7 @@ def _cmd_invoice_reminders_get_pdf_url(ctx, id, data, dry_run, extra_params):
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=True,
     )
 
 def register(root):

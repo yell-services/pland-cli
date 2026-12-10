@@ -25,7 +25,7 @@ def _cmd_team_chats_transcribe_message(ctx, id, data, dry_run, assume_yes, confi
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="confirm", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @team_chats_group.command("list-people")
@@ -40,7 +40,7 @@ def _cmd_team_chats_list_people(ctx, fetch_all, extra_params):
         query={}, extra_params=extra_params, fetch_all=fetch_all,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @team_chats_group.command("list-people-groups")
@@ -55,7 +55,7 @@ def _cmd_team_chats_list_people_groups(ctx, fetch_all, extra_params):
         query={}, extra_params=extra_params, fetch_all=fetch_all,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @team_chats_group.command("list-people-ids")
@@ -70,7 +70,7 @@ def _cmd_team_chats_list_people_ids(ctx, fetch_all, extra_params):
         query={}, extra_params=extra_params, fetch_all=fetch_all,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @team_chats_group.command("list-suggestions")
@@ -86,7 +86,7 @@ def _cmd_team_chats_list_suggestions(ctx, channelIds, fetch_all, extra_params):
         query={"channelIds": channelIds}, extra_params=extra_params, fetch_all=fetch_all,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @team_chats_group.command("get-suggestion-counts")
@@ -102,7 +102,7 @@ def _cmd_team_chats_get_suggestion_counts(ctx, channelIds, fetch_all, extra_para
         query={"channelIds": channelIds}, extra_params=extra_params, fetch_all=fetch_all,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @team_chats_group.command("set-suggestion-status", short_help="🟡 Close, ignore or reopen a Paula chat suggestion")
@@ -114,14 +114,16 @@ def _cmd_team_chats_get_suggestion_counts(ctx, channelIds, fetch_all, extra_para
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_team_chats_set_suggestion_status(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Close, ignore or reopen a Paula chat suggestion"""
+    """Close, ignore or reopen a Paula chat suggestion
+
+    Body fields (--data JSON): ignoreReason (string), status (string)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='patch', path="/team-chats/suggestions/" + id + "",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="confirm", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 def register(root):

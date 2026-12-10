@@ -1,6 +1,8 @@
 from __future__ import annotations
 
 import json
+import re
+from collections.abc import Iterable
 from pathlib import Path
 from typing import Any
 
@@ -8,6 +10,8 @@ import click
 
 from pland_cli.core.client import PlandError
 from pland_cli.utils import output as out_mod
+
+_MISSING = re.compile(r"Required parameters are: ([^;]*)")
 
 
 def _build_params(query: dict, extra_params: str | None) -> dict | None:
@@ -18,6 +22,29 @@ def _build_params(query: dict, extra_params: str | None) -> dict | None:
         except json.JSONDecodeError as e:
             raise click.BadParameter(f"--extra-params is not valid JSON: {e}") from e
     return params or None
+
+
+def missing_params(detail: str) -> list[str] | None:
+    """Names from "Missing parameters. Required parameters are: a, b"; None for any other message."""
+    match = _MISSING.search(detail)
+    names = [n.strip(" .") for n in match.group(1).split(",")] if match else []
+    return [n for n in names if n] or None
+
+
+def missing_param_hint(detail: str, query_names: Iterable[str], has_body: bool) -> str | None:
+    """What to pass for the parameters a "Missing parameters" answer names."""
+    from pland_cli._codegen.render import option_flags
+
+    names = missing_params(detail) or []
+    query = set(query_names)
+    parts = []
+    flags = [option_flags(n)[0] for n in names if n in query]
+    if flags:
+        parts.append("Pass " + " ".join(f"{f} …" for f in flags))
+    body = [n for n in names if n not in query]
+    if body and has_body:
+        parts.append("Add to --data: " + ", ".join(body))
+    return "; ".join(parts) or None
 
 
 def resolve_base_url(ctx: click.Context) -> str:
@@ -70,7 +97,7 @@ def run_operation(ctx: click.Context, *, method: str, path: str, query: dict,
                   dry_run: bool = False, fetch_all: bool = False,
                   risk: str = "free", draftable: str | None = None,
                   assume_yes: bool = False,
-                  confirm_token: str | None = None) -> None:
+                  confirm_token: str | None = None, has_body: bool = False) -> None:
     out_mod.set_json(ctx.obj.get("as_json", False))
     params = _build_params(query, extra_params)
     try:
@@ -120,7 +147,8 @@ def run_operation(ctx: click.Context, *, method: str, path: str, query: dict,
         else:
             result = client.delete(path, params=params, json=body)
     except PlandError as e:
-        out_mod.out_err(e.status, e.title, e.detail, e.raw)
+        hint = missing_param_hint(e.detail, query, has_body)
+        out_mod.out_err(e.status, e.title, f"{e.detail} — {hint}" if hint else e.detail, e.raw)
         return
 
     if isinstance(result, bytes):

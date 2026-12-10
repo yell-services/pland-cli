@@ -24,7 +24,7 @@ def _cmd_holiday_list(ctx, limit, offset, sort, fetch_all, extra_params):
         query={"limit": limit, "offset": offset, "sort": sort}, extra_params=extra_params, fetch_all=fetch_all,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @holiday_group.command("create")
@@ -35,14 +35,16 @@ def _cmd_holiday_list(ctx, limit, offset, sort, fetch_all, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_holiday_create(ctx, data, dry_run, extra_params):
-    """Create holiday"""
+    """Create holiday
+
+    Body fields (--data JSON): date (object, required), name (string, required), countryCode (string, required), _id (string), number (integer), companyId (string), status (StatusStruct), counties (array)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/holidays/",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=True,
     )
 
 @holiday_group.command("delete")
@@ -61,7 +63,7 @@ def _cmd_holiday_delete(ctx, id, data, dry_run, extra_params):
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=True,
     )
 
 @holiday_group.command("update")
@@ -73,14 +75,16 @@ def _cmd_holiday_delete(ctx, id, data, dry_run, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_holiday_update(ctx, id, data, dry_run, extra_params):
-    """Update holiday"""
+    """Update holiday
+
+    Body fields (--data JSON): date (object, required), name (string, required), countryCode (string, required), _id (string), number (integer), companyId (string), status (StatusStruct), counties (array)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='patch', path="/holidays/" + id + "",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=True,
     )
 
 @holiday_group.command("import")
@@ -91,14 +95,16 @@ def _cmd_holiday_update(ctx, id, data, dry_run, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_holiday_import_(ctx, data, dry_run, extra_params):
-    """Import holidays"""
+    """Import holidays
+
+    Body fields (--data JSON): country (string, required), year (integer, required), county (string)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/holidays/import",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=True,
     )
 
 def register(root):

@@ -24,7 +24,7 @@ def _cmd_equipment_types_list(ctx, limit, offset, sort, fetch_all, extra_params)
         query={"limit": limit, "offset": offset, "sort": sort}, extra_params=extra_params, fetch_all=fetch_all,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @equipment_types_group.command("create")
@@ -35,14 +35,16 @@ def _cmd_equipment_types_list(ctx, limit, offset, sort, fetch_all, extra_params)
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_equipment_types_create(ctx, data, dry_run, extra_params):
-    """Create equipment type"""
+    """Create equipment type
+
+    Body fields (--data JSON): name (string, required), _id (string), number (integer), companyId (string), status (StatusStruct), description (string), category (string), maintenanceInterval (integer), supplier (string), supplierNumber (string), documentIds (array), imageUrl (string), equipmentCount (integer)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/equipmentType/",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=True,
     )
 
 @equipment_types_group.command("get")
@@ -57,7 +59,7 @@ def _cmd_equipment_types_get(ctx, id, extra_params):
         query={}, extra_params=extra_params, fetch_all=False,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @equipment_types_group.command("delete")
@@ -76,7 +78,7 @@ def _cmd_equipment_types_delete(ctx, id, data, dry_run, extra_params):
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=True,
     )
 
 @equipment_types_group.command("update")
@@ -88,18 +90,20 @@ def _cmd_equipment_types_delete(ctx, id, data, dry_run, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_equipment_types_update(ctx, id, data, dry_run, extra_params):
-    """Update equipment type"""
+    """Update equipment type
+
+    Body fields (--data JSON): name (string, required), _id (string), number (integer), companyId (string), status (StatusStruct), description (string), category (string), maintenanceInterval (integer), supplier (string), supplierNumber (string), documentIds (array), imageUrl (string), equipmentCount (integer)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='patch', path="/equipmentType/" + id + "",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=True,
     )
 
 @equipment_types_group.command("get-distinct-values")
-@click.option("--field-key", "--fieldKey", "fieldKey", default=None, help="Field name to get distinct values for")
+@click.option("--field-key", "--fieldKey", "fieldKey", required=True, help="Field name to get distinct values for")
 @click.option("--all", "fetch_all", is_flag=True, help="Paginate through all pages.")
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
@@ -111,7 +115,7 @@ def _cmd_equipment_types_get_distinct_values(ctx, fieldKey, fetch_all, extra_par
         query={"fieldKey": fieldKey}, extra_params=extra_params, fetch_all=fetch_all,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 def register(root):

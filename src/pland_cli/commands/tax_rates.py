@@ -26,7 +26,7 @@ def _cmd_tax_rates_list(ctx, limit, offset, sort, taxRate, generalField, fetch_a
         query={"limit": limit, "offset": offset, "sort": sort, "taxRate": taxRate, "generalField": generalField}, extra_params=extra_params, fetch_all=fetch_all,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @tax_rates_group.command("create")
@@ -37,14 +37,16 @@ def _cmd_tax_rates_list(ctx, limit, offset, sort, taxRate, generalField, fetch_a
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_tax_rates_create(ctx, data, dry_run, extra_params):
-    """Create tax rate"""
+    """Create tax rate
+
+    Body fields (--data JSON): type (string, required), rate (number, required), _id (string), number (integer), companyId (string), status (StatusStruct), description (string), bookingAccountNumber (string), skontoBookingAccountNumber (string), default (boolean)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/taxRates/",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=True,
     )
 
 @tax_rates_group.command("get")
@@ -59,7 +61,7 @@ def _cmd_tax_rates_get(ctx, id, extra_params):
         query={}, extra_params=extra_params, fetch_all=False,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @tax_rates_group.command("delete")
@@ -78,7 +80,7 @@ def _cmd_tax_rates_delete(ctx, id, data, dry_run, extra_params):
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=True,
     )
 
 @tax_rates_group.command("update")
@@ -90,14 +92,16 @@ def _cmd_tax_rates_delete(ctx, id, data, dry_run, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_tax_rates_update(ctx, id, data, dry_run, extra_params):
-    """Update tax rate"""
+    """Update tax rate
+
+    Body fields (--data JSON): type (string, required), rate (number, required), _id (string), number (integer), companyId (string), status (StatusStruct), description (string), bookingAccountNumber (string), skontoBookingAccountNumber (string), default (boolean)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='patch', path="/taxRates/" + id + "",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=True,
     )
 
 @tax_rates_group.command("get-default")
@@ -112,7 +116,7 @@ def _cmd_tax_rates_get_default(ctx, fetch_all, extra_params):
         query={}, extra_params=extra_params, fetch_all=fetch_all,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 def register(root):

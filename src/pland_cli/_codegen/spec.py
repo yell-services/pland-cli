@@ -24,12 +24,14 @@ def _read(name: str) -> str | None:
 def apply_overlay(spec: dict, overlay: dict) -> dict:
     """Korrekturen aus openapi.overlay.yaml auf die Spec anwenden.
 
-    Four sections: ``remove`` (operations the API does not serve), ``params``
+    Five sections: ``remove`` (operations the API does not serve), ``params``
     (misnamed or misdocumented query parameters), ``paths`` (endpoints the spec
-    does not know about, or operations it describes wrongly) and ``schemas``
-    (corrections to ``components/schemas``, merged per top-level key so an entry
-    fixing ``required`` leaves ``properties`` untouched). See the comments in
-    that file.
+    does not know about, or operations it describes wrongly),
+    ``required_params`` (path → method → query parameter → required, from
+    ``probe.py required``; a parameter the operation lacks is added) and
+    ``schemas`` (corrections to ``components/schemas``, merged per top-level key
+    so an entry fixing ``required`` leaves ``properties`` untouched). See the
+    comments in that file.
     """
     paths = spec.setdefault("paths", {})
 
@@ -50,23 +52,53 @@ def apply_overlay(spec: dict, overlay: dict) -> dict:
                 param.update(fix["set"])
 
     # A correction keeps the source of the operation it replaces; an operation
-    # the overlay adds is a hand-verified undocumented route.
+    # the overlay adds is a hand-verified undocumented route. An entry naming
+    # its own x-pland-source overrides both.
     for path, ops in (overlay.get("paths") or {}).items():
         target = paths.setdefault(path, {})
         for method, op in ops.items():
+            if method not in _METHODS:
+                continue
             old = target.get(method)
             if old is None:
-                op = {"x-pland-verified": overlay.get("verified"), **op,
-                      "x-pland-source": "discovered"}
+                op = {"x-pland-verified": overlay.get("verified"),
+                      "x-pland-source": "discovered", **op}
             elif "x-pland-source" in old:
-                op = {**op, "x-pland-source": old["x-pland-source"]}
+                op = {"x-pland-source": old["x-pland-source"], **op}
             target[method] = op
+
+    for path, methods in (overlay.get("required_params") or {}).items():
+        for method, names in methods.items():
+            operation = (paths.get(path) or {}).get(method)
+            if operation is None:
+                continue
+            # Copies throughout: lists and parameter objects may be shared with
+            # another operation or with the overlay itself.
+            params = operation["parameters"] = list(operation.get("parameters") or [])
+            for name, required in names.items():
+                i = next((i for i, p in enumerate(params)
+                          if p.get("in") == "query" and p.get("name") == name), None)
+                if i is None:
+                    params.append({"name": name, "in": "query", "required": required,
+                                   "schema": _schema_of(paths, name)})
+                else:
+                    params[i] = {**params[i], "required": required}
 
     schemas = spec.setdefault("components", {}).setdefault("schemas", {})
     for name, fields in (overlay.get("schemas") or {}).items():
         schemas.setdefault(name, {}).update(fields)
 
     return spec
+
+
+def _schema_of(paths: dict, name: str) -> dict:
+    """Schema of the first parameter called ``name`` anywhere in ``paths``, else a string."""
+    for ops in paths.values():
+        for op in ops.values():
+            for p in (op.get("parameters") or []) if isinstance(op, dict) else []:
+                if p.get("name") == name and "schema" in p:
+                    return p["schema"]
+    return {"type": "string"}
 
 
 def merge_layers(legacy: dict, upstream: dict, discovered: dict) -> dict:

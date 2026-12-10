@@ -42,7 +42,7 @@ def _cmd_tasks_list(ctx, limit, offset, sort, customer, userIds, taskByTitleIden
         query={"limit": limit, "offset": offset, "sort": sort, "customer": customer, "userIds": userIds, "taskByTitleIdentifier": taskByTitleIdentifier, "taskAssignee": taskAssignee, "relatedContacts": relatedContacts, "relatedUsers": relatedUsers, "relatedObjects": relatedObjects, "relatedCustomers": relatedCustomers, "relatedAssignments": relatedAssignments, "relatedInvoices": relatedInvoices, "relatedEquipments": relatedEquipments, "taskStatus": taskStatus, "priority": priority, "callId": callId, "taskTabs": taskTabs, "taskType": taskType, "taskFromRecurringTemplate": taskFromRecurringTemplate, "status": status}, extra_params=extra_params, fetch_all=fetch_all,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @tasks_group.command("create")
@@ -53,14 +53,16 @@ def _cmd_tasks_list(ctx, limit, offset, sort, customer, userIds, taskByTitleIden
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_tasks_create(ctx, data, dry_run, extra_params):
-    """Create task"""
+    """Create task
+
+    Body fields (--data JSON): title (string), description (string), priority (any), contactPerson (string), email (string), telephone (string), dueDate (string), taskTypeId (string), assigneeId (string), userIds (array), objectIds (array), customerIds (array), contactIds (array), assignmentIds (array), invoiceIds (array), offerIds (array), equipmentIds (array)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/tasks/",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=True,
     )
 
 @tasks_group.command("get")
@@ -75,7 +77,7 @@ def _cmd_tasks_get(ctx, id, extra_params):
         query={}, extra_params=extra_params, fetch_all=False,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @tasks_group.command("update", short_help="🟡 Update task")
@@ -87,14 +89,16 @@ def _cmd_tasks_get(ctx, id, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_tasks_update(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Update task"""
+    """Update task
+
+    Body fields (--data JSON): status (StatusStruct, required), title (string, required), identifierNumber (integer, required), _id (string), number (integer), companyId (string), chatId (string), taskStatus (any), taskType (any), taskTypeId (any), taskTemplate (TaskTemplateDto), description (string), contactPerson (string), email (string), telephone (string), assignee (RelatedEntity), dueDate (any), firstStartedAt (any), firstTerminatedAt (any), lastTerminatedAt (any), complaintCreatedAt (any), tags (array), priority (string), related (object), documentIds (array), … and 5 more: pland describe tasks update"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='patch', path="/tasks/" + id + "",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="confirm", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @tasks_group.command("delete", short_help="🟡 Delete a task")
@@ -113,7 +117,7 @@ def _cmd_tasks_delete(ctx, id, data, dry_run, assume_yes, confirm_token, extra_p
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="confirm", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @tasks_group.command("delete-multiple", short_help="🔴 Delete multiple tasks")
@@ -124,14 +128,16 @@ def _cmd_tasks_delete(ctx, id, data, dry_run, assume_yes, confirm_token, extra_p
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_tasks_delete_multiple(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Delete multiple tasks"""
+    """Delete multiple tasks
+
+    Body fields (--data JSON): ids (array)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/tasks/delete",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="critical", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @tasks_group.command("resolve", short_help="🟡 Resolve task")
@@ -150,7 +156,7 @@ def _cmd_tasks_resolve(ctx, id, data, dry_run, assume_yes, confirm_token, extra_
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="confirm", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @tasks_group.command("complete", short_help="🟡 Complete task")
@@ -162,14 +168,16 @@ def _cmd_tasks_resolve(ctx, id, data, dry_run, assume_yes, confirm_token, extra_
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_tasks_complete(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Complete task"""
+    """Complete task
+
+    Body fields (--data JSON): sendEmail (boolean), emailText (string), recipientEmail (string), archiveOpenForms (boolean)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/tasks/" + id + "/complete",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="confirm", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @tasks_group.command("get-forms")
@@ -184,7 +192,7 @@ def _cmd_tasks_get_forms(ctx, id, extra_params):
         query={}, extra_params=extra_params, fetch_all=False,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @tasks_group.command("load-kanban-data", short_help="🟡 Load tasks for the kanban board")
@@ -195,14 +203,16 @@ def _cmd_tasks_get_forms(ctx, id, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_tasks_load_kanban_data(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Load tasks for the kanban board"""
+    """Load tasks for the kanban board
+
+    Body fields (--data JSON): columns (any), filters (any), sort (any)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/tasks/kanban",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="confirm", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @tasks_group.command("list-templates")
@@ -218,7 +228,7 @@ def _cmd_tasks_list_templates(ctx, generalFields, fetch_all, extra_params):
         query={"generalFields": generalFields}, extra_params=extra_params, fetch_all=fetch_all,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @tasks_group.command("create-template")
@@ -236,7 +246,7 @@ def _cmd_tasks_create_template(ctx, data, dry_run, extra_params):
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=True,
     )
 
 @tasks_group.command("get-template")
@@ -251,7 +261,7 @@ def _cmd_tasks_get_template(ctx, id, extra_params):
         query={}, extra_params=extra_params, fetch_all=False,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @tasks_group.command("update-template", short_help="🟡 Update a task template")
@@ -270,7 +280,7 @@ def _cmd_tasks_update_template(ctx, id, data, dry_run, assume_yes, confirm_token
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="confirm", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @tasks_group.command("delete-template", short_help="🟡 Delete a task template")
@@ -289,7 +299,7 @@ def _cmd_tasks_delete_template(ctx, id, data, dry_run, assume_yes, confirm_token
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="confirm", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @tasks_group.command("generate-from-template", short_help="🟡 Generate tasks from a task template now")
@@ -301,14 +311,16 @@ def _cmd_tasks_delete_template(ctx, id, data, dry_run, assume_yes, confirm_token
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_tasks_generate_from_template(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Generate tasks from a task template now"""
+    """Generate tasks from a task template now
+
+    Body fields (--data JSON): disableNextAutomaticGeneration (boolean)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/tasks/templates/" + id + "/generate",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="confirm", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @tasks_group.command("update-status", short_help="🟡 Change the status of a task")
@@ -320,14 +332,16 @@ def _cmd_tasks_generate_from_template(ctx, id, data, dry_run, assume_yes, confir
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_tasks_update_status(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Change the status of a task"""
+    """Change the status of a task
+
+    Body fields (--data JSON): status (string)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/tasks/" + id + "/status",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="confirm", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @tasks_group.command("count-new")
@@ -342,7 +356,7 @@ def _cmd_tasks_count_new(ctx, fetch_all, extra_params):
         query={}, extra_params=extra_params, fetch_all=fetch_all,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 def register(root):

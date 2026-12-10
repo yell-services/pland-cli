@@ -24,7 +24,7 @@ def _cmd_articles_list(ctx, limit, offset, sort, fetch_all, extra_params):
         query={"limit": limit, "offset": offset, "sort": sort}, extra_params=extra_params, fetch_all=fetch_all,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @articles_group.command("create-custom")
@@ -35,14 +35,16 @@ def _cmd_articles_list(ctx, limit, offset, sort, fetch_all, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_articles_create_custom(ctx, data, dry_run, extra_params):
-    """Create a new article (custom logic)"""
+    """Create a new article (custom logic)
+
+    Body fields (--data JSON): _id (string), number (integer), companyId (string), status (StatusStruct), chatId (string), type (string), name (string), price (number), unit (string), description (string), numberExtern (string), prices (array), bookingAccountNumber (string), skontoBookingAccountNumber (string), comment (string), attachmentIds (array), articleDescription (string), imageUrl (string), groupId (string), supplierId (string), priority (integer), inStock (integer), minimumInStock (integer)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/articles/",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=True,
     )
 
 @articles_group.command("get-last-number")
@@ -57,7 +59,7 @@ def _cmd_articles_get_last_number(ctx, fetch_all, extra_params):
         query={}, extra_params=extra_params, fetch_all=fetch_all,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @articles_group.command("get")
@@ -72,7 +74,7 @@ def _cmd_articles_get(ctx, id, extra_params):
         query={}, extra_params=extra_params, fetch_all=False,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @articles_group.command("delete")
@@ -91,7 +93,7 @@ def _cmd_articles_delete(ctx, id, data, dry_run, extra_params):
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=True,
     )
 
 @articles_group.command("update")
@@ -103,14 +105,16 @@ def _cmd_articles_delete(ctx, id, data, dry_run, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_articles_update(ctx, id, data, dry_run, extra_params):
-    """Update article"""
+    """Update article
+
+    Body fields (--data JSON): _id (string), number (integer), companyId (string), status (StatusStruct), chatId (string), type (string), name (string), price (number), unit (string), description (string), numberExtern (string), prices (array), bookingAccountNumber (string), skontoBookingAccountNumber (string), comment (string), attachmentIds (array), articleDescription (string), imageUrl (string), groupId (string), supplierId (string), priority (integer), inStock (integer), minimumInStock (integer)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='patch', path="/articles/" + id + "",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=True,
     )
 
 @articles_group.command("order-material", short_help="🟡 Order material for an object")
@@ -122,14 +126,16 @@ def _cmd_articles_update(ctx, id, data, dry_run, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_articles_order_material(ctx, objectid, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Order material for an object"""
+    """Order material for an object
+
+    Body fields (--data JSON): items (array), comment (string)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/objects/" + objectid + "/order",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="confirm", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @articles_group.command("become-default", short_help="🟡 Set article as default for a budget")
@@ -149,7 +155,7 @@ def _cmd_articles_become_default(ctx, id, budget, data, dry_run, assume_yes, con
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="confirm", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @articles_group.command("is-default")
@@ -164,7 +170,7 @@ def _cmd_articles_is_default(ctx, id, extra_params):
         query={}, extra_params=extra_params, fetch_all=False,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @articles_group.command("remove-default")
@@ -183,7 +189,7 @@ def _cmd_articles_remove_default(ctx, id, data, dry_run, extra_params):
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=True,
     )
 
 @articles_group.command("list-objects-for")
@@ -198,11 +204,11 @@ def _cmd_articles_list_objects_for(ctx, id, extra_params):
         query={}, extra_params=extra_params, fetch_all=False,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @articles_group.command("get-distinct-values-custom")
-@click.option("--field-key", "--fieldKey", "fieldKey", default=None, help="Field key to get distinct values for")
+@click.option("--field-key", "--fieldKey", "fieldKey", required=True, help="Field key to get distinct values for")
 @click.option("--all", "fetch_all", is_flag=True, help="Paginate through all pages.")
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
@@ -214,7 +220,7 @@ def _cmd_articles_get_distinct_values_custom(ctx, fieldKey, fetch_all, extra_par
         query={"fieldKey": fieldKey}, extra_params=extra_params, fetch_all=fetch_all,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @articles_group.command("update-amount-in-stock")
@@ -225,14 +231,16 @@ def _cmd_articles_get_distinct_values_custom(ctx, fieldKey, fetch_all, extra_par
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_articles_update_amount_in_stock(ctx, data, dry_run, extra_params):
-    """Update amount in stock for multiple articles"""
+    """Update amount in stock for multiple articles
+
+    Body fields (--data JSON): articles (array)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='patch', path="/articles/updateAmountInStock",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=True,
     )
 
 @articles_group.command("set-as-default", short_help="🔴 Set several articles as default articles for a budget")
@@ -243,14 +251,16 @@ def _cmd_articles_update_amount_in_stock(ctx, data, dry_run, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_articles_set_as_default(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Set several articles as default articles for a budget"""
+    """Set several articles as default articles for a budget
+
+    Body fields (--data JSON): articleIds (array), budget (any)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/articles/defaultMany",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="critical", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @articles_group.command("remove-as-default", short_help="🟡 Remove the default flag from several articles")
@@ -261,14 +271,16 @@ def _cmd_articles_set_as_default(ctx, data, dry_run, assume_yes, confirm_token, 
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_articles_remove_as_default(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Remove the default flag from several articles"""
+    """Remove the default flag from several articles
+
+    Body fields (--data JSON): articleIds (array)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/articles/defaultMany/remove",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="confirm", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 def register(root):

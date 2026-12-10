@@ -22,7 +22,7 @@ def _cmd_pland_products_list(ctx, companyId, fetch_all, extra_params):
         query={"companyId": companyId}, extra_params=extra_params, fetch_all=fetch_all,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @pland_products_group.command("activate", short_help="🔴 Book pland products for a company (changes what it pays)")
@@ -33,14 +33,16 @@ def _cmd_pland_products_list(ctx, companyId, fetch_all, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_pland_products_activate(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Book pland products for a company (changes what it pays)"""
+    """Book pland products for a company (changes what it pays)
+
+    Body fields (--data JSON): activeFrom (any), activeUntil (any), companyId (string), demo (boolean), type (string)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/pland-products/activate",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="critical", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @pland_products_group.command("deactivate", short_help="🔴 Cancel pland products for a company (changes what it pays)")
@@ -51,14 +53,16 @@ def _cmd_pland_products_activate(ctx, data, dry_run, assume_yes, confirm_token, 
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_pland_products_deactivate(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Cancel pland products for a company (changes what it pays)"""
+    """Cancel pland products for a company (changes what it pays)
+
+    Body fields (--data JSON): activeUntil (any), companyId (string), type (string)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/pland-products/deactivate",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="critical", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @pland_products_group.command("get-demo-invitation")
@@ -74,7 +78,7 @@ def _cmd_pland_products_get_demo_invitation(ctx, companyId, fetch_all, extra_par
         query={"companyId": companyId}, extra_params=extra_params, fetch_all=fetch_all,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @pland_products_group.command("create-demo-invitation", short_help="🔴 Invite a company to a pland product demo")
@@ -92,7 +96,7 @@ def _cmd_pland_products_create_demo_invitation(ctx, data, dry_run, assume_yes, c
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="critical", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @pland_products_group.command("revoke-demo-invitation", short_help="🔴 Revoke a company's pland demo invitation")
@@ -103,14 +107,16 @@ def _cmd_pland_products_create_demo_invitation(ctx, data, dry_run, assume_yes, c
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_pland_products_revoke_demo_invitation(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Revoke a company's pland demo invitation"""
+    """Revoke a company's pland demo invitation
+
+    Body fields (--data JSON): companyId (string)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/pland-products/demo-invitation/revoke",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="critical", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 def register(root):

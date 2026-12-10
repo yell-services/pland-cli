@@ -10,7 +10,7 @@ def search_group():
     pass
 
 @search_group.command("perform-global")
-@click.option("--search-term", "--searchTerm", "searchTerm", default=None, help="The term to search for")
+@click.option("--search-term", "--searchTerm", "searchTerm", required=True, help="The term to search for")
 @click.option("--all", "fetch_all", is_flag=True, help="Paginate through all pages.")
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
@@ -22,7 +22,7 @@ def _cmd_search_perform_global(ctx, searchTerm, fetch_all, extra_params):
         query={"searchTerm": searchTerm}, extra_params=extra_params, fetch_all=fetch_all,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 def register(root):

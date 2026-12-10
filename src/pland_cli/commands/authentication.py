@@ -17,14 +17,16 @@ def authentication_group():
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_authentication_create_login(ctx, data, dry_run, extra_params):
-    """User Login"""
+    """User Login
+
+    Body fields (--data JSON): username (string, required), password (string, required), type (string)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/auth/login",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=True,
     )
 
 @authentication_group.command("create-auth-using-sms")
@@ -35,14 +37,16 @@ def _cmd_authentication_create_login(ctx, data, dry_run, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_authentication_create_auth_using_sms(ctx, data, dry_run, extra_params):
-    """SMS Authentication"""
+    """SMS Authentication
+
+    Body fields (--data JSON): smsCode (string, required), token (string, required)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/auth/authUsingSMS",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=True,
     )
 
 @authentication_group.command("create-change-password", short_help="🔴 Change Password")
@@ -53,14 +57,16 @@ def _cmd_authentication_create_auth_using_sms(ctx, data, dry_run, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_authentication_create_change_password(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Change Password"""
+    """Change Password
+
+    Body fields (--data JSON): username (string, required), old_password (string, required), new_password (string, required)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/account/change-password",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="critical", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @authentication_group.command("create-request-auth-code")
@@ -71,14 +77,16 @@ def _cmd_authentication_create_change_password(ctx, data, dry_run, assume_yes, c
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_authentication_create_request_auth_code(ctx, data, dry_run, extra_params):
-    """Request SMS Authentication Code"""
+    """Request SMS Authentication Code
+
+    Body fields (--data JSON): number (string, required)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/auth/requestAuthCode",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=True,
     )
 
 @authentication_group.command("create-password")
@@ -89,14 +97,16 @@ def _cmd_authentication_create_request_auth_code(ctx, data, dry_run, extra_param
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_authentication_create_password(ctx, data, dry_run, extra_params):
-    """Reset Password Request"""
+    """Reset Password Request
+
+    Body fields (--data JSON): username (string, required)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/forgot/password",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=True,
     )
 
 @authentication_group.command("create-set")
@@ -107,14 +117,16 @@ def _cmd_authentication_create_password(ctx, data, dry_run, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_authentication_create_set(ctx, data, dry_run, extra_params):
-    """Set New Password with Token"""
+    """Set New Password with Token
+
+    Body fields (--data JSON): username (string, required), password (string, required), token (string, required)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/forgot/password/set",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=True,
     )
 
 def register(root):

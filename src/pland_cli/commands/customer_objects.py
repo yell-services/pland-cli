@@ -23,7 +23,7 @@ def _cmd_customer_objects_list_by(ctx, customerid, limit, offset, extra_params):
         query={"limit": limit, "offset": offset}, extra_params=extra_params, fetch_all=False,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @customer_objects_group.command("list-by-location")
@@ -39,7 +39,7 @@ def _cmd_customer_objects_list_by_location(ctx, lat, long, extra_params):
         query={}, extra_params=extra_params, fetch_all=False,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @customer_objects_group.command("list")
@@ -68,7 +68,7 @@ def _cmd_customer_objects_list(ctx, limit, offset, sort, active, customerId, obj
         query={"limit": limit, "offset": offset, "sort": sort, "active": active, "customerId": customerId, "objectManagers": objectManagers, "contactIds": contactIds, "nameAndAddress": nameAndAddress, "name": name, "tags": tags, "status": status, "ids": ids, "customerIds": customerIds, "generalField": generalField}, extra_params=extra_params, fetch_all=fetch_all,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @customer_objects_group.command("create")
@@ -79,14 +79,16 @@ def _cmd_customer_objects_list(ctx, limit, offset, sort, active, customerId, obj
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_customer_objects_create(ctx, data, dry_run, extra_params):
-    """Create customer object"""
+    """Create customer object
+
+    Body fields (--data JSON): address (object, required), customerId (string), number (integer), name (string), objectManagerId (string), contact (object), description (string), securityCode (string), key (string), tags (array)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/objects/",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=True,
     )
 
 @customer_objects_group.command("list-material")
@@ -102,7 +104,7 @@ def _cmd_customer_objects_list_material(ctx, objectid, allWhenEmpty, extra_param
         query={"allWhenEmpty": allWhenEmpty}, extra_params=extra_params, fetch_all=False,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @customer_objects_group.command("add-material")
@@ -114,14 +116,16 @@ def _cmd_customer_objects_list_material(ctx, objectid, allWhenEmpty, extra_param
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_customer_objects_add_material(ctx, objectid, data, dry_run, extra_params):
-    """Add material to object"""
+    """Add material to object
+
+    Body fields (--data JSON): material (array, required)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/objects/" + objectid + "/material",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=True,
     )
 
 @customer_objects_group.command("list-active-users-on")
@@ -137,7 +141,7 @@ def _cmd_customer_objects_list_active_users_on(ctx, objectid, showAll, extra_par
         query={"showAll": showAll}, extra_params=extra_params, fetch_all=False,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @customer_objects_group.command("remove-material", short_help="🟡 Remove material from object")
@@ -158,7 +162,7 @@ def _cmd_customer_objects_remove_material(ctx, objectid, type, closetid, data, d
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="confirm", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @customer_objects_group.command("change-material-budget", short_help="🟡 Change material budget")
@@ -179,7 +183,7 @@ def _cmd_customer_objects_change_material_budget(ctx, objectid, articleid, budge
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="confirm", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @customer_objects_group.command("set-location")
@@ -191,14 +195,16 @@ def _cmd_customer_objects_change_material_budget(ctx, objectid, articleid, budge
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_customer_objects_set_location(ctx, objectid, data, dry_run, extra_params):
-    """Set object location"""
+    """Set object location
+
+    Body fields (--data JSON): latitude (number, required), longitude (number, required)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/objects/" + objectid + "/location",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=True,
     )
 
 @customer_objects_group.command("get-assigned-managers")
@@ -213,7 +219,7 @@ def _cmd_customer_objects_get_assigned_managers(ctx, fetch_all, extra_params):
         query={}, extra_params=extra_params, fetch_all=fetch_all,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @customer_objects_group.command("get-by-number")
@@ -228,7 +234,7 @@ def _cmd_customer_objects_get_by_number(ctx, objectnumber, extra_params):
         query={}, extra_params=extra_params, fetch_all=False,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @customer_objects_group.command("set-end-date-for-and-assignments", short_help="🔴 Set end date for object and assignments")
@@ -240,14 +246,16 @@ def _cmd_customer_objects_get_by_number(ctx, objectnumber, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_customer_objects_set_end_date_for_and_assignments(ctx, objectid, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Set end date for object and assignments"""
+    """Set end date for object and assignments
+
+    Body fields (--data JSON): endDate (string, required)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/objects/" + objectid + "/setEndDateForObjectAndAllAssignmentsOnObject",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="critical", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @customer_objects_group.command("get-available-tags")
@@ -263,7 +271,7 @@ def _cmd_customer_objects_get_available_tags(ctx, name, fetch_all, extra_params)
         query={"name": name}, extra_params=extra_params, fetch_all=fetch_all,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @customer_objects_group.command("get-basic-assignments-of")
@@ -278,7 +286,7 @@ def _cmd_customer_objects_get_basic_assignments_of(ctx, id, extra_params):
         query={}, extra_params=extra_params, fetch_all=False,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @customer_objects_group.command("get")
@@ -293,7 +301,7 @@ def _cmd_customer_objects_get(ctx, id, extra_params):
         query={}, extra_params=extra_params, fetch_all=False,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @customer_objects_group.command("delete", short_help="🟡 Delete customer object")
@@ -312,7 +320,7 @@ def _cmd_customer_objects_delete(ctx, id, data, dry_run, assume_yes, confirm_tok
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="confirm", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @customer_objects_group.command("update", short_help="🟡 Update customer object")
@@ -324,14 +332,16 @@ def _cmd_customer_objects_delete(ctx, id, data, dry_run, assume_yes, confirm_tok
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_customer_objects_update(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Update customer object"""
+    """Update customer object
+
+    Body fields (--data JSON): number (integer, required), customerId (string, required), address (object, required), _id (string), companyId (string), status (StatusStruct), chatId (string), name (string), contact (object), contract (ContractPeriodStruct), objectManagerId (string), material (array), location (object), rating (number), description (string), securityCode (any), key (any), orderDescription (string), contactName (string), serviceRecipient (string), tags (array)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='patch', path="/objects/" + id + "",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="confirm", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @customer_objects_group.command("count")
@@ -356,7 +366,7 @@ def _cmd_customer_objects_count(ctx, customerId, objectManagers, contactIds, nam
         query={"customerId": customerId, "objectManagers": objectManagers, "contactIds": contactIds, "nameAndAddress": nameAndAddress, "name": name, "tags": tags, "status": status, "ids": ids, "customerIds": customerIds, "generalField": generalField}, extra_params=extra_params, fetch_all=fetch_all,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @customer_objects_group.command("get-last-number")
@@ -371,7 +381,7 @@ def _cmd_customer_objects_get_last_number(ctx, fetch_all, extra_params):
         query={}, extra_params=extra_params, fetch_all=fetch_all,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @customer_objects_group.command("remove-article-from-all", short_help="🔴 Remove an article from the material lists of customer objects")
@@ -383,14 +393,16 @@ def _cmd_customer_objects_get_last_number(ctx, fetch_all, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_customer_objects_remove_article_from_all(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Remove an article from the material lists of customer objects"""
+    """Remove an article from the material lists of customer objects
+
+    Body fields (--data JSON): objectIds (array)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/objects/removeArticleFromAll/" + id + "",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="critical", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @customer_objects_group.command("ensure-location", short_help="🟡 Geocode a customer object if needed")
@@ -409,11 +421,11 @@ def _cmd_customer_objects_ensure_location(ctx, id, data, dry_run, assume_yes, co
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="confirm", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @customer_objects_group.command("get-distinct-values")
-@click.option("--field-key", "--fieldKey", "fieldKey", default=None, help="Field name to get distinct values for")
+@click.option("--field-key", "--fieldKey", "fieldKey", required=True, help="Field name to get distinct values for")
 @click.option("--all", "fetch_all", is_flag=True, help="Paginate through all pages.")
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
@@ -425,7 +437,7 @@ def _cmd_customer_objects_get_distinct_values(ctx, fieldKey, fetch_all, extra_pa
         query={"fieldKey": fieldKey}, extra_params=extra_params, fetch_all=fetch_all,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 def register(root):

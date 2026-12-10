@@ -22,7 +22,7 @@ def _cmd_building_keys_list(ctx, generalFields, fetch_all, extra_params):
         query={"generalFields": generalFields}, extra_params=extra_params, fetch_all=fetch_all,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @building_keys_group.command("create")
@@ -40,7 +40,7 @@ def _cmd_building_keys_create(ctx, data, dry_run, extra_params):
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=True,
     )
 
 @building_keys_group.command("get-last-number")
@@ -55,7 +55,7 @@ def _cmd_building_keys_get_last_number(ctx, fetch_all, extra_params):
         query={}, extra_params=extra_params, fetch_all=fetch_all,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @building_keys_group.command("get")
@@ -70,7 +70,7 @@ def _cmd_building_keys_get(ctx, id, extra_params):
         query={}, extra_params=extra_params, fetch_all=False,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @building_keys_group.command("update", short_help="🟡 Update a building key")
@@ -89,7 +89,7 @@ def _cmd_building_keys_update(ctx, id, data, dry_run, assume_yes, confirm_token,
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="confirm", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @building_keys_group.command("delete", short_help="🟡 Delete a building key")
@@ -108,7 +108,7 @@ def _cmd_building_keys_delete(ctx, id, data, dry_run, assume_yes, confirm_token,
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="confirm", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 def register(root):

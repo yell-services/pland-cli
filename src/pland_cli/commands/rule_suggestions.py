@@ -24,7 +24,7 @@ def _cmd_rule_suggestions_list_pending(ctx, chatId, socketId, taskAutomationId, 
         query={"chatId": chatId, "socketId": socketId, "taskAutomationId": taskAutomationId}, extra_params=extra_params, fetch_all=fetch_all,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @rule_suggestions_group.command("accept", short_help="🟡 Accept a rule Paula suggested")
@@ -43,7 +43,7 @@ def _cmd_rule_suggestions_accept(ctx, id, data, dry_run, assume_yes, confirm_tok
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="confirm", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @rule_suggestions_group.command("dismiss", short_help="🟡 Dismiss a rule Paula suggested")
@@ -55,14 +55,16 @@ def _cmd_rule_suggestions_accept(ctx, id, data, dry_run, assume_yes, confirm_tok
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_rule_suggestions_dismiss(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Dismiss a rule Paula suggested"""
+    """Dismiss a rule Paula suggested
+
+    Body fields (--data JSON): dismissalReason (string)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/rule-suggestions/" + id + "/dismiss",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="confirm", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 def register(root):

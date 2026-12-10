@@ -21,7 +21,7 @@ def _cmd_assignment_confirmations_get(ctx, id, extra_params):
         query={}, extra_params=extra_params, fetch_all=False,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @assignment_confirmations_group.command("delete", short_help="🟡 Delete assignment confirmation")
@@ -40,7 +40,7 @@ def _cmd_assignment_confirmations_delete(ctx, id, data, dry_run, assume_yes, con
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="confirm", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @assignment_confirmations_group.command("generate-combined-pdf")
@@ -52,14 +52,16 @@ def _cmd_assignment_confirmations_delete(ctx, id, data, dry_run, assume_yes, con
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_assignment_confirmations_generate_combined_pdf(ctx, data, output, dry_run, extra_params):
-    """Generate combined PDF"""
+    """Generate combined PDF
+
+    Body fields (--data JSON): fakturaDocumentIds (array)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/assignmentConfirmations/pdf",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=output, dry_run=dry_run,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=True,
     )
 
 @assignment_confirmations_group.command("create-preview")
@@ -70,14 +72,16 @@ def _cmd_assignment_confirmations_generate_combined_pdf(ctx, data, output, dry_r
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_assignment_confirmations_create_preview(ctx, data, dry_run, extra_params):
-    """Create assignment confirmation preview"""
+    """Create assignment confirmation preview
+
+    Body fields (--data JSON): documentType (string, required), positions (array, required), customerId (string, required), referenceId (string, required), issuedOn (string, required), currency (string, required), address (AddressStruct, required), _id (string), number (integer), companyId (string), status (StatusStruct), chatId (string), documentUrl (string), documentNumber (integer), useRappenrundung (boolean), objectId (string), statusTags (array), recipientId (string), ccRecipientIds (array), letterIds (array), numberPrefix (string), headerText (string), footerText (string), backgroundImageUrl (string), emailSubject (string), … and 7 more: pland describe assignment-confirmations create-preview"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/assignmentConfirmations/preview",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=True,
     )
 
 @assignment_confirmations_group.command("send", short_help="🟡 Send assignment confirmations")
@@ -88,14 +92,16 @@ def _cmd_assignment_confirmations_create_preview(ctx, data, dry_run, extra_param
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_assignment_confirmations_send(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Send assignment confirmations"""
+    """Send assignment confirmations
+
+    Body fields (--data JSON): fakturaDocumentIds (array, required), sendToEmail (string)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/assignmentConfirmations/send",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="confirm", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @assignment_confirmations_group.command("generate-single-pdf")
@@ -108,14 +114,16 @@ def _cmd_assignment_confirmations_send(ctx, data, dry_run, assume_yes, confirm_t
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_assignment_confirmations_generate_single_pdf(ctx, id, data, output, dry_run, extra_params):
-    """Generate PDF for assignment confirmation"""
+    """Generate PDF for assignment confirmation
+
+    Body fields (--data JSON): logToHistory (boolean), forceToCreate (boolean)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/assignmentConfirmations/" + id + "/pdf",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=output, dry_run=dry_run,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=True,
     )
 
 @assignment_confirmations_group.command("list-referenced-documents")
@@ -130,7 +138,7 @@ def _cmd_assignment_confirmations_list_referenced_documents(ctx, id, extra_param
         query={}, extra_params=extra_params, fetch_all=False,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @assignment_confirmations_group.command("attach-documents-to")
@@ -142,14 +150,16 @@ def _cmd_assignment_confirmations_list_referenced_documents(ctx, id, extra_param
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_assignment_confirmations_attach_documents_to(ctx, id, data, dry_run, extra_params):
-    """Attach documents"""
+    """Attach documents
+
+    Body fields (--data JSON): documentIds (array)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/assignmentConfirmations/" + id + "/attachDocuments",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=True,
     )
 
 @assignment_confirmations_group.command("add-documents-to")
@@ -168,7 +178,7 @@ def _cmd_assignment_confirmations_add_documents_to(ctx, id, file_, dry_run, extr
         query={}, extra_params=extra_params, fetch_all=False,
         data=None, file_=file_, output=None, dry_run=dry_run,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @assignment_confirmations_group.command("calculate-letter-price")
@@ -179,14 +189,16 @@ def _cmd_assignment_confirmations_add_documents_to(ctx, id, file_, dry_run, extr
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_assignment_confirmations_calculate_letter_price(ctx, data, dry_run, extra_params):
-    """Calculate the cost of sending assignment confirmations as letters"""
+    """Calculate the cost of sending assignment confirmations as letters
+
+    Body fields (--data JSON): fakturaDocumentIds (array)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/assignmentConfirmations/letterPrice",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=True,
     )
 
 @assignment_confirmations_group.command("send-letters", short_help="🟡 Send assignment confirmations as physical letters")
@@ -197,14 +209,16 @@ def _cmd_assignment_confirmations_calculate_letter_price(ctx, data, dry_run, ext
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_assignment_confirmations_send_letters(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Send assignment confirmations as physical letters"""
+    """Send assignment confirmations as physical letters
+
+    Body fields (--data JSON): fakturaDocumentIds (array)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/assignmentConfirmations/sendLetter",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="confirm", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @assignment_confirmations_group.command("get-pdf-url")
@@ -223,7 +237,7 @@ def _cmd_assignment_confirmations_get_pdf_url(ctx, id, data, dry_run, extra_para
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=True,
     )
 
 def register(root):

@@ -22,7 +22,7 @@ def _cmd_qr_get_code(ctx, text, fetch_all, extra_params):
         query={"text": text}, extra_params=extra_params, fetch_all=fetch_all,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 def register(root):

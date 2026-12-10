@@ -17,14 +17,16 @@ def settings_group():
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_settings_set_absence_emails_activated(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Turn the absence emails on or off"""
+    """Turn the absence emails on or off
+
+    Body fields (--data JSON): activate (boolean)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/settings/absences/activate",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="critical", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @settings_group.command("set-absence-emails-text", short_help="🔴 Set the text of the absence emails")
@@ -35,14 +37,16 @@ def _cmd_settings_set_absence_emails_activated(ctx, data, dry_run, assume_yes, c
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_settings_set_absence_emails_text(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Set the text of the absence emails"""
+    """Set the text of the absence emails
+
+    Body fields (--data JSON): text (string)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/settings/absences/text",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="critical", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @settings_group.command("set-absence-vacation", short_help="🔴 Save the vacation settings")
@@ -60,7 +64,7 @@ def _cmd_settings_set_absence_vacation(ctx, data, dry_run, assume_yes, confirm_t
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="critical", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @settings_group.command("create-access-group", short_help="🔴 Create an access group")
@@ -78,7 +82,7 @@ def _cmd_settings_create_access_group(ctx, data, dry_run, assume_yes, confirm_to
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="critical", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @settings_group.command("list-access-groups-with-default-groups")
@@ -94,7 +98,7 @@ def _cmd_settings_list_access_groups_with_default_groups(ctx, generalFields, fet
         query={"generalFields": generalFields}, extra_params=extra_params, fetch_all=fetch_all,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @settings_group.command("get-access-group")
@@ -109,7 +113,7 @@ def _cmd_settings_get_access_group(ctx, id, extra_params):
         query={}, extra_params=extra_params, fetch_all=False,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @settings_group.command("update-access-group", short_help="🔴 Update an access group")
@@ -128,7 +132,7 @@ def _cmd_settings_update_access_group(ctx, id, data, dry_run, assume_yes, confir
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="critical", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @settings_group.command("get-einvoice-blocking")
@@ -143,7 +147,7 @@ def _cmd_settings_get_einvoice_blocking(ctx, fetch_all, extra_params):
         query={}, extra_params=extra_params, fetch_all=fetch_all,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @settings_group.command("announce-company-einvoice-recheck")
@@ -158,7 +162,7 @@ def _cmd_settings_announce_company_einvoice_recheck(ctx, id, extra_params):
         query={}, extra_params=extra_params, fetch_all=False,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @settings_group.command("announce-customer-einvoice-recheck")
@@ -173,7 +177,7 @@ def _cmd_settings_announce_customer_einvoice_recheck(ctx, id, extra_params):
         query={}, extra_params=extra_params, fetch_all=False,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @settings_group.command("announce-einvoice-config-einvoice-recheck")
@@ -188,7 +192,7 @@ def _cmd_settings_announce_einvoice_config_einvoice_recheck(ctx, id, extra_param
         query={}, extra_params=extra_params, fetch_all=False,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @settings_group.command("announce-invoice-template-einvoice-recheck")
@@ -203,7 +207,7 @@ def _cmd_settings_announce_invoice_template_einvoice_recheck(ctx, id, extra_para
         query={}, extra_params=extra_params, fetch_all=False,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @settings_group.command("announce-object-einvoice-recheck")
@@ -218,7 +222,7 @@ def _cmd_settings_announce_object_einvoice_recheck(ctx, id, extra_params):
         query={}, extra_params=extra_params, fetch_all=False,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @settings_group.command("announce-tax-rate-einvoice-recheck")
@@ -233,7 +237,7 @@ def _cmd_settings_announce_tax_rate_einvoice_recheck(ctx, id, extra_params):
         query={}, extra_params=extra_params, fetch_all=False,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @settings_group.command("get-einvoice-upgrade-status")
@@ -248,7 +252,7 @@ def _cmd_settings_get_einvoice_upgrade_status(ctx, fetch_all, extra_params):
         query={}, extra_params=extra_params, fetch_all=fetch_all,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @settings_group.command("list-einvoice-upgrade-assignments")
@@ -263,7 +267,7 @@ def _cmd_settings_list_einvoice_upgrade_assignments(ctx, fetch_all, extra_params
         query={}, extra_params=extra_params, fetch_all=fetch_all,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @settings_group.command("convert-einvoice-upgrade-assignments", short_help="🔴 Convert assignments in the e-invoice upgrade")
@@ -274,14 +278,16 @@ def _cmd_settings_list_einvoice_upgrade_assignments(ctx, fetch_all, extra_params
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_settings_convert_einvoice_upgrade_assignments(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Convert assignments in the e-invoice upgrade"""
+    """Convert assignments in the e-invoice upgrade
+
+    Body fields (--data JSON): ids (array), undo (boolean)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/settings/eInvoiceUpgrade/assignments",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="critical", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @settings_group.command("list-einvoice-upgrade-assignment")
@@ -296,7 +302,7 @@ def _cmd_settings_list_einvoice_upgrade_assignment(ctx, fetch_all, extra_params)
         query={}, extra_params=extra_params, fetch_all=fetch_all,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @settings_group.command("save-einvoice-upgrade-assignment-value", short_help="🔴 Set an e-invoice field of an assignment")
@@ -308,14 +314,16 @@ def _cmd_settings_list_einvoice_upgrade_assignment(ctx, fetch_all, extra_params)
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_settings_save_einvoice_upgrade_assignment_value(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Set an e-invoice field of an assignment"""
+    """Set an e-invoice field of an assignment
+
+    Body fields (--data JSON): field (string), value (any)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='patch', path="/settings/eInvoiceUpgrade/customerData/assignment/" + id + "",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="critical", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @settings_group.command("list-einvoice-upgrade-customers")
@@ -330,7 +338,7 @@ def _cmd_settings_list_einvoice_upgrade_customers(ctx, fetch_all, extra_params):
         query={}, extra_params=extra_params, fetch_all=fetch_all,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @settings_group.command("decide-einvoice-upgrade-customers", short_help="🔴 Set how invoices reach the given customers")
@@ -341,14 +349,16 @@ def _cmd_settings_list_einvoice_upgrade_customers(ctx, fetch_all, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_settings_decide_einvoice_upgrade_customers(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Set how invoices reach the given customers"""
+    """Set how invoices reach the given customers
+
+    Body fields (--data JSON): customerIds (array), invoiceDelivery (string)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/settings/eInvoiceUpgrade/customers",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="critical", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @settings_group.command("list-einvoice-upgrade-customer-values")
@@ -363,7 +373,7 @@ def _cmd_settings_list_einvoice_upgrade_customer_values(ctx, fetch_all, extra_pa
         query={}, extra_params=extra_params, fetch_all=fetch_all,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @settings_group.command("save-einvoice-upgrade-customer-value", short_help="🔴 Set an e-invoice field of a customer")
@@ -375,14 +385,16 @@ def _cmd_settings_list_einvoice_upgrade_customer_values(ctx, fetch_all, extra_pa
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_settings_save_einvoice_upgrade_customer_value(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Set an e-invoice field of a customer"""
+    """Set an e-invoice field of a customer
+
+    Body fields (--data JSON): field (string), value (any)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='patch', path="/settings/eInvoiceUpgrade/customerValues/" + id + "",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="critical", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @settings_group.command("save-einvoice-upgrade-recipient", short_help="🔴 Set the e-invoice recipient of a customer")
@@ -394,14 +406,16 @@ def _cmd_settings_save_einvoice_upgrade_customer_value(ctx, id, data, dry_run, a
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_settings_save_einvoice_upgrade_recipient(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Set the e-invoice recipient of a customer"""
+    """Set the e-invoice recipient of a customer
+
+    Body fields (--data JSON): email (string), name (string)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='put', path="/settings/eInvoiceUpgrade/customerValues/" + id + "/recipient",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="critical", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @settings_group.command("get-einvoice-upgrade-direct-debit")
@@ -416,7 +430,7 @@ def _cmd_settings_get_einvoice_upgrade_direct_debit(ctx, fetch_all, extra_params
         query={}, extra_params=extra_params, fetch_all=fetch_all,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @settings_group.command("set-einvoice-upgrade-direct-debit-answer", short_help="🔴 Answer whether the company uses direct debit")
@@ -427,14 +441,16 @@ def _cmd_settings_get_einvoice_upgrade_direct_debit(ctx, fetch_all, extra_params
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_settings_set_einvoice_upgrade_direct_debit_answer(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Answer whether the company uses direct debit"""
+    """Answer whether the company uses direct debit
+
+    Body fields (--data JSON): answer (any)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/settings/eInvoiceUpgrade/directDebit/answer",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="critical", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @settings_group.command("convert-einvoice-upgrade-direct-debit-assignments", short_help="🔴 Convert direct debit assignments in the e-invoice upgrade")
@@ -445,14 +461,16 @@ def _cmd_settings_set_einvoice_upgrade_direct_debit_answer(ctx, data, dry_run, a
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_settings_convert_einvoice_upgrade_direct_debit_assignments(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Convert direct debit assignments in the e-invoice upgrade"""
+    """Convert direct debit assignments in the e-invoice upgrade
+
+    Body fields (--data JSON): pairs (array)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/settings/eInvoiceUpgrade/directDebit/assignments",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="critical", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @settings_group.command("confirm-einvoice-upgrade-direct-debit", short_help="🔴 Confirm the direct debit step of the e-invoice upgrade")
@@ -463,14 +481,16 @@ def _cmd_settings_convert_einvoice_upgrade_direct_debit_assignments(ctx, data, d
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_settings_confirm_einvoice_upgrade_direct_debit(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Confirm the direct debit step of the e-invoice upgrade"""
+    """Confirm the direct debit step of the e-invoice upgrade
+
+    Body fields (--data JSON): mandateReferenceSource (string), mapping (any)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/settings/eInvoiceUpgrade/directDebit/confirm",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="critical", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @settings_group.command("set-einvoice-upgrade-creditor-id", short_help="🔴 Set the SEPA creditor ID")
@@ -481,14 +501,16 @@ def _cmd_settings_confirm_einvoice_upgrade_direct_debit(ctx, data, dry_run, assu
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_settings_set_einvoice_upgrade_creditor_id(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Set the SEPA creditor ID"""
+    """Set the SEPA creditor ID
+
+    Body fields (--data JSON): creditorId (string)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/settings/eInvoiceUpgrade/directDebit/creditorId",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="critical", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @settings_group.command("list-einvoice-upgrade-direct-debit-customer-assignments")
@@ -504,7 +526,7 @@ def _cmd_settings_list_einvoice_upgrade_direct_debit_customer_assignments(ctx, f
         query={"filter": filter}, extra_params=extra_params, fetch_all=fetch_all,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @settings_group.command("list-einvoice-upgrade-direct-debit-customers")
@@ -522,7 +544,7 @@ def _cmd_settings_list_einvoice_upgrade_direct_debit_customers(ctx, filter, limi
         query={"filter": filter, "limit": limit, "offset": offset}, extra_params=extra_params, fetch_all=fetch_all,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @settings_group.command("set-einvoice-upgrade-direct-debit-excluded", short_help="🔴 Exclude a customer from the direct debit step")
@@ -534,14 +556,16 @@ def _cmd_settings_list_einvoice_upgrade_direct_debit_customers(ctx, filter, limi
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_settings_set_einvoice_upgrade_direct_debit_excluded(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Exclude a customer from the direct debit step"""
+    """Exclude a customer from the direct debit step
+
+    Body fields (--data JSON): excluded (boolean)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/settings/eInvoiceUpgrade/directDebit/customers/" + id + "/excluded",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="critical", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @settings_group.command("apply-einvoice-upgrade-direct-debit-file", short_help="🔴 Apply an uploaded direct debit mandate file")
@@ -559,7 +583,7 @@ def _cmd_settings_apply_einvoice_upgrade_direct_debit_file(ctx, data, dry_run, a
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="critical", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @settings_group.command("preview-einvoice-upgrade-direct-debit-file")
@@ -577,7 +601,7 @@ def _cmd_settings_preview_einvoice_upgrade_direct_debit_file(ctx, data, dry_run,
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=True,
     )
 
 @settings_group.command("read-einvoice-upgrade-direct-debit-file", short_help="🔴 Read a direct debit mandate file")
@@ -595,7 +619,7 @@ def _cmd_settings_read_einvoice_upgrade_direct_debit_file(ctx, data, dry_run, as
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="critical", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @settings_group.command("get-einvoice-upgrade-mandate-mapping")
@@ -610,7 +634,7 @@ def _cmd_settings_get_einvoice_upgrade_mandate_mapping(ctx, fetch_all, extra_par
         query={}, extra_params=extra_params, fetch_all=fetch_all,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @settings_group.command("apply-einvoice-upgrade-mandates", short_help="🔴 Apply mandate data to customers")
@@ -621,14 +645,16 @@ def _cmd_settings_get_einvoice_upgrade_mandate_mapping(ctx, fetch_all, extra_par
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_settings_apply_einvoice_upgrade_mandates(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Apply mandate data to customers"""
+    """Apply mandate data to customers
+
+    Body fields (--data JSON): customerIds (array), overwrite (boolean)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/settings/eInvoiceUpgrade/directDebit/mapping/apply",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="critical", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @settings_group.command("reopen-einvoice-upgrade-direct-debit", short_help="🔴 Reopen the direct debit step of the e-invoice upgrade")
@@ -646,7 +672,7 @@ def _cmd_settings_reopen_einvoice_upgrade_direct_debit(ctx, data, dry_run, assum
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="critical", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @settings_group.command("list-einvoice-upgrade-direct-debit-templates")
@@ -661,7 +687,7 @@ def _cmd_settings_list_einvoice_upgrade_direct_debit_templates(ctx, fetch_all, e
         query={}, extra_params=extra_params, fetch_all=fetch_all,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @settings_group.command("confirm-einvoice-upgrade-direct-debit-templates", short_help="🔴 Confirm the invoice templates for direct debit")
@@ -672,14 +698,16 @@ def _cmd_settings_list_einvoice_upgrade_direct_debit_templates(ctx, fetch_all, e
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_settings_confirm_einvoice_upgrade_direct_debit_templates(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Confirm the invoice templates for direct debit"""
+    """Confirm the invoice templates for direct debit
+
+    Body fields (--data JSON): copies (any), directDebit (any), transfer (any)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/settings/eInvoiceUpgrade/directDebit/templates",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="critical", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @settings_group.command("get-einvoice-upgrade-extra-fields")
@@ -694,7 +722,7 @@ def _cmd_settings_get_einvoice_upgrade_extra_fields(ctx, fetch_all, extra_params
         query={}, extra_params=extra_params, fetch_all=fetch_all,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @settings_group.command("set-einvoice-upgrade-extra-fields-answer", short_help="🔴 Answer whether extra e-invoice fields are needed")
@@ -705,14 +733,16 @@ def _cmd_settings_get_einvoice_upgrade_extra_fields(ctx, fetch_all, extra_params
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_settings_set_einvoice_upgrade_extra_fields_answer(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Answer whether extra e-invoice fields are needed"""
+    """Answer whether extra e-invoice fields are needed
+
+    Body fields (--data JSON): answer (any)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/settings/eInvoiceUpgrade/extraFields/answer",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="critical", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @settings_group.command("apply-einvoice-upgrade-extra-fields", short_help="🔴 Apply the extra fields setup of the e-invoice upgrade")
@@ -730,7 +760,7 @@ def _cmd_settings_apply_einvoice_upgrade_extra_fields(ctx, data, dry_run, assume
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="critical", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @settings_group.command("set-einvoice-upgrade-extra-fields-assignment-template", short_help="🔴 Set the invoice template of an assignment")
@@ -742,14 +772,16 @@ def _cmd_settings_apply_einvoice_upgrade_extra_fields(ctx, data, dry_run, assume
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_settings_set_einvoice_upgrade_extra_fields_assignment_template(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Set the invoice template of an assignment"""
+    """Set the invoice template of an assignment
+
+    Body fields (--data JSON): templateId (string)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/settings/eInvoiceUpgrade/extraFields/assignments/" + id + "/template",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="critical", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @settings_group.command("resolve-einvoice-upgrade-extra-fields", short_help="🔴 Resolve the extra fields choice of the e-invoice upgrade")
@@ -767,7 +799,7 @@ def _cmd_settings_resolve_einvoice_upgrade_extra_fields(ctx, data, dry_run, assu
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="critical", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @settings_group.command("set-einvoice-upgrade-standard-terms", short_help="🔴 Set the standard terms of the e-invoice")
@@ -785,7 +817,7 @@ def _cmd_settings_set_einvoice_upgrade_standard_terms(ctx, data, dry_run, assume
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="critical", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @settings_group.command("list-einvoice-upgrade-extra-fields-targets")
@@ -804,7 +836,7 @@ def _cmd_settings_list_einvoice_upgrade_extra_fields_targets(ctx, level, limit, 
         query={"level": level, "limit": limit, "offset": offset, "search": search}, extra_params=extra_params, fetch_all=fetch_all,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @settings_group.command("update-einvoice-upgrade-extra-fields-config", short_help="🔴 Update an e-invoice extra fields configuration")
@@ -823,7 +855,7 @@ def _cmd_settings_update_einvoice_upgrade_extra_fields_config(ctx, id, data, dry
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="critical", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @settings_group.command("delete-einvoice-upgrade-extra-fields-config", short_help="🔴 Delete an e-invoice extra fields configuration")
@@ -842,7 +874,7 @@ def _cmd_settings_delete_einvoice_upgrade_extra_fields_config(ctx, id, data, dry
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="critical", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @settings_group.command("list-einvoice-upgrade-extra-fields-assignments")
@@ -860,7 +892,7 @@ def _cmd_settings_list_einvoice_upgrade_extra_fields_assignments(ctx, id, limit,
         query={"limit": limit, "offset": offset, "search": search}, extra_params=extra_params, fetch_all=False,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @settings_group.command("get-einvoice-upgrade-general")
@@ -875,7 +907,7 @@ def _cmd_settings_get_einvoice_upgrade_general(ctx, fetch_all, extra_params):
         query={}, extra_params=extra_params, fetch_all=fetch_all,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @settings_group.command("save-einvoice-upgrade-general", short_help="🔴 Save the company data of the e-invoice upgrade")
@@ -886,14 +918,16 @@ def _cmd_settings_get_einvoice_upgrade_general(ctx, fetch_all, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_settings_save_einvoice_upgrade_general(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Save the company data of the e-invoice upgrade"""
+    """Save the company data of the e-invoice upgrade
+
+    Body fields (--data JSON): values (object)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='patch', path="/settings/eInvoiceUpgrade/general",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="critical", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @settings_group.command("apply-einvoice-upgrade-import", short_help="🔴 Apply the import of the e-invoice upgrade")
@@ -911,7 +945,7 @@ def _cmd_settings_apply_einvoice_upgrade_import(ctx, data, dry_run, assume_yes, 
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="critical", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @settings_group.command("set-einvoice-upgrade-import-mandate-reference-source", short_help="🔴 Set where imported mandate references come from")
@@ -922,14 +956,16 @@ def _cmd_settings_apply_einvoice_upgrade_import(ctx, data, dry_run, assume_yes, 
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_settings_set_einvoice_upgrade_import_mandate_reference_source(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Set where imported mandate references come from"""
+    """Set where imported mandate references come from
+
+    Body fields (--data JSON): source (string)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/settings/eInvoiceUpgrade/import/mandateReferenceSource",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="critical", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @settings_group.command("preview-einvoice-upgrade-import")
@@ -947,7 +983,7 @@ def _cmd_settings_preview_einvoice_upgrade_import(ctx, data, dry_run, extra_para
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=True,
     )
 
 @settings_group.command("read-einvoice-upgrade-import", short_help="🔴 Read the import files of the e-invoice upgrade")
@@ -965,7 +1001,7 @@ def _cmd_settings_read_einvoice_upgrade_import(ctx, data, dry_run, assume_yes, c
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="critical", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @settings_group.command("confirm-einvoice-upgrade-own-marking", short_help="🔴 Confirm the customer marking step of the e-invoice upgrade")
@@ -983,7 +1019,7 @@ def _cmd_settings_confirm_einvoice_upgrade_own_marking(ctx, data, dry_run, assum
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="critical", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @settings_group.command("reopen-einvoice-upgrade-own-marking", short_help="🔴 Reopen the customer marking step of the e-invoice upgrade")
@@ -1001,7 +1037,7 @@ def _cmd_settings_reopen_einvoice_upgrade_own_marking(ctx, data, dry_run, assume
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="critical", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @settings_group.command("switch-einvoice-upgrade-private-only", short_help="🔴 Mark the company as invoicing private persons only")
@@ -1019,7 +1055,7 @@ def _cmd_settings_switch_einvoice_upgrade_private_only(ctx, data, dry_run, assum
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="critical", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @settings_group.command("probe-einvoice-upgrade", short_help="🔴 Check the e-invoice master data")
@@ -1030,14 +1066,16 @@ def _cmd_settings_switch_einvoice_upgrade_private_only(ctx, data, dry_run, assum
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_settings_probe_einvoice_upgrade(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Check the e-invoice master data"""
+    """Check the e-invoice master data
+
+    Body fields (--data JSON): limit (integer), offset (integer)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/settings/eInvoiceUpgrade/probe",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="critical", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @settings_group.command("probe-einvoice-upgrade-customer", short_help="🔴 Recheck the e-invoice master data of a customer")
@@ -1056,7 +1094,7 @@ def _cmd_settings_probe_einvoice_upgrade_customer(ctx, id, data, dry_run, assume
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="critical", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @settings_group.command("start-einvoice-upgrade", short_help="🔴 Start the e-invoice upgrade")
@@ -1074,7 +1112,7 @@ def _cmd_settings_start_einvoice_upgrade(ctx, data, dry_run, assume_yes, confirm
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="critical", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @settings_group.command("switch-to-einvoice-v2", short_help="🔴 Switch the company to e-invoicing v2")
@@ -1092,7 +1130,7 @@ def _cmd_settings_switch_to_einvoice_v2(ctx, data, dry_run, assume_yes, confirm_
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="critical", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @settings_group.command("list-einvoice-upgrade-templates")
@@ -1107,7 +1145,7 @@ def _cmd_settings_list_einvoice_upgrade_templates(ctx, fetch_all, extra_params):
         query={}, extra_params=extra_params, fetch_all=fetch_all,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @settings_group.command("get-leave")
@@ -1122,7 +1160,7 @@ def _cmd_settings_get_leave(ctx, fetch_all, extra_params):
         query={}, extra_params=extra_params, fetch_all=fetch_all,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @settings_group.command("save-leave-negative-balance", short_help="🔴 Set whether vacation balances may go negative")
@@ -1133,14 +1171,16 @@ def _cmd_settings_get_leave(ctx, fetch_all, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_settings_save_leave_negative_balance(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Set whether vacation balances may go negative"""
+    """Set whether vacation balances may go negative
+
+    Body fields (--data JSON): negativeBalance (any)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='put', path="/settings/leave",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="critical", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @settings_group.command("get-leave-absence-categories")
@@ -1155,7 +1195,7 @@ def _cmd_settings_get_leave_absence_categories(ctx, fetch_all, extra_params):
         query={}, extra_params=extra_params, fetch_all=fetch_all,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @settings_group.command("save-leave-absence-categories", short_help="🔴 Save the leave category of absence types")
@@ -1166,14 +1206,16 @@ def _cmd_settings_get_leave_absence_categories(ctx, fetch_all, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_settings_save_leave_absence_categories(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Save the leave category of absence types"""
+    """Save the leave category of absence types
+
+    Body fields (--data JSON): types (array)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/settings/leave/absenceCategories",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="critical", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @settings_group.command("switch-leave-engine", short_help="🔴 Switch the leave engine")
@@ -1184,14 +1226,16 @@ def _cmd_settings_save_leave_absence_categories(ctx, data, dry_run, assume_yes, 
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_settings_switch_leave_engine(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Switch the leave engine"""
+    """Switch the leave engine
+
+    Body fields (--data JSON): engine (string)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/settings/leave/engine",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="critical", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @settings_group.command("get-leave-migration")
@@ -1206,7 +1250,7 @@ def _cmd_settings_get_leave_migration(ctx, fetch_all, extra_params):
         query={}, extra_params=extra_params, fetch_all=fetch_all,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @settings_group.command("start-leave-migration", short_help="🔴 Start the leave migration")
@@ -1217,14 +1261,16 @@ def _cmd_settings_get_leave_migration(ctx, fetch_all, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_settings_start_leave_migration(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Start the leave migration"""
+    """Start the leave migration
+
+    Body fields (--data JSON): confirmCurrentNoticesGiven (boolean), confirmNoticesGiven (boolean), policy (object), retryFailed (boolean)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/settings/leave/migration",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="critical", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @settings_group.command("request-leave-migration-from-admins", short_help="🔴 Ask the admins to run the leave migration")
@@ -1242,7 +1288,7 @@ def _cmd_settings_request_leave_migration_from_admins(ctx, data, dry_run, assume
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="critical", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @settings_group.command("get-leave-missing-workdays")
@@ -1257,7 +1303,7 @@ def _cmd_settings_get_leave_missing_workdays(ctx, fetch_all, extra_params):
         query={}, extra_params=extra_params, fetch_all=fetch_all,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @settings_group.command("fill-leave-missing-workdays", short_help="🔴 Fill in missing working days for the leave migration")
@@ -1268,14 +1314,16 @@ def _cmd_settings_get_leave_missing_workdays(ctx, fetch_all, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_settings_fill_leave_missing_workdays(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Fill in missing working days for the leave migration"""
+    """Fill in missing working days for the leave migration
+
+    Body fields (--data JSON): versions (array)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/settings/leave/missingWorkdays",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="critical", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @settings_group.command("get-leave-shadow-report")
@@ -1290,7 +1338,7 @@ def _cmd_settings_get_leave_shadow_report(ctx, fetch_all, extra_params):
         query={}, extra_params=extra_params, fetch_all=fetch_all,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @settings_group.command("publish-leave-policy", short_help="🔴 Publish a new leave policy version")
@@ -1301,14 +1349,16 @@ def _cmd_settings_get_leave_shadow_report(ctx, fetch_all, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_settings_publish_leave_policy(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Publish a new leave policy version"""
+    """Publish a new leave policy version
+
+    Body fields (--data JSON): comment (string), effective (any), policy (object)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/settings/leavePolicy",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="critical", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @settings_group.command("get-leave-policy-preset")
@@ -1323,7 +1373,7 @@ def _cmd_settings_get_leave_policy_preset(ctx, id, extra_params):
         query={}, extra_params=extra_params, fetch_all=False,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @settings_group.command("list-leave-policy-versions")
@@ -1338,7 +1388,7 @@ def _cmd_settings_list_leave_policy_versions(ctx, fetch_all, extra_params):
         query={}, extra_params=extra_params, fetch_all=fetch_all,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @settings_group.command("save-salary", short_help="🔴 Save the salary settings")
@@ -1349,14 +1399,16 @@ def _cmd_settings_list_leave_policy_versions(ctx, fetch_all, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_settings_save_salary(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Save the salary settings"""
+    """Save the salary settings
+
+    Body fields (--data JSON): countryCode (string), nightFrom (any), nightTo (any), state (string), timeframeEnd (any)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/settings/salary",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="critical", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @settings_group.command("get-time-tracking")
@@ -1371,7 +1423,7 @@ def _cmd_settings_get_time_tracking(ctx, fetch_all, extra_params):
         query={}, extra_params=extra_params, fetch_all=fetch_all,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @settings_group.command("update-time-tracking", short_help="🔴 Update the time tracking settings")
@@ -1389,7 +1441,7 @@ def _cmd_settings_update_time_tracking(ctx, data, dry_run, assume_yes, confirm_t
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="critical", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 def register(root):

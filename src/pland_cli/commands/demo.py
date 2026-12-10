@@ -24,7 +24,7 @@ def _cmd_demo_create_company(ctx, data, dry_run, extra_params):
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=True,
     )
 
 @demo_group.command("activate-data", short_help="🟡 Fill the current company with pland's demo data")
@@ -42,7 +42,7 @@ def _cmd_demo_activate_data(ctx, data, dry_run, assume_yes, confirm_token, extra
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="confirm", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 def register(root):

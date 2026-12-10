@@ -21,7 +21,7 @@ def _cmd_email_accounts_get(ctx, fetch_all, extra_params):
         query={}, extra_params=extra_params, fetch_all=fetch_all,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @email_accounts_group.command("connect", short_help="🟡 Start connecting a new email account")
@@ -39,7 +39,7 @@ def _cmd_email_accounts_connect(ctx, data, dry_run, assume_yes, confirm_token, e
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="confirm", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @email_accounts_group.command("delete", short_help="🟡 Disconnect an email account")
@@ -58,7 +58,7 @@ def _cmd_email_accounts_delete(ctx, id, data, dry_run, assume_yes, confirm_token
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="confirm", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @email_accounts_group.command("generate-style", short_help="🟡 Regenerate the writing style of an email account")
@@ -77,7 +77,7 @@ def _cmd_email_accounts_generate_style(ctx, id, data, dry_run, assume_yes, confi
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="confirm", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @email_accounts_group.command("retrigger-signature", short_help="🟡 Re-extract the email signature of an account")
@@ -96,7 +96,7 @@ def _cmd_email_accounts_retrigger_signature(ctx, id, data, dry_run, assume_yes, 
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="confirm", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @email_accounts_group.command("update-settings", short_help="🟡 Update sharing and Paula settings of an email account")
@@ -108,14 +108,16 @@ def _cmd_email_accounts_retrigger_signature(ctx, id, data, dry_run, assume_yes, 
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_email_accounts_update_settings(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Update sharing and Paula settings of an email account"""
+    """Update sharing and Paula settings of an email account
+
+    Body fields (--data JSON): paulaActive (boolean), paulaCanCreateDrafts (boolean), paulaCanCreateTasks (boolean), paulaTaskRules (any), sharedWithUserIds (array)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='put', path="/emailAccounts/" + id + "/settings",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="confirm", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @email_accounts_group.command("update-signature", short_help="🟡 Create or update a signature of an email account")
@@ -127,14 +129,16 @@ def _cmd_email_accounts_update_settings(ctx, id, data, dry_run, assume_yes, conf
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_email_accounts_update_signature(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Create or update a signature of an email account"""
+    """Create or update a signature of an email account
+
+    Body fields (--data JSON): bodyHtml (string), id (string), isPrimary (boolean), name (string)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='put', path="/emailAccounts/" + id + "/signature",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="confirm", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @email_accounts_group.command("delete-signature", short_help="🟡 Delete a signature of an email account")
@@ -154,7 +158,7 @@ def _cmd_email_accounts_delete_signature(ctx, id, id_query, data, dry_run, assum
         query={"id": id_query}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="confirm", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @email_accounts_group.command("update-signature-default", short_help="🟡 Set the default signature of an email account for users")
@@ -166,14 +170,16 @@ def _cmd_email_accounts_delete_signature(ctx, id, id_query, data, dry_run, assum
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_email_accounts_update_signature_default(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Set the default signature of an email account for users"""
+    """Set the default signature of an email account for users
+
+    Body fields (--data JSON): signatureId (string), userId (string), userIds (array)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='put', path="/emailAccounts/" + id + "/signatureDefault",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="confirm", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @email_accounts_group.command("update-style", short_help="🟡 Update the writing style guide of an email account")
@@ -185,14 +191,16 @@ def _cmd_email_accounts_update_signature_default(ctx, id, data, dry_run, assume_
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_email_accounts_update_style(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Update the writing style guide of an email account"""
+    """Update the writing style guide of an email account
+
+    Body fields (--data JSON): styleGuide (string)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='patch', path="/emailAccounts/" + id + "/style",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="confirm", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 def register(root):

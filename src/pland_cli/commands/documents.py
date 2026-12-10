@@ -21,7 +21,7 @@ def _cmd_documents_get(ctx, id, extra_params):
         query={}, extra_params=extra_params, fetch_all=False,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @documents_group.command("delete", short_help="🔴 Delete document")
@@ -40,7 +40,7 @@ def _cmd_documents_delete(ctx, id, data, dry_run, assume_yes, confirm_token, ext
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="critical", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @documents_group.command("update", short_help="🔴 Update document")
@@ -52,14 +52,16 @@ def _cmd_documents_delete(ctx, id, data, dry_run, assume_yes, confirm_token, ext
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_documents_update(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Update document"""
+    """Update document
+
+    Body fields (--data JSON): fileName (string, required), accessGroup (string, required), _id (string), number (integer), companyId (string), status (StatusStruct), url (string), name (string), objectId (string), userId (string), jobId (string), customerId (string), absenceId (string), equipmentId (string), taskId (string), taskTemplateId (string), formId (string), uploadId (string), aiAnalysis (AiAnalysisStruct), analyzeDocument (boolean), emailMessageId (string), emailAttachmentId (string), tags (array), expiresAt (string)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='patch', path="/documents/" + id + "",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="critical", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @documents_group.command("exists")
@@ -74,7 +76,7 @@ def _cmd_documents_exists(ctx, id, extra_params):
         query={}, extra_params=extra_params, fetch_all=False,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @documents_group.command("get-for-entity")
@@ -92,7 +94,7 @@ def _cmd_documents_get_for_entity(ctx, entity, id, includeObjectDocuments, inclu
         query={"includeObjectDocuments": includeObjectDocuments, "includeAssignmentDocuments": includeAssignmentDocuments}, extra_params=extra_params, fetch_all=False,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @documents_group.command("list-by-ids")
@@ -108,7 +110,7 @@ def _cmd_documents_list_by_ids(ctx, ids, fetch_all, extra_params):
         query={"ids": ids}, extra_params=extra_params, fetch_all=fetch_all,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @documents_group.command("create")
@@ -126,7 +128,7 @@ def _cmd_documents_create(ctx, file_, dry_run, extra_params):
         query={}, extra_params=extra_params, fetch_all=False,
         data=None, file_=file_, output=None, dry_run=dry_run,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @documents_group.command("create-with-url")
@@ -137,14 +139,16 @@ def _cmd_documents_create(ctx, file_, dry_run, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_documents_create_with_url(ctx, data, dry_run, extra_params):
-    """Create document from URL"""
+    """Create document from URL
+
+    Body fields (--data JSON): url (string, required), fileName (string, required), accessGroup (string, required)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/documents/withUrl",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=True,
     )
 
 @documents_group.command("get-tags")
@@ -159,7 +163,7 @@ def _cmd_documents_get_tags(ctx, fetch_all, extra_params):
         query={}, extra_params=extra_params, fetch_all=fetch_all,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @documents_group.command("copy-chat-attachment-to", short_help="🟡 Save a chat attachment as a document of a record")
@@ -170,14 +174,16 @@ def _cmd_documents_get_tags(ctx, fetch_all, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_documents_copy_chat_attachment_to(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Save a chat attachment as a document of a record"""
+    """Save a chat attachment as a document of a record
+
+    Body fields (--data JSON): chatAttachmentIndex (integer), chatMessageId (string), r (any)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/documents/copy",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="confirm", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @documents_group.command("search")
@@ -194,7 +200,7 @@ def _cmd_documents_search(ctx, limit, term, fetch_all, extra_params):
         query={"limit": limit, "term": term}, extra_params=extra_params, fetch_all=fetch_all,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @documents_group.command("analyze", short_help="🟡 Analyze a document automatically")
@@ -213,7 +219,7 @@ def _cmd_documents_analyze(ctx, id, data, dry_run, assume_yes, confirm_token, ex
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="confirm", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 def register(root):

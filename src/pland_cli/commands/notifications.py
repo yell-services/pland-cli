@@ -27,7 +27,7 @@ def _cmd_notifications_get_all(ctx, limit, offset, sort, from_, to, wasRead, fet
         query={"limit": limit, "offset": offset, "sort": sort, "from": from_, "to": to, "wasRead": wasRead}, extra_params=extra_params, fetch_all=fetch_all,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @notifications_group.command("count-user")
@@ -42,7 +42,7 @@ def _cmd_notifications_count_user(ctx, fetch_all, extra_params):
         query={}, extra_params=extra_params, fetch_all=fetch_all,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @notifications_group.command("all-entities-count")
@@ -57,7 +57,7 @@ def _cmd_notifications_all_entities_count(ctx, fetch_all, extra_params):
         query={}, extra_params=extra_params, fetch_all=fetch_all,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @notifications_group.command("mark-as-checked")
@@ -76,7 +76,7 @@ def _cmd_notifications_mark_as_checked(ctx, id, data, dry_run, extra_params):
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=True,
     )
 
 @notifications_group.command("mark-as-read")
@@ -95,7 +95,7 @@ def _cmd_notifications_mark_as_read(ctx, id, data, dry_run, extra_params):
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=True,
     )
 
 @notifications_group.command("mark-as-un-read")
@@ -114,7 +114,7 @@ def _cmd_notifications_mark_as_un_read(ctx, id, data, dry_run, extra_params):
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=True,
     )
 
 def register(root):

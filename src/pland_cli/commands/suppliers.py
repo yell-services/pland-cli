@@ -28,7 +28,7 @@ def _cmd_suppliers_list(ctx, limit, offset, sort, name, status, ids, generalFiel
         query={"limit": limit, "offset": offset, "sort": sort, "name": name, "status": status, "ids": ids, "generalField": generalField}, extra_params=extra_params, fetch_all=fetch_all,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @suppliers_group.command("create")
@@ -39,14 +39,16 @@ def _cmd_suppliers_list(ctx, limit, offset, sort, name, status, ids, generalFiel
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_suppliers_create(ctx, data, dry_run, extra_params):
-    """Create supplier"""
+    """Create supplier
+
+    Body fields (--data JSON): name (string, required), _id (string), number (integer), companyId (string), status (StatusStruct), contact (object), address (AddressStruct)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/suppliers/",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=True,
     )
 
 @suppliers_group.command("get")
@@ -61,7 +63,7 @@ def _cmd_suppliers_get(ctx, id, extra_params):
         query={}, extra_params=extra_params, fetch_all=False,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @suppliers_group.command("delete", short_help="🟡 Delete supplier")
@@ -80,7 +82,7 @@ def _cmd_suppliers_delete(ctx, id, data, dry_run, assume_yes, confirm_token, ext
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="confirm", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @suppliers_group.command("update", short_help="🟡 Update supplier")
@@ -92,14 +94,16 @@ def _cmd_suppliers_delete(ctx, id, data, dry_run, assume_yes, confirm_token, ext
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_suppliers_update(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Update supplier"""
+    """Update supplier
+
+    Body fields (--data JSON): name (string, required), _id (string), number (integer), companyId (string), status (StatusStruct), contact (object), address (AddressStruct)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='patch', path="/suppliers/" + id + "",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="confirm", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @suppliers_group.command("get-last-number")
@@ -114,7 +118,7 @@ def _cmd_suppliers_get_last_number(ctx, fetch_all, extra_params):
         query={}, extra_params=extra_params, fetch_all=fetch_all,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 def register(root):

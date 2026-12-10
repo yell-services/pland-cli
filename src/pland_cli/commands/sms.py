@@ -17,14 +17,16 @@ def sms_group():
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_sms_callback(ctx, data, dry_run, extra_params):
-    """SMS status callback"""
+    """SMS status callback
+
+    Body fields (--data JSON): SmsSid (string), MessageStatus (string)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/sms/callback",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=True,
     )
 
 @sms_group.command("track-clicked-link")
@@ -35,14 +37,16 @@ def _cmd_sms_callback(ctx, data, dry_run, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_sms_track_clicked_link(ctx, data, dry_run, extra_params):
-    """Track clicked SMS link"""
+    """Track clicked SMS link
+
+    Body fields (--data JSON): id (integer)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/sms/clickedLink",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=True,
     )
 
 def register(root):

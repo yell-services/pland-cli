@@ -22,7 +22,7 @@ def _cmd_banking_list_bank_connections(ctx, socketId, fetch_all, extra_params):
         query={"socketId": socketId}, extra_params=extra_params, fetch_all=fetch_all,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @banking_group.command("connect-bank", short_help="🟡 Start linking a bank account")
@@ -33,14 +33,16 @@ def _cmd_banking_list_bank_connections(ctx, socketId, fetch_all, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_banking_connect_bank(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Start linking a bank account"""
+    """Start linking a bank account
+
+    Body fields (--data JSON): syncStartDate (any)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/integrations/banking/connections",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="confirm", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @banking_group.command("disconnect-bank-connection", short_help="🔴 Remove a bank connection")
@@ -59,7 +61,7 @@ def _cmd_banking_disconnect_bank_connection(ctx, id, data, dry_run, assume_yes, 
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="critical", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @banking_group.command("sync-bank-connection-accounts", short_help="🟡 Refresh the accounts of a bank connection from the bank")
@@ -71,14 +73,16 @@ def _cmd_banking_disconnect_bank_connection(ctx, id, data, dry_run, assume_yes, 
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_banking_sync_bank_connection_accounts(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Refresh the accounts of a bank connection from the bank"""
+    """Refresh the accounts of a bank connection from the bank
+
+    Body fields (--data JSON): importNewAccounts (boolean)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/integrations/banking/connections/" + id + "/accounts",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="confirm", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @banking_group.command("update-bank-connection-accounts", short_help="🟡 Update the accounts of a bank connection")
@@ -90,14 +94,16 @@ def _cmd_banking_sync_bank_connection_accounts(ctx, id, data, dry_run, assume_ye
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_banking_update_bank_connection_accounts(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Update the accounts of a bank connection"""
+    """Update the accounts of a bank connection
+
+    Body fields (--data JSON): accounts (any)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='patch', path="/integrations/banking/connections/" + id + "/accounts",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="confirm", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @banking_group.command("delete-all-integrations", short_help="🔴 Remove all bank connections of the company")
@@ -114,7 +120,7 @@ def _cmd_banking_delete_all_integrations(ctx, dry_run, assume_yes, confirm_token
         query={}, extra_params=extra_params, fetch_all=False,
         data=None, file_=None, output=None, dry_run=dry_run,
         risk="critical", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=False,
     )
 
 @banking_group.command("start-background-update")
@@ -129,7 +135,7 @@ def _cmd_banking_start_background_update(ctx, fetch_all, extra_params):
         query={}, extra_params=extra_params, fetch_all=fetch_all,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @banking_group.command("sync-fin-api-transactions")
@@ -144,7 +150,7 @@ def _cmd_banking_sync_fin_api_transactions(ctx, fetch_all, extra_params):
         query={}, extra_params=extra_params, fetch_all=fetch_all,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 def register(root):

@@ -76,6 +76,20 @@ def test_overlay_keeps_source_of_corrected_op_and_tags_added_ops_discovered():
     assert paths["/c/"]["get"]["x-pland-verified"] == "2026-09-30"
 
 
+def test_overlay_entry_may_carry_its_own_source_and_skips_non_methods():
+    spec = _spec({"/a/": {"post": {"summary": "wrong", "x-pland-source": "documented"}}})
+    overlay = {"verified": "2026-08-09", "paths": {
+        "/a/": {"post": {"summary": "fixed", "x-pland-source": "legacy"}},
+        "/b/": {"get": {"summary": "added", "x-pland-source": "legacy"}, "parameters": []},
+    }}
+
+    paths = apply_overlay(spec, overlay)["paths"]
+
+    assert paths["/a/"]["post"]["x-pland-source"] == "legacy"
+    assert paths["/b/"]["get"]["x-pland-source"] == "legacy"
+    assert "parameters" not in paths["/b/"]
+
+
 def test_operation_carries_source_and_verified_as_text():
     import datetime
 
@@ -103,3 +117,6 @@ def test_real_spec_tags_every_operation():
     users_self = by_key[("get", "/users/self")]
     assert (users_self.source, users_self.verified) == ("discovered", "2026-08-09")
     assert by_key[("post", "/offers/send")].source == "legacy"
+    # legacy definitions with a path fix (trailing slash) keep their tier
+    assert by_key[("get", "/invoiceReminders/templates/")].source == "legacy"
+    assert by_key[("post", "/invoiceReminders/templates/")].source == "legacy"

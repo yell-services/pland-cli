@@ -23,7 +23,7 @@ def _cmd_api_keys_get_api_key(ctx, limit, offset, fetch_all, extra_params):
         query={"limit": limit, "offset": offset}, extra_params=extra_params, fetch_all=fetch_all,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @api_keys_group.command("create-api-key")
@@ -34,14 +34,16 @@ def _cmd_api_keys_get_api_key(ctx, limit, offset, fetch_all, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_api_keys_create_api_key(ctx, data, dry_run, extra_params):
-    """Create API Key"""
+    """Create API Key
+
+    Body fields (--data JSON): name (string)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/api_key/",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=True,
     )
 
 @api_keys_group.command("delete-api-key", short_help="🔴 Expire API Key")
@@ -60,7 +62,7 @@ def _cmd_api_keys_delete_api_key(ctx, keyid, data, dry_run, assume_yes, confirm_
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="critical", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @api_keys_group.command("update-api-key", short_help="🔴 Rotate API Key")
@@ -79,7 +81,7 @@ def _cmd_api_keys_update_api_key(ctx, keyid, data, dry_run, assume_yes, confirm_
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="critical", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 def register(root):

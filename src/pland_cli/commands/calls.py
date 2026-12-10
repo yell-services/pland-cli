@@ -22,7 +22,7 @@ def _cmd_calls_list(ctx, generalFields, fetch_all, extra_params):
         query={"generalFields": generalFields}, extra_params=extra_params, fetch_all=fetch_all,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @calls_group.command("count-new")
@@ -37,7 +37,7 @@ def _cmd_calls_count_new(ctx, fetch_all, extra_params):
         query={}, extra_params=extra_params, fetch_all=fetch_all,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @calls_group.command("mark-all-as-read", short_help="🟡 Mark all Paula calls as read or unread")
@@ -48,14 +48,16 @@ def _cmd_calls_count_new(ctx, fetch_all, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_calls_mark_all_as_read(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Mark all Paula calls as read or unread"""
+    """Mark all Paula calls as read or unread
+
+    Body fields (--data JSON): isRead (boolean)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/calls/markAllAsRead",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="confirm", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @calls_group.command("mark-as-read", short_help="🟡 Mark Paula calls as read or unread")
@@ -66,14 +68,16 @@ def _cmd_calls_mark_all_as_read(ctx, data, dry_run, assume_yes, confirm_token, e
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_calls_mark_as_read(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Mark Paula calls as read or unread"""
+    """Mark Paula calls as read or unread
+
+    Body fields (--data JSON): ids (array), isRead (boolean)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/calls/markAsRead",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="confirm", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @calls_group.command("rerate", short_help="🟡 Re-run the AI rating of the company's Paula calls")
@@ -84,14 +88,16 @@ def _cmd_calls_mark_as_read(ctx, data, dry_run, assume_yes, confirm_token, extra
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_calls_rerate(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Re-run the AI rating of the company's Paula calls"""
+    """Re-run the AI rating of the company's Paula calls
+
+    Body fields (--data JSON): version (string)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/calls/rerate",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="confirm", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @calls_group.command("get")
@@ -106,7 +112,7 @@ def _cmd_calls_get(ctx, id, extra_params):
         query={}, extra_params=extra_params, fetch_all=False,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @calls_group.command("delete", short_help="🟡 Delete a phone call answered by Paula")
@@ -125,7 +131,7 @@ def _cmd_calls_delete(ctx, id, data, dry_run, assume_yes, confirm_token, extra_p
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="confirm", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @calls_group.command("update-contact", short_help="🟡 Change the contact a Paula call belongs to")
@@ -144,7 +150,7 @@ def _cmd_calls_update_contact(ctx, id, data, dry_run, assume_yes, confirm_token,
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="confirm", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @calls_group.command("submit-user-feedback", short_help="🟡 Rate how Paula handled a call")
@@ -156,14 +162,16 @@ def _cmd_calls_update_contact(ctx, id, data, dry_run, assume_yes, confirm_token,
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_calls_submit_user_feedback(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Rate how Paula handled a call"""
+    """Rate how Paula handled a call
+
+    Body fields (--data JSON): userFeedback (any)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/calls/" + id + "/userFeedback",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="confirm", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 def register(root):

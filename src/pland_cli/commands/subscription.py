@@ -17,14 +17,16 @@ def subscription_group():
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_subscription_schedule_hard_ban(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Schedule a full block of a company's pland account"""
+    """Schedule a full block of a company's pland account
+
+    Body fields (--data JSON): dealId (string), disabledAt (any)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/subscription/disable/hard/support",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="critical", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @subscription_group.command("schedule-soft-ban", short_help="🔴 Schedule a soft block of a company's pland account")
@@ -35,14 +37,16 @@ def _cmd_subscription_schedule_hard_ban(ctx, data, dry_run, assume_yes, confirm_
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_subscription_schedule_soft_ban(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Schedule a soft block of a company's pland account"""
+    """Schedule a soft block of a company's pland account
+
+    Body fields (--data JSON): dealId (string), disabledAt (any)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/subscription/disable/soft/support",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="critical", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 def register(root):

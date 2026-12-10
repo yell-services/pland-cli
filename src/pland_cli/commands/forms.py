@@ -22,7 +22,7 @@ def _cmd_forms_list(ctx, generalFields, fetch_all, extra_params):
         query={"generalFields": generalFields}, extra_params=extra_params, fetch_all=fetch_all,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @forms_group.command("create-from-template")
@@ -40,7 +40,7 @@ def _cmd_forms_create_from_template(ctx, data, dry_run, extra_params):
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=True,
     )
 
 @forms_group.command("delete-many", short_help="🔴 Delete several forms")
@@ -51,14 +51,16 @@ def _cmd_forms_create_from_template(ctx, data, dry_run, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_forms_delete_many(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Delete several forms"""
+    """Delete several forms
+
+    Body fields (--data JSON): ids (array)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/forms/delete",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="critical", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @forms_group.command("list-templates")
@@ -74,7 +76,7 @@ def _cmd_forms_list_templates(ctx, generalFields, fetch_all, extra_params):
         query={"generalFields": generalFields}, extra_params=extra_params, fetch_all=fetch_all,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @forms_group.command("create-template")
@@ -92,7 +94,7 @@ def _cmd_forms_create_template(ctx, data, dry_run, extra_params):
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=True,
     )
 
 @forms_group.command("delete-many-templates", short_help="🔴 Delete several form templates")
@@ -103,14 +105,16 @@ def _cmd_forms_create_template(ctx, data, dry_run, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_forms_delete_many_templates(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Delete several form templates"""
+    """Delete several form templates
+
+    Body fields (--data JSON): ids (array)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/forms/templates/delete",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="critical", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @forms_group.command("list-system-templates")
@@ -125,7 +129,7 @@ def _cmd_forms_list_system_templates(ctx, fetch_all, extra_params):
         query={}, extra_params=extra_params, fetch_all=fetch_all,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @forms_group.command("copy-system-template", short_help="🟡 Copy a ready-made form template")
@@ -144,7 +148,7 @@ def _cmd_forms_copy_system_template(ctx, key, data, dry_run, assume_yes, confirm
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="confirm", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @forms_group.command("get-template")
@@ -159,7 +163,7 @@ def _cmd_forms_get_template(ctx, id, extra_params):
         query={}, extra_params=extra_params, fetch_all=False,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @forms_group.command("update-template", short_help="🟡 Update a form template")
@@ -178,7 +182,7 @@ def _cmd_forms_update_template(ctx, id, data, dry_run, assume_yes, confirm_token
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="confirm", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @forms_group.command("delete-template", short_help="🟡 Delete a form template")
@@ -197,7 +201,7 @@ def _cmd_forms_delete_template(ctx, id, data, dry_run, assume_yes, confirm_token
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="confirm", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @forms_group.command("duplicate-template", short_help="🟡 Duplicate a form template")
@@ -216,7 +220,7 @@ def _cmd_forms_duplicate_template(ctx, id, data, dry_run, assume_yes, confirm_to
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="confirm", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @forms_group.command("generate-from-template", short_help="🟡 Generate forms from a form template")
@@ -235,7 +239,7 @@ def _cmd_forms_generate_from_template(ctx, id, data, dry_run, assume_yes, confir
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="confirm", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @forms_group.command("get-template-legacy-pdf-blocks")
@@ -251,7 +255,7 @@ def _cmd_forms_get_template_legacy_pdf_blocks(ctx, id, forceLossy, extra_params)
         query={"forceLossy": forceLossy}, extra_params=extra_params, fetch_all=False,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @forms_group.command("get")
@@ -266,7 +270,7 @@ def _cmd_forms_get(ctx, id, extra_params):
         query={}, extra_params=extra_params, fetch_all=False,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @forms_group.command("update", short_help="🟡 Update a form")
@@ -285,7 +289,7 @@ def _cmd_forms_update(ctx, id, data, dry_run, assume_yes, confirm_token, extra_p
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="confirm", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @forms_group.command("delete", short_help="🟡 Delete a form")
@@ -304,7 +308,7 @@ def _cmd_forms_delete(ctx, id, data, dry_run, assume_yes, confirm_token, extra_p
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="confirm", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @forms_group.command("save-answers", short_help="🟡 Save the answers of a form")
@@ -316,14 +320,16 @@ def _cmd_forms_delete(ctx, id, data, dry_run, assume_yes, confirm_token, extra_p
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_forms_save_answers(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Save the answers of a form"""
+    """Save the answers of a form
+
+    Body fields (--data JSON): addresses (any), answers (any), autoComplete (boolean), draft (boolean), fillerSignatures (any), signerDirectives (any)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/forms/" + id + "/answers",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="confirm", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @forms_group.command("get-fill-link")
@@ -338,7 +344,7 @@ def _cmd_forms_get_fill_link(ctx, id, extra_params):
         query={}, extra_params=extra_params, fetch_all=False,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @forms_group.command("generate-pdf")
@@ -357,7 +363,7 @@ def _cmd_forms_generate_pdf(ctx, id, data, dry_run, extra_params):
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=True,
     )
 
 @forms_group.command("send-pdf-by-email", short_help="🟡 Email the PDF of a form")
@@ -369,14 +375,16 @@ def _cmd_forms_generate_pdf(ctx, id, data, dry_run, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_forms_send_pdf_by_email(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Email the PDF of a form"""
+    """Email the PDF of a form
+
+    Body fields (--data JSON): email (string)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/forms/" + id + "/pdf/email",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="confirm", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @forms_group.command("apply-prefill-deviation", short_help="🟡 Apply a changed prefilled value of a form to its source record")
@@ -388,14 +396,16 @@ def _cmd_forms_send_pdf_by_email(ctx, id, data, dry_run, assume_yes, confirm_tok
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_forms_apply_prefill_deviation(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Apply a changed prefilled value of a form to its source record"""
+    """Apply a changed prefilled value of a form to its source record
+
+    Body fields (--data JSON): fieldKey (string)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/forms/" + id + "/prefillDeviations/apply",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="confirm", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @forms_group.command("revoke-share-link", short_help="🟡 Revoke the share link of a form")
@@ -414,7 +424,7 @@ def _cmd_forms_revoke_share_link(ctx, id, data, dry_run, assume_yes, confirm_tok
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="confirm", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @forms_group.command("send-share-link-by-email", short_help="🟡 Email the share link of a form")
@@ -426,14 +436,16 @@ def _cmd_forms_revoke_share_link(ctx, id, data, dry_run, assume_yes, confirm_tok
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_forms_send_share_link_by_email(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Email the share link of a form"""
+    """Email the share link of a form
+
+    Body fields (--data JSON): email (string)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/forms/" + id + "/share/email",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="confirm", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @forms_group.command("change-signature-address", short_help="🔴 Change the email address of a form signer")
@@ -445,14 +457,16 @@ def _cmd_forms_send_share_link_by_email(ctx, id, data, dry_run, assume_yes, conf
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_forms_change_signature_address(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Change the email address of a form signer"""
+    """Change the email address of a form signer
+
+    Body fields (--data JSON): email (string), signerId (string)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/forms/" + id + "/signature/address",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="critical", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @forms_group.command("get-signature-link")
@@ -468,7 +482,7 @@ def _cmd_forms_get_signature_link(ctx, id, signerId, extra_params):
         query={"signerId": signerId}, extra_params=extra_params, fetch_all=False,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @forms_group.command("resend-signature", short_help="🔴 Resend a signature request")
@@ -480,14 +494,16 @@ def _cmd_forms_get_signature_link(ctx, id, signerId, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_forms_resend_signature(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Resend a signature request"""
+    """Resend a signature request
+
+    Body fields (--data JSON): channel (string), phone (string), signerId (string)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/forms/" + id + "/signature/resend",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="critical", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @forms_group.command("revoke-signature", short_help="🔴 Revoke a signature request")
@@ -506,7 +522,7 @@ def _cmd_forms_revoke_signature(ctx, id, data, dry_run, assume_yes, confirm_toke
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="critical", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @forms_group.command("sign-in-person", short_help="🔴 Sign a form in person")
@@ -518,14 +534,16 @@ def _cmd_forms_revoke_signature(ctx, id, data, dry_run, assume_yes, confirm_toke
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_forms_sign_in_person(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Sign a form in person"""
+    """Sign a form in person
+
+    Body fields (--data JSON): ack (boolean), documentId (string), name (string), signerId (string)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/forms/" + id + "/signature/sign-in-person",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="critical", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @forms_group.command("update-signer", short_help="🟡 Update a form signer")
@@ -545,7 +563,7 @@ def _cmd_forms_update_signer(ctx, id, signerid, data, dry_run, assume_yes, confi
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="confirm", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @forms_group.command("update-status", short_help="🟡 Change the status of a form")
@@ -557,14 +575,16 @@ def _cmd_forms_update_signer(ctx, id, signerid, data, dry_run, assume_yes, confi
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_forms_update_status(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Change the status of a form"""
+    """Change the status of a form
+
+    Body fields (--data JSON): force (boolean), status (string)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/forms/" + id + "/status",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="confirm", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @forms_group.command("unprocess", short_help="🟡 Reopen a processed form")
@@ -583,7 +603,7 @@ def _cmd_forms_unprocess(ctx, id, data, dry_run, assume_yes, confirm_token, extr
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="confirm", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 def register(root):

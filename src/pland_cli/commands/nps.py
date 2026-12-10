@@ -24,7 +24,7 @@ def _cmd_nps_submit_score(ctx, data, dry_run, extra_params):
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=True,
     )
 
 @nps_group.command("skip-survey", short_help="🟡 Record that the user skipped pland's NPS survey")
@@ -42,7 +42,7 @@ def _cmd_nps_skip_survey(ctx, data, dry_run, assume_yes, confirm_token, extra_pa
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="confirm", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 def register(root):

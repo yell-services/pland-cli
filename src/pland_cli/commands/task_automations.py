@@ -21,7 +21,7 @@ def _cmd_task_automations_list(ctx, fetch_all, extra_params):
         query={}, extra_params=extra_params, fetch_all=fetch_all,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @task_automations_group.command("create", short_help="🟡 Create an automation that Paula runs on its own")
@@ -39,7 +39,7 @@ def _cmd_task_automations_create(ctx, data, dry_run, assume_yes, confirm_token, 
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="confirm", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @task_automations_group.command("get-limits")
@@ -54,7 +54,7 @@ def _cmd_task_automations_get_limits(ctx, fetch_all, extra_params):
         query={}, extra_params=extra_params, fetch_all=fetch_all,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @task_automations_group.command("get-quota")
@@ -69,7 +69,7 @@ def _cmd_task_automations_get_quota(ctx, fetch_all, extra_params):
         query={}, extra_params=extra_params, fetch_all=fetch_all,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @task_automations_group.command("get-setup")
@@ -84,7 +84,7 @@ def _cmd_task_automations_get_setup(ctx, fetch_all, extra_params):
         query={}, extra_params=extra_params, fetch_all=fetch_all,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @task_automations_group.command("apply-setup", short_help="🔴 Set up several Paula automations at once")
@@ -95,14 +95,16 @@ def _cmd_task_automations_get_setup(ctx, fetch_all, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_task_automations_apply_setup(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Set up several Paula automations at once"""
+    """Set up several Paula automations at once
+
+    Body fields (--data JSON): tasks (array)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/task-automations/setup",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="critical", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @task_automations_group.command("list-awaiting-setup")
@@ -117,7 +119,7 @@ def _cmd_task_automations_list_awaiting_setup(ctx, fetch_all, extra_params):
         query={}, extra_params=extra_params, fetch_all=fetch_all,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @task_automations_group.command("preview-state-check", short_help="🟡 Preview the pre-check of a Paula automation")
@@ -128,14 +130,16 @@ def _cmd_task_automations_list_awaiting_setup(ctx, fetch_all, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_task_automations_preview_state_check(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Preview the pre-check of a Paula automation"""
+    """Preview the pre-check of a Paula automation
+
+    Body fields (--data JSON): task (any)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/task-automations/state-check/preview",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="confirm", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @task_automations_group.command("list-types")
@@ -150,7 +154,7 @@ def _cmd_task_automations_list_types(ctx, fetch_all, extra_params):
         query={}, extra_params=extra_params, fetch_all=fetch_all,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @task_automations_group.command("list-upcoming-runs")
@@ -165,7 +169,7 @@ def _cmd_task_automations_list_upcoming_runs(ctx, fetch_all, extra_params):
         query={}, extra_params=extra_params, fetch_all=fetch_all,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @task_automations_group.command("get")
@@ -180,7 +184,7 @@ def _cmd_task_automations_get(ctx, id, extra_params):
         query={}, extra_params=extra_params, fetch_all=False,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @task_automations_group.command("update", short_help="🟡 Update a Paula automation (on/off, autonomy)")
@@ -192,14 +196,16 @@ def _cmd_task_automations_get(ctx, id, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_task_automations_update(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Update a Paula automation (on/off, autonomy)"""
+    """Update a Paula automation (on/off, autonomy)
+
+    Body fields (--data JSON): autonomy (string), enabled (boolean)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='patch', path="/task-automations/" + id + "",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="confirm", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @task_automations_group.command("delete", short_help="🟡 Delete a Paula automation")
@@ -218,7 +224,7 @@ def _cmd_task_automations_delete(ctx, id, data, dry_run, assume_yes, confirm_tok
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="confirm", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @task_automations_group.command("run-now", short_help="🟡 Run a Paula automation now")
@@ -237,7 +243,7 @@ def _cmd_task_automations_run_now(ctx, id, data, dry_run, assume_yes, confirm_to
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="confirm", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @task_automations_group.command("get-trial")
@@ -252,7 +258,7 @@ def _cmd_task_automations_get_trial(ctx, id, extra_params):
         query={}, extra_params=extra_params, fetch_all=False,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @task_automations_group.command("start-trial", short_help="🟡 Start a trial run of a Paula automation")
@@ -271,7 +277,7 @@ def _cmd_task_automations_start_trial(ctx, id, data, dry_run, assume_yes, confir
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="confirm", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 def register(root):

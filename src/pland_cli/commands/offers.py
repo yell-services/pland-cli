@@ -42,7 +42,7 @@ def _cmd_offers_list(ctx, limit, offset, sort, status, name, ids, customer, obje
         query={"limit": limit, "offset": offset, "sort": sort, "status": status, "name": name, "ids": ids, "customer": customer, "objectIds": objectIds, "objectIdsByTag": objectIdsByTag, "statusTags": statusTags, "referenceIds": referenceIds, "fakturaDocuments": fakturaDocuments, "issuedOnFrom": issuedOnFrom, "issuedOnTo": issuedOnTo, "documentNumber": documentNumber, "fakturaDocumentNames": fakturaDocumentNames, "documentPrefix": documentPrefix, "offerTypeOf": offerTypeOf, "assignmentIds": assignmentIds, "activityTypeId": activityTypeId, "generalField": generalField}, extra_params=extra_params, fetch_all=fetch_all,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @offers_group.command("create")
@@ -53,14 +53,16 @@ def _cmd_offers_list(ctx, limit, offset, sort, status, name, ids, customer, obje
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_offers_create(ctx, data, dry_run, extra_params):
-    """Create offer"""
+    """Create offer
+
+    Body fields (--data JSON): documentType (string, required), positions (array, required), customerId (string, required), referenceId (string, required), issuedOn (string, required), currency (string, required), address (AddressStruct, required), _id (string), number (integer), companyId (string), status (StatusStruct), chatId (string), documentUrl (string), documentNumber (integer), useRappenrundung (boolean), objectId (string), statusTags (array), recipientId (string), ccRecipientIds (array), letterIds (array), numberPrefix (string), headerText (string), footerText (string), backgroundImageUrl (string), emailSubject (string), … and 16 more: pland describe offers create"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/offers/",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=True,
     )
 
 @offers_group.command("attach-documents-to")
@@ -72,14 +74,16 @@ def _cmd_offers_create(ctx, data, dry_run, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_offers_attach_documents_to(ctx, id, data, dry_run, extra_params):
-    """Attach documents"""
+    """Attach documents
+
+    Body fields (--data JSON): dokumentIds (array)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/offers/" + id + "/attachDocuments",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=True,
     )
 
 @offers_group.command("add-documents-to")
@@ -98,7 +102,7 @@ def _cmd_offers_add_documents_to(ctx, id, data, dry_run, extra_params):
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=True,
     )
 
 @offers_group.command("get-last-number")
@@ -113,7 +117,7 @@ def _cmd_offers_get_last_number(ctx, fetch_all, extra_params):
         query={}, extra_params=extra_params, fetch_all=fetch_all,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @offers_group.command("list-referenced-faktura-documents-for")
@@ -128,7 +132,7 @@ def _cmd_offers_list_referenced_faktura_documents_for(ctx, id, extra_params):
         query={}, extra_params=extra_params, fetch_all=False,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @offers_group.command("count")
@@ -146,11 +150,11 @@ def _cmd_offers_count(ctx, status, offerTypeOf, customerId, fetch_all, extra_par
         query={"status": status, "offerTypeOf": offerTypeOf, "customerId": customerId}, extra_params=extra_params, fetch_all=fetch_all,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @offers_group.command("get-distinct-values")
-@click.option("--field-key", "--fieldKey", "fieldKey", default=None, help="Field name to get distinct values for")
+@click.option("--field-key", "--fieldKey", "fieldKey", required=True, help="Field name to get distinct values for")
 @click.option("--all", "fetch_all", is_flag=True, help="Paginate through all pages.")
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
@@ -162,7 +166,7 @@ def _cmd_offers_get_distinct_values(ctx, fieldKey, fetch_all, extra_params):
         query={"fieldKey": fieldKey}, extra_params=extra_params, fetch_all=fetch_all,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @offers_group.command("get")
@@ -177,7 +181,7 @@ def _cmd_offers_get(ctx, id, extra_params):
         query={}, extra_params=extra_params, fetch_all=False,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @offers_group.command("delete", short_help="🟡 Delete offer")
@@ -196,7 +200,7 @@ def _cmd_offers_delete(ctx, id, data, dry_run, assume_yes, confirm_token, extra_
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="confirm", draftable="Offers", assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @offers_group.command("update", short_help="🟡 Update offer")
@@ -208,14 +212,16 @@ def _cmd_offers_delete(ctx, id, data, dry_run, assume_yes, confirm_token, extra_
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_offers_update(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Update offer"""
+    """Update offer
+
+    Body fields (--data JSON): documentType (string, required), positions (array, required), customerId (string, required), referenceId (string, required), issuedOn (string, required), currency (string, required), address (AddressStruct, required), _id (string), number (integer), companyId (string), status (StatusStruct), chatId (string), documentUrl (string), documentNumber (integer), useRappenrundung (boolean), objectId (string), statusTags (array), recipientId (string), ccRecipientIds (array), letterIds (array), numberPrefix (string), headerText (string), footerText (string), backgroundImageUrl (string), emailSubject (string), … and 16 more: pland describe offers update"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='patch', path="/offers/" + id + "",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="confirm", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @offers_group.command("get-or-create-chat")
@@ -234,7 +240,7 @@ def _cmd_offers_get_or_create_chat(ctx, id, data, dry_run, extra_params):
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=True,
     )
 
 @offers_group.command("create-preview")
@@ -246,14 +252,16 @@ def _cmd_offers_get_or_create_chat(ctx, id, data, dry_run, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_offers_create_preview(ctx, data, output, dry_run, extra_params):
-    """Create offer preview"""
+    """Create offer preview
+
+    Body fields (--data JSON): documentType (string, required), positions (array, required), customerId (string, required), referenceId (string, required), issuedOn (string, required), currency (string, required), address (AddressStruct, required), _id (string), number (integer), companyId (string), status (StatusStruct), chatId (string), documentUrl (string), documentNumber (integer), useRappenrundung (boolean), objectId (string), statusTags (array), recipientId (string), ccRecipientIds (array), letterIds (array), numberPrefix (string), headerText (string), footerText (string), backgroundImageUrl (string), emailSubject (string), … and 16 more: pland describe offers create-preview"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/offers/preview",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=output, dry_run=dry_run,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=True,
     )
 
 @offers_group.command("duplicate")
@@ -264,14 +272,16 @@ def _cmd_offers_create_preview(ctx, data, output, dry_run, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_offers_duplicate(ctx, data, dry_run, extra_params):
-    """Duplicate offers"""
+    """Duplicate offers
+
+    Body fields (--data JSON): fakturaDocumentIds (array)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/offers/duplicate",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=True,
     )
 
 @offers_group.command("generate-combined-pdf")
@@ -283,14 +293,16 @@ def _cmd_offers_duplicate(ctx, data, dry_run, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_offers_generate_combined_pdf(ctx, data, output, dry_run, extra_params):
-    """Generate combined offers PDF"""
+    """Generate combined offers PDF
+
+    Body fields (--data JSON): fakturaDocumentIds (array)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/offers/pdf",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=output, dry_run=dry_run,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=True,
     )
 
 @offers_group.command("generate-zip")
@@ -309,7 +321,7 @@ def _cmd_offers_generate_zip(ctx, data, output, dry_run, extra_params):
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=output, dry_run=dry_run,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=True,
     )
 
 @offers_group.command("send", short_help="🟡 Send offers")
@@ -320,14 +332,16 @@ def _cmd_offers_generate_zip(ctx, data, output, dry_run, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_offers_send(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Send offers"""
+    """Send offers
+
+    Body fields (--data JSON): fakturaDocumentIds (array, required), sendToEmail (string)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/offers/send",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="confirm", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @offers_group.command("send-letters", short_help="🟡 Send offer letters")
@@ -338,14 +352,16 @@ def _cmd_offers_send(ctx, data, dry_run, assume_yes, confirm_token, extra_params
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_offers_send_letters(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Send offer letters"""
+    """Send offer letters
+
+    Body fields (--data JSON): fakturaDocumentIds (array)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/offers/sendLetter",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="confirm", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @offers_group.command("calculate-letter-price")
@@ -356,14 +372,16 @@ def _cmd_offers_send_letters(ctx, data, dry_run, assume_yes, confirm_token, extr
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_offers_calculate_letter_price(ctx, data, dry_run, extra_params):
-    """Calculate letter price"""
+    """Calculate letter price
+
+    Body fields (--data JSON): fakturaDocumentIds (array), numberOfPages (integer)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/offers/letterPrice",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=True,
     )
 
 @offers_group.command("generate-pdf")
@@ -376,14 +394,16 @@ def _cmd_offers_calculate_letter_price(ctx, data, dry_run, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_offers_generate_pdf(ctx, id, data, output, dry_run, extra_params):
-    """Generate offer PDF"""
+    """Generate offer PDF
+
+    Body fields (--data JSON): logToHistory (boolean), forceToCreate (boolean)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/offers/" + id + "/pdf",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=output, dry_run=dry_run,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=True,
     )
 
 @offers_group.command("set-fixed", short_help="🟡 Set offers to fixed/open")
@@ -394,14 +414,16 @@ def _cmd_offers_generate_pdf(ctx, id, data, output, dry_run, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_offers_set_fixed(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Set offers to fixed/open"""
+    """Set offers to fixed/open
+
+    Body fields (--data JSON): fakturaDocumentIds (array), fixedAtDate (string)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/offers/setFixed",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="confirm", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @offers_group.command("set-to-accepted", short_help="🟡 Set offers to accepted")
@@ -412,14 +434,16 @@ def _cmd_offers_set_fixed(ctx, data, dry_run, assume_yes, confirm_token, extra_p
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_offers_set_to_accepted(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Set offers to accepted"""
+    """Set offers to accepted
+
+    Body fields (--data JSON): fakturaDocumentIds (array), acceptedOnDate (string)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/offers/setToAccepted",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="confirm", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @offers_group.command("set-to-declined", short_help="🟡 Set offers to declined")
@@ -430,14 +454,16 @@ def _cmd_offers_set_to_accepted(ctx, data, dry_run, assume_yes, confirm_token, e
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_offers_set_to_declined(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Set offers to declined"""
+    """Set offers to declined
+
+    Body fields (--data JSON): fakturaDocumentIds (array), declinedOnDate (string)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/offers/setToDeclined",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="confirm", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @offers_group.command("generate-assignment-confirmations", short_help="🟡 Generate assignment confirmations")
@@ -448,14 +474,16 @@ def _cmd_offers_set_to_declined(ctx, data, dry_run, assume_yes, confirm_token, e
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_offers_generate_assignment_confirmations(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Generate assignment confirmations"""
+    """Generate assignment confirmations
+
+    Body fields (--data JSON): fakturaDocumentIds (array)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/offers/generateAssignmentConfirmations",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="confirm", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @offers_group.command("link-to-assignment", short_help="🟡 Link offer to assignment")
@@ -467,14 +495,16 @@ def _cmd_offers_generate_assignment_confirmations(ctx, data, dry_run, assume_yes
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_offers_link_to_assignment(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Link offer to assignment"""
+    """Link offer to assignment
+
+    Body fields (--data JSON): assignmentId (string)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/offers/" + id + "/createdAssignmentFromOffer",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="confirm", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @offers_group.command("link-to-invoice", short_help="🟡 Link offer to invoice")
@@ -486,14 +516,16 @@ def _cmd_offers_link_to_assignment(ctx, id, data, dry_run, assume_yes, confirm_t
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_offers_link_to_invoice(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Link offer to invoice"""
+    """Link offer to invoice
+
+    Body fields (--data JSON): invoiceId (string)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/offers/" + id + "/createdInvoiceFromOffer",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="confirm", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @offers_group.command("get-partial-invoices-for")
@@ -508,7 +540,7 @@ def _cmd_offers_get_partial_invoices_for(ctx, id, extra_params):
         query={}, extra_params=extra_params, fetch_all=False,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @offers_group.command("list-templates")
@@ -524,7 +556,7 @@ def _cmd_offers_list_templates(ctx, generalFields, fetch_all, extra_params):
         query={"generalFields": generalFields}, extra_params=extra_params, fetch_all=fetch_all,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @offers_group.command("get-template")
@@ -539,7 +571,7 @@ def _cmd_offers_get_template(ctx, templateid, extra_params):
         query={}, extra_params=extra_params, fetch_all=False,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @offers_group.command("get-pdf-url")
@@ -558,7 +590,7 @@ def _cmd_offers_get_pdf_url(ctx, id, data, dry_run, extra_params):
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=True,
     )
 
 def register(root):

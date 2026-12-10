@@ -22,7 +22,7 @@ def _cmd_templates_list(ctx, generalFields, fetch_all, extra_params):
         query={"generalFields": generalFields}, extra_params=extra_params, fetch_all=fetch_all,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @templates_group.command("create")
@@ -40,7 +40,7 @@ def _cmd_templates_create(ctx, data, dry_run, extra_params):
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=True,
     )
 
 @templates_group.command("count")
@@ -56,7 +56,7 @@ def _cmd_templates_count(ctx, generalFields, fetch_all, extra_params):
         query={"generalFields": generalFields}, extra_params=extra_params, fetch_all=fetch_all,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @templates_group.command("get")
@@ -71,7 +71,7 @@ def _cmd_templates_get(ctx, id, extra_params):
         query={}, extra_params=extra_params, fetch_all=False,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @templates_group.command("update", short_help="🟡 Update a document template")
@@ -90,12 +90,12 @@ def _cmd_templates_update(ctx, id, data, dry_run, assume_yes, confirm_token, ext
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="confirm", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @templates_group.command("download")
 @click.argument("ID")
-@click.option("--entity-ids", "--entityIds", "entityIds", default=None, help="IDs of the records to fill the template with")
+@click.option("--entity-ids", "--entityIds", "entityIds", required=True, help="IDs of the records to fill the template with")
 @click.option("--send-copy-to-email", "--sendCopyToEmail", "sendCopyToEmail", default=None, help="Also send a copy of the result by email")
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
@@ -107,7 +107,7 @@ def _cmd_templates_download(ctx, id, entityIds, sendCopyToEmail, extra_params):
         query={"entityIds": entityIds, "sendCopyToEmail": sendCopyToEmail}, extra_params=extra_params, fetch_all=False,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 def register(root):

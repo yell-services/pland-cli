@@ -30,7 +30,7 @@ def _cmd_quality_control_list(ctx, limit, offset, sort, status, ids, name, objec
         query={"limit": limit, "offset": offset, "sort": sort, "status": status, "ids": ids, "name": name, "objectId": objectId, "userId": userId, "objectManagers": objectManagers}, extra_params=extra_params, fetch_all=fetch_all,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @quality_control_group.command("create")
@@ -41,14 +41,16 @@ def _cmd_quality_control_list(ctx, limit, offset, sort, status, ids, name, objec
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_quality_control_create(ctx, data, dry_run, extra_params):
-    """Create quality control entry"""
+    """Create quality control entry
+
+    Body fields (--data JSON): rating (number, required), objectId (string, required), _id (string), number (integer), companyId (string), status (StatusStruct), comment (string), objectManagerId (string), verified (boolean), images (array)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/qualityControl/",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=True,
     )
 
 @quality_control_group.command("get")
@@ -63,7 +65,7 @@ def _cmd_quality_control_get(ctx, id, extra_params):
         query={}, extra_params=extra_params, fetch_all=False,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @quality_control_group.command("delete", short_help="🟡 Delete a quality control")
@@ -82,7 +84,7 @@ def _cmd_quality_control_delete(ctx, id, data, dry_run, assume_yes, confirm_toke
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="confirm", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 def register(root):

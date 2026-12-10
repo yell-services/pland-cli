@@ -25,7 +25,7 @@ def _cmd_webhooks_delete(ctx, id, data, dry_run, assume_yes, confirm_token, extr
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="confirm", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @webhooks_group.command("update", short_help="🟡 Update Webhook")
@@ -37,14 +37,16 @@ def _cmd_webhooks_delete(ctx, id, data, dry_run, assume_yes, confirm_token, extr
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_webhooks_update(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Update Webhook"""
+    """Update Webhook
+
+    Body fields (--data JSON): type (string, required), entity (string, required), url (string, required), _id (string), number (integer), companyId (string), status (StatusStruct)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='patch', path="/integrations/webhooks/" + id + "",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="confirm", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @webhooks_group.command("list")
@@ -62,7 +64,7 @@ def _cmd_webhooks_list(ctx, limit, offset, sort, fetch_all, extra_params):
         query={"limit": limit, "offset": offset, "sort": sort}, extra_params=extra_params, fetch_all=fetch_all,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @webhooks_group.command("create")
@@ -73,14 +75,16 @@ def _cmd_webhooks_list(ctx, limit, offset, sort, fetch_all, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_webhooks_create(ctx, data, dry_run, extra_params):
-    """Create a new webhook"""
+    """Create a new webhook
+
+    Body fields (--data JSON): type (string, required), entity (string, required), url (string, required), _id (string), number (integer), companyId (string), status (StatusStruct)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/integrations/webhooks/",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=True,
     )
 
 def register(root):

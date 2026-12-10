@@ -9,6 +9,7 @@ from pland_cli._codegen.naming import kebab
 from pland_cli._codegen.security import draftable_for, risk_of
 
 _PYTYPE = {"integer": "int", "number": "float", "boolean": "bool"}
+_MAX_BODY_FIELDS = 25
 
 # Flags a generated leaf has itself or gets at runtime from cli.py (--json,
 # --profile, --fields); a query parameter spelled like one would shadow it.
@@ -92,8 +93,10 @@ def render_command(op: Operation) -> str:
             extra = f", type=click.Choice([{choices}])"
         elif schema.get("type") in _PYTYPE:
             extra = f", type={_PYTYPE[schema['type']]}"
+        # Click 8.3+ counts an explicit default=None as a value: required=True never fires.
+        default = "required=True" if p.get("required") else "default=None"
         lines.append(
-            f'@click.option({decls}, "{query_idents[opt]}", default=None{extra}, help={help_txt})'
+            f'@click.option({decls}, "{query_idents[opt]}", {default}{extra}, help={help_txt})'
         )
         sig_params.append(query_idents[opt])
 
@@ -134,7 +137,16 @@ def render_command(op: Operation) -> str:
     fn = f"_cmd_{_ident(op.group)}_{_ident(op.command)}"
     arglist = ", ".join(["ctx", *sig_params])
     lines.append(f"def {fn}({arglist}):")
-    lines.append(f'    """{op.summary}"""')
+    doc = op.summary
+    if takes_data and op.body_fields:
+        fields = sorted(op.body_fields, key=lambda f: not f[2])  # required first
+        shown = [f"{n} ({t}, required)" if r else f"{n} ({t})"
+                 for n, t, r in fields[:_MAX_BODY_FIELDS]]
+        more = len(fields) - _MAX_BODY_FIELDS
+        if more > 0:
+            shown.append(f"… and {more} more: pland describe {op.group} {op.command}")
+        doc += "\n\n    Body fields (--data JSON): " + ", ".join(shown)
+    lines.append(f'    """{doc}"""')
     lines.append("    from pland_cli._codegen.runtime import run_operation")
     qp = "{" + ", ".join(f'"{name}": {ident}' for name, ident in query_idents.items()) + "}"
     path_expr = '"' + op.path + '"'
@@ -154,6 +166,6 @@ def render_command(op: Operation) -> str:
     draft_arg = f'"{draft}"' if draft else "None"
     lines.append(f"        data={body_arg}, file_={file_arg}, output={out_arg}, dry_run={dry_arg},")
     lines.append(f'        risk="{risk}", draftable={draft_arg}, assume_yes={yes_arg},')
-    lines.append(f'        confirm_token={token_arg},')
+    lines.append(f'        confirm_token={token_arg}, has_body={takes_data},')
     lines.append("    )")
     return "\n".join(lines)

@@ -24,7 +24,7 @@ def _cmd_assistant_confirm_compliance(ctx, data, dry_run, assume_yes, confirm_to
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="confirm", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @assistant_group.command("list-conversations")
@@ -42,7 +42,7 @@ def _cmd_assistant_list_conversations(ctx, conversationStatus, lastMessageAfter,
         query={"conversationStatus": conversationStatus, "lastMessageAfter": lastMessageAfter, "limit": limit}, extra_params=extra_params, fetch_all=fetch_all,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @assistant_group.command("create-conversation")
@@ -53,14 +53,16 @@ def _cmd_assistant_list_conversations(ctx, conversationStatus, lastMessageAfter,
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_assistant_create_conversation(ctx, data, dry_run, extra_params):
-    """Start a new chat with the Paula assistant"""
+    """Start a new chat with the Paula assistant
+
+    Body fields (--data JSON): activeConnectionIds (array), documentIds (array), hiddenContext (any), language (string), message (string), suggestionKey (string), title (string), viewContext (any)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/assistant/conversations/",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=True,
     )
 
 @assistant_group.command("get-conversation")
@@ -75,7 +77,7 @@ def _cmd_assistant_get_conversation(ctx, id, extra_params):
         query={}, extra_params=extra_params, fetch_all=False,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @assistant_group.command("update-conversation-connections", short_help="🟡 Set which Paula connectors are active in a chat")
@@ -87,14 +89,16 @@ def _cmd_assistant_get_conversation(ctx, id, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_assistant_update_conversation_connections(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Set which Paula connectors are active in a chat"""
+    """Set which Paula connectors are active in a chat
+
+    Body fields (--data JSON): activeConnectionIds (array)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='patch', path="/assistant/conversations/" + id + "",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="confirm", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @assistant_group.command("submit-approval", short_help="🟡 Approve or reject an action Paula proposed in a chat")
@@ -106,14 +110,16 @@ def _cmd_assistant_update_conversation_connections(ctx, id, data, dry_run, assum
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_assistant_submit_approval(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Approve or reject an action Paula proposed in a chat"""
+    """Approve or reject an action Paula proposed in a chat
+
+    Body fields (--data JSON): decision (string), enableAutoApproveForType (boolean), messageId (string), rejectionReason (string)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/assistant/conversations/" + id + "/approval",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="confirm", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @assistant_group.command("update-auto-approved-types", short_help="🟡 Turn auto-approval of a Paula action type on or off")
@@ -125,14 +131,16 @@ def _cmd_assistant_submit_approval(ctx, id, data, dry_run, assume_yes, confirm_t
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_assistant_update_auto_approved_types(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Turn auto-approval of a Paula action type on or off"""
+    """Turn auto-approval of a Paula action type on or off
+
+    Body fields (--data JSON): action (string), type (string)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/assistant/conversations/" + id + "/auto-approve",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="confirm", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @assistant_group.command("cancel-conversation", short_help="🟡 Stop what Paula is currently doing in a chat")
@@ -151,7 +159,7 @@ def _cmd_assistant_cancel_conversation(ctx, id, data, dry_run, assume_yes, confi
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="confirm", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @assistant_group.command("list-conversation-messages")
@@ -166,7 +174,7 @@ def _cmd_assistant_list_conversation_messages(ctx, id, extra_params):
         query={}, extra_params=extra_params, fetch_all=False,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @assistant_group.command("send-message", short_help="🟡 Send a message to Paula in a chat")
@@ -178,14 +186,16 @@ def _cmd_assistant_list_conversation_messages(ctx, id, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_assistant_send_message(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Send a message to Paula in a chat"""
+    """Send a message to Paula in a chat
+
+    Body fields (--data JSON): documentIds (array), language (string), message (string), selectedOption (any), subType (string), viewContext (any)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/assistant/conversations/" + id + "/messages",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="confirm", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @assistant_group.command("submit-message-feedback", short_help="🟡 Rate one of Paula's answers")
@@ -198,14 +208,16 @@ def _cmd_assistant_send_message(ctx, id, data, dry_run, assume_yes, confirm_toke
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_assistant_submit_message_feedback(ctx, id, messageid, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Rate one of Paula's answers"""
+    """Rate one of Paula's answers
+
+    Body fields (--data JSON): comment (string), score (any)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/assistant/conversations/" + id + "/messages/" + messageid + "/feedback",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="confirm", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @assistant_group.command("submit-question-answer", short_help="🟡 Answer a question Paula asked in a chat")
@@ -217,14 +229,16 @@ def _cmd_assistant_submit_message_feedback(ctx, id, messageid, data, dry_run, as
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_assistant_submit_question_answer(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Answer a question Paula asked in a chat"""
+    """Answer a question Paula asked in a chat
+
+    Body fields (--data JSON): answers (any), messageId (string), outcome (string)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/assistant/conversations/" + id + "/question-answer",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="confirm", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @assistant_group.command("get-quota")
@@ -239,7 +253,7 @@ def _cmd_assistant_get_quota(ctx, fetch_all, extra_params):
         query={}, extra_params=extra_params, fetch_all=fetch_all,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @assistant_group.command("request-seat", short_help="🟡 Ask the admins for a Paula assistant seat")
@@ -257,7 +271,7 @@ def _cmd_assistant_request_seat(ctx, data, dry_run, assume_yes, confirm_token, e
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="confirm", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @assistant_group.command("list-seats")
@@ -272,7 +286,7 @@ def _cmd_assistant_list_seats(ctx, fetch_all, extra_params):
         query={}, extra_params=extra_params, fetch_all=fetch_all,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @assistant_group.command("add-seats", short_help="🔴 Give users a Paula assistant seat (books licences)")
@@ -283,19 +297,21 @@ def _cmd_assistant_list_seats(ctx, fetch_all, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_assistant_add_seats(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Give users a Paula assistant seat (books licences)"""
+    """Give users a Paula assistant seat (books licences)
+
+    Body fields (--data JSON): userIds (array)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/assistant/seats/",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="critical", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @assistant_group.command("get-seat-usage-history")
-@click.option("--start-date", "--startDate", "startDate", default=None, help="Start of the period; the API requires it")
-@click.option("--end-date", "--endDate", "endDate", default=None, help="End of the period; the API requires it")
+@click.option("--start-date", "--startDate", "startDate", required=True, help="Start of the period; the API requires it")
+@click.option("--end-date", "--endDate", "endDate", required=True, help="End of the period; the API requires it")
 @click.option("--all", "fetch_all", is_flag=True, help="Paginate through all pages.")
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
@@ -307,12 +323,12 @@ def _cmd_assistant_get_seat_usage_history(ctx, startDate, endDate, fetch_all, ex
         query={"startDate": startDate, "endDate": endDate}, extra_params=extra_params, fetch_all=fetch_all,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @assistant_group.command("list-seat-usage-conversations")
-@click.option("--start-date", "--startDate", "startDate", default=None, help="Start of the period; the API requires it")
-@click.option("--end-date", "--endDate", "endDate", default=None, help="End of the period; the API requires it")
+@click.option("--start-date", "--startDate", "startDate", required=True, help="Start of the period; the API requires it")
+@click.option("--end-date", "--endDate", "endDate", required=True, help="End of the period; the API requires it")
 @click.option("--all", "fetch_all", is_flag=True, help="Paginate through all pages.")
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
@@ -324,7 +340,7 @@ def _cmd_assistant_list_seat_usage_conversations(ctx, startDate, endDate, fetch_
         query={"startDate": startDate, "endDate": endDate}, extra_params=extra_params, fetch_all=fetch_all,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @assistant_group.command("remove-seat", short_help="🔴 Remove a Paula assistant seat")
@@ -343,7 +359,7 @@ def _cmd_assistant_remove_seat(ctx, id, data, dry_run, assume_yes, confirm_token
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="critical", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @assistant_group.command("list-suggestions")
@@ -359,7 +375,7 @@ def _cmd_assistant_list_suggestions(ctx, language, fetch_all, extra_params):
         query={"language": language}, extra_params=extra_params, fetch_all=fetch_all,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @assistant_group.command("request-tokens", short_help="🟡 Ask for more Paula tokens when the quota runs out")
@@ -377,7 +393,7 @@ def _cmd_assistant_request_tokens(ctx, data, dry_run, assume_yes, confirm_token,
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="confirm", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @assistant_group.command("transcribe-voice", short_help="🟡 Transcribe a voice recording for a Paula chat")
@@ -395,7 +411,7 @@ def _cmd_assistant_transcribe_voice(ctx, data, dry_run, assume_yes, confirm_toke
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="confirm", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @assistant_group.command("transcribe-voice-stream", short_help="🟡 Transcribe a voice recording as a stream")
@@ -413,7 +429,7 @@ def _cmd_assistant_transcribe_voice_stream(ctx, data, dry_run, assume_yes, confi
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="confirm", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @assistant_group.command("get-whatsapp-status")
@@ -428,7 +444,7 @@ def _cmd_assistant_get_whatsapp_status(ctx, fetch_all, extra_params):
         query={}, extra_params=extra_params, fetch_all=fetch_all,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @assistant_group.command("disconnect-whatsapp", short_help="🟡 Disconnect WhatsApp from the Paula assistant")
@@ -446,7 +462,7 @@ def _cmd_assistant_disconnect_whatsapp(ctx, data, dry_run, assume_yes, confirm_t
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="confirm", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @assistant_group.command("create-whatsapp-link", short_help="🟡 Create a link that connects WhatsApp with Paula")
@@ -464,7 +480,7 @@ def _cmd_assistant_create_whatsapp_link(ctx, data, dry_run, assume_yes, confirm_
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="confirm", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 def register(root):

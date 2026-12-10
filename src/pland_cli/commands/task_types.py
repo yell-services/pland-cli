@@ -26,7 +26,7 @@ def _cmd_task_types_list(ctx, page, limit, status, name, ids, fetch_all, extra_p
         query={"page": page, "limit": limit, "status": status, "name": name, "ids": ids}, extra_params=extra_params, fetch_all=fetch_all,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @task_types_group.command("create")
@@ -37,14 +37,16 @@ def _cmd_task_types_list(ctx, page, limit, status, name, ids, fetch_all, extra_p
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_task_types_create(ctx, data, dry_run, extra_params):
-    """Create a new task type"""
+    """Create a new task type
+
+    Body fields (--data JSON): _id (string), number (integer), companyId (string), status (StatusStruct), name (string), prefix (string), svg (string), color (string), isDefault (boolean), showCustomer (boolean)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/taskTypes/",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=True,
     )
 
 @task_types_group.command("get")
@@ -59,7 +61,7 @@ def _cmd_task_types_get(ctx, id, extra_params):
         query={}, extra_params=extra_params, fetch_all=False,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @task_types_group.command("delete")
@@ -78,7 +80,7 @@ def _cmd_task_types_delete(ctx, id, data, dry_run, extra_params):
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=True,
     )
 
 @task_types_group.command("update")
@@ -90,14 +92,16 @@ def _cmd_task_types_delete(ctx, id, data, dry_run, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_task_types_update(ctx, id, data, dry_run, extra_params):
-    """Update task type"""
+    """Update task type
+
+    Body fields (--data JSON): _id (string), number (integer), companyId (string), status (StatusStruct), name (string), prefix (string), svg (string), color (string), isDefault (boolean), showCustomer (boolean)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='patch', path="/taskTypes/" + id + "",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=True,
     )
 
 def register(root):

@@ -36,7 +36,7 @@ def _cmd_users_list(ctx, limit, offset, sort, excludeIds, worksOnObject, basedOn
         query={"limit": limit, "offset": offset, "sort": sort, "excludeIds": excludeIds, "worksOnObject": worksOnObject, "basedOnObjectManager": basedOnObjectManager, "name": name, "username": username, "status": status, "employment": employment, "ids": ids, "tags": tags, "activityTypeId": activityTypeId, "workedOnObjects": workedOnObjects, "currentlyWorking": currentlyWorking}, extra_params=extra_params, fetch_all=fetch_all,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @users_group.command("create")
@@ -47,14 +47,16 @@ def _cmd_users_list(ctx, limit, offset, sort, excludeIds, worksOnObject, basedOn
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_users_create(ctx, data, dry_run, extra_params):
-    """Create a new user"""
+    """Create a new user
+
+    Body fields (--data JSON): _id (string), number (integer), companyId (string), status (StatusStruct), chatId (string), id (number), general (UserGeneralStruct), access (UserAccess), contract (ContractStruct), contact (ContactStruct), address (AddressStruct), accessGroupId (string), jobs (array), setUpDone (boolean), location (LocationStruct), activityTypeIds (array), implementation (ImplementationStruct), workedOnObjectIds (array), tags (array), analytics (UserAnalyticsStruct)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/users/",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=True,
     )
 
 @users_group.command("get-last-number")
@@ -69,11 +71,11 @@ def _cmd_users_get_last_number(ctx, fetch_all, extra_params):
         query={}, extra_params=extra_params, fetch_all=fetch_all,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @users_group.command("get-distinct-values")
-@click.option("--field-key", "--fieldKey", "fieldKey", default=None, help="Field name to get distinct values for (e.g., employment, tags, contact.city)")
+@click.option("--field-key", "--fieldKey", "fieldKey", required=True, help="Field name to get distinct values for (e.g., employment, tags, contact.city)")
 @click.option("--all", "fetch_all", is_flag=True, help="Paginate through all pages.")
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
@@ -85,7 +87,7 @@ def _cmd_users_get_distinct_values(ctx, fieldKey, fetch_all, extra_params):
         query={"fieldKey": fieldKey}, extra_params=extra_params, fetch_all=fetch_all,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @users_group.command("count")
@@ -112,7 +114,7 @@ def _cmd_users_count(ctx, name, username, status, employment, ids, excludeIds, t
         query={"name": name, "username": username, "status": status, "employment": employment, "ids": ids, "excludeIds": excludeIds, "tags": tags, "activityTypeId": activityTypeId, "workedOnObjects": workedOnObjects, "worksOnObject": worksOnObject, "currentlyWorking": currentlyWorking, "basedOnObjectManager": basedOnObjectManager}, extra_params=extra_params, fetch_all=fetch_all,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @users_group.command("get-by-id")
@@ -127,7 +129,7 @@ def _cmd_users_get_by_id(ctx, id, extra_params):
         query={}, extra_params=extra_params, fetch_all=False,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @users_group.command("delete", short_help="🔴 Delete user")
@@ -146,7 +148,7 @@ def _cmd_users_delete(ctx, id, data, dry_run, assume_yes, confirm_token, extra_p
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="critical", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @users_group.command("update", short_help="🟡 Update user")
@@ -165,7 +167,7 @@ def _cmd_users_update(ctx, id, data, dry_run, assume_yes, confirm_token, extra_p
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="confirm", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @users_group.command("update-many", short_help="🟡 Update multiple users")
@@ -176,14 +178,16 @@ def _cmd_users_update(ctx, id, data, dry_run, assume_yes, confirm_token, extra_p
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_users_update_many(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Update multiple users"""
+    """Update multiple users
+
+    Body fields (--data JSON): ids (array, required), data (object, required), operator (string)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='patch', path="/users/many",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="confirm", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @users_group.command("get-chat")
@@ -202,7 +206,7 @@ def _cmd_users_get_chat(ctx, id, data, dry_run, extra_params):
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=True,
     )
 
 @users_group.command("generate-password", short_help="🔴 Generate new password for user")
@@ -214,14 +218,16 @@ def _cmd_users_get_chat(ctx, id, data, dry_run, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_users_generate_password(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Generate new password for user"""
+    """Generate new password for user
+
+    Body fields (--data JSON): channel (string)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/users/" + id + "/generatePassword",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="critical", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @users_group.command("set-device-token")
@@ -240,7 +246,7 @@ def _cmd_users_set_device_token(ctx, token, data, dry_run, extra_params):
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=True,
     )
 
 @users_group.command("set-web-push-token")
@@ -259,7 +265,7 @@ def _cmd_users_set_web_push_token(ctx, token, data, dry_run, extra_params):
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=True,
     )
 
 @users_group.command("send-smsto-all", short_help="🔴 Send SMS credentials to all users")
@@ -277,7 +283,7 @@ def _cmd_users_send_smsto_all(ctx, data, dry_run, assume_yes, confirm_token, ext
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="critical", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @users_group.command("set-home-location")
@@ -289,14 +295,16 @@ def _cmd_users_send_smsto_all(ctx, data, dry_run, assume_yes, confirm_token, ext
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_users_set_home_location(ctx, userid, data, dry_run, extra_params):
-    """Set user home location"""
+    """Set user home location
+
+    Body fields (--data JSON): latitude (number, required), longitude (number, required)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/users/" + userid + "/location",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=True,
     )
 
 @users_group.command("set-profile-image")
@@ -308,14 +316,16 @@ def _cmd_users_set_home_location(ctx, userid, data, dry_run, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_users_set_profile_image(ctx, userid, data, dry_run, extra_params):
-    """Set user profile image"""
+    """Set user profile image
+
+    Body fields (--data JSON): profileImage (string, required)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/users/" + userid + "/profileImage",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=True,
     )
 
 @users_group.command("get-all-employment-types")
@@ -331,7 +341,7 @@ def _cmd_users_get_all_employment_types(ctx, filterPassiveUserGroups, fetch_all,
         query={"filterPassiveUserGroups": filterPassiveUserGroups}, extra_params=extra_params, fetch_all=fetch_all,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @users_group.command("set-last-time-active")
@@ -349,7 +359,7 @@ def _cmd_users_set_last_time_active(ctx, data, dry_run, extra_params):
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=True,
     )
 
 @users_group.command("filter")
@@ -360,14 +370,16 @@ def _cmd_users_set_last_time_active(ctx, data, dry_run, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_users_filter(ctx, data, dry_run, extra_params):
-    """Filter users with advanced criteria"""
+    """Filter users with advanced criteria
+
+    Body fields (--data JSON): filters (array, required), limit (integer), skip (integer)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/users/filter",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=True,
     )
 
 @users_group.command("get-by-number")
@@ -382,7 +394,7 @@ def _cmd_users_get_by_number(ctx, usernumber, extra_params):
         query={}, extra_params=extra_params, fetch_all=False,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @users_group.command("get-available-tags")
@@ -409,7 +421,7 @@ def _cmd_users_get_available_tags(ctx, name, username, status, employment, ids, 
         query={"name": name, "username": username, "status": status, "employment": employment, "ids": ids, "excludeIds": excludeIds, "tags": tags, "activityTypeId": activityTypeId, "workedOnObjects": workedOnObjects, "worksOnObject": worksOnObject, "currentlyWorking": currentlyWorking, "basedOnObjectManager": basedOnObjectManager}, extra_params=extra_params, fetch_all=fetch_all,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @users_group.command("update-own-language", short_help="🟡 Change your own language")
@@ -420,20 +432,22 @@ def _cmd_users_get_available_tags(ctx, name, username, status, employment, ids, 
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_users_update_own_language(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Change your own language"""
+    """Change your own language
+
+    Body fields (--data JSON): language (string)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/users/self/language",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="confirm", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @users_group.command("get-self-salaries")
-@click.option("--from", "from_", default=None, type=int, help="Start of the period (epoch milliseconds)")
+@click.option("--from", "from_", required=True, type=int, help="Start of the period (epoch milliseconds)")
 @click.option("--general-fields", "--generalFields", "generalFields", default=None, help="Filter on general (custom) fields, see GeneralFieldFilter")
-@click.option("--to", "to", default=None, type=int, help="End of the period (epoch milliseconds)")
+@click.option("--to", "to", required=True, type=int, help="End of the period (epoch milliseconds)")
 @click.option("--all", "fetch_all", is_flag=True, help="Paginate through all pages.")
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
@@ -445,7 +459,7 @@ def _cmd_users_get_self_salaries(ctx, from_, generalFields, to, fetch_all, extra
         query={"from": from_, "generalFields": generalFields, "to": to}, extra_params=extra_params, fetch_all=fetch_all,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @users_group.command("update-tag-relation", short_help="🟡 Add or remove tags on several employees")
@@ -456,14 +470,16 @@ def _cmd_users_get_self_salaries(ctx, from_, generalFields, to, fetch_all, extra
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_users_update_tag_relation(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Add or remove tags on several employees"""
+    """Add or remove tags on several employees
+
+    Body fields (--data JSON): operator (string), tags (array), userIds (array)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/users/updateTags",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="confirm", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @users_group.command("get-past-contract-versions")
@@ -482,7 +498,7 @@ def _cmd_users_get_past_contract_versions(ctx, id, at, include, pastBefore, past
         query={"at": at, "include": include, "pastBefore": pastBefore, "pastLimit": pastLimit}, extra_params=extra_params, fetch_all=False,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @users_group.command("publish-contract-version", short_help="🔴 Publish a new contract version")
@@ -494,14 +510,16 @@ def _cmd_users_get_past_contract_versions(ctx, id, at, include, pastBefore, past
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_users_publish_contract_version(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Publish a new contract version"""
+    """Publish a new contract version
+
+    Body fields (--data JSON): comment (string)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/users/" + id + "/contractVersions",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="critical", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @users_group.command("preview-contract-version-leave")
@@ -520,7 +538,7 @@ def _cmd_users_preview_contract_version_leave(ctx, id, data, dry_run, extra_para
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=True,
     )
 
 @users_group.command("move-planned-contract-version", short_help="🔴 Move a planned contract version to another date")
@@ -533,14 +551,16 @@ def _cmd_users_preview_contract_version_leave(ctx, id, data, dry_run, extra_para
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_users_move_planned_contract_version(ctx, id, versionid, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Move a planned contract version to another date"""
+    """Move a planned contract version to another date
+
+    Body fields (--data JSON): validFrom (integer)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='patch', path="/users/" + id + "/contractVersions/" + versionid + "",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="critical", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @users_group.command("delete-planned-contract-version", short_help="🔴 Delete a planned contract version")
@@ -560,7 +580,7 @@ def _cmd_users_delete_planned_contract_version(ctx, id, versionid, data, dry_run
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="critical", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @users_group.command("get-leave-account")
@@ -576,7 +596,7 @@ def _cmd_users_get_leave_account(ctx, id, asOf, extra_params):
         query={"asOf": asOf}, extra_params=extra_params, fetch_all=False,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @users_group.command("get-leave-events")
@@ -591,7 +611,7 @@ def _cmd_users_get_leave_events(ctx, id, extra_params):
         query={}, extra_params=extra_params, fetch_all=False,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @users_group.command("create-leave-correction", short_help="🔴 Book a correction on a vacation account")
@@ -603,14 +623,16 @@ def _cmd_users_get_leave_events(ctx, id, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_users_create_leave_correction(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Book a correction on a vacation account"""
+    """Book a correction on a vacation account
+
+    Body fields (--data JSON): amount (number), comment (string), kind (string), periodKey (string), type (string)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/users/" + id + "/leaveEvents",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="critical", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @users_group.command("reverse-leave-event", short_help="🔴 Reverse a vacation account entry")
@@ -623,14 +645,16 @@ def _cmd_users_create_leave_correction(ctx, id, data, dry_run, assume_yes, confi
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_users_reverse_leave_event(ctx, id, leaveeventid, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Reverse a vacation account entry"""
+    """Reverse a vacation account entry
+
+    Body fields (--data JSON): comment (string)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/users/" + id + "/leaveEvents/" + leaveeventid + "/reverse",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="critical", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @users_group.command("list-leave-notices-for")
@@ -645,7 +669,7 @@ def _cmd_users_list_leave_notices_for(ctx, id, extra_params):
         query={}, extra_params=extra_params, fetch_all=False,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @users_group.command("get-leave-periods")
@@ -660,7 +684,7 @@ def _cmd_users_get_leave_periods(ctx, id, extra_params):
         query={}, extra_params=extra_params, fetch_all=False,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @users_group.command("unassign-jobs-after-contract-end", short_help="🟡 Unassign an employee from jobs after their contract ends")
@@ -679,7 +703,7 @@ def _cmd_users_unassign_jobs_after_contract_end(ctx, id, data, dry_run, assume_y
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="confirm", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @users_group.command("get-own")
@@ -694,7 +718,7 @@ def _cmd_users_get_own(ctx, fetch_all, extra_params):
         query={}, extra_params=extra_params, fetch_all=fetch_all,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 def register(root):

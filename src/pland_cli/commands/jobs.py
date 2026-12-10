@@ -39,7 +39,7 @@ def _cmd_jobs_list(ctx, limit, offset, sort, status, ids, jobTemplateId, origina
         query={"limit": limit, "offset": offset, "sort": sort, "status": status, "ids": ids, "jobTemplateId": jobTemplateId, "originalId": originalId, "absenceId": absenceId, "notAccepted": notAccepted, "objectId": objectId, "objectIds": objectIds, "teamId": teamId, "userIds": userIds, "activityTypeId": activityTypeId, "currentlyWorking": currentlyWorking, "liveJobs": liveJobs, "assignmentIds": assignmentIds, "tags": tags}, extra_params=extra_params, fetch_all=fetch_all,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @jobs_group.command("list-by-assignment")
@@ -54,7 +54,7 @@ def _cmd_jobs_list_by_assignment(ctx, id, extra_params):
         query={}, extra_params=extra_params, fetch_all=False,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @jobs_group.command("list-for-user")
@@ -69,7 +69,7 @@ def _cmd_jobs_list_for_user(ctx, userid, extra_params):
         query={}, extra_params=extra_params, fetch_all=False,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @jobs_group.command("check-user-capacity")
@@ -80,14 +80,16 @@ def _cmd_jobs_list_for_user(ctx, userid, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_jobs_check_user_capacity(ctx, data, dry_run, extra_params):
-    """Check user job capacity"""
+    """Check user job capacity
+
+    Body fields (--data JSON): userIds (array, required), job (Job, required)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/jobs/checkCapacity",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=True,
     )
 
 @jobs_group.command("list-for-object")
@@ -102,7 +104,7 @@ def _cmd_jobs_list_for_object(ctx, objectid, extra_params):
         query={}, extra_params=extra_params, fetch_all=False,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @jobs_group.command("create")
@@ -113,14 +115,16 @@ def _cmd_jobs_list_for_object(ctx, objectid, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_jobs_create(ctx, data, dry_run, extra_params):
-    """Create a job"""
+    """Create a job
+
+    Body fields (--data JSON): _id (string), number (integer), companyId (string), status (StatusStruct), chatId (string), assignmentId (any), targetTime (number), from (any), to (any), userId (string), wrapperId (string), absenceId (string), iCalendar (ICalendarStruct), assignment (Assignment), masterJobId (any), timeTrackings (array), salaries (array), splitId (any), acceptedStatus (string), jobComment (string), teamId (any), activityType (ActivityType), exceptionJobId (any), title (string), requiredDrivingTime (integer), … and 5 more: pland describe jobs create"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/jobs/v2",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=True,
     )
 
 @jobs_group.command("view")
@@ -135,13 +139,13 @@ def _cmd_jobs_view(ctx, id, extra_params):
         query={}, extra_params=extra_params, fetch_all=False,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @jobs_group.command("delete", short_help="🟡 Delete a job")
 @click.argument("ID")
-@click.option("--split-date", "--splitDate", "splitDate", default=None, help="Split date for deletion")
-@click.option("--type", "type", default=None, help="Delete type")
+@click.option("--split-date", "--splitDate", "splitDate", required=True, help="Split date for deletion")
+@click.option("--type", "type", required=True, help="Delete type")
 @click.option("--team-id", "--teamId", "teamId", default=None, help="Team ID (optional, for team job deletion)")
 @click.option("--data", default=None, help="Request body as a JSON string.")
 @click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
@@ -157,7 +161,7 @@ def _cmd_jobs_delete(ctx, id, splitDate, type, teamId, data, dry_run, assume_yes
         query={"splitDate": splitDate, "type": type, "teamId": teamId}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="confirm", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @jobs_group.command("patch-old", short_help="🟡 Update a job (legacy)")
@@ -169,14 +173,16 @@ def _cmd_jobs_delete(ctx, id, splitDate, type, teamId, data, dry_run, assume_yes
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_jobs_patch_old(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Update a job (legacy)"""
+    """Update a job (legacy)
+
+    Body fields (--data JSON): _id (string), number (integer), companyId (string), status (StatusStruct), chatId (string), assignmentId (any), targetTime (number), from (any), to (any), userId (string), wrapperId (string), absenceId (string), iCalendar (ICalendarStruct), assignment (Assignment), masterJobId (any), timeTrackings (array), salaries (array), splitId (any), acceptedStatus (string), jobComment (string), teamId (any), activityType (ActivityType), exceptionJobId (any), title (string), requiredDrivingTime (integer), … and 5 more: pland describe jobs patch-old"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='patch', path="/jobs/" + id + "",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="confirm", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @jobs_group.command("patch", short_help="🟡 Update a job")
@@ -189,14 +195,16 @@ def _cmd_jobs_patch_old(ctx, id, data, dry_run, assume_yes, confirm_token, extra
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_jobs_patch(ctx, id, updateTeam, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Update a job"""
+    """Update a job
+
+    Body fields (--data JSON): job (any, required), userIds (array), type (string), splitDate (integer), exDate (integer), changedFrom (integer), changedTo (integer), unset (array)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='patch', path="/jobs/" + id + "/v2",
         query={"updateTeam": updateTeam}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="confirm", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @jobs_group.command("load-resources-and-calendar-data")
@@ -207,14 +215,16 @@ def _cmd_jobs_patch(ctx, id, updateTeam, data, dry_run, assume_yes, confirm_toke
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_jobs_load_resources_and_calendar_data(ctx, data, dry_run, extra_params):
-    """Load resources and calendar data"""
+    """Load resources and calendar data
+
+    Body fields (--data JSON): resourceType (string, required), resourceFilter (object, required), from (string, required), to (string, required), jobFilter (object, required), additionalJobLoadingResourceIds (array), loadUnassignedJobs (boolean)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/jobs/loadResourcesAndCalendarData",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=True,
     )
 
 @jobs_group.command("load-calendar-data")
@@ -225,14 +235,16 @@ def _cmd_jobs_load_resources_and_calendar_data(ctx, data, dry_run, extra_params)
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_jobs_load_calendar_data(ctx, data, dry_run, extra_params):
-    """Load calendar data"""
+    """Load calendar data
+
+    Body fields (--data JSON): from (string, required), to (string, required), jobFilters (object), absenceFilters (object), includeUsersInResponse (boolean)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/jobs/loadCalendarData",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=True,
     )
 
 @jobs_group.command("in-time-frame")
@@ -243,14 +255,16 @@ def _cmd_jobs_load_calendar_data(ctx, data, dry_run, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_jobs_in_time_frame(ctx, data, dry_run, extra_params):
-    """Get jobs in a specific time frame"""
+    """Get jobs in a specific time frame
+
+    Body fields (--data JSON): from (string, required), to (string, required), includeUsersInResponse (boolean), filters (array)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/jobs/jobsInTimeFrame",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=True,
     )
 
 @jobs_group.command("change-accepted-status", short_help="🟡 Change job accepted status")
@@ -270,7 +284,7 @@ def _cmd_jobs_change_accepted_status(ctx, id, type, data, dry_run, assume_yes, c
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="confirm", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @jobs_group.command("mark-as-started")
@@ -289,12 +303,12 @@ def _cmd_jobs_mark_as_started(ctx, id, data, dry_run, extra_params):
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=True,
     )
 
 @jobs_group.command("get-open")
-@click.option("--from", "from_", default=None, help="Start of the time frame")
-@click.option("--to", "to", default=None, help="End of the time frame")
+@click.option("--from", "from_", required=True, help="Start of the time frame")
+@click.option("--to", "to", required=True, help="End of the time frame")
 @click.option("--all", "fetch_all", is_flag=True, help="Paginate through all pages.")
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
@@ -306,28 +320,29 @@ def _cmd_jobs_get_open(ctx, from_, to, fetch_all, extra_params):
         query={"from": from_, "to": to}, extra_params=extra_params, fetch_all=fetch_all,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @jobs_group.command("get-status-list-for")
 @click.argument("ID")
+@click.option("--tracking-job-date", "--trackingJobDate", "trackingJobDate", required=True, help="")
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
-def _cmd_jobs_get_status_list_for(ctx, id, extra_params):
+def _cmd_jobs_get_status_list_for(ctx, id, trackingJobDate, extra_params):
     """Get job status list"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/jobs/" + id + "/statusList",
-        query={}, extra_params=extra_params, fetch_all=False,
+        query={"trackingJobDate": trackingJobDate}, extra_params=extra_params, fetch_all=False,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @jobs_group.command("get-status-list-for-object")
 @click.argument("OBJECTID")
-@click.option("--from", "from_", default=None, help="Start of the time frame")
-@click.option("--to", "to", default=None, help="End of the time frame")
+@click.option("--from", "from_", required=True, help="Start of the time frame")
+@click.option("--to", "to", required=True, help="End of the time frame")
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_jobs_get_status_list_for_object(ctx, objectid, from_, to, extra_params):
@@ -338,7 +353,7 @@ def _cmd_jobs_get_status_list_for_object(ctx, objectid, from_, to, extra_params)
         query={"from": from_, "to": to}, extra_params=extra_params, fetch_all=False,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @jobs_group.command("calculate-target-times-and-allowed-times-for-user-ids")
@@ -349,29 +364,32 @@ def _cmd_jobs_get_status_list_for_object(ctx, objectid, from_, to, extra_params)
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_jobs_calculate_target_times_and_allowed_times_for_user_ids(ctx, data, dry_run, extra_params):
-    """Calculate user target and allowed times"""
+    """Calculate user target and allowed times
+
+    Body fields (--data JSON): userIds (array, required), date (string, required)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/jobs/userCapacities",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=True,
     )
 
 @jobs_group.command("get-time-tracking-for")
 @click.argument("ID")
+@click.option("--date", "date", required=True, type=int, help="")
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
-def _cmd_jobs_get_time_tracking_for(ctx, id, extra_params):
+def _cmd_jobs_get_time_tracking_for(ctx, id, date, extra_params):
     """Get time tracking entries for a job"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='get', path="/jobs/" + id + "/timeTrackings",
-        query={}, extra_params=extra_params, fetch_all=False,
+        query={"date": date}, extra_params=extra_params, fetch_all=False,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @jobs_group.command("get-contract-time", short_help="🟡 Get the contractual working time of employees")
@@ -382,14 +400,16 @@ def _cmd_jobs_get_time_tracking_for(ctx, id, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_jobs_get_contract_time(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Get the contractual working time of employees"""
+    """Get the contractual working time of employees
+
+    Body fields (--data JSON): timeFrame (any), userIds (array)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/jobs/contractTime",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="confirm", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @jobs_group.command("get-notification-mute")
@@ -404,7 +424,7 @@ def _cmd_jobs_get_notification_mute(ctx, fetch_all, extra_params):
         query={}, extra_params=extra_params, fetch_all=fetch_all,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @jobs_group.command("set-notification-mute")
@@ -415,14 +435,16 @@ def _cmd_jobs_get_notification_mute(ctx, fetch_all, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_jobs_set_notification_mute(ctx, data, dry_run, extra_params):
-    """Pause or resume job notifications"""
+    """Pause or resume job notifications
+
+    Body fields (--data JSON): muted (boolean)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='put', path="/jobs/notification-mute",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=True,
     )
 
 @jobs_group.command("get-overview")
@@ -439,7 +461,7 @@ def _cmd_jobs_get_overview(ctx, date, generalFields, fetch_all, extra_params):
         query={"date": date, "generalFields": generalFields}, extra_params=extra_params, fetch_all=fetch_all,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 def register(root):

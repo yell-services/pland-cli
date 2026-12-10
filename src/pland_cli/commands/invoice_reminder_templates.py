@@ -10,7 +10,7 @@ def invoice_reminder_templates_group():
     pass
 
 @invoice_reminder_templates_group.command("get-distinct-values")
-@click.option("--field-key", "--fieldKey", "fieldKey", default=None, help="Field name to get distinct values for")
+@click.option("--field-key", "--fieldKey", "fieldKey", required=True, help="Field name to get distinct values for")
 @click.option("--status", "status", default=None, help="")
 @click.option("--all", "fetch_all", is_flag=True, help="Paginate through all pages.")
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
@@ -23,7 +23,7 @@ def _cmd_invoice_reminder_templates_get_distinct_values(ctx, fieldKey, status, f
         query={"fieldKey": fieldKey, "status": status}, extra_params=extra_params, fetch_all=fetch_all,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @invoice_reminder_templates_group.command("get")
@@ -38,7 +38,7 @@ def _cmd_invoice_reminder_templates_get(ctx, id, extra_params):
         query={}, extra_params=extra_params, fetch_all=False,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @invoice_reminder_templates_group.command("delete")
@@ -57,7 +57,7 @@ def _cmd_invoice_reminder_templates_delete(ctx, id, data, dry_run, extra_params)
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=True,
     )
 
 @invoice_reminder_templates_group.command("update")
@@ -69,14 +69,16 @@ def _cmd_invoice_reminder_templates_delete(ctx, id, data, dry_run, extra_params)
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_invoice_reminder_templates_update(ctx, id, data, dry_run, extra_params):
-    """Update invoice reminder template"""
+    """Update invoice reminder template
+
+    Body fields (--data JSON): name (string, required), _id (string), number (integer), companyId (string), status (StatusStruct), title (string), paymentGoal (integer), prefix (string), headerText (string), footerText (string), emailSubject (string), emailBody (string), numberPrefix (string), backgroundImageUrl (string), autoCreateReminder (boolean), autoCreateReminderDays (integer), position (InvoicePosition)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='patch', path="/invoiceReminders/templates/" + id + "",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=True,
     )
 
 @invoice_reminder_templates_group.command("list")
@@ -95,7 +97,7 @@ def _cmd_invoice_reminder_templates_list(ctx, limit, offset, sort, status, fetch
         query={"limit": limit, "offset": offset, "sort": sort, "status": status}, extra_params=extra_params, fetch_all=fetch_all,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @invoice_reminder_templates_group.command("create")
@@ -106,14 +108,16 @@ def _cmd_invoice_reminder_templates_list(ctx, limit, offset, sort, status, fetch
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_invoice_reminder_templates_create(ctx, data, dry_run, extra_params):
-    """Create invoice reminder template"""
+    """Create invoice reminder template
+
+    Body fields (--data JSON): name (string, required), _id (string), number (integer), companyId (string), status (StatusStruct), title (string), paymentGoal (integer), prefix (string), headerText (string), footerText (string), emailSubject (string), emailBody (string), numberPrefix (string), backgroundImageUrl (string), autoCreateReminder (boolean), autoCreateReminderDays (integer), position (InvoicePosition)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/invoiceReminders/templates/",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=True,
     )
 
 def register(root):

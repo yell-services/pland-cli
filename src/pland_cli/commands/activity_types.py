@@ -27,7 +27,7 @@ def _cmd_activity_types_list(ctx, limit, offset, sort, name, status, generalFiel
         query={"limit": limit, "offset": offset, "sort": sort, "name": name, "status": status, "generalField": generalField}, extra_params=extra_params, fetch_all=fetch_all,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @activity_types_group.command("create")
@@ -38,14 +38,16 @@ def _cmd_activity_types_list(ctx, limit, offset, sort, name, status, generalFiel
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_activity_types_create(ctx, data, dry_run, extra_params):
-    """Create activity type"""
+    """Create activity type
+
+    Body fields (--data JSON): name (string, required), _id (string), number (integer), companyId (string), status (StatusStruct), hexCode (string), description (string), payTypeId (string)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/activityTypes/",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=True,
     )
 
 @activity_types_group.command("get")
@@ -60,7 +62,7 @@ def _cmd_activity_types_get(ctx, id, extra_params):
         query={}, extra_params=extra_params, fetch_all=False,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @activity_types_group.command("delete")
@@ -79,7 +81,7 @@ def _cmd_activity_types_delete(ctx, id, data, dry_run, extra_params):
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=True,
     )
 
 @activity_types_group.command("update")
@@ -91,14 +93,16 @@ def _cmd_activity_types_delete(ctx, id, data, dry_run, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_activity_types_update(ctx, id, data, dry_run, extra_params):
-    """Update activity type"""
+    """Update activity type
+
+    Body fields (--data JSON): name (string, required), _id (string), number (integer), companyId (string), status (StatusStruct), hexCode (string), description (string), payTypeId (string)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='patch', path="/activityTypes/" + id + "",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=True,
     )
 
 def register(root):

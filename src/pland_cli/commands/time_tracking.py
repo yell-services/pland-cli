@@ -18,14 +18,16 @@ def time_tracking_group():
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_time_tracking_start_for_job(ctx, jobid, data, dry_run, extra_params):
-    """Start time tracking for a job"""
+    """Start time tracking for a job
+
+    Body fields (--data JSON): latitude (number), longitude (number), trackingJobDate (integer)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/timetracking/start/" + jobid + "",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=True,
     )
 
 @time_tracking_group.command("start-simple")
@@ -36,14 +38,16 @@ def _cmd_time_tracking_start_for_job(ctx, jobid, data, dry_run, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_time_tracking_start_simple(ctx, data, dry_run, extra_params):
-    """Start simple time tracking"""
+    """Start simple time tracking
+
+    Body fields (--data JSON): objectId (string), latitude (number), longitude (number)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/timetracking/start",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=True,
     )
 
 @time_tracking_group.command("stop")
@@ -54,14 +58,16 @@ def _cmd_time_tracking_start_simple(ctx, data, dry_run, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_time_tracking_stop(ctx, data, dry_run, extra_params):
-    """Stop active time tracking"""
+    """Stop active time tracking
+
+    Body fields (--data JSON): latitude (number), longitude (number), timeEnd (integer), break (integer), reason (string)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/timetracking/stop",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=True,
     )
 
 @time_tracking_group.command("get-active")
@@ -76,7 +82,7 @@ def _cmd_time_tracking_get_active(ctx, fetch_all, extra_params):
         query={}, extra_params=extra_params, fetch_all=fetch_all,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @time_tracking_group.command("filter")
@@ -101,13 +107,13 @@ def _cmd_time_tracking_filter(ctx, limit, offset, sort, userId, from_, to, objec
         query={"limit": limit, "offset": offset, "sort": sort, "userId": userId, "from": from_, "to": to, "objectId": objectId, "activityTypeId": activityTypeId, "status": status, "timeTrackingNotApproved": timeTrackingNotApproved}, extra_params=extra_params, fetch_all=fetch_all,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @time_tracking_group.command("list-from-user")
 @click.argument("USERID")
-@click.option("--from", "from_", default=None, type=int, help="Start timestamp (UTC) for the time range to query")
-@click.option("--to", "to", default=None, type=int, help="End timestamp (UTC) for the time range to query")
+@click.option("--from", "from_", required=True, type=int, help="Start timestamp (UTC) for the time range to query")
+@click.option("--to", "to", required=True, type=int, help="End timestamp (UTC) for the time range to query")
 @click.option("--include-for-tracking-date", "--includeForTrackingDate", "includeForTrackingDate", default=None, type=bool, help="Whether to include entries filtered by tracking date instead of time start")
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
@@ -119,7 +125,7 @@ def _cmd_time_tracking_list_from_user(ctx, userid, from_, to, includeForTracking
         query={"from": from_, "to": to, "includeForTrackingDate": includeForTrackingDate}, extra_params=extra_params, fetch_all=False,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @time_tracking_group.command("sync-offline")
@@ -130,14 +136,16 @@ def _cmd_time_tracking_list_from_user(ctx, userid, from_, to, includeForTracking
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_time_tracking_sync_offline(ctx, data, dry_run, extra_params):
-    """Sync single offline time tracking"""
+    """Sync single offline time tracking
+
+    Body fields (--data JSON): timeStart (integer, required), timeEnd (integer, required), break (integer, required), jobId (string), reason (string), drivingTime (object)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/timetracking/sync",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=True,
     )
 
 @time_tracking_group.command("cancel", short_help="🔴 Cancel time tracking entry")
@@ -156,7 +164,7 @@ def _cmd_time_tracking_cancel(ctx, id, data, dry_run, assume_yes, confirm_token,
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="critical", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @time_tracking_group.command("un-cancel", short_help="🔴 Restore cancelled time tracking entry")
@@ -175,7 +183,7 @@ def _cmd_time_tracking_un_cancel(ctx, id, data, dry_run, assume_yes, confirm_tok
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="critical", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @time_tracking_group.command("add-manually")
@@ -187,14 +195,16 @@ def _cmd_time_tracking_un_cancel(ctx, id, data, dry_run, assume_yes, confirm_tok
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_time_tracking_add_manually(ctx, jobid, data, dry_run, extra_params):
-    """Add time tracking manually (deprecated)"""
+    """Add time tracking manually (deprecated)
+
+    Body fields (--data JSON): trackingJobDate (integer, required), timeStart (integer, required), timeEnd (integer, required), reason (string), break (integer), drivingTime (object)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/timetracking/add/" + jobid + "",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=True,
     )
 
 @time_tracking_group.command("get-not-approved-stamps")
@@ -215,7 +225,7 @@ def _cmd_time_tracking_get_not_approved_stamps(ctx, limit, offset, FilterUser, F
         query={"limit": limit, "offset": offset, "FilterUser": FilterUser, "FilterFrom": FilterFrom, "FilterTo": FilterTo, "FilterObject": FilterObject}, extra_params=extra_params, fetch_all=fetch_all,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @time_tracking_group.command("can-be-approved-by-target")
@@ -231,7 +241,7 @@ def _cmd_time_tracking_can_be_approved_by_target(ctx, id, timeToAdd, extra_param
         query={"timeToAdd": timeToAdd}, extra_params=extra_params, fetch_all=False,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @time_tracking_group.command("get-timesheet")
@@ -246,7 +256,7 @@ def _cmd_time_tracking_get_timesheet(ctx, id, extra_params):
         query={}, extra_params=extra_params, fetch_all=False,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @time_tracking_group.command("count-new")
@@ -261,7 +271,7 @@ def _cmd_time_tracking_count_new(ctx, fetch_all, extra_params):
         query={}, extra_params=extra_params, fetch_all=fetch_all,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 def register(root):

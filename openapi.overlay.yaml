@@ -566,12 +566,13 @@ paths:
 
   # The spec documents both operations without the trailing slash, where the API
   # falls into /invoiceReminders/{id}. With the slash, PROBE answers "Must be
-  # one of: POST, GET" (2026-12-10). Both operations are the legacy definitions;
-  # `sort` already carries the `params` correction, which does not reach entries
-  # in this section.
+  # one of: POST, GET" (2026-12-10). Both operations are the legacy definitions,
+  # so they keep that source tier; `sort` already carries the `params`
+  # correction, which does not reach entries in this section.
   /invoiceReminders/templates/:
     get:
       x-pland-verified: 2026-12-10
+      x-pland-source: legacy
       tags: [Invoice Reminder Templates]
       summary: 'List invoice reminder templates'
       description: 'List all invoice reminder templates with optional filtering, pagination,
@@ -605,6 +606,7 @@ paths:
         - Bearer-Auth: []
     post:
       x-pland-verified: 2026-12-10
+      x-pland-source: legacy
       tags: [Invoice Reminder Templates]
       summary: 'Create invoice reminder template'
       description: 'Create a new invoice reminder template'
@@ -627,6 +629,22 @@ paths:
       security:
         - API-Key: []
         - Bearer-Auth: []
+
+# --- Required query parameters the spec gets wrong -------------------------
+# path -> method -> query parameter -> required. Probed 2026-12-10 with
+# `scripts/discover/probe.py required`: each free GET that passes the discovery
+# sweep's read rule, sent once without query parameters and with dummy path
+# ids. "Missing parameters. Required parameters are: x" makes x required; a 2xx
+# makes the spec's required parameters optional (no GET did). A parameter the
+# operation lacks is added. 342 GETs probed, 30 skipped as not pure reads, 126
+# without a usable answer (mostly the dummy id rejected, or no access); writes
+# keep what the spec says. To refresh, rerun the probe and replace this section
+# with its output.
+required_params:
+  /jobs/{id}/statusList:
+    get: {trackingJobDate: true}
+  /jobs/{id}/timeTrackings:
+    get: {date: true}
 
 # --- Corrections to components/schemas --------------------------------------
 # Merged per top-level key, so an entry that fixes `required` leaves the

@@ -24,7 +24,7 @@ def _cmd_material_orders_list(ctx, limit, offset, sort, fetch_all, extra_params)
         query={"limit": limit, "offset": offset, "sort": sort}, extra_params=extra_params, fetch_all=fetch_all,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @material_orders_group.command("count")
@@ -50,7 +50,7 @@ def _cmd_material_orders_count(ctx, status, ids, objectId, objectIds, objectMana
         query={"status": status, "ids": ids, "objectId": objectId, "objectIds": objectIds, "objectManagers": objectManagers, "objectName": objectName, "orderStatus": orderStatus, "from": from_, "to": to, "customerIds": customerIds, "searchOrders": searchOrders}, extra_params=extra_params, fetch_all=fetch_all,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @material_orders_group.command("count-new")
@@ -65,11 +65,11 @@ def _cmd_material_orders_count_new(ctx, fetch_all, extra_params):
         query={}, extra_params=extra_params, fetch_all=fetch_all,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @material_orders_group.command("get-distinct-values")
-@click.option("--field-key", "--fieldKey", "fieldKey", default=None, help="Field name to get distinct values for")
+@click.option("--field-key", "--fieldKey", "fieldKey", required=True, help="Field name to get distinct values for")
 @click.option("--all", "fetch_all", is_flag=True, help="Paginate through all pages.")
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
@@ -81,7 +81,7 @@ def _cmd_material_orders_get_distinct_values(ctx, fieldKey, fetch_all, extra_par
         query={"fieldKey": fieldKey}, extra_params=extra_params, fetch_all=fetch_all,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @material_orders_group.command("get")
@@ -96,7 +96,7 @@ def _cmd_material_orders_get(ctx, id, extra_params):
         query={}, extra_params=extra_params, fetch_all=False,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @material_orders_group.command("delete", short_help="🟡 Delete order")
@@ -115,7 +115,7 @@ def _cmd_material_orders_delete(ctx, id, data, dry_run, assume_yes, confirm_toke
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="confirm", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @material_orders_group.command("update", short_help="🟡 Update order")
@@ -127,14 +127,16 @@ def _cmd_material_orders_delete(ctx, id, data, dry_run, assume_yes, confirm_toke
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_material_orders_update(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Update order"""
+    """Update order
+
+    Body fields (--data JSON): _id (string), number (integer), companyId (string), status (StatusStruct), chatId (string), items (array), customOrder (boolean), comment (string), orderReferenceId (string), costUnit (string), userId (string), objectId (string), completed (boolean), approvedBy (string), objectManagerId (string), invoiceId (string)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='patch', path="/orders/" + id + "",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="confirm", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @material_orders_group.command("get-or-create-chat")
@@ -153,7 +155,7 @@ def _cmd_material_orders_get_or_create_chat(ctx, id, data, dry_run, extra_params
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=True,
     )
 
 @material_orders_group.command("remove-item", short_help="🟡 Remove order item")
@@ -174,7 +176,7 @@ def _cmd_material_orders_remove_item(ctx, id, type, orderitemid, data, dry_run, 
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="confirm", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @material_orders_group.command("change-budget", short_help="🟡 Change order items budget or adds article if missing")
@@ -195,7 +197,7 @@ def _cmd_material_orders_change_budget(ctx, id, articleid, budget, data, dry_run
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="confirm", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @material_orders_group.command("get-pdf")
@@ -211,7 +213,7 @@ def _cmd_material_orders_get_pdf(ctx, id, output, extra_params):
         query={}, extra_params=extra_params, fetch_all=False,
         data=None, file_=None, output=output, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @material_orders_group.command("set-finished", short_help="🟡 Mark a material order as finished")
@@ -230,7 +232,7 @@ def _cmd_material_orders_set_finished(ctx, id, data, dry_run, assume_yes, confir
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="confirm", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 def register(root):

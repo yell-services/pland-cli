@@ -24,7 +24,7 @@ def _cmd_payment_methods_list(ctx, limit, offset, sort, fetch_all, extra_params)
         query={"limit": limit, "offset": offset, "sort": sort}, extra_params=extra_params, fetch_all=fetch_all,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @payment_methods_group.command("create")
@@ -35,14 +35,16 @@ def _cmd_payment_methods_list(ctx, limit, offset, sort, fetch_all, extra_params)
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_payment_methods_create(ctx, data, dry_run, extra_params):
-    """Create payment method"""
+    """Create payment method
+
+    Body fields (--data JSON): _id (string), number (integer), companyId (string), status (StatusStruct), name (string), bookingAccountNumber (string), isDefaultOption (boolean)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/paymentMethods/",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=True,
     )
 
 @payment_methods_group.command("delete")
@@ -61,7 +63,7 @@ def _cmd_payment_methods_delete(ctx, id, data, dry_run, extra_params):
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=True,
     )
 
 @payment_methods_group.command("update")
@@ -73,14 +75,16 @@ def _cmd_payment_methods_delete(ctx, id, data, dry_run, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_payment_methods_update(ctx, id, data, dry_run, extra_params):
-    """Update payment method"""
+    """Update payment method
+
+    Body fields (--data JSON): _id (string), number (integer), companyId (string), status (StatusStruct), name (string), bookingAccountNumber (string), isDefaultOption (boolean)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='patch', path="/paymentMethods/" + id + "",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=True,
     )
 
 def register(root):

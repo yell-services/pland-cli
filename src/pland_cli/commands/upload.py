@@ -21,7 +21,7 @@ def _cmd_upload_list(ctx, fetch_all, extra_params):
         query={}, extra_params=extra_params, fetch_all=fetch_all,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @upload_group.command("csv", short_help="🟡 CSV import for various entities")
@@ -40,7 +40,7 @@ def _cmd_upload_csv(ctx, type, file_, dry_run, assume_yes, confirm_token, extra_
         query={}, extra_params=extra_params, fetch_all=False,
         data=None, file_=file_, output=None, dry_run=dry_run,
         risk="confirm", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=False,
     )
 
 @upload_group.command("image", short_help="🟡 Image upload")
@@ -59,7 +59,7 @@ def _cmd_upload_image(ctx, uploadpath, file_, dry_run, assume_yes, confirm_token
         query={}, extra_params=extra_params, fetch_all=False,
         data=None, file_=file_, output=None, dry_run=dry_run,
         risk="confirm", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=False,
     )
 
 @upload_group.command("camt-transactions", short_help="🟡 camt v8 xml upload")
@@ -77,7 +77,7 @@ def _cmd_upload_camt_transactions(ctx, file_, dry_run, assume_yes, confirm_token
         query={}, extra_params=extra_params, fetch_all=False,
         data=None, file_=file_, output=None, dry_run=dry_run,
         risk="confirm", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=False,
     )
 
 @upload_group.command("get-image-safe")
@@ -93,7 +93,7 @@ def _cmd_upload_get_image_safe(ctx, uploadid, output, extra_params):
         query={}, extra_params=extra_params, fetch_all=False,
         data=None, file_=None, output=output, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @upload_group.command("building-keys-csv", short_help="🟡 Import building keys from a CSV file")
@@ -111,7 +111,7 @@ def _cmd_upload_building_keys_csv(ctx, file_, dry_run, assume_yes, confirm_token
         query={}, extra_params=extra_params, fetch_all=False,
         data=None, file_=file_, output=None, dry_run=dry_run,
         risk="confirm", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=False,
     )
 
 def register(root):

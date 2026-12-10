@@ -17,14 +17,16 @@ def assignments_group():
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_assignments_duplicate(ctx, data, dry_run, extra_params):
-    """Duplicate assignments"""
+    """Duplicate assignments
+
+    Body fields (--data JSON): ids (array, required), data (object)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/assignments/duplicate",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=True,
     )
 
 @assignments_group.command("list")
@@ -56,7 +58,7 @@ def _cmd_assignments_list(ctx, limit, offset, sort, status, ids, type, objectIds
         query={"limit": limit, "offset": offset, "sort": sort, "status": status, "ids": ids, "type": type, "objectIds": objectIds, "objectIdsByTag": objectIdsByTag, "name": name, "activityTypeId": activityTypeId, "assignmentBillingTypes": assignmentBillingTypes, "assignmentSearch": assignmentSearch, "assignmentBillingType": assignmentBillingType, "assignmentStatus": assignmentStatus, "assignmentsWithProductIds": assignmentsWithProductIds, "customer": customer, "generalField": generalField}, extra_params=extra_params, fetch_all=fetch_all,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @assignments_group.command("create")
@@ -74,7 +76,7 @@ def _cmd_assignments_create(ctx, data, dry_run, extra_params):
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=True,
     )
 
 @assignments_group.command("get-last-number")
@@ -89,11 +91,11 @@ def _cmd_assignments_get_last_number(ctx, fetch_all, extra_params):
         query={}, extra_params=extra_params, fetch_all=fetch_all,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @assignments_group.command("get-distinct-field-values")
-@click.option("--field-key", "--fieldKey", "fieldKey", default=None, help="Field name to get distinct values for")
+@click.option("--field-key", "--fieldKey", "fieldKey", required=True, help="Field name to get distinct values for")
 @click.option("--status", "status", default=None, help="")
 @click.option("--ids", "ids", default=None, help="")
 @click.option("--type", "type", default=None, help="")
@@ -119,7 +121,7 @@ def _cmd_assignments_get_distinct_field_values(ctx, fieldKey, status, ids, type,
         query={"fieldKey": fieldKey, "status": status, "ids": ids, "type": type, "objectIds": objectIds, "objectIdsByTag": objectIdsByTag, "name": name, "activityTypeId": activityTypeId, "assignmentBillingTypes": assignmentBillingTypes, "assignmentSearch": assignmentSearch, "assignmentBillingType": assignmentBillingType, "assignmentStatus": assignmentStatus, "assignmentsWithProductIds": assignmentsWithProductIds, "customer": customer, "generalField": generalField}, extra_params=extra_params, fetch_all=fetch_all,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @assignments_group.command("count-with-filter")
@@ -148,7 +150,7 @@ def _cmd_assignments_count_with_filter(ctx, status, ids, type, objectIds, object
         query={"status": status, "ids": ids, "type": type, "objectIds": objectIds, "objectIdsByTag": objectIdsByTag, "name": name, "activityTypeId": activityTypeId, "assignmentBillingTypes": assignmentBillingTypes, "assignmentSearch": assignmentSearch, "assignmentBillingType": assignmentBillingType, "assignmentStatus": assignmentStatus, "assignmentsWithProductIds": assignmentsWithProductIds, "customer": customer, "generalField": generalField}, extra_params=extra_params, fetch_all=fetch_all,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @assignments_group.command("update-many", short_help="🟡 Update multiple assignments")
@@ -159,14 +161,16 @@ def _cmd_assignments_count_with_filter(ctx, status, ids, type, objectIds, object
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_assignments_update_many(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Update multiple assignments"""
+    """Update multiple assignments
+
+    Body fields (--data JSON): ids (array, required), data (Assignment, required), unset (array)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='patch', path="/assignments/many",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="confirm", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @assignments_group.command("view")
@@ -181,7 +185,7 @@ def _cmd_assignments_view(ctx, id, extra_params):
         query={}, extra_params=extra_params, fetch_all=False,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @assignments_group.command("delete", short_help="🟡 Delete assignment")
@@ -200,7 +204,7 @@ def _cmd_assignments_delete(ctx, id, data, dry_run, assume_yes, confirm_token, e
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="confirm", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @assignments_group.command("update", short_help="🟡 Update assignment")
@@ -212,14 +216,16 @@ def _cmd_assignments_delete(ctx, id, data, dry_run, assume_yes, confirm_token, e
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_assignments_update(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Update assignment"""
+    """Update assignment
+
+    Body fields (--data JSON): _id (string), number (integer), companyId (string), status (StatusStruct), chatId (string), objectId (string), customerId (string), title (string), iCalendar (ICalendarStruct), material (array), activityTypeId (string), comment (string), documentIds (array), billing (AssignmentBilling), quota (AssignmentQuota), autoGenerateInvoiceError (object), costUnit (string), jobChatId (string), useUserPayTypeOnly (boolean), linkedCache (array)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='patch', path="/assignments/" + id + "",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="confirm", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @assignments_group.command("get-or-create-chat")
@@ -238,7 +244,7 @@ def _cmd_assignments_get_or_create_chat(ctx, id, data, dry_run, extra_params):
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=True,
     )
 
 @assignments_group.command("set-end-date", short_help="🔴 Set assignment and jobs end date")
@@ -250,14 +256,16 @@ def _cmd_assignments_get_or_create_chat(ctx, id, data, dry_run, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_assignments_set_end_date(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Set assignment and jobs end date"""
+    """Set assignment and jobs end date
+
+    Body fields (--data JSON): endDate (string, required)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/assignments/" + id + "/setEndDateForAssignmentAndAllJobsOnAssignment",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="critical", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @assignments_group.command("get-user")
@@ -272,7 +280,7 @@ def _cmd_assignments_get_user(ctx, id, extra_params):
         query={}, extra_params=extra_params, fetch_all=False,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @assignments_group.command("generate-recurring-invoices", short_help="🟡 Generate recurring invoices (Debug)")
@@ -290,7 +298,7 @@ def _cmd_assignments_generate_recurring_invoices(ctx, data, dry_run, assume_yes,
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="confirm", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @assignments_group.command("create-invoices-for", short_help="🟡 Create invoices for assignments")
@@ -301,14 +309,16 @@ def _cmd_assignments_generate_recurring_invoices(ctx, data, dry_run, assume_yes,
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_assignments_create_invoices_for(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Create invoices for assignments"""
+    """Create invoices for assignments
+
+    Body fields (--data JSON): assignmentIds (array, required), timeFrame (object, required)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/assignments/createInvoices",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="confirm", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @assignments_group.command("create-service-reports-for", short_help="🟡 Create service reports for assignments")
@@ -319,14 +329,16 @@ def _cmd_assignments_create_invoices_for(ctx, data, dry_run, assume_yes, confirm
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_assignments_create_service_reports_for(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Create service reports for assignments"""
+    """Create service reports for assignments
+
+    Body fields (--data JSON): assignmentIds (array, required), timeFrame (object, required)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/assignments/createServiceReports",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="confirm", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @assignments_group.command("realize-dynamic-positions", short_help="🟡 Realize dynamic positions")
@@ -338,14 +350,16 @@ def _cmd_assignments_create_service_reports_for(ctx, data, dry_run, assume_yes, 
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_assignments_realize_dynamic_positions(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Realize dynamic positions"""
+    """Realize dynamic positions
+
+    Body fields (--data JSON): positions (array, required), timeFrame (object)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/assignments/" + id + "/realizeDynamicPositions",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="confirm", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @assignments_group.command("get-partial-invoices-for")
@@ -360,7 +374,7 @@ def _cmd_assignments_get_partial_invoices_for(ctx, id, extra_params):
         query={}, extra_params=extra_params, fetch_all=False,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @assignments_group.command("get-next-invoice-date-preview")
@@ -371,14 +385,16 @@ def _cmd_assignments_get_partial_invoices_for(ctx, id, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_assignments_get_next_invoice_date_preview(ctx, data, dry_run, extra_params):
-    """Preview next invoice dates"""
+    """Preview next invoice dates
+
+    Body fields (--data JSON): billing (object, required), assignmentId (string)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/assignments/nextInvoiceDatePreview",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=True,
     )
 
 @assignments_group.command("calculate-capacities")
@@ -389,14 +405,16 @@ def _cmd_assignments_get_next_invoice_date_preview(ctx, data, dry_run, extra_par
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_assignments_calculate_capacities(ctx, data, dry_run, extra_params):
-    """Calculate assignment capacities"""
+    """Calculate assignment capacities
+
+    Body fields (--data JSON): assignmentIds (array, required), date (integer, required)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/assignments/capacities",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=True,
     )
 
 @assignments_group.command("calculate-covers")
@@ -407,14 +425,16 @@ def _cmd_assignments_calculate_capacities(ctx, data, dry_run, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_assignments_calculate_covers(ctx, data, dry_run, extra_params):
-    """Calculate assignment coverage"""
+    """Calculate assignment coverage
+
+    Body fields (--data JSON): assignmentIds (array, required), timeFrame (object, required)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/assignments/calculateAssignmentCovers",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=True,
     )
 
 @assignments_group.command("update-product-prices", short_help="🟡 Update product prices")
@@ -425,14 +445,16 @@ def _cmd_assignments_calculate_covers(ctx, data, dry_run, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_assignments_update_product_prices(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Update product prices"""
+    """Update product prices
+
+    Body fields (--data JSON): productPriceUpdates (array)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='patch', path="/assignments/updateProductPrices",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="confirm", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @assignments_group.command("get-costs", short_help="🟡 Get cost figures of assignments in a time frame")
@@ -443,14 +465,16 @@ def _cmd_assignments_update_product_prices(ctx, data, dry_run, assume_yes, confi
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_assignments_get_costs(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Get cost figures of assignments in a time frame"""
+    """Get cost figures of assignments in a time frame
+
+    Body fields (--data JSON): after (any), knownAssignmentIds (array), timeFrame (any)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/assignments/costs",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="confirm", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @assignments_group.command("get-cost-details", short_help="🟡 Get the cost breakdown of one assignment")
@@ -461,14 +485,16 @@ def _cmd_assignments_get_costs(ctx, data, dry_run, assume_yes, confirm_token, ex
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_assignments_get_cost_details(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Get the cost breakdown of one assignment"""
+    """Get the cost breakdown of one assignment
+
+    Body fields (--data JSON): assignmentId (string), timeFrame (any)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/assignments/costs/details",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="confirm", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @assignments_group.command("recheck-einvoice-preview", short_help="🟡 Check an assignment's invoice data against the e-invoice rules")
@@ -487,7 +513,7 @@ def _cmd_assignments_recheck_einvoice_preview(ctx, assignmentid, data, dry_run, 
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="confirm", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 def register(root):

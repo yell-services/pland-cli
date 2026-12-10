@@ -21,7 +21,7 @@ def _cmd_chat_legacy_get_user_token(ctx, fetch_all, extra_params):
         query={}, extra_params=extra_params, fetch_all=fetch_all,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @chat_legacy_group.command("create-channel")
@@ -32,14 +32,16 @@ def _cmd_chat_legacy_get_user_token(ctx, fetch_all, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_chat_legacy_create_channel(ctx, data, dry_run, extra_params):
-    """Create chat channel"""
+    """Create chat channel
+
+    Body fields (--data JSON): members (array, required), data (object, required)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/chat/createChannel",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=True,
     )
 
 @chat_legacy_group.command("update-channel", short_help="🟡 Update chat channel")
@@ -51,14 +53,16 @@ def _cmd_chat_legacy_create_channel(ctx, data, dry_run, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_chat_legacy_update_channel(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Update chat channel"""
+    """Update chat channel
+
+    Body fields (--data JSON): updateData (object, required)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/chat/" + id + "",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="confirm", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @chat_legacy_group.command("add-channel-members")
@@ -70,14 +74,16 @@ def _cmd_chat_legacy_update_channel(ctx, id, data, dry_run, assume_yes, confirm_
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_chat_legacy_add_channel_members(ctx, id, data, dry_run, extra_params):
-    """Add channel members"""
+    """Add channel members
+
+    Body fields (--data JSON): members (array, required)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/chat/" + id + "/members",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=True,
     )
 
 @chat_legacy_group.command("remove-channel-members")
@@ -89,14 +95,16 @@ def _cmd_chat_legacy_add_channel_members(ctx, id, data, dry_run, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_chat_legacy_remove_channel_members(ctx, id, data, dry_run, extra_params):
-    """Remove channel members"""
+    """Remove channel members
+
+    Body fields (--data JSON): members (array, required)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/chat/" + id + "/removeMembers",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=True,
     )
 
 @chat_legacy_group.command("send-invite-sms", short_help="🟡 Send chat invite SMS")
@@ -107,14 +115,16 @@ def _cmd_chat_legacy_remove_channel_members(ctx, id, data, dry_run, extra_params
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_chat_legacy_send_invite_sms(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Send chat invite SMS"""
+    """Send chat invite SMS
+
+    Body fields (--data JSON): userId (string, required)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/chat/sendSMS",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="confirm", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 def register(root):

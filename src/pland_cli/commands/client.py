@@ -17,14 +17,16 @@ def client_group():
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_client_create_unauthorized_complain(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Create complaint"""
+    """Create complaint
+
+    Body fields (--data JSON): roomDescription (string), desc (string), contactName (string), contact (object), priority (integer)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/client/complain",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="confirm", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @client_group.command("upload-to-complaint")
@@ -43,7 +45,7 @@ def _cmd_client_upload_to_complaint(ctx, objectid, file_, dry_run, extra_params)
         query={}, extra_params=extra_params, fetch_all=False,
         data=None, file_=file_, output=None, dry_run=dry_run,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @client_group.command("upload-documents")
@@ -62,7 +64,7 @@ def _cmd_client_upload_documents(ctx, objectid, file_, dry_run, extra_params):
         query={}, extra_params=extra_params, fetch_all=False,
         data=None, file_=file_, output=None, dry_run=dry_run,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @client_group.command("get-object-documentation")
@@ -77,7 +79,7 @@ def _cmd_client_get_object_documentation(ctx, objectid, extra_params):
         query={}, extra_params=extra_params, fetch_all=False,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @client_group.command("get-company-info-unauthorized")
@@ -92,12 +94,12 @@ def _cmd_client_get_company_info_unauthorized(ctx, objectid, extra_params):
         query={}, extra_params=extra_params, fetch_all=False,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @client_group.command("get-offer")
 @click.argument("ID")
-@click.option("--zip-code", "--zipCode", "zipCode", default=None, help="ZIP code of the customer for verification")
+@click.option("--zip-code", "--zipCode", "zipCode", required=True, help="ZIP code of the customer for verification")
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_client_get_offer(ctx, id, zipCode, extra_params):
@@ -108,12 +110,12 @@ def _cmd_client_get_offer(ctx, id, zipCode, extra_params):
         query={"zipCode": zipCode}, extra_params=extra_params, fetch_all=False,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @client_group.command("get-invoice")
 @click.argument("ID")
-@click.option("--zip-code", "--zipCode", "zipCode", default=None, help="ZIP code of the customer for verification")
+@click.option("--zip-code", "--zipCode", "zipCode", required=True, help="ZIP code of the customer for verification")
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_client_get_invoice(ctx, id, zipCode, extra_params):
@@ -124,12 +126,12 @@ def _cmd_client_get_invoice(ctx, id, zipCode, extra_params):
         query={"zipCode": zipCode}, extra_params=extra_params, fetch_all=False,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @client_group.command("get-credit")
 @click.argument("ID")
-@click.option("--zip-code", "--zipCode", "zipCode", default=None, help="ZIP code of the customer for verification")
+@click.option("--zip-code", "--zipCode", "zipCode", required=True, help="ZIP code of the customer for verification")
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_client_get_credit(ctx, id, zipCode, extra_params):
@@ -140,12 +142,12 @@ def _cmd_client_get_credit(ctx, id, zipCode, extra_params):
         query={"zipCode": zipCode}, extra_params=extra_params, fetch_all=False,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @client_group.command("accept-offer")
 @click.argument("ID")
-@click.option("--zip-code", "--zipCode", "zipCode", default=None, help="ZIP code of the customer for verification")
+@click.option("--zip-code", "--zipCode", "zipCode", required=True, help="ZIP code of the customer for verification")
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_client_accept_offer(ctx, id, zipCode, extra_params):
@@ -156,12 +158,12 @@ def _cmd_client_accept_offer(ctx, id, zipCode, extra_params):
         query={"zipCode": zipCode}, extra_params=extra_params, fetch_all=False,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @client_group.command("decline-offer")
 @click.argument("ID")
-@click.option("--zip-code", "--zipCode", "zipCode", default=None, help="ZIP code of the customer for verification")
+@click.option("--zip-code", "--zipCode", "zipCode", required=True, help="ZIP code of the customer for verification")
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_client_decline_offer(ctx, id, zipCode, extra_params):
@@ -172,7 +174,7 @@ def _cmd_client_decline_offer(ctx, id, zipCode, extra_params):
         query={"zipCode": zipCode}, extra_params=extra_params, fetch_all=False,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @client_group.command("create-unauthorized-task", short_help="🟡 Create task")
@@ -183,14 +185,16 @@ def _cmd_client_decline_offer(ctx, id, zipCode, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_client_create_unauthorized_task(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Create task"""
+    """Create task
+
+    Body fields (--data JSON): roomDescription (string), desc (string), contactName (string), email (string), telephone (string), priority (integer)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/client/task",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="confirm", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @client_group.command("get-form")
@@ -205,7 +209,7 @@ def _cmd_client_get_form(ctx, token, extra_params):
         query={}, extra_params=extra_params, fetch_all=False,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @client_group.command("preview-form")
@@ -217,14 +221,16 @@ def _cmd_client_get_form(ctx, token, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_client_preview_form(ctx, token, data, dry_run, extra_params):
-    """Preview a publicly shared form with the given answers"""
+    """Preview a publicly shared form with the given answers
+
+    Body fields (--data JSON): answers (any), filledByName (string)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/client/forms/" + token + "/preview",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=True,
     )
 
 @client_group.command("submit-form", short_help="🔴 Submit a publicly shared form")
@@ -236,14 +242,16 @@ def _cmd_client_preview_form(ctx, token, data, dry_run, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_client_submit_form(ctx, token, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Submit a publicly shared form"""
+    """Submit a publicly shared form
+
+    Body fields (--data JSON): addresses (any), answers (any), filledByName (string), fillerSignatures (any)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/client/forms/" + token + "/submit",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="critical", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @client_group.command("upload-form-documents", short_help="🔴 Upload documents to a shared form")
@@ -262,7 +270,7 @@ def _cmd_client_upload_form_documents(ctx, token, file_, dry_run, assume_yes, co
         query={}, extra_params=extra_params, fetch_all=False,
         data=None, file_=file_, output=None, dry_run=dry_run,
         risk="critical", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=False,
     )
 
 @client_group.command("get-sign-request")
@@ -277,7 +285,7 @@ def _cmd_client_get_sign_request(ctx, token, extra_params):
         query={}, extra_params=extra_params, fetch_all=False,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @client_group.command("submit-signature", short_help="🔴 Sign a form document via the public signature link")
@@ -289,14 +297,16 @@ def _cmd_client_get_sign_request(ctx, token, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_client_submit_signature(ctx, token, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Sign a form document via the public signature link"""
+    """Sign a form document via the public signature link
+
+    Body fields (--data JSON): ack (boolean), documentId (string), name (string)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/client/sign/" + token + "",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="critical", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @client_group.command("upload-signature", short_help="🔴 Upload a signature image via the public signature link")
@@ -315,7 +325,7 @@ def _cmd_client_upload_signature(ctx, token, file_, dry_run, assume_yes, confirm
         query={}, extra_params=extra_params, fetch_all=False,
         data=None, file_=file_, output=None, dry_run=dry_run,
         risk="critical", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=False,
     )
 
 @client_group.command("get-task-types")
@@ -330,7 +340,7 @@ def _cmd_client_get_task_types(ctx, id, extra_params):
         query={}, extra_params=extra_params, fetch_all=False,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @client_group.command("list-form-templates")
@@ -345,7 +355,7 @@ def _cmd_client_list_form_templates(ctx, objectid, extra_params):
         query={}, extra_params=extra_params, fetch_all=False,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @client_group.command("get-form-template")
@@ -361,7 +371,7 @@ def _cmd_client_get_form_template(ctx, objectid, templateid, extra_params):
         query={}, extra_params=extra_params, fetch_all=False,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @client_group.command("start-form", short_help="🟡 Start a new form from a template via the public link")
@@ -381,7 +391,7 @@ def _cmd_client_start_form(ctx, objectid, templateid, data, dry_run, assume_yes,
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="confirm", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 def register(root):

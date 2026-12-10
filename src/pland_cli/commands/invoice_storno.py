@@ -18,14 +18,16 @@ def invoice_storno_group():
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_invoice_storno_create_pdf(ctx, data, output, dry_run, extra_params):
-    """Generate combined PDF for multiple storno documents"""
+    """Generate combined PDF for multiple storno documents
+
+    Body fields (--data JSON): fakturaDocumentIds (array), from (string), to (string)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/stornos/pdf",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=output, dry_run=dry_run,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=True,
     )
 
 @invoice_storno_group.command("create-preview")
@@ -36,14 +38,16 @@ def _cmd_invoice_storno_create_pdf(ctx, data, output, dry_run, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_invoice_storno_create_preview(ctx, data, dry_run, extra_params):
-    """Create preview of storno document"""
+    """Create preview of storno document
+
+    Body fields (--data JSON): documentType (string, required), positions (array, required), customerId (string, required), referenceId (string, required), issuedOn (string, required), currency (string, required), address (AddressStruct, required), originalInvoiceNumber (string, required), _id (string), number (integer), companyId (string), status (StatusStruct), chatId (string), documentUrl (string), documentNumber (integer), useRappenrundung (boolean), objectId (string), statusTags (array), recipientId (string), ccRecipientIds (array), letterIds (array), numberPrefix (string), headerText (string), footerText (string), backgroundImageUrl (string), … and 9 more: pland describe invoice-storno create-preview"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/stornos/preview",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=True,
     )
 
 @invoice_storno_group.command("create-send", short_help="🟡 Send storno documents via email")
@@ -54,14 +58,16 @@ def _cmd_invoice_storno_create_preview(ctx, data, dry_run, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_invoice_storno_create_send(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Send storno documents via email"""
+    """Send storno documents via email
+
+    Body fields (--data JSON): fakturaDocumentIds (array, required), sendToEmail (string), ccEmails (array)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/stornos/send",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="confirm", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @invoice_storno_group.command("get")
@@ -76,7 +82,7 @@ def _cmd_invoice_storno_get(ctx, id, extra_params):
         query={}, extra_params=extra_params, fetch_all=False,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @invoice_storno_group.command("delete", short_help="🟡 Delete storno document")
@@ -95,7 +101,7 @@ def _cmd_invoice_storno_delete(ctx, id, data, dry_run, assume_yes, confirm_token
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="confirm", draftable="Invoice Storno", assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @invoice_storno_group.command("update", short_help="🟡 Update storno document")
@@ -107,14 +113,16 @@ def _cmd_invoice_storno_delete(ctx, id, data, dry_run, assume_yes, confirm_token
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_invoice_storno_update(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Update storno document"""
+    """Update storno document
+
+    Body fields (--data JSON): documentType (string, required), positions (array, required), customerId (string, required), referenceId (string, required), issuedOn (string, required), currency (string, required), address (AddressStruct, required), originalInvoiceNumber (string, required), _id (string), number (integer), companyId (string), status (StatusStruct), chatId (string), documentUrl (string), documentNumber (integer), useRappenrundung (boolean), objectId (string), statusTags (array), recipientId (string), ccRecipientIds (array), letterIds (array), numberPrefix (string), headerText (string), footerText (string), backgroundImageUrl (string), … and 9 more: pland describe invoice-storno update"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='patch', path="/stornos/" + id + "",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="confirm", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @invoice_storno_group.command("create-pdf-by-id")
@@ -127,14 +135,16 @@ def _cmd_invoice_storno_update(ctx, id, data, dry_run, assume_yes, confirm_token
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_invoice_storno_create_pdf_by_id(ctx, id, data, output, dry_run, extra_params):
-    """Generate PDF for specific storno document"""
+    """Generate PDF for specific storno document
+
+    Body fields (--data JSON): logToHistory (boolean)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/stornos/" + id + "/pdf",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=output, dry_run=dry_run,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=True,
     )
 
 @invoice_storno_group.command("get-referenced-faktura-documents")
@@ -149,7 +159,7 @@ def _cmd_invoice_storno_get_referenced_faktura_documents(ctx, id, extra_params):
         query={}, extra_params=extra_params, fetch_all=False,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @invoice_storno_group.command("create-attach-documents")
@@ -161,14 +171,16 @@ def _cmd_invoice_storno_get_referenced_faktura_documents(ctx, id, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_invoice_storno_create_attach_documents(ctx, id, data, dry_run, extra_params):
-    """Attach documents to storno"""
+    """Attach documents to storno
+
+    Body fields (--data JSON): documentIds (array, required)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/stornos/" + id + "/attachDocuments",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=True,
     )
 
 @invoice_storno_group.command("create-add-documents")
@@ -187,7 +199,7 @@ def _cmd_invoice_storno_create_add_documents(ctx, id, file_, dry_run, extra_para
         query={}, extra_params=extra_params, fetch_all=False,
         data=None, file_=file_, output=None, dry_run=dry_run,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @invoice_storno_group.command("generate-xinvoice", short_help="🟡 Generate XRechnung XML for cancellation invoices")
@@ -198,14 +210,16 @@ def _cmd_invoice_storno_create_add_documents(ctx, id, file_, dry_run, extra_para
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_invoice_storno_generate_xinvoice(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Generate XRechnung XML for cancellation invoices"""
+    """Generate XRechnung XML for cancellation invoices
+
+    Body fields (--data JSON): fakturaDocumentIds (array), setToDelivered (boolean), xInvoiceInfo (object)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/stornos/generateXInvoice",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="confirm", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @invoice_storno_group.command("generate-zugferd-pdf", short_help="🟡 Generate ZUGFeRD PDFs for cancellation invoices")
@@ -216,14 +230,16 @@ def _cmd_invoice_storno_generate_xinvoice(ctx, data, dry_run, assume_yes, confir
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_invoice_storno_generate_zugferd_pdf(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Generate ZUGFeRD PDFs for cancellation invoices"""
+    """Generate ZUGFeRD PDFs for cancellation invoices
+
+    Body fields (--data JSON): fakturaDocumentIds (array), setToDelivered (boolean)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/stornos/generateZugferdPdf",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="confirm", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @invoice_storno_group.command("calculate-letter-price")
@@ -234,14 +250,16 @@ def _cmd_invoice_storno_generate_zugferd_pdf(ctx, data, dry_run, assume_yes, con
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_invoice_storno_calculate_letter_price(ctx, data, dry_run, extra_params):
-    """Calculate the cost of sending cancellation invoices as letters"""
+    """Calculate the cost of sending cancellation invoices as letters
+
+    Body fields (--data JSON): fakturaDocumentIds (array)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/stornos/letterPrice",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=True,
     )
 
 @invoice_storno_group.command("send-letters", short_help="🟡 Send cancellation invoices as physical letters")
@@ -252,14 +270,16 @@ def _cmd_invoice_storno_calculate_letter_price(ctx, data, dry_run, extra_params)
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_invoice_storno_send_letters(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Send cancellation invoices as physical letters"""
+    """Send cancellation invoices as physical letters
+
+    Body fields (--data JSON): fakturaDocumentIds (array)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/stornos/sendLetter",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="confirm", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @invoice_storno_group.command("send-with-xrechnung", short_help="🟡 Send cancellation invoices by email with XRechnung attachments")
@@ -270,14 +290,16 @@ def _cmd_invoice_storno_send_letters(ctx, data, dry_run, assume_yes, confirm_tok
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_invoice_storno_send_with_xrechnung(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Send cancellation invoices by email with XRechnung attachments"""
+    """Send cancellation invoices by email with XRechnung attachments
+
+    Body fields (--data JSON): sendToEmail (string), xInvoiceInfo (object), fakturaDocumentIds (array)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/stornos/sendXRechnung",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="confirm", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @invoice_storno_group.command("send-with-zugferd", short_help="🟡 Send cancellation invoices by email as ZUGFeRD PDFs")
@@ -288,14 +310,16 @@ def _cmd_invoice_storno_send_with_xrechnung(ctx, data, dry_run, assume_yes, conf
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_invoice_storno_send_with_zugferd(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Send cancellation invoices by email as ZUGFeRD PDFs"""
+    """Send cancellation invoices by email as ZUGFeRD PDFs
+
+    Body fields (--data JSON): sendToEmail (string), fakturaDocumentIds (array)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/stornos/sendZugferd",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="confirm", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @invoice_storno_group.command("generate-zip")
@@ -307,14 +331,16 @@ def _cmd_invoice_storno_send_with_zugferd(ctx, data, dry_run, assume_yes, confir
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_invoice_storno_generate_zip(ctx, data, output, dry_run, extra_params):
-    """Download several cancellation invoices as a ZIP archive"""
+    """Download several cancellation invoices as a ZIP archive
+
+    Body fields (--data JSON): fakturaDocumentIds (array)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/stornos/zip",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=output, dry_run=dry_run,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=True,
     )
 
 @invoice_storno_group.command("download-einvoice-report")
@@ -329,7 +355,7 @@ def _cmd_invoice_storno_download_einvoice_report(ctx, id, extra_params):
         query={}, extra_params=extra_params, fetch_all=False,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @invoice_storno_group.command("get-pdf-url")
@@ -348,7 +374,7 @@ def _cmd_invoice_storno_get_pdf_url(ctx, id, data, dry_run, extra_params):
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=True,
     )
 
 @invoice_storno_group.command("list")
@@ -365,7 +391,7 @@ def _cmd_invoice_storno_list(ctx, limit, offset, fetch_all, extra_params):
         query={"limit": limit, "offset": offset}, extra_params=extra_params, fetch_all=fetch_all,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @invoice_storno_group.command("count")
@@ -380,11 +406,11 @@ def _cmd_invoice_storno_count(ctx, fetch_all, extra_params):
         query={}, extra_params=extra_params, fetch_all=fetch_all,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @invoice_storno_group.command("get-distinct-values")
-@click.option("--field-key", "--fieldKey", "fieldKey", default=None, help="Field name to get distinct values for")
+@click.option("--field-key", "--fieldKey", "fieldKey", required=True, help="Field name to get distinct values for")
 @click.option("--all", "fetch_all", is_flag=True, help="Paginate through all pages.")
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
@@ -396,7 +422,7 @@ def _cmd_invoice_storno_get_distinct_values(ctx, fieldKey, fetch_all, extra_para
         query={"fieldKey": fieldKey}, extra_params=extra_params, fetch_all=fetch_all,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 def register(root):

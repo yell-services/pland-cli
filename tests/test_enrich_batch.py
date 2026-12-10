@@ -173,8 +173,9 @@ def test_runtime_risk_matches_generated_risk():
     # and the reminder templates gained `list` on their trailing-slash path
     # (483/44 -> 450/43).
     # 0.8.0: discovered routes add 518 operations, 8 of them with a query
-    # parameter a server answer proved required (450/43 -> 960/51).
-    assert (checked, refused) == (960, 51), f"compared {checked}, refused {refused}"
+    # parameter a server answer proved required (450/43 -> 960/51). The
+    # required_params sweep found one more on two jobs reads (960/51 -> 958/53).
+    assert (checked, refused) == (958, 53), f"compared {checked}, refused {refused}"
 
 
 def _entry(i, group, command, method, path, risk):

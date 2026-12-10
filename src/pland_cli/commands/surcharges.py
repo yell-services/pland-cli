@@ -28,7 +28,7 @@ def _cmd_surcharges_list(ctx, limit, offset, sort, name, ids, status, generalFie
         query={"limit": limit, "offset": offset, "sort": sort, "name": name, "ids": ids, "status": status, "generalField": generalField}, extra_params=extra_params, fetch_all=fetch_all,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @surcharges_group.command("create")
@@ -39,14 +39,16 @@ def _cmd_surcharges_list(ctx, limit, offset, sort, name, ids, status, generalFie
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_surcharges_create(ctx, data, dry_run, extra_params):
-    """Create surcharge"""
+    """Create surcharge
+
+    Body fields (--data JSON): number (integer, required), name (string, required), surcharge (number, required), activeOn (string, required), _id (string), companyId (string), status (StatusStruct), wage (number), activeWeekdays (array), activeFrom (integer), activeTo (integer), activityTypeIds (array), holidayNames (array), payTypeIds (array)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/surcharges/",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=True,
     )
 
 @surcharges_group.command("get")
@@ -61,7 +63,7 @@ def _cmd_surcharges_get(ctx, id, extra_params):
         query={}, extra_params=extra_params, fetch_all=False,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @surcharges_group.command("delete")
@@ -80,7 +82,7 @@ def _cmd_surcharges_delete(ctx, id, data, dry_run, extra_params):
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=True,
     )
 
 @surcharges_group.command("update")
@@ -92,14 +94,16 @@ def _cmd_surcharges_delete(ctx, id, data, dry_run, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_surcharges_update(ctx, id, data, dry_run, extra_params):
-    """Update surcharge"""
+    """Update surcharge
+
+    Body fields (--data JSON): number (integer, required), name (string, required), surcharge (number, required), activeOn (string, required), _id (string), companyId (string), status (StatusStruct), wage (number), activeWeekdays (array), activeFrom (integer), activeTo (integer), activityTypeIds (array), holidayNames (array), payTypeIds (array)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='patch', path="/surcharges/" + id + "",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=True,
     )
 
 @surcharges_group.command("update-many", short_help="🟡 Batch update surcharges")
@@ -110,14 +114,16 @@ def _cmd_surcharges_update(ctx, id, data, dry_run, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_surcharges_update_many(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Batch update surcharges"""
+    """Batch update surcharges
+
+    Body fields (--data JSON): ids (array, required), data (PayTypeSurcharge, required)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='patch', path="/surcharges/many",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="confirm", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @surcharges_group.command("update-pay-type-relation", short_help="🔴 Add or remove pay types on several surcharges")
@@ -128,14 +134,16 @@ def _cmd_surcharges_update_many(ctx, data, dry_run, assume_yes, confirm_token, e
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_surcharges_update_pay_type_relation(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Add or remove pay types on several surcharges"""
+    """Add or remove pay types on several surcharges
+
+    Body fields (--data JSON): operator (string), payTypeIds (array), surchargeIds (array)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/surcharges/updatePayTypes",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="critical", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 def register(root):

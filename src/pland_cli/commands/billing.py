@@ -17,14 +17,16 @@ def billing_group():
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_billing_checkout_erp_upgrade(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Start the checkout to book the ERP upgrade (paid)"""
+    """Start the checkout to book the ERP upgrade (paid)
+
+    Body fields (--data JSON): source (string)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/billing/erp/checkout",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="critical", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @billing_group.command("set-paula-overage-limit", short_help="🔴 Set how much Paula usage beyond the plan is allowed (paid)")
@@ -35,14 +37,16 @@ def _cmd_billing_checkout_erp_upgrade(ctx, data, dry_run, assume_yes, confirm_to
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_billing_set_paula_overage_limit(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Set how much Paula usage beyond the plan is allowed (paid)"""
+    """Set how much Paula usage beyond the plan is allowed (paid)
+
+    Body fields (--data JSON): allowedOverageCents (integer)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='patch', path="/billing/overage-limit",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="critical", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @billing_group.command("checkout-paula-plan", short_help="🔴 Start the checkout to book a Paula plan (paid)")
@@ -53,14 +57,16 @@ def _cmd_billing_set_paula_overage_limit(ctx, data, dry_run, assume_yes, confirm
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_billing_checkout_paula_plan(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Start the checkout to book a Paula plan (paid)"""
+    """Start the checkout to book a Paula plan (paid)
+
+    Body fields (--data JSON): plan (string), source (string)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/billing/paula/checkout",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="critical", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @billing_group.command("list-payment-methods")
@@ -75,7 +81,7 @@ def _cmd_billing_list_payment_methods(ctx, fetch_all, extra_params):
         query={}, extra_params=extra_params, fetch_all=fetch_all,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @billing_group.command("track-plan-interest", short_help="🔴 Record interest in a pland plan (tracking only)")
@@ -86,14 +92,16 @@ def _cmd_billing_list_payment_methods(ctx, fetch_all, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_billing_track_plan_interest(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Record interest in a pland plan (tracking only)"""
+    """Record interest in a pland plan (tracking only)
+
+    Body fields (--data JSON): action (string), plan (string), product (string), source (string)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/billing/plan-interest",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="critical", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @billing_group.command("list-plans")
@@ -108,7 +116,7 @@ def _cmd_billing_list_plans(ctx, fetch_all, extra_params):
         query={}, extra_params=extra_params, fetch_all=fetch_all,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @billing_group.command("create-portal-session", short_help="🔴 Open a session in the pland subscription's billing portal")
@@ -126,7 +134,7 @@ def _cmd_billing_create_portal_session(ctx, data, dry_run, assume_yes, confirm_t
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="critical", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @billing_group.command("refresh-plans", short_help="🔴 Reload the company's pland plans from the billing system")
@@ -144,7 +152,7 @@ def _cmd_billing_refresh_plans(ctx, data, dry_run, assume_yes, confirm_token, ex
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="critical", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @billing_group.command("get-usage")
@@ -159,7 +167,7 @@ def _cmd_billing_get_usage(ctx, fetch_all, extra_params):
         query={}, extra_params=extra_params, fetch_all=fetch_all,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 def register(root):

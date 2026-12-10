@@ -21,13 +21,13 @@ def _cmd_signals_get_dashboard(ctx, fetch_all, extra_params):
         query={}, extra_params=extra_params, fetch_all=fetch_all,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @signals_group.command("list-items")
 @click.option("--limit", "limit", default=None, type=int, help="Maximum number of items to return")
 @click.option("--offset", "offset", default=None, type=int, help="Number of items to skip")
-@click.option("--type", "type", default=None, help="Signal type; the API requires it")
+@click.option("--type", "type", required=True, help="Signal type; the API requires it")
 @click.option("--all", "fetch_all", is_flag=True, help="Paginate through all pages.")
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
@@ -39,7 +39,7 @@ def _cmd_signals_list_items(ctx, limit, offset, type, fetch_all, extra_params):
         query={"limit": limit, "offset": offset, "type": type}, extra_params=extra_params, fetch_all=fetch_all,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 def register(root):

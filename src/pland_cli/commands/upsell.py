@@ -24,7 +24,7 @@ def _cmd_upsell_request_faktura_from_admins(ctx, data, dry_run, assume_yes, conf
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="critical", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @upsell_group.command("track-interest", short_help="🔴 Record interest in a pland product offer (tracking only)")
@@ -35,14 +35,16 @@ def _cmd_upsell_request_faktura_from_admins(ctx, data, dry_run, assume_yes, conf
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_upsell_track_interest(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Record interest in a pland product offer (tracking only)"""
+    """Record interest in a pland product offer (tracking only)
+
+    Body fields (--data JSON): action (string), source (string)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/upsell/interest",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="critical", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 def register(root):

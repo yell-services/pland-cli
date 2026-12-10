@@ -21,7 +21,7 @@ def _cmd_leave_notices_get_overview(ctx, fetch_all, extra_params):
         query={}, extra_params=extra_params, fetch_all=fetch_all,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @leave_notices_group.command("send", short_help="🟡 Send leave notices to employees")
@@ -32,14 +32,16 @@ def _cmd_leave_notices_get_overview(ctx, fetch_all, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_leave_notices_send(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Send leave notices to employees"""
+    """Send leave notices to employees
+
+    Body fields (--data JSON): allMissing (boolean), periodKey (string), userIds (array)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/leaveNotices/send",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="confirm", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @leave_notices_group.command("acknowledge", short_help="🔴 Acknowledge a leave notice as the employee")
@@ -58,7 +60,7 @@ def _cmd_leave_notices_acknowledge(ctx, id, data, dry_run, assume_yes, confirm_t
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="critical", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @leave_notices_group.command("record-letter", short_help="🔴 Record that a leave notice was handed over as a letter")
@@ -70,14 +72,16 @@ def _cmd_leave_notices_acknowledge(ctx, id, data, dry_run, assume_yes, confirm_t
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_leave_notices_record_letter(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Record that a leave notice was handed over as a letter"""
+    """Record that a leave notice was handed over as a letter
+
+    Body fields (--data JSON): handedOverAt (integer)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/leaveNotices/" + id + "/letter",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="critical", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @leave_notices_group.command("mark-opened", short_help="🔴 Mark a leave notice as opened")
@@ -96,7 +100,7 @@ def _cmd_leave_notices_mark_opened(ctx, id, data, dry_run, assume_yes, confirm_t
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="critical", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @leave_notices_group.command("get-document")
@@ -112,7 +116,7 @@ def _cmd_leave_notices_get_document(ctx, id, output, extra_params):
         query={}, extra_params=extra_params, fetch_all=False,
         data=None, file_=None, output=output, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 def register(root):

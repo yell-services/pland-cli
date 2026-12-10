@@ -21,7 +21,7 @@ def _cmd_payments_get_by_id(ctx, id, extra_params):
         query={}, extra_params=extra_params, fetch_all=False,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @payments_group.command("delete", short_help="🟡 Delete payment")
@@ -40,7 +40,7 @@ def _cmd_payments_delete(ctx, id, data, dry_run, assume_yes, confirm_token, extr
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="confirm", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @payments_group.command("update", short_help="🟡 Update payment")
@@ -52,14 +52,16 @@ def _cmd_payments_delete(ctx, id, data, dry_run, assume_yes, confirm_token, extr
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_payments_update(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Update payment"""
+    """Update payment
+
+    Body fields (--data JSON): amount (number), currency (string), paymentDate (string), paymentMethodId (string), reference (string), bookingAccountNumber (string), bankingTransactionId (string), paymentType (string), automatic (boolean)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='patch', path="/payments/" + id + "",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="confirm", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @payments_group.command("get")
@@ -80,7 +82,7 @@ def _cmd_payments_get(ctx, limit, offset, sort, invoiceIds, paymentDateFrom, pay
         query={"limit": limit, "offset": offset, "sort": sort, "invoiceIds": invoiceIds, "paymentDateFrom": paymentDateFrom, "paymentDateTo": paymentDateTo}, extra_params=extra_params, fetch_all=fetch_all,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @payments_group.command("create-invoice", short_help="🟡 Create payment for invoice")
@@ -92,14 +94,16 @@ def _cmd_payments_get(ctx, limit, offset, sort, invoiceIds, paymentDateFrom, pay
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_payments_create_invoice(ctx, invoiceid, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Create payment for invoice"""
+    """Create payment for invoice
+
+    Body fields (--data JSON): amount (number, required), currency (string, required), paymentDate (string, required), _id (string), number (integer), companyId (string), status (StatusStruct), nettoAmount (number), reference (string), paymentMethodId (string), paymentMethod (string), bookingAccountNumber (string), bankingTransactionId (string), transactionId (string), invoiceId (string), paymentType (string), automatic (boolean)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/payments/invoice/" + invoiceid + "",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="confirm", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 def register(root):

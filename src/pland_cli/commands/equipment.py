@@ -32,7 +32,7 @@ def _cmd_equipment_list(ctx, limit, offset, sort, equipmentBySerialNumberOrName,
         query={"limit": limit, "offset": offset, "sort": sort, "equipmentBySerialNumberOrName": equipmentBySerialNumberOrName, "objectIds": objectIds, "equipmentByCategory": equipmentByCategory, "tags": tags, "generalField": generalField, "status": status, "name": name, "ids": ids}, extra_params=extra_params, fetch_all=fetch_all,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @equipment_group.command("create")
@@ -43,14 +43,16 @@ def _cmd_equipment_list(ctx, limit, offset, sort, equipmentBySerialNumberOrName,
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_equipment_create(ctx, data, dry_run, extra_params):
-    """Create equipment"""
+    """Create equipment
+
+    Body fields (--data JSON): equipmentTypeId (string, required), objectId (string, required), _id (string), number (integer), companyId (string), status (StatusStruct), chatId (string), serialNumber (string), inventoryNumber (integer), lastMaintenanceDate (string), purchaseDate (string), tags (array), description (string), documentIds (array), chatName (string), qrCode (string)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/equipment/",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=True,
     )
 
 @equipment_group.command("get")
@@ -65,7 +67,7 @@ def _cmd_equipment_get(ctx, id, extra_params):
         query={}, extra_params=extra_params, fetch_all=False,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @equipment_group.command("delete", short_help="🟡 Delete equipment")
@@ -84,7 +86,7 @@ def _cmd_equipment_delete(ctx, id, data, dry_run, assume_yes, confirm_token, ext
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="confirm", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @equipment_group.command("update", short_help="🟡 Update equipment")
@@ -96,18 +98,20 @@ def _cmd_equipment_delete(ctx, id, data, dry_run, assume_yes, confirm_token, ext
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_equipment_update(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Update equipment"""
+    """Update equipment
+
+    Body fields (--data JSON): equipmentTypeId (string, required), objectId (string, required), _id (string), number (integer), companyId (string), status (StatusStruct), chatId (string), serialNumber (string), inventoryNumber (integer), lastMaintenanceDate (string), purchaseDate (string), tags (array), description (string), documentIds (array), chatName (string), qrCode (string)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='patch', path="/equipment/" + id + "",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="confirm", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @equipment_group.command("get-distinct-values")
-@click.option("--field-key", "--fieldKey", "fieldKey", default=None, help="Field name to get distinct values for (e.g. serialNumber, category, tags)")
+@click.option("--field-key", "--fieldKey", "fieldKey", required=True, help="Field name to get distinct values for (e.g. serialNumber, category, tags)")
 @click.option("--all", "fetch_all", is_flag=True, help="Paginate through all pages.")
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
@@ -119,7 +123,7 @@ def _cmd_equipment_get_distinct_values(ctx, fieldKey, fetch_all, extra_params):
         query={"fieldKey": fieldKey}, extra_params=extra_params, fetch_all=fetch_all,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @equipment_group.command("update-many", short_help="🟡 Batch update equipment")
@@ -130,14 +134,16 @@ def _cmd_equipment_get_distinct_values(ctx, fieldKey, fetch_all, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_equipment_update_many(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Batch update equipment"""
+    """Batch update equipment
+
+    Body fields (--data JSON): ids (array, required), data (Equipment, required)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='patch', path="/equipment/many",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="confirm", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @equipment_group.command("get-or-create-chat")
@@ -156,7 +162,7 @@ def _cmd_equipment_get_or_create_chat(ctx, id, data, dry_run, extra_params):
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=True,
     )
 
 def register(root):

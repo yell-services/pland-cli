@@ -43,7 +43,7 @@ def _cmd_absences_list(ctx, limit, offset, sort, userIdsByName, status, ids, use
         query={"limit": limit, "offset": offset, "sort": sort, "userIdsByName": userIdsByName, "status": status, "ids": ids, "user": user, "userIds": userIds, "objectManagers": objectManagers, "notFinished": notFinished, "assigned": assigned, "object": object, "end": end, "dtEndFrom": dtEndFrom, "dtEndTo": dtEndTo, "dtStartTo": dtStartTo, "absencePayType": absencePayType, "absenceType": absenceType, "affectedObjectIds": affectedObjectIds, "employmentUserIds": employmentUserIds, "userIdsByTag": userIdsByTag, "generalField": generalField}, extra_params=extra_params, fetch_all=fetch_all,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @absences_group.command("create")
@@ -54,14 +54,16 @@ def _cmd_absences_list(ctx, limit, offset, sort, userIdsByName, status, ids, use
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_absences_create(ctx, data, dry_run, extra_params):
-    """Create new absence"""
+    """Create new absence
+
+    Body fields (--data JSON): _id (string), number (integer), companyId (string), status (object), chatId (string), userId (string), type (integer), payTypeAbsenceId (string), calculationType (string), desc (string), dtStart (string), dtEnd (string), daysAbsent (number), startHalf (boolean), endHalf (boolean), days (array), dayCountMismatch (object), fullDay (boolean), approvedBy (string), declinedBy (string), affectedJobs (array), isAssigned (boolean), attachments (array), imageIds (array), objectManagerIds (array), … and 5 more: pland describe absences create"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/absences/",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=True,
     )
 
 @absences_group.command("get")
@@ -76,7 +78,7 @@ def _cmd_absences_get(ctx, id, extra_params):
         query={}, extra_params=extra_params, fetch_all=False,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @absences_group.command("delete", short_help="🟡 Delete absence")
@@ -95,7 +97,7 @@ def _cmd_absences_delete(ctx, id, data, dry_run, assume_yes, confirm_token, extr
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="confirm", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @absences_group.command("update", short_help="🟡 Update absence")
@@ -107,14 +109,16 @@ def _cmd_absences_delete(ctx, id, data, dry_run, assume_yes, confirm_token, extr
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_absences_update(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Update absence"""
+    """Update absence
+
+    Body fields (--data JSON): dtStart (integer|string), dtEnd (integer|string), daysAbsent (number), type (integer), desc (string), payTypeAbsenceId (string), calculationType (string), imageIds (array)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='patch', path="/absences/" + id + "",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="confirm", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @absences_group.command("list-personal")
@@ -140,7 +144,7 @@ def _cmd_absences_list_personal(ctx, limit, offset, sort, status, ids, absencePa
         query={"limit": limit, "offset": offset, "sort": sort, "status": status, "ids": ids, "absencePayType": absencePayType, "absenceType": absenceType, "dtEndFrom": dtEndFrom, "dtEndTo": dtEndTo, "dtStartTo": dtStartTo, "generalField": generalField}, extra_params=extra_params, fetch_all=fetch_all,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @absences_group.command("approve", short_help="🟡 Approve absence")
@@ -159,7 +163,7 @@ def _cmd_absences_approve(ctx, id, data, dry_run, assume_yes, confirm_token, ext
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="confirm", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @absences_group.command("decline", short_help="🟡 Decline absence")
@@ -171,14 +175,16 @@ def _cmd_absences_approve(ctx, id, data, dry_run, assume_yes, confirm_token, ext
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_absences_decline(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Decline absence"""
+    """Decline absence
+
+    Body fields (--data JSON): declineComment (string)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/absences/" + id + "/decline",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="confirm", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @absences_group.command("cancel", short_help="🟡 Cancel absence")
@@ -190,14 +196,16 @@ def _cmd_absences_decline(ctx, id, data, dry_run, assume_yes, confirm_token, ext
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_absences_cancel(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Cancel absence"""
+    """Cancel absence
+
+    Body fields (--data JSON): declineComment (string)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/absences/" + id + "/cancel",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="confirm", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @absences_group.command("assign-replacements", short_help="🟡 Assign absence replacements")
@@ -209,20 +217,22 @@ def _cmd_absences_cancel(ctx, id, data, dry_run, assume_yes, confirm_token, extr
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_absences_assign_replacements(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Assign absence replacements"""
+    """Assign absence replacements
+
+    Body fields (--data JSON): replacements (array, required)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/absences/" + id + "/assign",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="confirm", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @absences_group.command("get-user-vacation-days")
 @click.argument("USERID")
-@click.option("--from", "from_", default=None, help="Start date for the calculation period (UTC timestamp)")
-@click.option("--to", "to", default=None, help="End date for the calculation period (UTC timestamp)")
+@click.option("--from", "from_", required=True, help="Start date for the calculation period (UTC timestamp)")
+@click.option("--to", "to", required=True, help="End date for the calculation period (UTC timestamp)")
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_absences_get_user_vacation_days(ctx, userid, from_, to, extra_params):
@@ -233,13 +243,13 @@ def _cmd_absences_get_user_vacation_days(ctx, userid, from_, to, extra_params):
         query={"from": from_, "to": to}, extra_params=extra_params, fetch_all=False,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @absences_group.command("get-user-days-absent")
 @click.argument("USERID")
-@click.option("--from", "from_", default=None, help="Start date for the absence period (UTC timestamp)")
-@click.option("--to", "to", default=None, help="End date for the absence period (UTC timestamp)")
+@click.option("--from", "from_", required=True, help="Start date for the absence period (UTC timestamp)")
+@click.option("--to", "to", required=True, help="End date for the absence period (UTC timestamp)")
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_absences_get_user_days_absent(ctx, userid, from_, to, extra_params):
@@ -250,7 +260,7 @@ def _cmd_absences_get_user_days_absent(ctx, userid, from_, to, extra_params):
         query={"from": from_, "to": to}, extra_params=extra_params, fetch_all=False,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @absences_group.command("approve-many", short_help="🔴 Approve several absences at once")
@@ -261,19 +271,21 @@ def _cmd_absences_get_user_days_absent(ctx, userid, from_, to, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_absences_approve_many(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Approve several absences at once"""
+    """Approve several absences at once
+
+    Body fields (--data JSON): ids (array)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/absences/approve",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="critical", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @absences_group.command("get-capacities")
-@click.option("--from", "from_", default=None, type=int, help="Start of the period (epoch milliseconds)")
-@click.option("--to", "to", default=None, type=int, help="End of the period (epoch milliseconds)")
+@click.option("--from", "from_", required=True, type=int, help="Start of the period (epoch milliseconds)")
+@click.option("--to", "to", required=True, type=int, help="End of the period (epoch milliseconds)")
 @click.option("--all", "fetch_all", is_flag=True, help="Paginate through all pages.")
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
@@ -285,7 +297,7 @@ def _cmd_absences_get_capacities(ctx, from_, to, fetch_all, extra_params):
         query={"from": from_, "to": to}, extra_params=extra_params, fetch_all=fetch_all,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @absences_group.command("create-for-multiple-users", short_help="🔴 Create the same absence for several employees")
@@ -296,14 +308,16 @@ def _cmd_absences_get_capacities(ctx, from_, to, fetch_all, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_absences_create_for_multiple_users(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Create the same absence for several employees"""
+    """Create the same absence for several employees
+
+    Body fields (--data JSON): absence (object), approve (boolean), userIds (array)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/absences/createForMultipleUsers",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="critical", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @absences_group.command("preview-days", short_help="🟡 Preview how many days an absence would take for an employee")
@@ -314,14 +328,16 @@ def _cmd_absences_create_for_multiple_users(ctx, data, dry_run, assume_yes, conf
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_absences_preview_days(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Preview how many days an absence would take for an employee"""
+    """Preview how many days an absence would take for an employee
+
+    Body fields (--data JSON): dayOverrides (any), dtEnd (integer), dtStart (integer), endHalf (boolean), payTypeAbsenceId (string), startHalf (boolean), userId (string)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/absences/dayPreview",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="confirm", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @absences_group.command("preview-days-for-multiple-users", short_help="🟡 Preview the absence day count for several employees")
@@ -332,14 +348,16 @@ def _cmd_absences_preview_days(ctx, data, dry_run, assume_yes, confirm_token, ex
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_absences_preview_days_for_multiple_users(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Preview the absence day count for several employees"""
+    """Preview the absence day count for several employees
+
+    Body fields (--data JSON): dtEnd (integer), dtStart (integer), endHalf (boolean), payTypeAbsenceId (string), startHalf (boolean), userIds (array)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/absences/dayPreview/multiple",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="confirm", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @absences_group.command("delete-many", short_help="🔴 Delete several absences at once")
@@ -350,14 +368,16 @@ def _cmd_absences_preview_days_for_multiple_users(ctx, data, dry_run, assume_yes
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_absences_delete_many(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Delete several absences at once"""
+    """Delete several absences at once
+
+    Body fields (--data JSON): ids (array)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/absences/delete",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="critical", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @absences_group.command("list-holiday-claims")
@@ -373,7 +393,7 @@ def _cmd_absences_list_holiday_claims(ctx, generalFields, fetch_all, extra_param
         query={"generalFields": generalFields}, extra_params=extra_params, fetch_all=fetch_all,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @absences_group.command("create-holiday-claim", short_help="🔴 Add a vacation entitlement for an employee")
@@ -384,14 +404,16 @@ def _cmd_absences_list_holiday_claims(ctx, generalFields, fetch_all, extra_param
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_absences_create_holiday_claim(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Add a vacation entitlement for an employee"""
+    """Add a vacation entitlement for an employee
+
+    Body fields (--data JSON): comment (string), days (number), userId (string), year (integer)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/absences/holidayClaim/",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="critical", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @absences_group.command("update-holiday-claim", short_help="🔴 Update a vacation entitlement")
@@ -403,14 +425,16 @@ def _cmd_absences_create_holiday_claim(ctx, data, dry_run, assume_yes, confirm_t
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_absences_update_holiday_claim(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Update a vacation entitlement"""
+    """Update a vacation entitlement
+
+    Body fields (--data JSON): comment (string), days (number), userId (string), year (integer)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='patch', path="/absences/holidayClaim/" + id + "",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="critical", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @absences_group.command("delete-holiday-claim", short_help="🔴 Delete a vacation entitlement")
@@ -429,7 +453,7 @@ def _cmd_absences_delete_holiday_claim(ctx, id, data, dry_run, assume_yes, confi
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="critical", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @absences_group.command("get-statistics")
@@ -446,7 +470,7 @@ def _cmd_absences_get_statistics(ctx, socketId, year, fetch_all, extra_params):
         query={"socketId": socketId, "year": year}, extra_params=extra_params, fetch_all=fetch_all,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @absences_group.command("get-statistics-employees")
@@ -462,7 +486,7 @@ def _cmd_absences_get_statistics_employees(ctx, generalFields, fetch_all, extra_
         query={"generalFields": generalFields}, extra_params=extra_params, fetch_all=fetch_all,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @absences_group.command("refresh-statistics", short_help="🟡 Recompute the absence statistics")
@@ -481,7 +505,7 @@ def _cmd_absences_refresh_statistics(ctx, year, data, dry_run, assume_yes, confi
         query={"year": year}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="confirm", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @absences_group.command("get-type-usage")
@@ -496,7 +520,7 @@ def _cmd_absences_get_type_usage(ctx, fetch_all, extra_params):
         query={}, extra_params=extra_params, fetch_all=fetch_all,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @absences_group.command("assign-single-replacement", short_help="🟡 Assign one replacement for a job affected by an absence")
@@ -508,14 +532,16 @@ def _cmd_absences_get_type_usage(ctx, fetch_all, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_absences_assign_single_replacement(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Assign one replacement for a job affected by an absence"""
+    """Assign one replacement for a job affected by an absence
+
+    Body fields (--data JSON): replacement (any)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='patch', path="/absences/" + id + "/assignReplacement",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="confirm", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @absences_group.command("assign-wrapper", short_help="🟡 Hand a tour of an absent employee to another employee")
@@ -527,14 +553,16 @@ def _cmd_absences_assign_single_replacement(ctx, id, data, dry_run, assume_yes, 
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_absences_assign_wrapper(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Hand a tour of an absent employee to another employee"""
+    """Hand a tour of an absent employee to another employee
+
+    Body fields (--data JSON): userId (string), wrapperId (string)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/absences/" + id + "/assignWrapper",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="confirm", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @absences_group.command("can-we-notify-customers-about")
@@ -549,7 +577,7 @@ def _cmd_absences_can_we_notify_customers_about(ctx, id, extra_params):
         query={}, extra_params=extra_params, fetch_all=False,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @absences_group.command("recalculate-paid-time", short_help="🔴 Recalculate the paid time of an absence")
@@ -568,7 +596,7 @@ def _cmd_absences_recalculate_paid_time(ctx, id, data, dry_run, assume_yes, conf
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="critical", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @absences_group.command("count")
@@ -583,7 +611,7 @@ def _cmd_absences_count(ctx, fetch_all, extra_params):
         query={}, extra_params=extra_params, fetch_all=fetch_all,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @absences_group.command("count-new")
@@ -598,7 +626,7 @@ def _cmd_absences_count_new(ctx, fetch_all, extra_params):
         query={}, extra_params=extra_params, fetch_all=fetch_all,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 def register(root):

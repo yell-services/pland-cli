@@ -25,7 +25,7 @@ def _cmd_payment_terms_list(ctx, skip, limit, sortKey, sortDirection, fetch_all,
         query={"skip": skip, "limit": limit, "sortKey": sortKey, "sortDirection": sortDirection}, extra_params=extra_params, fetch_all=fetch_all,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @payment_terms_group.command("create")
@@ -36,14 +36,16 @@ def _cmd_payment_terms_list(ctx, skip, limit, sortKey, sortDirection, fetch_all,
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_payment_terms_create(ctx, data, dry_run, extra_params):
-    """Create payment term"""
+    """Create payment term
+
+    Body fields (--data JSON): paymentGoal (any, required), _id (string), number (integer), companyId (string), status (StatusStruct)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/paymentTerms/",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=True,
     )
 
 @payment_terms_group.command("get")
@@ -58,7 +60,7 @@ def _cmd_payment_terms_get(ctx, id, extra_params):
         query={}, extra_params=extra_params, fetch_all=False,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @payment_terms_group.command("delete")
@@ -77,7 +79,7 @@ def _cmd_payment_terms_delete(ctx, id, data, dry_run, extra_params):
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=True,
     )
 
 @payment_terms_group.command("update")
@@ -89,14 +91,16 @@ def _cmd_payment_terms_delete(ctx, id, data, dry_run, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_payment_terms_update(ctx, id, data, dry_run, extra_params):
-    """Update payment term"""
+    """Update payment term
+
+    Body fields (--data JSON): paymentGoal (any, required), _id (string), number (integer), companyId (string), status (StatusStruct)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='patch', path="/paymentTerms/" + id + "",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=True,
     )
 
 def register(root):

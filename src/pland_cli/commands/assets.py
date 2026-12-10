@@ -10,7 +10,7 @@ def assets_group():
     pass
 
 @assets_group.command("redirect-to-secure")
-@click.option("--url", "url", default=None, help="Original asset URL to be secured")
+@click.option("--url", "url", required=True, help="Original asset URL to be secured")
 @click.option("--all", "fetch_all", is_flag=True, help="Paginate through all pages.")
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
@@ -22,7 +22,7 @@ def _cmd_assets_redirect_to_secure(ctx, url, fetch_all, extra_params):
         query={"url": url}, extra_params=extra_params, fetch_all=fetch_all,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 def register(root):

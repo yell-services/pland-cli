@@ -22,7 +22,7 @@ def _cmd_history_get_faktura_document(ctx, id, generalFields, extra_params):
         query={"generalFields": generalFields}, extra_params=extra_params, fetch_all=False,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 def register(root):

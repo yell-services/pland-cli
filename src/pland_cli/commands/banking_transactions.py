@@ -30,7 +30,7 @@ def _cmd_banking_transactions_list(ctx, limit, offset, sort, bookingDateFrom, bo
         query={"limit": limit, "offset": offset, "sort": sort, "bookingDateFrom": bookingDateFrom, "bookingDateTo": bookingDateTo, "transactionTypeOf": transactionTypeOf, "transactions": transactions, "senderId": senderId, "generalField": generalField}, extra_params=extra_params, fetch_all=fetch_all,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @banking_transactions_group.command("create")
@@ -41,18 +41,20 @@ def _cmd_banking_transactions_list(ctx, limit, offset, sort, bookingDateFrom, bo
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_banking_transactions_create(ctx, data, dry_run, extra_params):
-    """Create banking transaction"""
+    """Create banking transaction
+
+    Body fields (--data JSON): _id (string), number (integer), companyId (string), status (StatusStruct), accountId (integer), externalId (integer), bankBookingDate (string), importDate (string), amount (number), currency (string), purpose (string), senderId (string), sender (BankingTransactionSender), type (string), counterpartName (string), counterpartIban (string), counterpartBic (string), invoiceId (string), invoiceIds (array), ignored (boolean)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/transactions/",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=True,
     )
 
 @banking_transactions_group.command("get-distinct-values")
-@click.option("--field-key", "--fieldKey", "fieldKey", default=None, help="Field name to get distinct values for")
+@click.option("--field-key", "--fieldKey", "fieldKey", required=True, help="Field name to get distinct values for")
 @click.option("--all", "fetch_all", is_flag=True, help="Paginate through all pages.")
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
@@ -64,7 +66,7 @@ def _cmd_banking_transactions_get_distinct_values(ctx, fieldKey, fetch_all, extr
         query={"fieldKey": fieldKey}, extra_params=extra_params, fetch_all=fetch_all,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @banking_transactions_group.command("delete", short_help="🟡 Delete banking transaction")
@@ -83,7 +85,7 @@ def _cmd_banking_transactions_delete(ctx, id, data, dry_run, assume_yes, confirm
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="confirm", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @banking_transactions_group.command("list-senders")
@@ -101,7 +103,7 @@ def _cmd_banking_transactions_list_senders(ctx, limit, offset, sort, fetch_all, 
         query={"limit": limit, "offset": offset, "sort": sort}, extra_params=extra_params, fetch_all=fetch_all,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @banking_transactions_group.command("match-to-invoices", short_help="🟡 Match transaction to invoices")
@@ -113,14 +115,16 @@ def _cmd_banking_transactions_list_senders(ctx, limit, offset, sort, fetch_all, 
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_banking_transactions_match_to_invoices(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Match transaction to invoices"""
+    """Match transaction to invoices
+
+    Body fields (--data JSON): invoiceIds (array, required)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/transactions/" + id + "/match",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="confirm", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @banking_transactions_group.command("unmatch", short_help="🟡 Unmatch transaction from invoices")
@@ -139,7 +143,7 @@ def _cmd_banking_transactions_unmatch(ctx, id, data, dry_run, assume_yes, confir
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="confirm", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @banking_transactions_group.command("delete-many", short_help="🔴 Delete multiple transactions")
@@ -150,14 +154,16 @@ def _cmd_banking_transactions_unmatch(ctx, id, data, dry_run, assume_yes, confir
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_banking_transactions_delete_many(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Delete multiple transactions"""
+    """Delete multiple transactions
+
+    Body fields (--data JSON): ids (array, required)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/transactions/delete",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="critical", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @banking_transactions_group.command("get-matching-invoices")
@@ -172,7 +178,7 @@ def _cmd_banking_transactions_get_matching_invoices(ctx, id, extra_params):
         query={}, extra_params=extra_params, fetch_all=False,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @banking_transactions_group.command("ignore", short_help="🟡 Ignore/unignore transactions")
@@ -183,14 +189,16 @@ def _cmd_banking_transactions_get_matching_invoices(ctx, id, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_banking_transactions_ignore(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Ignore/unignore transactions"""
+    """Ignore/unignore transactions
+
+    Body fields (--data JSON): transactionIds (array, required), ignore (boolean, required)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/transactions/ignore",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="confirm", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 def register(root):

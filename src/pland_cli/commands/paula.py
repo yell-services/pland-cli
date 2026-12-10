@@ -22,7 +22,7 @@ def _cmd_paula_list_agents(ctx, generalFields, fetch_all, extra_params):
         query={"generalFields": generalFields}, extra_params=extra_params, fetch_all=fetch_all,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @paula_group.command("update-agent", short_help="🔴 Update a Paula phone agent's instructions or billing type")
@@ -34,14 +34,16 @@ def _cmd_paula_list_agents(ctx, generalFields, fetch_all, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_paula_update_agent(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Update a Paula phone agent's instructions or billing type"""
+    """Update a Paula phone agent's instructions or billing type
+
+    Body fields (--data JSON): billingType (string), prompt (string)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='patch', path="/paula/agents/" + id + "",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="critical", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @paula_group.command("toggle-agent-consent", short_help="🟡 Turn the caller consent notice of a Paula agent on or off")
@@ -53,14 +55,16 @@ def _cmd_paula_update_agent(ctx, id, data, dry_run, assume_yes, confirm_token, e
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_paula_toggle_agent_consent(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Turn the caller consent notice of a Paula agent on or off"""
+    """Turn the caller consent notice of a Paula agent on or off
+
+    Body fields (--data JSON): enableConsent (boolean)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='patch', path="/paula/agents/" + id + "/consent",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="confirm", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @paula_group.command("list-connectors")
@@ -75,7 +79,7 @@ def _cmd_paula_list_connectors(ctx, fetch_all, extra_params):
         query={}, extra_params=extra_params, fetch_all=fetch_all,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @paula_group.command("create-connector", short_help="🟡 Add a connector that gives Paula access to an external service")
@@ -86,14 +90,16 @@ def _cmd_paula_list_connectors(ctx, fetch_all, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_paula_create_connector(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Add a connector that gives Paula access to an external service"""
+    """Add a connector that gives Paula access to an external service
+
+    Body fields (--data JSON): auth_type (string), catalog_key (string), default_enabled_in_chat (boolean), header_name (string), header_value (string), name (string), scope (string), shared_with_user_ids (array), url (string)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/paula/connectors",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="confirm", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @paula_group.command("list-connector-catalog")
@@ -108,7 +114,7 @@ def _cmd_paula_list_connector_catalog(ctx, fetch_all, extra_params):
         query={}, extra_params=extra_params, fetch_all=fetch_all,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @paula_group.command("get-connector")
@@ -123,7 +129,7 @@ def _cmd_paula_get_connector(ctx, id, extra_params):
         query={}, extra_params=extra_params, fetch_all=False,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @paula_group.command("update-connector", short_help="🟡 Update a Paula connector's tools and sharing")
@@ -135,14 +141,16 @@ def _cmd_paula_get_connector(ctx, id, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_paula_update_connector(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Update a Paula connector's tools and sharing"""
+    """Update a Paula connector's tools and sharing
+
+    Body fields (--data JSON): accept_tool_changes (boolean), default_enabled_in_chat (boolean), scope (string), shared_with_user_ids (array), tool_settings (any)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='patch', path="/paula/connectors/" + id + "",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="confirm", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @paula_group.command("delete-connector", short_help="🟡 Delete a Paula connector")
@@ -161,7 +169,7 @@ def _cmd_paula_delete_connector(ctx, id, data, dry_run, assume_yes, confirm_toke
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="confirm", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @paula_group.command("start-connector-oauth", short_help="🟡 Start the OAuth login for a Paula connector")
@@ -173,14 +181,16 @@ def _cmd_paula_delete_connector(ctx, id, data, dry_run, assume_yes, confirm_toke
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_paula_start_connector_oauth(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Start the OAuth login for a Paula connector"""
+    """Start the OAuth login for a Paula connector
+
+    Body fields (--data JSON): return_url (string)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/paula/connectors/" + id + "/oauth/start",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="confirm", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @paula_group.command("refresh-connector", short_help="🟡 Reload a connector's tools from the external service")
@@ -199,7 +209,7 @@ def _cmd_paula_refresh_connector(ctx, id, data, dry_run, assume_yes, confirm_tok
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="confirm", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @paula_group.command("list-opening-hours")
@@ -215,7 +225,7 @@ def _cmd_paula_list_opening_hours(ctx, generalFields, fetch_all, extra_params):
         query={"generalFields": generalFields}, extra_params=extra_params, fetch_all=fetch_all,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @paula_group.command("create-opening-hours")
@@ -233,7 +243,7 @@ def _cmd_paula_create_opening_hours(ctx, data, dry_run, extra_params):
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=True,
     )
 
 @paula_group.command("get-opening-hours")
@@ -248,7 +258,7 @@ def _cmd_paula_get_opening_hours(ctx, id, extra_params):
         query={}, extra_params=extra_params, fetch_all=False,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @paula_group.command("update-opening-hours", short_help="🟡 Update opening hours of the Paula phone assistant")
@@ -267,7 +277,7 @@ def _cmd_paula_update_opening_hours(ctx, id, data, dry_run, assume_yes, confirm_
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="confirm", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @paula_group.command("list-workflows")
@@ -283,7 +293,7 @@ def _cmd_paula_list_workflows(ctx, generalFields, fetch_all, extra_params):
         query={"generalFields": generalFields}, extra_params=extra_params, fetch_all=fetch_all,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @paula_group.command("create-workflow", short_help="🟡 Create a workflow that Paula follows on its own")
@@ -301,7 +311,7 @@ def _cmd_paula_create_workflow(ctx, data, dry_run, assume_yes, confirm_token, ex
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="confirm", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @paula_group.command("get-workflow")
@@ -316,7 +326,7 @@ def _cmd_paula_get_workflow(ctx, id, extra_params):
         query={}, extra_params=extra_params, fetch_all=False,
         data=None, file_=None, output=None, dry_run=False,
         risk="free", draftable=None, assume_yes=False,
-        confirm_token=None,
+        confirm_token=None, has_body=False,
     )
 
 @paula_group.command("update-workflow", short_help="🟡 Update a workflow that Paula follows on its own")
@@ -328,14 +338,16 @@ def _cmd_paula_get_workflow(ctx, id, extra_params):
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_paula_update_workflow(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Update a workflow that Paula follows on its own"""
+    """Update a workflow that Paula follows on its own
+
+    Body fields (--data JSON): agentIds (array)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='patch', path="/paula/workflows/" + id + "",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="confirm", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 def register(root):

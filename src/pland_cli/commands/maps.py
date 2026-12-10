@@ -17,14 +17,16 @@ def maps_group():
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_maps_optimize_route(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Find the best order of stops for a route"""
+    """Find the best order of stops for a route
+
+    Body fields (--data JSON): destination (any), includeMap (boolean), start (any), stops (array)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/maps/optimize",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="confirm", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @maps_group.command("resolve-route", short_help="🟡 Resolve the points of a route")
@@ -35,14 +37,16 @@ def _cmd_maps_optimize_route(ctx, data, dry_run, assume_yes, confirm_token, extr
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_maps_resolve_route(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Resolve the points of a route"""
+    """Resolve the points of a route
+
+    Body fields (--data JSON): destination (any), start (any), stops (array)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/maps/resolve",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="confirm", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @maps_group.command("get-route", short_help="🟡 Render a map of a route")
@@ -53,14 +57,16 @@ def _cmd_maps_resolve_route(ctx, data, dry_run, assume_yes, confirm_token, extra
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
 def _cmd_maps_get_route(ctx, data, dry_run, assume_yes, confirm_token, extra_params):
-    """Render a map of a route"""
+    """Render a map of a route
+
+    Body fields (--data JSON): start (any), stops (array)"""
     from pland_cli._codegen.runtime import run_operation
     run_operation(
         ctx, method='post', path="/maps/route-map",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
         risk="confirm", draftable=None, assume_yes=assume_yes,
-        confirm_token=confirm_token,
+        confirm_token=confirm_token, has_body=True,
     )
 
 def register(root):
