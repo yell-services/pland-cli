@@ -225,7 +225,7 @@ def _cmd_articles_update_amount_in_stock(ctx, data, dry_run, extra_params):
         confirm_token=None,
     )
 
-@articles_group.command("set-as-default", short_help="🟡 Set several articles as default articles for a budget")
+@articles_group.command("set-as-default", short_help="🔴 Set several articles as default articles for a budget")
 @click.option("--data", default=None, help="Request body as a JSON string.")
 @click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
 @click.option("--yes", "assume_yes", is_flag=True, help="Skip the confirmation (🟡 only; 🔴 needs a terminal or --confirm).")
@@ -239,7 +239,7 @@ def _cmd_articles_set_as_default(ctx, data, dry_run, assume_yes, confirm_token, 
         ctx, method='post', path="/articles/defaultMany",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
-        risk="confirm", draftable=None, assume_yes=assume_yes,
+        risk="critical", draftable=None, assume_yes=assume_yes,
         confirm_token=confirm_token,
     )
 

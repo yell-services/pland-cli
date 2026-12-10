@@ -110,6 +110,9 @@ from pland_cli._codegen.security import classify, draftable_for, risk_of
     ("post", "/serviceReports/setToFaktured", "ServiceReport", "critical"),
     ("patch", "/emails/many", "Emails", "critical"),
     ("post", "/objects/removeArticleFromAll/{id}", "Customer Objects", "critical"),
+    ("post", "/articles/defaultMany", "Articles", "critical"),
+    # Bulk create of Paula automations: critical, not the Paula confirm cap.
+    ("post", "/task-automations/setup", "Task Automations", "critical"),
 ])
 def test_classify(method, path, tag, expected):
     assert classify(method, path, tag) == expected

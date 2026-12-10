@@ -29,10 +29,11 @@ def test_distribution_matches_spec():
     # (25 -> 153 / 163 -> 216 / 107 -> 271). Then the 🟡 floor (a PDF mailed, a
     # template duplicated: free -> confirm) and three bulk variants one tier above
     # their single item (confirm -> critical): 153 -> 156 / 216 -> 214 / 271 -> 270.
-    assert c["critical"] == 156, c
+    # Two more bulk variants (article defaults, automation setup): 156 -> 158 / 270 -> 268.
+    assert c["critical"] == 158, c
     assert c["free"] == 214, c
     # 123 -> 122: the overlay drops PATCH /company, a 🟡 the API cannot serve.
-    assert c["confirm"] == 270, c
+    assert c["confirm"] == 268, c
     # 0.8.0: four spec layers added two GETs, so only the 24 dropped writes count.
     # 0.8.0: discovered routes (295 -> 640).
     assert sum(c.values()) == 640, c

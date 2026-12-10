@@ -57,7 +57,8 @@ _COMPANY_LEGACY = {
 _CRITICAL_PATHS = {
     "/salaries/lockmany", "/salaries/assigntimetracking", "/surcharges/updatepaytypes",
     "/absences/approve", "/absences/createformultipleusers",
-    "/servicereports/settofaktured", "/emails/many",
+    "/servicereports/settofaktured", "/emails/many", "/articles/defaultmany",
+    "/task-automations/setup",
 }
 
 

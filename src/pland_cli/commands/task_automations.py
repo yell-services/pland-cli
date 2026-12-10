@@ -87,7 +87,7 @@ def _cmd_task_automations_get_setup(ctx, fetch_all, extra_params):
         confirm_token=None,
     )
 
-@task_automations_group.command("apply-setup", short_help="🟡 Set up several Paula automations at once")
+@task_automations_group.command("apply-setup", short_help="🔴 Set up several Paula automations at once")
 @click.option("--data", default=None, help="Request body as a JSON string.")
 @click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
 @click.option("--yes", "assume_yes", is_flag=True, help="Skip the confirmation (🟡 only; 🔴 needs a terminal or --confirm).")
@@ -101,7 +101,7 @@ def _cmd_task_automations_apply_setup(ctx, data, dry_run, assume_yes, confirm_to
         ctx, method='post', path="/task-automations/setup",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
-        risk="confirm", draftable=None, assume_yes=assume_yes,
+        risk="critical", draftable=None, assume_yes=assume_yes,
         confirm_token=confirm_token,
     )
 
