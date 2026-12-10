@@ -7,6 +7,132 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.8.0] - 2026-12-10
+
+### Added
+
+- 518 routes the pland dashboard calls that neither published spec documents
+  (`openapi.discovered.yaml`), each confirmed live on 2026-12-10 with a GET or the
+  non-existent method `PROBE`, which never runs a handler. New areas: payroll data
+  versions, vacation account and leave notices, number ranges, e-invoice
+  configurations and the e-invoice upgrade, forms and signatures, tours and tour
+  templates, Paula assistant, phone agents and automations, banking, team chats,
+  e-mail accounts, and pland's own billing. The CLI now has 1,012 generated
+  commands in 86 resource groups, up from 526 in 56.
+- Four spec layers: the frozen `openapi.legacy.yaml` (what pland documented until
+  2026-11), upstream `openapi.yaml`, `openapi.discovered.yaml` and the overlay.
+  All four ship in the wheel.
+- Source tiers. Every API command says where it comes from — `documented`,
+  `legacy` ("documented by pland until 2026-11, still served") or `discovered`
+  ("inferred from the pland dashboard, verified <date>") — in a `Source:` line of
+  its `--help` and in `find` and `describe`. Discovered writes were never
+  executed live.
+- `pland find <words>` ranks commands by keyword, German domain words included
+  (Lohn, Rechnung, Urlaub, Übertrag). No match prints an empty list, exit 0, with
+  a hint on stderr.
+- `--fields _id,general.name` keeps only the named fields of a response (dotted
+  for nested, per item on a list). Dry-run previews, messages and errors are never
+  projected; a projection that matches nothing names the top-level keys on stderr.
+- Global options (`--json`, `--profile`, `--fields`) are accepted anywhere on the
+  line, also after the subcommand.
+- Options answer to both spellings, kebab-case and the API name (`--user-id` /
+  `--userId`).
+- Natural dates: epoch-ms options also take `YYYY-MM-DD` and ISO datetimes
+  (naive = Europe/Berlin); a bare date on an upper bound (`to`, `end`, `until`)
+  means 23:59:59.999 of that day, DST days included. Natural sort orders:
+  `--sort -issuedOn`, `--sort issuedOn:asc`.
+- Required options and arguments are checked before the request, including the
+  query parameters the server requires but the spec does not mark
+  (`required_params` in the overlay).
+- Group aliases for the names agents guess, among them `objects`, `salaries`,
+  `timetracking`, `invoices`, `tours`, `employees`, `stornos`; `--help` still
+  lists only the real groups. Where only one of `get` / `get-by-id` exists, the
+  other name reaches it.
+- A one-line description for every group in `pland --help`.
+- `describe` shows everything a call needs: query parameters with flags, type and
+  accepted formats, body fields, response fields, risk, source, the verification
+  date and a runnable `example`. It resolves group aliases.
+- `--help` of a body command lists the body fields and points to the full schema.
+- Free writes accept `--yes` and `--confirm` as hidden no-ops, so a cautious agent
+  no longer fails on a write that needs no confirmation.
+- `scripts/agent_usage_report.py`: aggregate statistics of how agents call the CLI,
+  read from local Claude Code and Codex transcripts. It prints categories, never
+  free text.
+- `scripts/discover/`: extract the dashboard's routes without executing its
+  bundles, subtract the known spec, and probe the rest live (`probe.py dead`
+  finds operations the API no longer serves, `probe.py required` finds required
+  query parameters).
+
+### Changed
+
+- Output is JSON whenever stdout is not a terminal, errors included; `--json`
+  still works and forces JSON on a terminal. Config, usage and guard errors (no
+  API key, unknown option, missing argument, refused confirmation) come out as
+  `{"ok": false, "error": {"status": null, "title", "detail"}}` too.
+- `batch run --dry-run` through a pipe now prints the JSON plan
+  (`{dry_run, count, risk, confirmToken, operations}`) on stdout and the text
+  plan on stderr; the "Run it with: --confirm <token>" line appears only on a
+  terminal. Read the token from `confirmToken`.
+- `describe` JSON shape: `query_params` and `path_params` are lists of objects
+  instead of names, and `has_json_body` / `is_multipart` are gone. For enriched
+  commands `help` is split into `summary` and `description`, and `options` are
+  objects.
+- Every write offers `--data`, also where the spec documents no body, and a
+  DELETE sends a body when `--data` is given. `PlandClient.delete` takes an
+  optional `json` argument.
+- `invoice-reminder-templates create` uses the trailing-slash path
+  `/invoiceReminders/templates/` — without the slash the API falls into
+  `/invoiceReminders/{id}` — and is free now (no `--yes` / `--confirm`), like the
+  other template writes.
+- `service-report generate-pdf` targets `POST /serviceReports/pdf`: no ID
+  argument, a body with `fakturaDocumentIds`, a binary response (`--output`). It
+  is free now; the old `/serviceReports/{id}/generatePDF` is no longer served.
+- Enum filters stay free text, with the allowed values listed in `--help`; the
+  server validates.
+- The spec layers are parsed with libyaml where available, which makes `find`
+  and `describe` more than twice as fast.
+
+### Removed
+
+Every command below lost its route: probed on 2026-12-10 with `PROBE`, the
+router answered "Not found." or did not list the method. Their operations are in
+the overlay's `remove`, and `scripts/discover/probe.py dead` reruns the check.
+
+- `complaints` — the whole group: `assign`, `count`, `count-new`, `count-user`,
+  `create`, `delete`, `get`, `get-distinct-values`, `get-generations-left`,
+  `get-user`, `list`, `resolve`, `update`.
+- `absences approve-multiple` (the dashboard approves several absences with
+  `absences approve-many`, 🔴) and `absences update-full` (`PUT /absences/{id}`).
+- `activity-types create-with-assignment`.
+- `chat-legacy delete-channel`.
+- `client create-user-unauthorized`, `client update-user-unauthorized`.
+- `invoice create-payment-link`, `invoice create-stripe-account-link`.
+- `material-orders finish`.
+- `service-report create-preview`, `service-report duplicate`,
+  `service-report generate-combined-pdf`, `service-report generate-zip`,
+  `service-report get-or-create-chat`, `service-report set-multiple-to-faktured`.
+- `time-tracking release-by-custom`, `time-tracking release-by-custom-by-admin`,
+  `time-tracking release-by-target`, `time-tracking release-by-working`,
+  `time-tracking sync-offline-batch`. `PATCH /timetracking/{id}` does not exist
+  either; a time entry goes into payroll with `salary release-using-time-tracking`.
+- `users set-end-date-for-and-all-jobs`.
+
+### Security
+
+- New 🔴 areas: payroll data versions, vacation account, entitlements and leave
+  notices (sending a notice is 🟡), number ranges, signatures, company-wide
+  settings, e-invoice configurations, pland's own billing, seats, products,
+  subscription and support area, payroll export configs and Paula agents. A route
+  pland adds under one of these paths later is 🔴 without a new rule.
+- Bulk variants sit one tier above their single-item command (e.g.
+  `absences approve-many` 🔴 over `absences approve` 🟡, automation setup over a
+  single automation).
+- A GET whose path names a deletion is gated like a write:
+  `banking delete-all-integrations` deletes every bank connection and is 🔴.
+- A 🟡 floor for discovered sends and copies: mailing a document and duplicating
+  a template ask first.
+- Distribution of the 640 write operations: 158 🔴, 268 🟡, 214 free.
+
 ## [0.7.2] - 2026-09-30
 
 ### Fixed
@@ -273,6 +399,7 @@ sections — some call sites need adjusting.
 - Help texts keep their double quotes. The renderer replaced `"` with `'`,
   which made JSON examples in `--help` output unusable.
 
+[0.8.0]: https://github.com/yell-services/pland-cli/compare/v0.7.2...v0.8.0
 [0.7.2]: https://github.com/yell-services/pland-cli/compare/v0.7.1...v0.7.2
 [0.7.1]: https://github.com/yell-services/pland-cli/compare/v0.7.0...v0.7.1
 [0.7.0]: https://github.com/yell-services/pland-cli/compare/v0.6.0...v0.7.0
