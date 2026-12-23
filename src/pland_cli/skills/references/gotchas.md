@@ -126,27 +126,25 @@ risked another live mail.
 
 ## Sending a storno: a 200 that sent nothing
 `pland invoice-storno create-send` needs `sendToEmail` for the recipient — the
-published spec calls it `overrideEmail`, and the API ignores that name. It then
-resolves no recipient and still answers 200, with the document listed under
-`skipped` rather than `errors`:
+published spec calls it `overrideEmail`, and the API ignores that name (previous
+section). A storno with a stored recipient then goes **to the customer**. One
+without resolves no recipient and still answers 200, with the document listed
+under `skipped` rather than `errors`:
 
 ```json
 {"success": [], "errors": [], "skipped": ["<id>"]}
 ```
 
-Nothing is sent. The only trace is a `permanent_fail` entry in `statusTags`
-whose `recipient` is empty. Read the response: **`skipped` is a failure**, only
-`success` means the mail went out. The second check is the logbuch — a real send
+For a skipped document nothing is sent. The only trace is a `permanent_fail`
+entry in `statusTags` whose `recipient` is empty. Read the response:
+**`skipped` is a failure**, only `success` means the mail went out. The second check is the logbuch — a real send
 writes `activity_sent_faktura_document_to_email`, a skipped one writes nothing:
 
 ```
 pland --json logbuch list-for-chat <storno.chatId>
 ```
 
-Verified 2026-08-26 by sending a real storno both ways. `/credits/send`,
-`/offers/send` and `/assignmentConfirmations/send` publish `overrideEmail` too
-and are likely to behave the same, but that was not exercised — sending is not
-something to probe on live customer documents.
+Verified 2026-08-26 by sending a real storno both ways.
 
 Beware the inherited `statusTags`: a fresh storno already carries the `sent` and
 `delivered` entries of the invoice it cancels, timestamped when *the invoice*
