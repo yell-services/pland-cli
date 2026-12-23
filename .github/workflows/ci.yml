@@ -1,6 +1,8 @@
 name: CI
+# main only: a push to a pull request's branch would run every test twice.
 on:
   push:
+    branches: [main]
   pull_request:
 
 jobs:
