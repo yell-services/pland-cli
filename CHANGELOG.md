@@ -24,6 +24,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   0.3.0 and Click 8.2 or later every line failed with `AttributeError: property
   'protected_args' of 'Context' object has no setter`; click-repl 0.4.1 works,
   and a test now runs a REPL line. If you see that error, upgrade click-repl.
+- The bundled skill no longer says that a storno sent with `overrideEmail` reaches nobody:
+  one with a stored recipient goes to the customer, as its section on the send routes says.
 
 ## [0.8.0] - 2026-12-10
 
