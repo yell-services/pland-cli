@@ -7,6 +7,48 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.10.0] - 2026-12-28
+
+### Changed
+
+- **`pland batch run` stops at the first entry that fails.** It used to go on, so in a file
+  with pairs that depend on each other, such as deleting an old payroll row and releasing the
+  corrected one, a refused delete left the day paid twice. Nothing after the failed entry is
+  sent now, whatever its tier; the exit code is still 1. The report names the entries that did
+  not run (`notRun` in JSON) and what to do next (`hint`), and `failures[]` gains `path` and
+  `mayHaveGoneThrough`: true after a timeout, a dropped connection or a server error, when
+  pland may have carried the request out. Do not run the same file again after a failure: look
+  up the current state and write a new file with what is missing.
+- **Eight commands ask for confirmation (🟡) that were free:** `webhooks create`,
+  `api-keys create-api-key`, and `update` and `delete` of `surcharges`, `tax-rates` and
+  `holiday`. Scripts that call them need `--yes`, and so does a batch file that holds one of
+  them and nothing 🔴. The 640 writes are now 159 🔴, 275 🟡 and 206 free.
+- `absences in-range` returns every absence that overlaps the range. It used to leave out one
+  that began before the first day, such as a sick leave running over the turn of the month, so
+  expect more rows.
+- The bundled skill asks for the user's OK before every write, also a free one, which runs at
+  once; only a free POST that calculates or renders needs no question. It also tells an
+  agent to leave the API key to the user, to name the recipient before it sends anything, to
+  ask before a read that acts, and to keep personal data out of files and other services.
+  An installed copy does not update itself: run `pland skill install` again.
+
+### Fixed
+
+- `invoice delete-einvoice-config` (🔴) asks for its confirmation word. It counted as a draft
+  invoice and could run without.
+- Free writes and `documents upload` are in the audit log, as the README says.
+- `batch run` refuses a path argument `..` before the first request, and any unexpected error
+  during a run ends in the report instead of a traceback.
+- The help of `invoice-storno create-send` says that without `sendToEmail` the mail goes to
+  the recipient stored on the storno.
+- The skill and the README no longer promise more protection than the tiers give, and say that
+  `salary monthly-report` counts only time already released into payroll.
+
+### Removed
+
+- `tests/record_fixtures.py`, which wrote live responses into the repository and left personal
+  fields readable. Nothing used it.
+
 ## [0.9.0] - 2026-12-23
 
 ### Changed
@@ -446,6 +488,7 @@ sections — some call sites need adjusting.
 - Help texts keep their double quotes. The renderer replaced `"` with `'`,
   which made JSON examples in `--help` output unusable.
 
+[0.10.0]: https://github.com/yell-services/pland-cli/compare/v0.9.0...v0.10.0
 [0.9.0]: https://github.com/yell-services/pland-cli/compare/v0.8.0...v0.9.0
 [0.8.0]: https://github.com/yell-services/pland-cli/compare/v0.7.2...v0.8.0
 [0.7.2]: https://github.com/yell-services/pland-cli/compare/v0.7.1...v0.7.2
