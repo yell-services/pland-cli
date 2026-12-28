@@ -54,7 +54,9 @@ pland auth bootstrap          # fragt Login-ID + Passwort interaktiv ab
 Wenn du ein Agent bist und das hier liest, um die CLI zu nutzen:
 
 1. **Installieren:** `uv tool install git+https://github.com/yell-services/pland-cli`
-2. **Key setzen:** `export PLAND_API_KEY="<id>:<secret>"`
+2. **Key:** den hinterlegt der User selbst mit `pland auth set-key` in seinem eigenen Terminal.
+   `pland auth status` zeigt `has_key`, nie den Key. Frag nie im Chat danach und schreib ihn
+   nicht in einen Befehl: er bliebe im Transkript stehen.
 3. **Find commands, don't guess** (1,030 of them, 1,012 generated from the API):
    - `pland find <words>` — ranked matches with method, path, risk and source;
      German domain words work (`pland find urlaubskonto`, `pland find nummernkreis`).
@@ -65,6 +67,8 @@ Wenn du ein Agent bist und das hier liest, um die CLI zu nutzen:
    still works. Global options (`--json`, `--profile`, `--fields`) go anywhere on
    the line except after `repl` (`pland --profile beta repl`), and `--fields _id,general.name` keeps only the fields you need.
 5. **Skill installieren** (optional, tiefere Integration): `pland skill install --agent claude` (oder `--agent codex`).
+   Nach jedem Update der CLI erneut ausführen: die Kopie im Projekt aktualisiert sich nicht selbst.
+   Eigene Zusätze in dieser Kopie gehen dabei verloren.
 
 Options take both spellings (`--user-id` / `--userId`), date options take epoch ms,
 `YYYY-MM-DD` or ISO (a bare date on an upper bound means the end of that day,
@@ -104,7 +108,9 @@ pland --json pay-types wage <id>
   (clientseitig gefiltert) statt der generischen.
 - `objectId` bei Invoices ignoriert → `pland invoice drafts --object-id <id>` (clientseitig gefiltert).
 - Dokumente: `pland documents upload <pdf> --kind faktura|regular` — `faktura` mergt an die Rechnung.
-- Writes (POST/PATCH/PUT/DELETE): preview with `--dry-run`, then run without the flag.
+- Writes (POST/PATCH/PUT/DELETE): preview with `--dry-run`, show the user the preview, and
+  run it without the flag only after their OK. That includes risk `free`: such a write runs
+  at once and nothing asks.
 - More (number ranges, `jobs patch` body, leave ledger 409, removed routes):
   [`gotchas.md`](./src/pland_cli/skills/references/gotchas.md).
 
@@ -142,11 +148,13 @@ changes and invoice cancels, 🔴 covers payroll data versions, vacation account
 entitlements and leave notices, number ranges, signatures, company-wide settings,
 e-invoice configurations, invoice corrections, pland's own billing, seats and
 support area, payroll export configs, Paula agents, demo data and the customer's
-public token links (`/client/forms`, `/client/sign`, offer accept/decline). A bulk
-variant sits one tier above its single-item command, mailing a document or copying
-a template is at least 🟡, and a GET that acts is gated like a write:
-`banking delete-all-integrations`, `client accept-offer` and `client decline-offer`.
-Creating a webhook or an API key and changing tax rates, surcharges or holidays is 🟡.
+public token links (`/client/forms`, `/client/sign`, offer accept/decline). Many bulk
+variants sit one tier above the single-item command (not `update-many` of users,
+customers, contacts, equipment and assignments: 🟡), mailing a document or copying
+a template is at least 🟡 (except the read `templates download --send-copy-to-email`),
+and three GETs that act are gated like a write: `banking delete-all-integrations`,
+`client accept-offer` and `client decline-offer`. Creating a webhook or an API key and
+changing tax rates, surcharges or holidays is 🟡.
 
 > **Gegen einen gekaperten Agenten** mit gültigem Key kann die CLI nicht hart
 > schützen (er könnte die API direkt ansprechen). Erzeuge den API-Key daher von
@@ -174,7 +182,8 @@ $ pland --json salary release-using-time-tracking --data '{"timeTrackingId":"x"}
 
 `url` reflects the active `--profile`, so a preview tells prod from beta. A
 multipart upload adds `"file"` with the file name. Read commands do not take the
-flag — there is nothing to simulate on a list or a detail fetch.
+flag. A few of them still act without a question, see "Free GETs with side effects" in
+[`gotchas.md`](./src/pland_cli/skills/references/gotchas.md).
 
 ### Batch operations
 
@@ -194,9 +203,9 @@ risk gate. The file holds a JSON array; each entry names an existing command:
 `args` supplies path parameters positionally, in the order `pland describe`
 reports them. Enriched commands (`in-range`, `active`, …) are not addressable.
 An entry cannot express query parameters — 13 write commands take them, among
-them `jobs delete` (`splitDate`, `type`, `teamId`); run those individually
-instead of batching them, or the request goes out without the parameters that
-control what gets deleted.
+them `jobs delete` (`splitDate`, `type`, `teamId`); run those individually.
+`batch run` refuses an entry whose command requires one (`jobs delete`). Where they
+are optional (`jobs patch --update-team`) the request goes out without them.
 
 The risk level is the **maximum** across all entries: a file containing one 🔴
 operation asks for a typed token once, and `--yes` does not skip it. A plan is

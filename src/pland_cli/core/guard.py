@@ -1,7 +1,7 @@
 """Runtime guard layer for write operations.
 
 `enforce()` applies the risk tier (confirmation, fail-closed); `audit()`
-writes an append-only trail. See spec 2026-06-01-...-destructive-guard.
+writes an append-only trail.
 """
 from __future__ import annotations
 
