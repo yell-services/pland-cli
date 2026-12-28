@@ -122,6 +122,11 @@ def run_operation(ctx: click.Context, *, method: str, path: str, query: dict,
         guard.enforce(method=method, path=path, risk=risk, draftable=draftable,
                       assume_yes=assume_yes, lookup=_lookup if draftable else None,
                       confirm_token=confirm_token)
+    elif method != "get":
+        from pland_cli.core import guard
+
+        guard.audit({"method": method.upper(), "path": path, "risk": "free",
+                     "decision": "auto"})
 
     if "client" not in ctx.obj:
         from pland_cli.cli import _attach_client

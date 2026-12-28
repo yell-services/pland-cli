@@ -114,6 +114,13 @@ Commands sind nach Risiko markiert: 🟡 (confirm) und 🔴 (critical) im `--hel
   `confirmToken`. Query-Parameter lassen sich
   in einem Batch-Eintrag nicht abbilden — u. a. `jobs delete` (`splitDate`, `type`,
   `teamId`) niemals batchen, sondern einzeln ausführen.
+- **A batch stops at its first failure** (exit 1, report on stdout): nothing after the
+  failed entry is sent. The report has `succeeded`, `failures`, `notRun` and a `hint`.
+  Never run the same file again, since the entries before the failure are done and a
+  repeated release can pay twice. Look up the current state, write a new file with what is
+  missing, and ask again with its own `--dry-run`. `mayHaveGoneThrough: true` (timeout,
+  dropped connection, server error) is not a refusal: look that record up before you send
+  it again.
 
 ## Fallstricke (sonst falsche Ergebnisse) — Details: references/gotchas.md
 

@@ -88,12 +88,14 @@ def test_resolve_rejects_dict_args():
 
 
 @pytest.mark.parametrize("entry", [
-    # Row 1: gate says free (DELETE /holidays/{id}), would send DELETE /users/USERID.
+    # Row 1: gate says confirm (DELETE /holidays/{id}), would send DELETE /users/USERID.
     {"group": "holiday", "command": "delete", "args": ["../../users/USERID"]},
     # Row 2: gate says confirm, would send the 🔴 mass-delete DELETE /notifications/delete.
     {"group": "jobs", "command": "delete", "args": ["../notifications/delete"]},
     # Row 3: gate says free, would send PATCH /api_key/KEYID.
     {"group": "articles", "command": "update", "args": ["../api_key/KEYID"]},
+    # the client refuses this one too, but only when it is its turn, in the middle of the run
+    {"group": "holiday", "command": "delete", "args": [".."]},
 ])
 def test_resolve_rejects_path_arguments_that_escape_their_segment(entry):
     """A '/' in a path argument makes the gated path differ from the sent one."""
@@ -271,19 +273,31 @@ def test_execute_calls_every_entry_in_order(monkeypatch, tmp_path):
     assert client.calls == [("post", "/jobs/v2", {"a": 1}), ("get", "/jobs/x1", None)]
 
 
-def test_execute_continues_past_a_failure(monkeypatch, tmp_path):
+def test_execute_stops_at_the_first_failure(monkeypatch, tmp_path):
+    """A delete and the release that replaces it: without the delete, the release pays twice."""
     monkeypatch.setattr("pland_cli.core.guard._audit_path", lambda: tmp_path / "a.jsonl")
-    client = _FakeClient(fail_on={"/jobs/bad"})
-    entries = [
+    client = _FakeClient(fail_on={"/salaries/old"})
+    ok, failures = execute(client, [
         _entry(0, "jobs", "view", "get", "/jobs/ok1", "free"),
-        _entry(1, "jobs", "view", "get", "/jobs/bad", "free"),
-        _entry(2, "jobs", "view", "get", "/jobs/ok2", "free"),
-    ]
-    ok, failures = execute(client, entries)
-    assert ok == 2
-    assert [f["index"] for f in failures] == [1]
-    assert failures[0]["status"] == 409
-    assert [c[1] for c in client.calls] == ["/jobs/ok1", "/jobs/bad", "/jobs/ok2"]
+        _entry(1, "salary", "delete", "delete", "/salaries/old", "critical"),
+        _entry(2, "salary", "release-using-time-tracking", "post",
+               "/salaries/releaseWithTimeTracking", "critical"),
+    ])
+    assert ok == 1
+    assert [(f["index"], f["status"], f["mayHaveGoneThrough"]) for f in failures] == [(1, 409, False)]
+    assert [c[1] for c in client.calls] == ["/jobs/ok1", "/salaries/old"]
+
+
+@pytest.mark.parametrize("path, risk", [("/jobs/bad", "free"), ("/absences/bad", "confirm")])
+def test_execute_stops_whatever_the_tier(monkeypatch, tmp_path, path, risk):
+    monkeypatch.setattr("pland_cli.core.guard._audit_path", lambda: tmp_path / "a.jsonl")
+    client = _FakeClient(fail_on={path})
+    ok, _ = execute(client, [
+        _entry(0, "x", "delete", "delete", path, risk),
+        _entry(1, "jobs", "view", "get", "/jobs/ok", "free"),
+    ])
+    assert ok == 0
+    assert [c[1] for c in client.calls] == [path]
 
 
 def test_execute_audits_one_line_per_executed_entry(monkeypatch, tmp_path):
@@ -307,22 +321,42 @@ def test_execute_audits_one_line_per_executed_entry(monkeypatch, tmp_path):
     assert record["risk"] == "confirm"
 
 
-def test_execute_continues_past_a_transport_error(monkeypatch, tmp_path):
+def test_execute_marks_an_entry_without_an_answer(monkeypatch, tmp_path):
+    """A timeout is not a refusal: pland may have carried the request out."""
     log = tmp_path / "a.jsonl"
     monkeypatch.setattr("pland_cli.core.guard._audit_path", lambda: log)
-    client = _FakeClient(timeout_on={"/jobs/bad"})
-    entries = [
+    client = _FakeClient(timeout_on={"/salaries/old"})
+    ok, failures = execute(client, [
         _entry(0, "jobs", "view", "get", "/jobs/ok1", "free"),
-        _entry(1, "jobs", "view", "get", "/jobs/bad", "free"),
+        _entry(1, "salary", "delete", "delete", "/salaries/old", "critical"),
         _entry(2, "jobs", "view", "get", "/jobs/ok2", "free"),
-    ]
-    ok, failures = execute(client, entries)
-    assert ok == 2
-    assert [f["index"] for f in failures] == [1]
-    assert [c[1] for c in client.calls] == ["/jobs/ok1", "/jobs/bad", "/jobs/ok2"]
-    lines = log.read_text().splitlines()
-    assert len(lines) == 3
-    assert json.loads(lines[1])["decision"] == "batch_failed"
+    ])
+    assert ok == 1
+    assert [(f["index"], f["status"], f["mayHaveGoneThrough"]) for f in failures] == [(1, 0, True)]
+    assert [c[1] for c in client.calls] == ["/jobs/ok1", "/salaries/old"]
+    assert [json.loads(line)["decision"] for line in log.read_text().splitlines()] == [
+        "batch_ok", "batch_failed"]
+
+
+@pytest.mark.parametrize("error, uncertain", [
+    (PlandError(429, "Too Many Requests", "slow down", {}), False),
+    (PlandError(504, "Gateway Timeout", "", {}), True),
+    # a success whose JSON body cannot be read: the write itself went through
+    (json.JSONDecodeError("Expecting value", "", 0), True),
+])
+def test_execute_reports_every_error_and_says_when_it_is_no_refusal(
+        monkeypatch, tmp_path, error, uncertain):
+    monkeypatch.setattr("pland_cli.core.guard._audit_path", lambda: tmp_path / "a.jsonl")
+
+    class _Raises:
+        def delete(self, path, json=None):
+            raise error
+
+    ok, failures = execute(_Raises(), [
+        _entry(0, "salary", "delete", "delete", "/salaries/old", "critical")])
+    assert ok == 0
+    assert failures[0]["mayHaveGoneThrough"] is uncertain
+    assert failures[0]["detail"]
 
 
 def _write(tmp_path, entries):
@@ -522,6 +556,78 @@ def test_failure_makes_exit_code_nonzero(tmp_path, monkeypatch):
     result = CliRunner().invoke(main, ["batch", "run", "--file", file])
     assert result.exit_code == 1
     assert "1 failed" in result.output
+
+
+def _stopped_run(tmp_path, monkeypatch, client, *flags):
+    """Six entries on invented records; the client fails at the third, a delete."""
+    monkeypatch.setattr("pland_cli.core.guard._audit_path", lambda: tmp_path / "a.jsonl")
+    import pland_cli.enrichment.batch as batch_mod
+    monkeypatch.setattr(batch_mod, "get_client", lambda ctx: client)
+    release = {"group": "salary", "command": "release-using-time-tracking",
+               "data": {"timeTrackingId": "t"}}
+    file = _write(tmp_path, [
+        {"group": "salary", "command": "delete", "args": ["111"]}, release,
+        {"group": "salary", "command": "delete", "args": ["222"]}, release,
+        {"group": "salary", "command": "delete", "args": ["333"]}, release,
+    ])
+    result = CliRunner().invoke(
+        main, [*flags, "batch", "run", "--file", file, "--confirm", "salaries"])
+    assert result.exit_code == 1, result.output
+    assert [c[1] for c in client.calls] == [
+        "/salaries/111", "/salaries/releaseWithTimeTracking", "/salaries/222"]
+    return result
+
+
+def test_json_report_of_a_stopped_run(tmp_path, monkeypatch):
+    result = _stopped_run(tmp_path, monkeypatch, _FakeClient(fail_on={"/salaries/222"}), "--json")
+    report = json.loads(result.stdout)
+    assert (report["succeeded"], report["failed"]) == (2, 1)
+    failure = report["failures"][0]
+    assert (failure["index"], failure["path"], failure["status"]) == (2, "/salaries/222", 409)
+    assert failure["mayHaveGoneThrough"] is False
+    assert report["notRun"] == [
+        {"index": 3, "group": "salary", "command": "release-using-time-tracking",
+         "path": "/salaries/releaseWithTimeTracking"},
+        {"index": 4, "group": "salary", "command": "delete", "path": "/salaries/333"},
+        {"index": 5, "group": "salary", "command": "release-using-time-tracking",
+         "path": "/salaries/releaseWithTimeTracking"},
+    ]
+    assert "Do not run this file again" in report["hint"]
+    assert "may have gone through" not in report["hint"]
+
+
+def test_text_report_of_a_stopped_run(tmp_path, monkeypatch):
+    monkeypatch.setattr("pland_cli.cli._stdout_is_tty", lambda: True)
+    result = _stopped_run(tmp_path, monkeypatch, _FakeClient(fail_on={"/salaries/222"}))
+    assert "Stopped at the first failure: 2 succeeded, 1 failed, 3 not run" in result.output
+    assert "  succeeded: [0] to [1]\n" in result.output
+    assert "  failed: [2] salary delete  /salaries/222  409  already exists\n" in result.output
+    assert "  not run: [3] to [5]\n" in result.output
+    assert "Do not run this file again" in result.output
+    assert "may have gone through" not in result.output
+
+
+@pytest.mark.parametrize("flags", [("--json",), ()])
+def test_report_of_an_entry_without_an_answer(tmp_path, monkeypatch, flags):
+    monkeypatch.setattr("pland_cli.cli._stdout_is_tty", lambda: True)
+    result = _stopped_run(tmp_path, monkeypatch, _FakeClient(timeout_on={"/salaries/222"}), *flags)
+    assert "may have gone through" in result.output
+    assert "Look the record up before you send it again" in result.output
+    if flags:
+        assert json.loads(result.stdout)["failures"][0]["mayHaveGoneThrough"] is True
+    else:
+        assert "[2] salary delete  /salaries/222  no response  timed out" in result.output
+
+
+def test_report_of_a_complete_run_has_nothing_left_over(tmp_path, monkeypatch):
+    monkeypatch.setattr("pland_cli.core.guard._audit_path", lambda: tmp_path / "a.jsonl")
+    import pland_cli.enrichment.batch as batch_mod
+    monkeypatch.setattr(batch_mod, "get_client", lambda ctx: _FakeClient())
+    file = _write(tmp_path, [{"group": "jobs", "command": "view", "args": ["ok"]}])
+    result = CliRunner().invoke(main, ["--json", "batch", "run", "--file", file])
+    assert result.exit_code == 0
+    assert json.loads(result.stdout) == {
+        "succeeded": 1, "failed": 0, "failures": [], "notRun": []}
 
 
 def test_fields_never_project_the_run_report(tmp_path, monkeypatch):

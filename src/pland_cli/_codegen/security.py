@@ -1,18 +1,18 @@
 """Build-Zeit-Klassifizierung schreibender Operationen in Risiko-Stufen.
 
 Stufen: "free" | "confirm" | "critical". Die Logik ist deterministisch aus
-(method, path, tag) abgeleitet — Heuristik + kuratierte Tag-Mengen. Siehe
-docs/superpowers/specs/2026-06-01-pland-cli-destructive-guard-design.md.
+(method, path, tag) abgeleitet — Heuristik + kuratierte Tag-Mengen.
 """
 from __future__ import annotations
 
 import re
 
-# Stammdaten/Konfiguration: delete/update gilt als unkritisch (leicht neu anlegbar)
+# Stammdaten/Konfiguration: delete/update gilt als unkritisch (leicht neu anlegbar).
+# Not here: tax rates, surcharges and holidays, which change the next invoices and payroll.
 CONFIG_TAGS = {
-    "Activity Types", "Equipment Types", "Task Types", "Tax Rates",
-    "Payment Methods", "Payment Terms", "Service Products", "Holiday",
-    "Surcharges", "Invoice Templates", "Invoice Reminder Templates", "Articles",
+    "Activity Types", "Equipment Types", "Task Types",
+    "Payment Methods", "Payment Terms", "Service Products",
+    "Invoice Templates", "Invoice Reminder Templates", "Articles",
 }
 # Ressourcen mit Entwurf-Zustand: DELETE ist zustandsabhaengig (Entwurf -> frei)
 DRAFTABLE_TAGS = {"Invoice", "Credit", "Offers", "Invoice Storno"}
@@ -25,7 +25,7 @@ _READISH = (
     "objectexport",
 )
 
-# 0.8.0 areas (design 2026-12-10 §6.4): writes here touch payroll, vacation
+# 0.8.0 areas: writes here touch payroll, vacation
 # balances, number ranges, signatures, company-wide settings or pland's own
 # billing, so a route pland adds under them later is critical without a new rule.
 # Found with the dashboard routes: Paula seats are licences pland bills, export
@@ -55,7 +55,7 @@ _COMPANY_LEGACY = {
     ("patch", "/company/info"),
 }
 # Payroll writes, and bulk variants one tier above their single-item counterpart
-# (design §6.4), on resources whose other writes stay lower. Removing an article
+# on resources whose other writes stay lower. Removing an article
 # from every object's material list sits in _CRITICAL_AREA_RE (its path has an id).
 # Demo data writes many sample records into the company's real data: invoices
 # that take real numbers, jobs that reach payroll, and no way to take them back.
@@ -65,7 +65,7 @@ _CRITICAL_PATHS = {
     "/servicereports/settofaktured", "/emails/many", "/articles/defaultmany",
     "/task-automations/setup", "/demo/data",
 }
-# §6.4 floor: mailing a document and copying a template ask first. Rule 1
+# Floor: mailing a document and copying a template ask first. Rule 1
 # would read "/pdf" into .../pdf/email, rule 14 "duplicate" into a template copy.
 _TEMPLATE_DUPLICATE = re.compile(r"/templates/[^/]+/duplicate$")
 
@@ -195,6 +195,11 @@ def classify(method: str, path: str, tag: str) -> str:
                             "sendzugferd")) or last.startswith("send"):
         return "confirm"
 
+    # 13b) A webhook sends company records to any URL, an API key opens the whole account:
+    # unlike the other creates of rule 14, these two ask first.
+    if m == "post" and bare in ("/integrations/webhooks", "/api_key"):
+        return "confirm"
+
     # 14) Create (POST auf Ressourcen-Root o. Standard-Aktionen) -> free
     if m == "post" and (p.endswith("/") or last in (
             "v2", "withassignment", "withurl", "import", "duplicate", "absence", "salary")):
@@ -240,7 +245,9 @@ def risk_of(method: str, path: str, tag: str) -> str:
 
 def draftable_for(method: str, path: str, tag: str) -> str | None:
     """Tag key for the draft lookup when this is a DELETE on a draftable
-    resource; None otherwise."""
-    if method.lower() == "delete" and tag in DRAFTABLE_TAGS and path.rstrip("/").endswith("}"):
+    resource; None otherwise. A critical DELETE under such a tag (an e-invoice
+    configuration) has no fixDate either and must not pass as a draft."""
+    if (method.lower() == "delete" and tag in DRAFTABLE_TAGS and path.rstrip("/").endswith("}")
+            and classify(method, path, tag) == "confirm"):
         return tag
     return None

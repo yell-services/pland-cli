@@ -69,6 +69,11 @@ Commands sind nach Risiko markiert: 🟡 (confirm) und 🔴 (critical) im `--hel
   (Terminal oder `--confirm`, siehe oben). Query-Parameter lassen sich
   in einem Batch-Eintrag nicht abbilden — u. a. `jobs delete` (`splitDate`, `type`,
   `teamId`) niemals batchen, sondern einzeln ausführen.
+- A batch stops at its first failure (exit 1, report on stdout with `succeeded`,
+  `failures`, `notRun`, `hint`): nothing after the failed entry is sent. Never run the same
+  file again, since the entries before the failure are done. Look up the current state,
+  write a new file with what is missing, and ask again with its own `--dry-run`.
+  `mayHaveGoneThrough: true` is not a refusal: look that record up before you send it again.
 
 ## Wichtige Fallstricke
 - Zeitstempel sind Unix-Millisekunden. Date options convert `YYYY-MM-DD`; `--data` needs ms.

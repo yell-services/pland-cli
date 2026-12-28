@@ -5,6 +5,7 @@ from pathlib import Path
 import click
 
 from pland_cli._codegen.runtime import show_dry_run
+from pland_cli.core import guard
 from pland_cli.enrichment.registry import enrich, get_client
 from pland_cli.utils import output as out_mod
 
@@ -33,6 +34,7 @@ def documents_upload(ctx: click.Context, pdf: str, kind: str, user_id: str | Non
                      body=data, file_=pdf)
         return
     client = get_client(ctx)
+    guard.audit({"method": "POST", "path": "/documents/", "risk": "free", "decision": "auto"})
     with path.open("rb") as fh:
         files = {"file": (path.name, fh, "application/pdf")}
         result = client.post("/documents/", params=_doc_params(kind), files=files, data=data)

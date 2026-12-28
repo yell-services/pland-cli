@@ -24,10 +24,15 @@ from pland_cli._codegen.security import classify, draftable_for, risk_of
     ("post", "/invoices/setFixed", "Invoice", "confirm"),
     ("patch", "/users/many", "Users", "confirm"),
     ("delete", "/payTypes/{id}", "Pay Types", "confirm"),
+    ("delete", "/taxRates/{id}", "Tax Rates", "confirm"),
+    ("patch", "/surcharges/{id}", "Surcharges", "confirm"),
+    ("patch", "/holidays/{id}", "Holiday", "confirm"),
+    ("post", "/integrations/webhooks/", "Webhooks", "confirm"),
+    ("post", "/api_key/", "API Keys", "confirm"),
     # free
     ("post", "/invoices/", "Invoice", "free"),
     ("post", "/offers/preview", "Offers", "free"),
-    ("delete", "/taxRates/{id}", "Tax Rates", "free"),
+    ("delete", "/paymentTerms/{id}", "Payment Terms", "free"),
     ("post", "/timetracking/start", "Time Tracking", "free"),
     ("post", "/notification/v2/read", "Push Notifications", "free"),
     ("post", "/auth/login", "Authentication", "free"),
@@ -37,7 +42,7 @@ from pland_cli._codegen.security import classify, draftable_for, risk_of
     # critical it is. The rule has to win over rule 15, which matches the "setto"
     # in the path and would otherwise make it confirm.
     ("post", "/invoices/setToCanceled", "Invoice", "critical"),
-    # 0.8.0 areas (design 2026-12-10 §6.4): payroll, vacation balances, number
+    # 0.8.0 areas: payroll, vacation balances, number
     # ranges, signatures, company-wide settings and pland's own billing.
     ("post", "/users/{id}/contractVersions", "Users", "critical"),
     ("patch", "/users/{id}/contractVersions/{vid}", "Users", "critical"),
@@ -102,11 +107,11 @@ from pland_cli._codegen.security import classify, draftable_for, risk_of
     # Export configurations shape the payroll export (DATEV Lohn).
     ("post", "/export-configs/", "Export Configs", "critical"),
     ("patch", "/export-configs/{id}", "Export Configs", "critical"),
-    # §6.4 floor: mailing a document and copying a template ask first. Rule 1
+    # Floor: mailing a document and copying a template ask first. Rule 1
     # would read "/pdf" into the first, rule 14 "duplicate" into the second.
     ("post", "/forms/{id}/pdf/email", "Forms", "confirm"),
     ("post", "/forms/templates/{id}/duplicate", "Forms", "confirm"),
-    # §6.4: a bulk variant sits one tier above its single-item counterpart.
+    # A bulk variant sits one tier above its single-item counterpart.
     ("post", "/serviceReports/setToFaktured", "ServiceReport", "critical"),
     ("patch", "/emails/many", "Emails", "critical"),
     ("post", "/objects/removeArticleFromAll/{id}", "Customer Objects", "critical"),
@@ -138,3 +143,4 @@ def test_draftable_only_for_draftable_deletes():
     assert draftable_for("delete", "/offers/{id}", "Offers") == "Offers"
     assert draftable_for("patch", "/invoices/{id}", "Invoice") is None
     assert draftable_for("delete", "/users/{id}", "Users") is None
+    assert draftable_for("delete", "/invoices/eInvoiceConfigs/{id}", "Invoice") is None

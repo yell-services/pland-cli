@@ -136,7 +136,7 @@ Schreibende Operationen sind nach Risiko gestuft: 🟢 frei · 🟡 Bestätigung
 vor versehentlichem Löschen durch Agenten. Jede Schreiboperation wird in
 `~/.local/state/pland/audit.jsonl` protokolliert.
 
-Of the 640 write operations, 159 are 🔴, 267 🟡 and 214 free. Besides payroll
+Of the 640 write operations, 159 are 🔴, 275 🟡 and 206 free. Besides payroll
 releases, time tracking approvals, deleting employees, mass deletions, account
 changes and invoice cancels, 🔴 covers payroll data versions, vacation accounts,
 entitlements and leave notices, number ranges, signatures, company-wide settings,
@@ -146,6 +146,7 @@ public token links (`/client/forms`, `/client/sign`, offer accept/decline). A bu
 variant sits one tier above its single-item command, mailing a document or copying
 a template is at least 🟡, and a GET that acts is gated like a write:
 `banking delete-all-integrations`, `client accept-offer` and `client decline-offer`.
+Creating a webhook or an API key and changing tax rates, surcharges or holidays is 🟡.
 
 > **Gegen einen gekaperten Agenten** mit gültigem Key kann die CLI nicht hart
 > schützen (er könnte die API direkt ansprechen). Erzeuge den API-Key daher von
@@ -200,8 +201,16 @@ control what gets deleted.
 The risk level is the **maximum** across all entries: a file containing one 🔴
 operation asks for a typed token once, and `--yes` does not skip it. A plan is
 printed before the gate; `--dry-run` prints it and exits. Operations run in file
-order, a failure is recorded rather than aborting the run, and the exit code is 1
-if anything failed.
+order, and the run **stops at the first one that fails**: nothing after it is sent,
+because entries can depend on each other, such as deleting an old payroll row and then
+releasing the corrected one. The exit code is then 1.
+
+The report says how many entries `succeeded`, lists the failed one under `failures` and
+the ones that did not run under `notRun`. If pland did not clearly refuse the failed
+entry (timeout, dropped connection, server error), it carries `mayHaveGoneThrough: true`:
+look the record up before you send it again. **Do not run the same file again** after a
+failure, since the entries before it are done. Look up the current state and write a new
+file with what is missing, with its own `--dry-run` and go.
 
 Under `--json`, `--dry-run` returns `{dry_run, count, risk, confirmToken,
 operations}`, where each entry of `operations` carries the same

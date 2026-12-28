@@ -34,9 +34,10 @@ def test_distribution_matches_spec():
     # Two more bulk variants (article defaults, automation setup): 156 -> 158 / 270 -> 268.
     # Demo data writes sample records into the real company: 158 -> 159 / 268 -> 267.
     assert c["critical"] == 159, c
-    assert c["free"] == 214, c
+    # Tax rates, surcharges, holidays (update, delete), webhook and API key create: 214 -> 206.
+    assert c["free"] == 206, c
     # 123 -> 122: the overlay drops PATCH /company, a 🟡 the API cannot serve.
-    assert c["confirm"] == 267, c
+    assert c["confirm"] == 275, c
     # 0.8.0: four spec layers added two GETs, so only the 24 dropped writes count.
     # 0.8.0: discovered routes (295 -> 640).
     assert sum(c.values()) == 640, c

@@ -7,14 +7,12 @@ from functools import lru_cache
 from pathlib import Path
 
 import click
-import httpx
 
 from pland_cli._codegen.extract import Operation, extract_operations
 from pland_cli._codegen.runtime import dry_run_payload, resolve_base_url
 from pland_cli._codegen.security import risk_of
 from pland_cli._codegen.spec import load_spec
 from pland_cli.core import guard
-from pland_cli.core.client import PlandError
 from pland_cli.enrichment.registry import enrich, get_client
 from pland_cli.utils import output as out_mod
 
@@ -78,9 +76,9 @@ def resolve_entries(entries: list) -> list[ResolvedEntry]:
             # would let it walk to another endpoint (httpx normalises '..'
             # client-side), so the gate would classify a request that is never
             # the one actually sent.
-            if "/" in str(value):
+            if "/" in str(value) or str(value) == "..":
                 raise click.ClickException(
-                    f"entry {i}: path argument {value!r} must not contain '/'")
+                    f"entry {i}: path argument {value!r} must not contain '/' or be '..'")
             path = path.replace("{" + param["name"] + "}", str(value))
         # An entry carries only group/command/args/data, so an operation whose
         # query parameters are mandatory can never be expressed completely.
@@ -126,7 +124,11 @@ def format_plan(entries: list[ResolvedEntry]) -> str:
 
 
 def execute(client, entries: list[ResolvedEntry]) -> tuple[int, list[dict]]:
-    """Run every entry, recording failures instead of aborting.
+    """Run the entries in order and stop at the first failure.
+
+    Entries can depend on each other: a release that replaces a deleted payroll row
+    pays the day twice when the delete failed. So nothing after a failure is sent, and
+    the entries from `succeeded + len(failures)` on did not run.
 
     Runs with no per-entry risk gate: the batch is gated once, up front.
     guard.audit() still records one line per executed operation.
@@ -140,11 +142,15 @@ def execute(client, entries: list[ResolvedEntry]) -> tuple[int, list[dict]]:
                 client.get(entry.path)
             else:
                 getattr(client, entry.method)(entry.path, json=entry.data)
-        except (PlandError, httpx.HTTPError) as exc:
+        except Exception as exc:  # whatever broke, the report of what is done must come out
+            status = getattr(exc, "status", 0)
             failures.append({
                 "index": entry.index, "group": entry.group, "command": entry.command,
-                "status": getattr(exc, "status", 0),
-                "detail": getattr(exc, "detail", None) or str(exc),
+                "path": entry.path, "status": status,
+                "detail": getattr(exc, "detail", None) or str(exc) or type(exc).__name__,
+                # only a 3xx/4xx is a refusal; without an answer, or with a server error,
+                # pland may have carried the request out
+                "mayHaveGoneThrough": status == 0 or status >= 500,
             })
             decision = "batch_failed"
         else:
@@ -154,7 +160,27 @@ def execute(client, entries: list[ResolvedEntry]) -> tuple[int, list[dict]]:
             "method": entry.method.upper(), "path": entry.path,
             "risk": entry.risk, "decision": decision, "batch_index": entry.index,
         })
+        if failures:
+            break
     return succeeded, failures
+
+
+def _next_step(failure: dict) -> str:
+    """What to do after a stop, in the same words for the text and the JSON report."""
+    index = failure["index"]
+    uncertain = (
+        f"Entry [{index}] was not clearly refused, so it may have gone through. "
+        f"Look the record up before you send it again. "
+        if failure["mayHaveGoneThrough"] else "")
+    return (f"{uncertain}Do not run this file again: the entries before [{index}] are done. "
+            f"Look up the current state, then write a new file with what is missing.")
+
+
+def _span(entries: list[ResolvedEntry]) -> str:
+    if not entries:
+        return "none"
+    first, last = entries[0].index, entries[-1].index
+    return f"[{first}]" if first == last else f"[{first}] to [{last}]"
 
 
 def _gate_token(entries: list[ResolvedEntry], risk: str) -> str | None:
@@ -179,7 +205,15 @@ def _gate_token(entries: list[ResolvedEntry], risk: str) -> str | None:
 @click.pass_context
 def batch_run(ctx: click.Context, file_: str, dry_run: bool, assume_yes: bool,
               confirm_token: str | None) -> None:
-    """Run many operations from a file behind a single risk gate."""
+    """Run many operations from a file behind a single risk gate.
+
+    The entries run in file order. The run stops at the first one that fails, and
+    nothing after it is sent; the report names what is done, what failed and what did
+    not run. Do not run the same file again then, since the entries before the failure
+    are done: look up the current state and write a new file with what is missing, with
+    its own --dry-run and go. An entry without an answer (timeout, dropped connection)
+    may have gone through.
+    """
     out_mod.set_json(ctx.obj.get("as_json", False))
     try:
         raw = json.loads(Path(file_).read_text(encoding="utf-8"))
@@ -226,16 +260,29 @@ def batch_run(ctx: click.Context, file_: str, dry_run: bool, assume_yes: bool,
                       confirm_token=confirm_token)
 
     succeeded, failures = execute(get_client(ctx), entries)
+    not_run = entries[succeeded + len(failures):]
     if out_mod.USE_JSON:
+        report: dict = {
+            "succeeded": succeeded, "failed": len(failures), "failures": failures,
+            "notRun": [{"index": e.index, "group": e.group, "command": e.command,
+                        "path": e.path} for e in not_run],
+        }
+        if failures:
+            report["hint"] = _next_step(failures[0])
         # the run report, and with failures the error report: --fields must not drop it
-        out_mod.out({"succeeded": succeeded, "failed": len(failures), "failures": failures},
-                    project_fields=False)
+        out_mod.out(report, project_fields=False)
+    elif not failures:
+        click.echo(f"Done: {succeeded} succeeded, 0 failed")
     else:
-        click.echo(f"Done: {succeeded} succeeded, {len(failures)} failed")
-        for failure in failures:
-            # status 0 is execute()'s sentinel for "never got an HTTP response".
-            status = failure["status"] or "no response"
-            click.echo(f"  [{failure['index']}] {failure['group']} {failure['command']}"
-                       f"  {status}  {failure['detail']}")
+        failure = failures[0]
+        # status 0 is execute()'s sentinel for "never got an HTTP response".
+        status = failure["status"] or "no response"
+        click.echo(f"Stopped at the first failure: {succeeded} succeeded, 1 failed, "
+                   f"{len(not_run)} not run")
+        click.echo(f"  succeeded: {_span(entries[:succeeded])}")
+        click.echo(f"  failed: [{failure['index']}] {failure['group']} {failure['command']}"
+                   f"  {failure['path']}  {status}  {failure['detail']}")
+        click.echo(f"  not run: {_span(not_run)}")
+        click.echo(_next_step(failure))
     if failures:
         ctx.exit(1)

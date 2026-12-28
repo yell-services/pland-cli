@@ -725,7 +725,7 @@ def _cmd_invoice_delete_einvoice_config(ctx, id, data, dry_run, assume_yes, conf
         ctx, method='delete', path="/invoices/eInvoiceConfigs/" + id + "",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
-        risk="critical", draftable="Invoice", assume_yes=assume_yes,
+        risk="critical", draftable=None, assume_yes=assume_yes,
         confirm_token=confirm_token, has_body=True,
     )
 
