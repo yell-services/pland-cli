@@ -56,15 +56,15 @@ def _cmd_holiday_create(ctx, data, dry_run, extra_params):
         confirm_token=None, has_body=True,
     )
 
-@holiday_group.command("delete")
+@holiday_group.command("delete", short_help="🟡 Delete holiday")
 @click.argument("ID")
 @click.option("--data", default=None, help="Request body as a JSON string.")
 @click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
-@click.option("--yes", is_flag=True, hidden=True, expose_value=False)
-@click.option("--confirm", metavar="TOKEN", hidden=True, expose_value=False)
+@click.option("--yes", "assume_yes", is_flag=True, help="Skip the confirmation (🟡 only; 🔴 needs a terminal or --confirm).")
+@click.option("--confirm", "confirm_token", metavar="TOKEN", help="Pass the confirmation token instead of typing it at a terminal. For a caller without a TTY that has the user's explicit go; the token still has to match.")
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
-def _cmd_holiday_delete(ctx, id, data, dry_run, extra_params):
+def _cmd_holiday_delete(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
     """Delete holiday
 
     Source: documented by pland until 2026-11, still served"""
@@ -73,19 +73,19 @@ def _cmd_holiday_delete(ctx, id, data, dry_run, extra_params):
         ctx, method='delete', path="/holidays/" + id + "",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
-        risk="free", draftable=None, assume_yes=False,
-        confirm_token=None, has_body=True,
+        risk="confirm", draftable=None, assume_yes=assume_yes,
+        confirm_token=confirm_token, has_body=True,
     )
 
-@holiday_group.command("update")
+@holiday_group.command("update", short_help="🟡 Update holiday")
 @click.argument("ID")
 @click.option("--data", default=None, help="Request body as a JSON string.")
 @click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
-@click.option("--yes", is_flag=True, hidden=True, expose_value=False)
-@click.option("--confirm", metavar="TOKEN", hidden=True, expose_value=False)
+@click.option("--yes", "assume_yes", is_flag=True, help="Skip the confirmation (🟡 only; 🔴 needs a terminal or --confirm).")
+@click.option("--confirm", "confirm_token", metavar="TOKEN", help="Pass the confirmation token instead of typing it at a terminal. For a caller without a TTY that has the user's explicit go; the token still has to match.")
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
-def _cmd_holiday_update(ctx, id, data, dry_run, extra_params):
+def _cmd_holiday_update(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
     """Update holiday
 
     Body fields (--data JSON): date (object, required), name (string, required), countryCode (string, required), counties (array)
@@ -98,8 +98,8 @@ def _cmd_holiday_update(ctx, id, data, dry_run, extra_params):
         ctx, method='patch', path="/holidays/" + id + "",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
-        risk="free", draftable=None, assume_yes=False,
-        confirm_token=None, has_body=True,
+        risk="confirm", draftable=None, assume_yes=assume_yes,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @holiday_group.command("import")

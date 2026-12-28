@@ -23,7 +23,8 @@ generischen `list`-Commands:
 - `pland time-tracking in-range --from <d> --to <d> [--unapproved]`
   → Zeiteinträge nach Arbeitstag (clientseitig nach `trackingJobDate` gefiltert).
 - `pland absences in-range --from <d> --to <d> [--approved-only]`
-  → Abwesenheiten im Zeitraum (clientseitig nach `dtStart` gefiltert).
+  → Abwesenheiten, die den Zeitraum berühren (clientseitig nach `dtStart` und `dtEnd`
+  gefiltert), auch solche, die davor begonnen haben.
 
 ## Ignorierter objectId-Filter (Invoices)
 `/invoices/?objectId=…` liefert trotzdem alle Rechnungen der Company. **Lösung:**

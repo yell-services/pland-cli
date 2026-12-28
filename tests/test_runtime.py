@@ -38,6 +38,18 @@ def test_post_parses_data_json(capsys):
     assert json.loads(capsys.readouterr().out) == {"_id": "n"}
 
 
+def test_free_write_is_audited(monkeypatch, tmp_path):
+    log = tmp_path / "free.jsonl"
+    monkeypatch.setenv("PLAND_AUDIT_LOG", str(log))
+
+    run_operation(_ctx(lambda request: httpx.Response(200, json={})), method="post",
+                  path="/surcharges/", query={}, extra_params=None, data="{}",
+                  file_=None, output=None)
+
+    entry = json.loads(log.read_text())
+    assert (entry["method"], entry["path"], entry["decision"]) == ("POST", "/surcharges/", "auto")
+
+
 def test_delete_sends_a_data_body(capsys):
     def handler(request):
         assert request.method == "DELETE"

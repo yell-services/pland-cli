@@ -77,15 +77,15 @@ def _cmd_surcharges_get(ctx, id, extra_params):
         confirm_token=None, has_body=False,
     )
 
-@surcharges_group.command("delete")
+@surcharges_group.command("delete", short_help="🟡 Delete surcharge")
 @click.argument("ID")
 @click.option("--data", default=None, help="Request body as a JSON string.")
 @click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
-@click.option("--yes", is_flag=True, hidden=True, expose_value=False)
-@click.option("--confirm", metavar="TOKEN", hidden=True, expose_value=False)
+@click.option("--yes", "assume_yes", is_flag=True, help="Skip the confirmation (🟡 only; 🔴 needs a terminal or --confirm).")
+@click.option("--confirm", "confirm_token", metavar="TOKEN", help="Pass the confirmation token instead of typing it at a terminal. For a caller without a TTY that has the user's explicit go; the token still has to match.")
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
-def _cmd_surcharges_delete(ctx, id, data, dry_run, extra_params):
+def _cmd_surcharges_delete(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
     """Delete surcharge
 
     Source: documented by pland until 2026-11, still served"""
@@ -94,19 +94,19 @@ def _cmd_surcharges_delete(ctx, id, data, dry_run, extra_params):
         ctx, method='delete', path="/surcharges/" + id + "",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
-        risk="free", draftable=None, assume_yes=False,
-        confirm_token=None, has_body=True,
+        risk="confirm", draftable=None, assume_yes=assume_yes,
+        confirm_token=confirm_token, has_body=True,
     )
 
-@surcharges_group.command("update")
+@surcharges_group.command("update", short_help="🟡 Update surcharge")
 @click.argument("ID")
 @click.option("--data", default=None, help="Request body as a JSON string.")
 @click.option("--dry-run", "dry_run", is_flag=True, help="Show the request without sending it.")
-@click.option("--yes", is_flag=True, hidden=True, expose_value=False)
-@click.option("--confirm", metavar="TOKEN", hidden=True, expose_value=False)
+@click.option("--yes", "assume_yes", is_flag=True, help="Skip the confirmation (🟡 only; 🔴 needs a terminal or --confirm).")
+@click.option("--confirm", "confirm_token", metavar="TOKEN", help="Pass the confirmation token instead of typing it at a terminal. For a caller without a TTY that has the user's explicit go; the token still has to match.")
 @click.option("--extra-params", default=None, help="Additional query params as JSON.")
 @click.pass_context
-def _cmd_surcharges_update(ctx, id, data, dry_run, extra_params):
+def _cmd_surcharges_update(ctx, id, data, dry_run, assume_yes, confirm_token, extra_params):
     """Update surcharge
 
     Body fields (--data JSON): name (string, required), surcharge (number, required), number (integer, required), activeOn (string, required), wage (number), activeWeekdays (array), activeFrom (integer), activeTo (integer), activityTypeIds (array), holidayNames (array), payTypeIds (array)
@@ -119,8 +119,8 @@ def _cmd_surcharges_update(ctx, id, data, dry_run, extra_params):
         ctx, method='patch', path="/surcharges/" + id + "",
         query={}, extra_params=extra_params, fetch_all=False,
         data=data, file_=None, output=None, dry_run=dry_run,
-        risk="free", draftable=None, assume_yes=False,
-        confirm_token=None, has_body=True,
+        risk="confirm", draftable=None, assume_yes=assume_yes,
+        confirm_token=confirm_token, has_body=True,
     )
 
 @surcharges_group.command("update-many", short_help="🟡 Batch update surcharges")

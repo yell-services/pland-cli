@@ -25,6 +25,12 @@ def mock_client():
     return _make
 
 
+@pytest.fixture(autouse=True)
+def _audit_log_in_tmp(monkeypatch, tmp_path):
+    """Keep test runs out of the developer's real audit log."""
+    monkeypatch.setenv("PLAND_AUDIT_LOG", str(tmp_path / "audit.jsonl"))
+
+
 def pytest_addoption(parser):
     parser.addoption(
         "--run-live",
