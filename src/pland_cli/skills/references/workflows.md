@@ -45,7 +45,9 @@ pland invoice get-missing-einvoice-values <INVOICE_ID>
 ## Monatsstunden eines Objekts
 ```bash
 pland --json salary monthly-report --object-id <id> --year 2024 --month 4
-# → aggregierte Arbeitsstunden des Objekts für den Monat
+# → Arbeitsstunden des Objekts im Monat, summiert aus den Lohnzeilen (/salaries/): nur Zeiten,
+#   die schon in den Lohn freigegeben sind. Was noch offen ist:
+pland --json time-tracking in-range --from 2024-04-01 --to 2024-04-30 --unapproved
 ```
 
 ## Abgerechnete Zeiteinträge eines Zeitraums (clientseitig gefiltert)

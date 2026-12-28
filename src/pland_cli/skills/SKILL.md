@@ -15,10 +15,14 @@ uv tool install git+https://github.com/yell-services/pland-cli
 # oder ohne Installation ausführen:
 uvx --from git+https://github.com/yell-services/pland-cli pland --help
 
-# API-Key hinterlegen (eine Variante):
-export PLAND_API_KEY="<id>:<secret>"      # Umgebungsvariable
-pland auth set-key                          # oder persistent (~/.config/pland)
+# API-Key: den hinterlegt der User selbst, in seinem eigenen Terminal (oder als PLAND_API_KEY):
+pland auth set-key                          # speichert in ~/.config/pland
+pland auth status                           # zeigt "has_key", nie den Key
 ```
+
+Never ask for the key in the chat and never write it into a command: it would stay in the
+transcript and opens the whole account. If `has_key` is false, ask the user to run
+`pland auth set-key`.
 
 ## Grundregeln für Agenten
 
@@ -34,6 +38,9 @@ pland auth set-key                          # oder persistent (~/.config/pland)
 - **Global options go anywhere:** `--json`, `--profile`, `--fields` before or after the command. Exception: `repl` takes them before it (`pland --profile beta repl`).
 - **`--fields _id,general.name`** keeps only those fields (dotted = nested; on a list, per
   item). Use it to keep big responses small. Dry-run previews and errors are never cut.
+- **Responses hold personal data** (names, addresses, wages, sick leave). Fetch only the
+  fields the task needs with `--fields`, and put them into a file, issue, commit or another
+  service only when the user asked for that.
 - **Options:** both spellings work (`--user-id` = `--userId`). Date options take epoch ms,
   `YYYY-MM-DD` or ISO (naive = Europe/Berlin); a bare date on an upper bound (`--to`,
   `--end`, `--dt-end-to`, …) means the end of that day. Sort: `--sort -issuedOn` or
@@ -41,11 +48,19 @@ pland auth set-key                          # oder persistent (~/.config/pland)
 - **Group aliases:** API path names and obvious words resolve (`objects`, `salaries`,
   `timetracking`, `invoices`, `tours`, `employees`); `--help` lists only the real names.
 - **Listen:** Default eine Seite; `--all` paginiert vollständig (mit Dedup).
-- **Writes (POST/PATCH/PUT/DELETE):** preview with `--dry-run`, then run without the
-  flag. Nothing is sent and no key is needed; you get back
+- **Writes (POST/PATCH/PUT/DELETE):** preview with `--dry-run`, show the user the preview,
+  and run it without the flag only after their OK (one exception: a POST that only calculates
+  or renders, see Schutzlayer). That includes risk `free`: such a write
+  runs at once and nothing asks. Some of them matter:
+  - `pay-types create-salary`, `time-tracking add-manually`, `logbuch send-chat-message`
+  - `delete` on `invoice`, `offers`, `credit` and `invoice-storno` is marked 🟡, but a draft
+    is deleted without a question
+- **Dry run:** nothing is sent and no key is needed; you get back
   `{"dry_run": true, "method", "url", "path", "params", "body"}` (plus `"file"` for
   an upload). Check `url` against the profile you meant. Read commands have no
-  `--dry-run` — there is nothing to simulate.
+  `--dry-run`. A few of them still act, with no question, so ask first:
+  `templates download --send-copy-to-email` (sends mail), `banking sync-fin-api-transactions`,
+  `banking start-background-update`, `settings announce-*-einvoice-recheck`.
 - **Profile:** `--profile prod|beta|local` (Default `prod`).
 
 ## Source tiers — how far to trust a command
@@ -84,7 +99,7 @@ Commands sind nach Risiko markiert: 🟡 (confirm) und 🔴 (critical) im `--hel
 
 - **Niemals** eigenmächtig `--yes` setzen, um eine 🟡-Bestätigung zu umgehen — frage
   zuerst den User ausdrücklich um Zustimmung in dieser Sitzung.
-- 🔴-Operationen (Lohn, Zeiterfassungs-Freigaben, Mitarbeiter löschen, Massen-
+- 🔴-Operationen (Lohnzeilen und Freigaben in `salary`, Mitarbeiter löschen, Massen-
   löschung, Account-Änderung, Rechnungen stornieren) lassen sich **nicht** mit
   `--yes` freigeben. Sie
   verlangen ein getipptes Bestätigungswort — am Terminal, oder per
@@ -94,19 +109,27 @@ Commands sind nach Risiko markiert: 🟡 (confirm) und 🔴 (critical) im `--hel
   vorher ausdrücklich einholen. Im Zweifel den User selbst bestätigen lassen.
   Solche Läufe stehen als `*_confirmed_flag` im Audit-Log, getrennt von den
   wirklich getippten.
+- **Changes pay, but is not 🔴:** `pay-types`, `surcharges`, `users update|update-many`,
+  `absences update`. Read the tier with `describe` before you rely on it.
 - **Also 🔴 since 0.8.0:** payroll data versions, vacation account, entitlements and leave
   notices (sending one is 🟡), number ranges, signatures, company-wide settings (new writes
   under `/settings` and `/company`), e-invoice configurations, invoice corrections, pland's
   own billing, seats and support area, payroll export configs, Paula agents, demo data
   (`demo activate-data`) and the customer's public token links (`/client/forms`,
-  `/client/sign`, offer accept/decline). A bulk variant sits one tier above its single-item
-  command (`absences approve` 🟡, `absences approve-many` 🔴). A GET can be gated too:
+  `/client/sign`, offer accept/decline). Many bulk variants sit one tier above the
+  single-item command (`absences approve` 🟡, `absences approve-many` 🔴), but `update-many` of
+  `users`, `customers`, `contacts`, `equipment` and `assignments` is only 🟡, whatever the
+  number of records. A GET can be gated too:
   `banking delete-all-integrations` deletes every bank connection, `client accept-offer` /
   `client decline-offer` act for the customer; all three are 🔴.
 - A free write accepts `--yes` and ignores it; that is no reason to pass it.
-- Vor jedem Schreiben erst `--dry-run` zeigen, dann fragen.
+- Vor jedem Schreiben erst `--dry-run` zeigen, dann fragen. Ohne Rückfrage läuft nur ein
+  freier POST, der rechnet, filtert oder ein PDF erzeugt: `calculate-*`, `*-preview`, `*-pdf`,
+  `jobs check-user-capacity`, `salary get-overview-for-*`, `users filter`. Nie bei Source
+  `discovered` (zeigt `pland find`): diese Schreibbefehle wurden noch nie ausgeführt.
 - **Viele Schreibvorgänge:** `pland batch run --file ops.json` bündelt sie hinter
-  **einer** Rückfrage (Stufe = höchstes Risiko in der Datei). Erst `--dry-run`
+  **einer** Rückfrage (Stufe = höchstes Risiko in der Datei; nur freie Schreibvorgänge:
+  gar keine Rückfrage). Erst `--dry-run`
   zeigen, dann den User die Datei freigeben lassen. As JSON (piped or `--json`) the dry
   run returns `{dry_run, count, risk, confirmToken, operations}` — read `operations`
   to check every request the file would send. 🔴 verlangt auch im Batch das getippte
@@ -133,6 +156,11 @@ Commands sind nach Risiko markiert: 🟡 (confirm) und 🔴 (critical) im `--hel
   - `pland absences in-range --from <d> --to <d> [--approved-only]`
 - **`objectId` wird bei Invoices ignoriert** → `pland invoice drafts --object-id <id>` filtert clientseitig.
 - **Dokumente:** `pland documents upload <pdf> --kind faktura|regular` — `faktura` mergt an die Rechnung.
+- **A send command reaches the real customer.** Without `sendToEmail`
+  an offer, credit, storno or assignment confirmation goes to the address stored on the
+  document or customer, and `send-letters` sends paid post. Tell the user which address it
+  will be before you ask for their OK. The response does not show who got the mail, and
+  `skipped` means nothing was sent (gotchas.md, "Sending any faktura document").
 - **`jobs patch`** wraps the job fields in `"job"`: `{"job": {…}, "userIds": […]}`, and
   `userIds` replaces the assigned users: leaving it out unassigns all of them. Inside
   `job`, `targetTime` (seconds) and `iCalendar` are required, and `iCalendar` replaces
@@ -146,7 +174,8 @@ Commands sind nach Risiko markiert: 🟡 (confirm) und 🔴 (critical) im `--hel
 
 ## Häufige Workflows — references/workflows.md
 
-- Monatsstunden eines Objekts: `pland --json salary monthly-report --object-id <id> --year 2024 --month 4`
+- Monatsstunden eines Objekts (nur Zeiten, die schon in den Lohn freigegeben sind; offene
+  zeigt `time-tracking in-range --unapproved`): `pland --json salary monthly-report --object-id <id> --year 2024 --month 4`
 - Abgerechnete Zeiteinträge im Zeitraum: `pland --json salary for-object --object-id <id> --from 2024-04-01 --to 2024-04-30`
 - Aktive Mitarbeiter: `pland --json users active`
 - Entwurfs-Rechnungen: `pland --json invoice drafts --object-id <id>`
@@ -168,5 +197,6 @@ in JSON whenever stdout is not a terminal.
   `errors[].message`).
 - **Config, usage and guard errors** (no API key, unknown option, missing argument, a
   refused confirmation) have `"status": null` and the message in `title`; `detail` is
-  empty or a hint. Exit 3 for a missing API key, else 2.
+  empty or a hint. Exit 3 for a missing API key, 1 for a batch file the CLI refuses
+  (nothing was sent), else 2.
 - **`describe` / `schema` with an unknown name:** `"status": 404`, exit 2.

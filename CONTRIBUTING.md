@@ -81,12 +81,31 @@ client-side pagination, convenience flows) lives in `src/pland_cli/enrichment/`
 as hand-maintained **enriched commands**, registered via the `@enrich` registry.
 That's the right place for new logic.
 
+## Trying commands by hand
+
+`pland` talks to the live account by default. An empty `PLAND_API_KEY` does not prevent
+that: the CLI then takes the key from `~/.config/pland/config.toml`. Force a manual run
+offline:
+
+```sh
+PLAND_CONFIG=/nonexistent PLAND_BASE_URL=http://127.0.0.1:9 uv run pland <group> <command>
+```
+
+Go live only for a planned check, with GET or `PROBE`, and never print a response body: it
+holds employee and customer data. Tell a coding agent the same before it runs the CLI.
+
+## Releasing
+
+Raise `__version__` in `src/pland_cli/__init__.py`, move the `[Unreleased]` entries of
+CHANGELOG.md under the new version, merge, then push an annotated tag `vX.Y.Z`.
+`.github/workflows/release.yml` builds the package and creates the GitHub release.
+
 ## No private data
 
 Never commit real API keys, customer names, salaries, object IDs, or any
 pland.app account data — not in code, tests, fixtures, or commit messages. Test
-fixtures under `tests/fixtures/` are scrubbed (`"***"` names, synthetic IDs);
-keep them that way. See [SECURITY.md](./SECURITY.md).
+fixtures under `tests/fixtures/` are written by hand (`"***"` names, synthetic
+IDs); never record one from a live account. See [SECURITY.md](./SECURITY.md).
 
 ## Commit style
 

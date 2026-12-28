@@ -24,8 +24,9 @@ scope:
   caches, or test fixtures.
 - TOCTOU / symlink attacks against `~/.config/pland/config.toml`.
 - Destructive operations without confirmation: the 3-tier guard (🟢/🟡/🔴) must
-  hold; any way to trigger a 🔴 operation without a terminal entry is a reportable
-  bug.
+  hold. A 🔴 operation needs its confirmation word, typed at a terminal or passed
+  with `--confirm` by a caller that has the user's explicit go. Any way around that
+  word is a reportable bug.
 
 Out of scope:
 

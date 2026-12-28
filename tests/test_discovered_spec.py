@@ -19,7 +19,7 @@ _PLACEHOLDER = re.compile(r"\{[^}]+\}")
 # for bank connections.
 _TAG_EXCEPTIONS = {"/integrations/banking/": "Banking"}
 
-# Design 2026-12-10 §6.4: a new write under these touches payroll, vacation
+# A new write under these touches payroll, vacation
 # balances, number ranges, signatures, company-wide settings, pland's own
 # billing or a customer's token link, so it is critical. Found with the routes:
 # Paula seats are licences pland bills, export configs shape the payroll export,
@@ -38,7 +38,7 @@ _CRITICAL = re.compile(
     re.IGNORECASE,
 )
 
-# §6.4 "🟡 at least": sending, Paula automations that act on their own,
+# 🟡 at least: sending, Paula automations that act on their own,
 # template archive/copy.
 _CONFIRM_FLOOR = re.compile(
     r".*/(send[^/]*|resend|email|compose|reply)$"
@@ -137,7 +137,7 @@ def test_anti_goal_writes_are_critical():
         last = path.rstrip("/").split("/")[-1]
         if not _CRITICAL.match(path):
             continue
-        # §6.4's own exceptions: previews change nothing (pland's staff routes
+        # Exceptions: previews change nothing (pland's staff routes
         # stay gated all the same), sending a leave notice is a send like any other.
         if last.lower().endswith("preview") and not path.startswith("/support/"):
             expected = "free"

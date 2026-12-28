@@ -217,8 +217,8 @@ has no collection of its own. Note `attachedFakturaDocumentIds` on the document
 is *not* the same thing and does not hold the related document.
 
 Do not conclude from a missing collection route that a type is unreachable —
-check the documents it is generated from first. Verified 2026-08-15: all 11
-assignment confirmations in the company were found this way, from 221 offers.
+check the documents it is generated from first. Verified 2026-08-15: every
+assignment confirmation of a live company was found this way.
 
 ## Discovered commands: undocumented, and their writes never ran
 About half the commands (source `discovered`) are undocumented routes. Most come
